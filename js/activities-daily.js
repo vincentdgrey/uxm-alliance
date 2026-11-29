@@ -125,7 +125,7 @@
     { "code": "DYSOLDIER", "group": "FOCUS", "icon": "soldier-t7", "point": "", "codebs": "SOLDIER" },
     { "code": "DYHOSPITAL", "group": "FOCUS", "icon": "speedup-healing", "point": "", "codebs": "" },
     { "code": "SHIELD", "group": "FOCUS", "icon": "shield", "point": "", "codebs": "" },
-    { "code": "DYWALL", "group": "FOCUS", "icon": "skin-heavy-knight", "point": "", "codebs": "" },
+    { "code": "DYWALL", "group": "FOCUS", "icon": "wall", "point": "", "codebs": "" },
 
     { "code": "EQGEAR", "group": "GEAR", "icon": "gearstone", "point": "", "codebs": "" },
     { "code": "EQBPRN", "group": "GEAR", "icon": "gear-blueprint-ur", "point": "", "codebs": "" },

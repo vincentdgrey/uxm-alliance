@@ -32,7 +32,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Tabla de territorios ---------- */
+/* ---------- Tabla de clasificacion ---------- */
 .kingdom-table-wrap {
   width: 100%;
   margin-top: 20px;
@@ -65,17 +65,78 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-
-/* ---------- Listas de consejos ---------- */
-.kingdom-list {
-  margin: 20px 0 0;
-  padding-left: 22px;
+.kingdom-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, .03);
 }
-.kingdom-list-item {
-  margin-bottom: 8px;
-  color: var(--text);
+
+/* ---------- Controles de Guerra de Reinos ---------- */
+.kingdom-war-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.kingdom-war-field {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.kingdom-war-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.kingdom-war-select {
+  min-width: 200px;
+}
+.kingdom-war-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+.kingdom-war-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
   font-size: 14px;
+}
+.kingdom-war-check .check {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.kingdom-war-summary {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.6;
+}
+
+/* ---------- Celdas de la tabla de clasificacion ---------- */
+.kingdom-war-cell-rank {
+  width: 84px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kingdom-war-cell-points {
+  width: 140px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.kingdom-war-cell-alliance,
+.kingdom-war-cell-kingdom {
+  width: 110px;
+  white-space: nowrap;
+}
+/* En la vista agrupada la celda de jugador muestra la cantidad de jugadores. */
+.kingdom-war-cell-player {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Planes de batalla ---------- */
@@ -236,6 +297,20 @@
   .kingdom-info-grid,
   .kingdom-plans {
     grid-template-columns: 1fr;
+  }
+  .kingdom-war-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kingdom-war-field {
+    max-width: none;
+  }
+  .kingdom-war-select {
+    width: 100%;
+  }
+  .kingdom-war-checks {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .kingdom-render {
     min-height: 320px;

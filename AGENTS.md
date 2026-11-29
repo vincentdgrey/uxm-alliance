@@ -29,7 +29,7 @@ uxm-alliance/
 |   ├── app.js     # Lógica sitio web
 |   ├── alliance-bonuses.js  # Datos de los bonos de la Alianza
 |   ├── activities-daily.js  # Cronogramas y datos de Actividades Diarias
-|   ├── reino.js   # Datos y renderizado de la subpágina Reino (objeto KINGDOM)
+|   ├── reino.js   # Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto KINGDOM)
 |   ├── reino-castle.js  # Plano 3D de la Ciudad Real (módulo ES con Three.js)
 |   └── strategy-library.js  # Buscador y árbol de la Biblioteca Estratégica
 ├── media          # archivos multimedia
@@ -47,7 +47,8 @@ uxm-alliance/
 ├── AGENTS.md          # Este archivo - configuración para agentes
 ├── README.md          # Descripción breve del proyecto
 ├── db/                # Datos históricos en JSON (OBSOLETOS, no los carga el sitio)
-|   └── library/       # ACTIVO: biblioteca estratégica (temas en JSON + índice manual)
+|   ├── library/       # ACTIVO: biblioteca estratégica (temas en JSON + índice manual)
+|   └── kvk/           # ACTIVO: clasificación personal de Guerra de Reinos (eventos en JSON + índice manual)
 ├── prompt/            # Instrucciones de sesión
 └── docs/              # Documentación del proyecto
     ├── architecture/  # Decisiones de diseño y patrones
@@ -66,12 +67,13 @@ uxm-alliance/
 - Para el sitio web, el código manual vigente en `index.html`, `pages/*.html`, `css/style.css`, `js/app.js`, `js/i18n.js` y `js/i18n/<página>/i18n.js` es la fuente de verdad.
 - Cuando el usuario informe que realizó cambios manuales en HTML, CSS, JavaScript o traducciones, revisar el diff, respetarlos sin revertirlos ni sobrescribirlos y actualizar `docs/core/project-rules.md` con el comportamiento resultante.
 - Si una regla anterior contradice al código manual, prevalece el código manual y la regla obsoleta debe corregirse.
-- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepción activa: `db/library/` alimenta la Biblioteca Estratégica (ver `docs/core/project-rules.md`).
+- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica y `db/kvk/` alimenta la clasificación de Guerra de Reinos (ver `docs/core/project-rules.md`).
 - La fuente de verdad de los datos de actividades son las variables de `js/activities-daily.js`.
 - La fuente de verdad del plano 3D de la Ciudad Real son las constantes `TOWERS` y `SANCTUARIES` de `js/reino-castle.js`.
 - La fuente de verdad de los datos de los bonos de la Alianza es `window.ALLIANCE_BONUSES` en `js/alliance-bonuses.js`; sus textos traducibles siguen en `js/i18n/index/i18n.js`.
 - La fuente de verdad de los textos i18n es el conjunto `js/i18n.js` (núcleo común) más `js/i18n/<página>/i18n.js`. Las ediciones manuales de `texts.es` se conservan y son la base para propagar cambios a los demás idiomas.
 - La fuente de verdad de los temas de la Biblioteca Estratégica son los archivos `db/library/<tema>.json`; el índice manual `db/library/index.json` los enumera.
+- La fuente de verdad de los eventos de Guerra de Reinos son los archivos `db/kvk/kvk-<reino>-<yymmdd>.json`; el índice manual `db/kvk/index.json` los enumera. Cada archivo declara `opponents`, `event_date` y `ranking`, y cada registro usa `Clasificación`, `Player`, `Puntos`, `Alianza` y `Reino`. El nombre del jugador llega limpio, sin el prefijo `[ALIANZA]` ni el sufijo `#REINO`.
 
 ---
 

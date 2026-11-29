@@ -75,7 +75,7 @@
           EQGEAR:{objective:"Usa Piedra de Equipo, Prioridad en Equipo UR",resource:"Piedra de Equipo"},
           EQBPRN:{objective:"Usa Plano de Equipo, Promueve Estadísticas Adicionales UR",resource:"Plano el Equipo"},
 
-          SHIELD:{objective:"Activa Escudos 24H, Compra Escudo Gratis 8H en Tienda de la Alianza",resource:"Escudo"},
+          SHIELD:{objective:"Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H",resource:"Escudo"},
           ELIXIR:{objective:"Generar Puntos por Capturar Edificios",resource:"Castillo del Elixir"},
           SCRAMBLE:{objective:"100K Puntos de Honor, Captura/Defiende una Granja en el lodo",resource:"Granjas de la Ciudad Real"},
           KWAR:{objective:"1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados",resource:"Guerra de Reinos (KvK)"},
@@ -83,7 +83,7 @@
 
           CHEESE7:{objective:"335M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1",resource:"Trampa del Queso"},
           UNDEAD:{objective:"Resistir 20 Oleadas del Asedio de No Muertos, Colocar/Reforzar soldados en el Muro",resource:"Soldados en Muro"},
-          DEMONW:{objective:"Rey Demonio Guerrero, Daño Héroe Ranger +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
+          DEMONW:{objective:"Rey Demonio Guerrero, Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
           DEMONR:{objective:"Rey Demonio Montaraz, Daño Héroe Brujo +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
           DEMONZ:{objective:"Rey Demonio Brujo, Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
 
@@ -193,7 +193,7 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
           EQGEAR:{objective:"Use Gearstone, Priority at UR Equipment",resource:"Gearstone"},
           EQBPRN:{objective:"Use Gear Blueprint, Promote Additional Stats UR",resource:"Gear Blueprint"},
 
-          SHIELD:{objective:"Active Shields 24H, Buy Free Shield 8H in the Alliance Shop",resource:"Shield"},
+          SHIELD:{objective:"Activate Shields!, 5 Free 8H Shields, Buy 24H Shields in the Alliance Shop",resource:"Shield"},
           ELIXIR:{objective:"Generate Points by Capturing Buildings",resource:"Elixir Castle"},
           SCRAMBLE:{objective:"100K Honor Points, Capture/Defend a Farm in the mud",resource:"Royal City Farms"},
           KWAR:{objective:"1.5M Honor Points, Defeat/Lose/Heal Soldiers",resource:"Kingdom War (KvK)"},
@@ -292,14 +292,14 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
           EQGEAR:{objective:"Use Pedra de Equipamento, Prioridade em Equipamento UR",resource:"Pedra de Equipamento"},
           EQBPRN:{objective:"Use Planta de Equipamento, Promova Estatísticas Adicionais UR",resource:"Planta de Equipamento"},
 
-          SHIELD:{objective:"Ative Escudos 24H, Compre Escudo Grátis 8H na Loja da Aliança",resource:"Escudo"},
+          SHIELD:{objective:"Ative Escudos!, 5 Escudos Grátis 8H, Compre Escudos 24H na Loja da Aliança",resource:"Escudo"},
           ELIXIR:{objective:"Gere Pontos por Capturar Edifícios",resource:"Castelo do Elixir"},
           SCRAMBLE:{objective:"100K Pontos de Honra, Capture/Defenda uma Fazenda na Lama",resource:"Fazendas da Cidade Real"},
           KWAR:{objective:"1.5M Pontos de Honra, Derrote/Perca/Cure Soldados",resource:"Guerra de Reinos (KvK)"},
           CUMULUS:{objective:"Colete Cristal Purificado nos Cúmulos, 30min de duração",resource:"Cúmulos de Cristal"},
           CHEESE7:{objective:"335M de Dano ao Ladrão de Queijo Lv.7, 30min de duração, 1.4B de dano para o MVP1",resource:"Armadilha de Queijo"},
           UNDEAD:{objective:"Resista a 20 Ondas do Cerco dos Mortos-Vivos, Coloque/Reforce soldados no Muro",resource:"Soldados no Muro"},
-          DEMONW:{objective:"Rei Demônio Guerreiro, Dano do Herói Ranger +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
+          DEMONW:{objective:"Rei Demônio Guerreiro, Dano do Herói Montaraz +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
           DEMONR:{objective:"Rei Demônio Montaraz, Dano do Herói Bruxo +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
           DEMONZ:{objective:"Rei Demônio Bruxo, Dano do Herói Guerreiro +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
 
@@ -391,14 +391,14 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           EQGEAR:{objective:"Usa Pietra dell'Equipaggiamento, Priorità su Equipaggiamento UR",resource:"Pietra dell'Equipaggiamento"},
           EQBPRN:{objective:"Usa Piano dell'Equipaggiamento, Promuovi Statistiche Aggiuntive UR",resource:"Piano dell'Equipaggiamento"},
 
-          SHIELD:{objective:"Attiva Scudi 24H, Compra Scudo Gratuito 8H nel Negozio dell'Alleanza",resource:"Scudo"},
+          SHIELD:{objective:"Attiva Scudi!, 5 Scudi Gratuiti 8H, Compra Scudi 24H nel Negozio dell'Alleanza",resource:"Scudo"},
           ELIXIR:{objective:"Genera Punti per Catturare Edifici",resource:"Castello dell'Elisir"},
           SCRAMBLE:{objective:"100K Punti di Onore, Cattura/Defendi una Fattoria nel Fango",resource:"Fattorie della Città Reale"},
           KWAR:{objective:"1.5M Punti di Onore, Sconfiggi/Perdi/Cura Soldati",resource:"Guerra dei Regni (KvK)"},
           CUMULUS:{objective:"Raccogli Cristallo Purificato nei Cumuli, 30min di durata",resource:"Cumuli di Cristallo"},
           CHEESE7:{objective:"335M di Danno al Ladro di Formaggio Lv.7, 30min di durata, 1.4B di danno per l'MVP1",resource:"Trappola del Formaggio"},
           UNDEAD:{objective:"Resisti a 20 Ondate dell'Assedio dei Non Morti, Colloca/Rinforza soldati sul Muro",resource:"Soldati sul Muro"},
-          DEMONW:{objective:"Re Demone Guerriero, Danno Eroe Ranger +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
+          DEMONW:{objective:"Re Demone Guerriero, Danno Eroe Montaraz +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
           DEMONR:{objective:"Re Demone Montaraz, Danno Eroe Mago +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
           DEMONZ:{objective:"Re Demone Mago, Danno Eroe Guerriero +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
 
@@ -490,14 +490,14 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           EQGEAR:{objective:"Nutze Ausrüstungsstein, Priorität bei UR-Ausrüstung",resource:"Ausrüstungsstein"},
           EQBPRN:{objective:"Nutze Ausrüstungsbauplan, befördere UR-Zusatzwerte",resource:"Ausrüstungsbauplan"},
 
-          SHIELD:{objective:"Aktiviere 24H-Schilde, kaufe kostenlosen 8H-Schild im Allianz-Shop",resource:"Schild"},
+          SHIELD:{objective:"Aktiviere Schilde!, 5 Kostenlose 8H-Schilde, Kaufe 24H-Schilde im Allianz-Shop",resource:"Schild"},
           ELIXIR:{objective:"Erzeuge Punkte durch Erobern von Gebäuden",resource:"Elixierburg"},
           SCRAMBLE:{objective:"100K Ehrenpunkte, eroberte/verteidige eine Farm im Schlamm",resource:"Farmen der Königsstadt"},
           KWAR:{objective:"1.5M Ehrenpunkte, Soldaten besiegen/verlieren/heilen",resource:"Königreichskrieg (KvK)"},
           CUMULUS:{objective:"Sammle gereinigten Kristall in Kristallhaufen, 30min Dauer",resource:"Kristallhaufen"},
           CHEESE7:{objective:"335M Schaden am Käse-Dieb Lv.7, 30min Dauer, 1.4B Schaden für den MVP1",resource:"Käsefalle"},
           UNDEAD:{objective:"Halte 20 Wellen der Belagerung der Untoten stand, Stelle/Verstärke Soldaten auf der Mauer",resource:"Soldaten auf der Mauer"},
-          DEMONW:{objective:"Dämonenkönig Krieger, Schaden des Helden Ranger +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
+          DEMONW:{objective:"Dämonenkönig Krieger, Schaden des Helden Montaraz +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
           DEMONR:{objective:"Dämonenkönig Montaraz, Schaden des Helden Magier +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
           DEMONZ:{objective:"Dämonenkönig Magier, Schaden des Helden Krieger +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
 
@@ -607,14 +607,14 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
           EQGEAR:{objective:"Utilisez une Pierre d'Équipement, Priorité sur l'Équipement UR",resource:"Pierre d'Équipement"},
           EQBPRN:{objective:"Utilisez un Plan d'Équipement, promouvez les Statistiques Additionnelles UR",resource:"Plan d'Équipement"},
 
-          SHIELD:{objective:"Activez les Boucliers 24H, Achetez Bouclier Gratuit 8H dans la Boutique de l'Alliance",resource:"Bouclier"},
+          SHIELD:{objective:"Activez les Boucliers !, 5 Boucliers Gratuits 8H, Achetez des Boucliers 24H dans la Boutique de l'Alliance",resource:"Bouclier"},
           ELIXIR:{objective:"Générez des Points en Capturant des Bâtiments",resource:"Château de l'Élixir"},
           SCRAMBLE:{objective:"100K Points d'Honneur, Capturez/Défendez une Ferme dans la Boue",resource:"Fermes de la Cité Royale"},
           KWAR:{objective:"1.5M Points d'Honneur, Vaincre/Perdre/Soigner des Soldats",resource:"Guerre des Royaumes (KvK)"},
           CUMULUS:{objective:"Récoltez du Cristal Purifié dans les Cumuls, 30min de durée",resource:"Cumuls de Cristal"},
           CHEESE7:{objective:"335M de Dégâts au Voleur de Fromage Nv.7, 30min de durée, 1.4B de dégâts pour le MVP1",resource:"Piège à Fromage"},
           UNDEAD:{objective:"Résistez à 20 Vagues du Siège des Morts-Vivants, Placez/Renforcez des soldats sur le Mur",resource:"Soldats sur le Mur"},
-          DEMONW:{objective:"Roi Démon Guerrier, Dégâts du Héros Rôdeur +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
+          DEMONW:{objective:"Roi Démon Guerrier, Dégâts du Héros Montaraz +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
           DEMONR:{objective:"Roi Démon Montaraz, Dégâts du Héros Mage +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
           DEMONZ:{objective:"Roi Démon Mage, Dégâts du Héros Guerrier +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
 
@@ -706,14 +706,14 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
           EQGEAR:{objective:"装備石を使う、優先してUR装備へ",resource:"装備石"},
           EQBPRN:{objective:"装備設計図を使い、URの追加ステータスを昇格",resource:"装備設計図"},
 
-          SHIELD:{objective:"24Hシールドと無料8Hシールドを有効化、.identifier同盟ショップで無料シールドを購入",resource:"シールド"},
+          SHIELD:{objective:"シールドを有効化！無料の8Hシールド5個、同盟ショップで24Hシールドを購入",resource:"シールド"},
           ELIXIR:{objective:"建物を占領してポイントを獲得する", resource:"エリキールの城"},
           SCRAMBLE:{objective:"100K Honorポイント、泥の農園を占領/防衛",resource:"王都農園"},
           KWAR:{objective:"1.5M Honorポイント、兵士を撃破/失う/回復",resource:"王国戦争 (KvK)"},
           CUMULUS:{objective:"30分間クリスタルの山で精製クリスタルを採取する",resource:"クリスタルの山"},
           CHEESE7:{objective:"チーズ泥棒 Lv.7 に335Mダメージ、30分間、1.4BダメージでMVP1",resource:"チーズの罠"},
           UNDEAD:{objective:"アンデッドSiegeの20波に耐える、壁に兵士を配置/増援する",resource:"壁の兵士"},
-          DEMONW:{objective:"デーモンキング ウォリアー、レンジャー英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
+          DEMONW:{objective:"デーモンキング ウォリアー、モンタラーズ英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
           DEMONR:{objective:"デーモンキング モンタラーズ、ウィザード英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
           DEMONZ:{objective:"デーモンキング ウィザード、ウォリアー英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
 
@@ -805,14 +805,14 @@ pageDailyLead:"Подробности ежедневных активносте�
           EQGEAR:{objective:"Использовать Камень Снаряжения, Приоритет на Снаряжении UR",resource:"Камень Снаряжения"},
           EQBPRN:{objective:"Использовать Чертёж Снаряжения, повысить Доп. характеристики UR",resource:"Чертёж Снаряжения"},
 
-          SHIELD:{objective:"Активировать Щиты 24H, Купить Бесплатный Щит 8H в Магазине Альянса",resource:"Щит"},
+          SHIELD:{objective:"Активируйте щиты! 5 бесплатных щитов на 8H, щиты на 24H покупайте в магазине альянса",resource:"Щит"},
           ELIXIR:{objective:"Получать Очки за Захват Зданий", resource:"Замок Эликсира"},
           SCRAMBLE:{objective:"100K Очков Чести, Захватить/Защитить Ферму в Грязи",resource:"Фермы Королевского Города"},
           KWAR:{objective:"1.5M Очков Чести, Победить/Потерять/Вылечить Солдат",resource:"Война Королевств (KvK)"},
           CUMULUS:{objective:"Собирать Очищенный Кристалл в Кристальных Холмах, 30мин",resource:"Кристальные Холмы"},
           CHEESE7:{objective:"Нанести 335M урона Вору Сыра Ур.7, 30мин, 1.4B урона для MVP1",resource:"Сырная Ловушка"},
           UNDEAD:{objective:"Выдержать 20 волн Осады Нежити, Разместить/Усилить солдат на Стене",resource:"Солдаты на Стене"},
-          DEMONW:{objective:"Король Демон Воин, Урон Героя Рейнджера +50%, 4 DPS + 1 Support",resource:"Король Демон"},
+          DEMONW:{objective:"Король Демон Воин, Урон Героя Монтараза +50%, 4 DPS + 1 Support",resource:"Король Демон"},
           DEMONR:{objective:"Король Демон Монтараз, Урон Героя Волшебника +50%, 4 DPS + 1 Support",resource:"Король Демон"},
           DEMONZ:{objective:"Король Демон Волшебник, Урон Героя Воина +50%, 4 DPS + 1 Support",resource:"Король Демон"},
 
@@ -904,14 +904,14 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           EQGEAR:{objective:"在UR装备上使用装备石，优先",resource:"装备石"},
           EQBPRN:{objective:"使用装备图纸，晋升UR附加属性",resource:"装备图纸"},
 
-          SHIELD:{objective:"启用 24H 护盾，在联盟商店购买免费 8H 护盾",resource:"护盾"},
+          SHIELD:{objective:"激活护盾！5 个免费 8H 护盾，在联盟商店购买 24H 护盾",resource:"护盾"},
           ELIXIR:{objective:"通过占领建筑获得点数", resource:"魔力城堡"},
           SCRAMBLE:{objective:"100K 荣誉点数，占领/防守泥泞中的农场",resource:"王都农场"},
           KWAR:{objective:"1.5M 荣誉点数，击败/失去/治疗士兵",resource:"王国战争 (KvK)"},
           CUMULUS:{objective:"从水晶堆中采集30分钟纯化水晶",resource:"水晶堆"},
           CHEESE7:{objective:"对奶酪小偷 7 级造成335M伤害，持续30分钟，1.4B伤害达成MVP1",resource:"奶酪陷阱"},
           UNDEAD:{objective:"抵挡亡灵围攻的20波，在城墙上布置/增援士兵",resource:"城墙上的士兵"},
-          DEMONW:{objective:"恶魔王 战士，游侠英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
+          DEMONW:{objective:"恶魔王 战士，山地人英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
           DEMONR:{objective:"恶魔王 山地人，巫师英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
           DEMONZ:{objective:"恶魔王 巫师，战士英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
 
@@ -1147,7 +1147,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           SHIELD:{
-            objective:"24H Kalkanları Aktif Et, İttifak Dükkanından Ücretsiz 8H Kalkan Satın Al",
+            objective:"Kalkanları Aktif Et!, 5 Ücretsiz 8H Kalkan, İttifak Dükkanından 24H Kalkan Satın Al",
             resource:"Kalkan"
           },
           ELIXIR:{
@@ -1175,7 +1175,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
             resource:"Surlardaki Askerler"
           },
           DEMONW:{
-            objective:"Şeytan Kralı Savaşçı, Ranger Kahraman Hasarı +50%, 4 DPS + 1 Support",
+            objective:"Şeytan Kralı Savaşçı, Montaraz Kahraman Hasarı +50%, 4 DPS + 1 Support",
             resource:"Şeytan Kralı"
           },
           DEMONR:{
@@ -1316,14 +1316,14 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           EQGEAR:{objective:"Użyj Kamienia Ekwipunku, Priorytet: Ekwipunek UR",resource:"Kamień Ekwipunku"},
           EQBPRN:{objective:"Użyj Planu Ekwipunku, awansuj dodatkowe statystyki UR",resource:"Plan Ekwipunku"},
 
-          SHIELD:{objective:"Aktywuj Osłony 24H, kup darmową Osłonę 8H w Sklepie Sojuszu",resource:"Osłona"},
+          SHIELD:{objective:"Aktywuj Osłony!, 5 Darmowych Osłon 8H, Kup Osłony 24H w Sklepie Sojuszu",resource:"Osłona"},
           ELIXIR:{objective:"Zdobywaj Punkty przez zajmowanie Budynków",resource:"Zamek Eliksiru"},
           SCRAMBLE:{objective:"100K Punktów Honoru, zajmij/obroń farmę w błocie",resource:"Farmy Królewskiego Miasta"},
           KWAR:{objective:"1.5M Punktów Honoru, pokonaj/strac/ulecz żołnierzy",resource:"Wojna Królestw (KvK)"},
           CUMULUS:{objective:"Zbieraj oczyszczony Kryształ ze Skał, 30min czasu",resource:"Kryształowe Skały"},
           CHEESE7:{objective:"Zadaj 335M obrażeń Złodziejowi Ser Lv.7, 30min czasu, 1.4B obrażeń dla MVP1",resource:"Pułapka na Ser"},
           UNDEAD:{objective:"Wytrzymaj 20 Fal Oblężenia Zombies, Postaw/Wzmocnij żołnierzy na Murze",resource:"Żołnierze na Murze"},
-          DEMONW:{objective:"Król Demonów Wojownik, obrażenia Bohatera Rangera +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
+          DEMONW:{objective:"Król Demonów Wojownik, obrażenia Bohatera Montaraza +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
           DEMONR:{objective:"Król Demonów Montaraz, obrażenia Bohatera Czarodzieja +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
           DEMONZ:{objective:"Król Demonów Czarodziej, obrażenia Bohatera Wojownika +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
 
