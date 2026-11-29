@@ -557,6 +557,13 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - `DYFALCON` → objetivo «Inicia Misiones Halcón, pero no las completes, mantiene en espera 35 ó 40», recurso «Torre del Halcón».
 - Estos dos textos se propagan a los otros nueve idiomas con el español como fuente, sin sobrescribir el texto español. Las cifras `10`, `11`, `6`, `35` y `40` deben conservarse en las traducciones.
 
+### Redacción manual de `SHIELD`
+
+- La redacción manual del español en `texts.es.adActivities` es la fuente de verdad y prevalece sobre cualquier traducción previa:
+  - `SHIELD` → objetivo «Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H», recurso «Escudo».
+- Este texto se propaga a los otros diez idiomas con el español como fuente, sin sobrescribir el texto español. Las cifras `5`, `8H` y `24H` deben conservarse en todas las traducciones, así como la referencia a la tienda de la Alianza.
+- La redacción anterior («Activa Escudos 24H, Compra Escudo Gratis 8H en Tienda de la Alianza») queda obsoleta y no debe reintroducirse.
+
 ### Reordenamiento del bloque español de `adActivities` y traducciones pendientes
 
 - El usuario reordenó por completo el bloque `texts.es.adActivities` y agrupó las actividades por tema (consumibles, raven, construcción, tickets, soldados, equipo y eventos). Ese orden es el **canónico**: los once idiomas declaran las mismas claves en el mismo orden.
@@ -568,7 +575,8 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - Muchas de estas actividades **fusionan en el objetivo lo que antes era el recurso** (por ejemplo `CON1SP` y `TCH1SP`) y el recurso pasa a nombrar el objeto concreto (`Acelerador Construcción`, `Acelerador Desarrollo`, `Acelerador Entrenamiento`, `Acelerador Curación`, `Insignia de Habilidad`, `Piedra de Equipo`, `Escudo`, `Cofres de Epígrafes`).
 - `CHEESE7` y `adEvents.CHE` («Trampa del Queso») están traducidos en los once idiomas, pero **aún no existen en `ACTIVITY_CODE`, `EVENT_CODE` ni `DAILY`**: no aparecen en los cronogramas hasta que se integren en los datos. Las claves i18n admitidas como pendientes de integración son `CHEESE7` y `UNDEAD`.
 - `UNDEAD` → objetivo `Resistir 20 Oleadas del Asedio de No Muertos, Colocar/Reforzar soldados en el Muro` y recurso `Soldados en Muro`, añadida manualmente en `texts.es.adActivities` y propagada a los once idiomas. La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 9`).
-- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte`: `DEMONW` → `Rey Demonio Guerrero, Daño Héroe Ranger +50%`; `DEMONR` → `Rey Demonio Montaraz, Daño Héroe Brujo +50%`; `DEMONZ` → `Rey Demonio Brujo, Daño Héroe Guerrero +50%`. Las tres comparten el recurso `Rey Demonio`.
+- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte`: `DEMONW` → `Rey Demonio Guerrero, Daño Héroe Montaraz +50%`; `DEMONR` → `Rey Demonio Montaraz, Daño Héroe Brujo +50%`; `DEMONZ` → `Rey Demonio Brujo, Daño Héroe Guerrero +50%`. Las tres comparten el recurso `Rey Demonio`.
+- **La clase Montaraz se nombra con la misma denominación en cada idioma que la usada por `DEMONR`**, para no presentar dos nombres distintos de la misma clase: `pt` e `it` y `de` y `fr` y `tr` y `pl` emplean «Montaraz», `ja` «モンタラーズ», `ru` «Монтараз» y `zh` «山地人». En inglés se conserva «Ranger», que es la denominación ya usada por `DEMONR` en ese idioma.
 - El valor `30min` no se protege como token literal en las pruebas: cada idioma expresa la duración con su convención local (`30min`, `30分間`, `30мин`, `30分钟`, `30 dakika`) conservando siempre la cifra `30`.
 
 ## Subpágina Reino

@@ -1,5 +1,31 @@
 # Changelog
 
+## [261128c] - 2026-11-28
+
+### Changed (i18n)
+- **Se propaga a los idiomas de `js/i18n/actividades-diarias/i18n.js` la edición manual de `texts.es.adActivities` para la actividad `DEMONW`**. El texto español vigente es la fuente de verdad: «Rey Demonio Guerrero, Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte». El texto español no se modifica y el recurso «Rey Demonio» se conserva en los once idiomas.
+- **La clase Montaraz adopta en cada idioma la misma denominación que ya usa `DEMONR`**, para no presentar dos nombres distintos de la misma clase: `pt` «Rei Demônio Guerreiro, Dano do Herói Montaraz +50%», `it` «Re Demone Guerriero, Danno Eroe Montaraz +50%», `de` «Dämonenkönig Krieger, Schaden des Helden Montaraz +50%», `fr` «Roi Démon Guerrier, Dégâts du Héros Montaraz +50%», `ja` «デーモンキング ウォリアー、モンタラーズ英雄のダメージ +50%», `ru` «Король Демон Воин, Урон Героя Монтараза +50%», `zh` «恶魔王 战士，山地人英雄伤害 +50%», `tr` «Şeytan Kralı Savaşçı, Montaraz Kahraman Hasarı +50%» y `pl` «Król Demonów Wojownik, obrażenia Bohatera Montaraza +50%». En inglés no hay cambio: se conserva «Ranger», la denominación ya usada por `DEMONR` en ese idioma.
+- Se conservan el porcentaje `+50%`, la composición `4 DPS + 1 Support` y el recurso de cada idioma.
+
+### Changed (tests)
+- `tests/i18n-structure.test.cjs` actualiza el texto canónico esperado de `DEMONW` para reflejar la redacción manual vigente.
+
+### Changed (docs)
+- `docs/core/project-rules.md` documenta la denominación vigente de `DEMONW` y el criterio de coherencia con `DEMONR`.
+
+## [261128b] - 2026-11-28
+
+### Changed (i18n)
+- **Se propaga a los diez idiomas de `js/i18n/actividades-diarias/i18n.js` la edición manual de `texts.es.adActivities` para la actividad `SHIELD`**. El texto español vigente es la fuente de verdad: «Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H». El texto español no se modifica y el recurso «Escudo» se conserva en los once idiomas.
+- Las traducciones nuevas son: `en` «Activate Shields!, 5 Free 8H Shields, Buy 24H Shields in the Alliance Shop», `pt` «Ative Escudos!, 5 Escudos Grátis 8H, Compre Escudos 24H na Loja da Aliança», `it` «Attiva Scudi!, 5 Scudi Gratuiti 8H, Compra Scudi 24H nel Negozio dell'Alleanza», `de` «Aktiviere Schilde!, 5 Kostenlose 8H-Schilde, Kaufe 24H-Schilde im Allianz-Shop», `fr` «Activez les Boucliers !, 5 Boucliers Gratuits 8H, Achetez des Boucliers 24H dans la Boutique de l'Alliance», `ja` «シールドを有効化！無料の8Hシールド5個、同盟ショップで24Hシールドを購入», `ru` «Активируйте щиты! 5 бесплатных щитов на 8H, щиты на 24H покупайте в магазине альянса», `zh` «激活护盾！5 个免费 8H 护盾，在联盟商店购买 24H 护盾», `tr` «Kalkanları Aktif Et!, 5 Ücretsiz 8H Kalkan, İttifak Dükkanından 24H Kalkan Satın Al» y `pl` «Aktywuj Osłony!, 5 Darmowych Osłon 8H, Kup Osłony 24H w Sklepie Sojuszu».
+- La reescritura del japonés elimina además el fragmento corrupto `.identifier` que quedaba en ese texto.
+
+### Changed (tests)
+- `tests/i18n-structure.test.cjs` actualiza el texto canónico esperado de `SHIELD` para reflejar la redacción manual vigente.
+
+### Changed (docs)
+- `docs/core/project-rules.md` documenta la redacción manual vigente de `SHIELD` y declara obsoleta la anterior.
+
 ## [261128a] - 2026-11-28
 
 ### Changed
