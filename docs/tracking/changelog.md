@@ -1,5 +1,66 @@
 # Changelog
 
+## [261128e] - 2026-11-28
+
+### Changed (datos)
+- **La propiedad `Doctor` de los registros de Guerra de Reinos pasa a llamarse `Player`** en `db/kvk/kvk-283-261128.json`. La clave antigua no se conserva: un archivo que la declare se considera con el esquema anterior.
+- **El nombre del jugador se guarda limpio**: se retira el prefijo `[ALIANZA]` y el sufijo `#REINO`, porque ambos datos ya están en las variables `Alianza` y `Reino`. Solo se aplica `trim()` para quitar los espacios de los extremos y se conservan los espacios internos de los nombres compuestos. Ejemplos: `[DTF]fyal #283` → `fyal`, `[TX1]〆JustOneLife〆 #277` → `〆JustOneLife〆`, `[DTF] ⌐Fury¬ #283` → `⌐Fury¬`.
+
+### Changed (Reino)
+- **La clasificación de Guerra de Reinos se reorganiza en dos controles**: un selector de evento (`YYMMDD #REINO`) y un selector de filtro por reino, con las opciones **Ambos**, **Oponente** y **277**. El filtro se aplica a los registros del evento antes de cualquier agrupación y no provoca nuevas peticiones.
+- **Se elimina el check «Agrupar por Reino»** y su lógica, junto con la clave i18n `kingdomWarGroupKingdom`. Queda un único check, **Agrupar por Alianza**, que agrupa por la combinación Reino + Alianza sin mezclar las alianzas de un reino con las de otro.
+- **En la vista agrupada, la columna Jugador muestra la cantidad de jugadores del grupo y la columna Puntos la suma de sus puntos.** Los datos de Reino y Alianza permanecen visibles.
+- **Las columnas se reordenan**: Clasificación, Reino, Alianza, Jugador y Puntos. La alianza se muestra entre corchetes (`[DTF]`), aunque el JSON guarde solo `DTF`.
+- **La clasificación de la vista personal conserva la posición original del evento**, incluso al filtrar: el primer jugador del reino 277 sigue mostrando la posición 3. En la vista agrupada las posiciones se recalculan desde 1 dentro del filtro activo.
+- **El resumen se calcula sobre los jugadores filtrados** y no sobre las filas mostradas, de modo que el total de puntos no cambia al agrupar.
+- Al cambiar de evento se restablece el filtro a «Ambos» y se desactiva la agrupación, para mostrar todos los registros del nuevo evento.
+
+### Changed (i18n)
+- **Se añaden tres claves en los once idiomas** de `js/i18n/reino/i18n.js`: `kingdomWarKingdomFilterLabel` (etiqueta «Reino»), `kingdomWarFilterBoth` («Ambos») y `kingdomWarFilterOpponent` («Oponente»). El valor `277` no se traduce por ser un identificador del juego.
+- `kingdomWarGroupAlliance` pasa de «Combinar por Alianza» a «Agrupar por Alianza» y sus equivalentes en los diez idiomas restantes.
+- `pageKingdomLead` se reescribe en los once idiomas para presentar el filtro por reino y la agrupación por Alianza.
+
+### Changed (tests)
+- `tests/kvk-ranking.test.cjs` exige la propiedad `Player`, rechaza `Doctor` y comprueba que el nombre llega limpio: sin espacios en los extremos, sin corchetes, sin `#` y sin repetir la alianza ni el reino.
+- `tests/reino-war-ranking.test.cjs` cubre los tres filtros, la conservación de la clasificación original, el orden de las columnas, el formato `[ALIANZA]`, la cantidad de jugadores y la suma de puntos por grupo, el recálculo de posiciones y el resumen sobre los jugadores filtrados.
+- `tests/ui-contract.test.cjs` comprueba el orden de las cinco columnas, la ausencia del check por Reino, las constantes del filtro y las reglas de agrupación.
+- `tests/helpers/reino-dom-harness.cjs` admite el nuevo selector de filtro y el check único.
+
+### Changed (docs)
+- `AGENTS.md` documenta el esquema `Player` y la limpieza del nombre del jugador.
+- `docs/core/project-rules.md` actualiza la sección «Clasificación personal de Guerra de Reinos» con el esquema de datos, los dos selectores, la agrupación por Alianza, el orden de las columnas, el criterio de clasificación y el cálculo del resumen.
+
+## [261128d] - 2026-11-28
+
+### Added (Reino)
+- **La subpágina Reino muestra la clasificación personal de Guerra de Reinos**, con selector de evento, checks de agrupación y suma de puntos. La sección se construye con los datos de `db/kvk/`, una excepción activa al carácter histórico del resto de `db/`.
+- **Formato de los eventos**: `db/kvk/kvk-<reino>-<yymmdd>.json`. El `<reino>` es el reino contrincante (el nuestro es `277`) y `<yymmdd>` es la fecha corta del evento. El archivo vigente `kvk-283-261128.json` corresponde al evento del `2026-11-28` contra el reino `283`.
+- **Estructura del JSON**: lista de eventos con `opponents`, `event_date` y `ranking`. Cada registro conserva las claves del juego (`Clasificación`, `Doctor`, `Puntos`, `Alianza`, `Reino`), que `js/reino.js` traduce a propiedades inglesas al leerlas.
+- **Índice `db/kvk/index.json`**: enumera los eventos disponibles con la misma forma que `db/library/index.json`. El sitio es estático y no puede enumerar una carpeta en tiempo de ejecución, así que cada evento nuevo se registra en el índice.
+- **Selector de evento**: cada opción se etiqueta con la fecha corta y el reino rival (`261128 #283`). Se selecciona por defecto el evento más reciente y solo se descarga el JSON del evento seleccionado.
+- **Agrupación con dos checks excluyentes**: sin check se ve la clasificación personal (Clasificación, Jugador, Puntos, Alianza, Reino); con **Agrupar por Reino** una fila por reino con la suma de sus puntos; con **Combinar por Alianza** una fila por combinación Reino + Alianza, sin mezclar las alianzas de un reino con las de otro. El check marcado por última vez es el que se aplica. Las filas agregadas se ordenan por puntos descendentes y recalculan su posición.
+- **Resumen del evento**: `kingdomWarSummary` indica el número de registros y la suma total de puntos. Los puntos se formatean con `Intl.NumberFormat` según el idioma activo.
+- La tabla se pinta siempre con `textContent`: los datos del evento nunca se inyectan como HTML.
+
+### Removed (Reino)
+- **Se retiran las secciones Territorios definidos, Ubicación de la Alianza UXM y Consejos** de `pages/reino.html`, junto con sus textos i18n, sus estilos en `css/reino.css` y el código que las pintaba (`territories`, `allianceLocation`, `tips` y sus funciones de render). La página pasa de cinco a tres secciones informativas.
+- Se eliminan las claves i18n `kingdomTerritory*`, `kingdomAlliance*` y `kingdomTips*` de los once idiomas, y las clases CSS `.kingdom-list` y `.kingdom-list-item`, que quedan sin uso.
+
+### Changed (i18n)
+- **Se normalizan a camelCase las claves manuales de la sección de Guerra de Reinos**: `KingdomWarTitle`, `KingdomWarMessage` y `KingdomWarEmpty` pasan a `kingdomWarTitle`, `kingdomWarMessage` y `kingdomWarEmpty`. Las claves en mayúscula inicial no existían en ningún idioma y quedaban sin traducir.
+- **Se añaden catorce claves nuevas en los once idiomas** de `js/i18n/reino/i18n.js`: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupKingdom`, `kingdomWarGroupAlliance`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
+- `pageKingdomLead` se reescribe en los once idiomas para presentar la clasificación de Guerra de Reinos en lugar de las secciones retiradas.
+- Se revisa `texts.es.adActivities` de `js/i18n/actividades-diarias/i18n.js`: las últimas redacciones manuales de `SHIELD` y `DEMONW` ya estaban propagadas a los once idiomas y **no se modifica ese archivo**. En inglés, `DEMONW` conserva «Ranger», la denominación ya usada por `DEMONR` en ese idioma.
+
+### Changed (tests)
+- `tests/ui-contract.test.cjs` actualiza el contrato de la subpágina Reino: las secciones declaradas pasan de cinco a tres, se comprueba que las secciones retiradas ya no aparecen ni en el HTML ni en el script, y se verifican el selector de evento, los checks de agrupación, las cinco cabeceras de la tabla, las constantes de agrupación y la carga desde `db/kvk/`. La lista de claves i18n del Reino se renueva.
+- `tests/kvk-ranking.test.cjs` (nuevo) verifica el índice de `db/kvk/`, la estructura de cada evento, la correspondencia entre el nombre del archivo y sus metadatos, la etiqueta `fecha corta #reino`, el orden de los eventos y las sumas de las tres agrupaciones.
+- `tests/reino-war-ranking.test.cjs` (nuevo) y `tests/helpers/reino-dom-harness.cjs` (nuevo) ejercitan el `js/reino.js` real sobre un DOM mínimo: la clasificación personal de 100 registros, los dos grupos por Reino, los 26 grupos por Reino + Alianza, la exclusividad de los checks, el orden de los eventos y el estado vacío.
+
+### Changed (docs)
+- `AGENTS.md` declara `db/kvk/` como excepción activa, documenta el formato de los archivos de evento y añade la fuente de verdad de los datos de Guerra de Reinos.
+- `docs/core/project-rules.md` describe las tres secciones vigentes, el objeto `KINGDOM` reducido y añade la sección «Clasificación personal de Guerra de Reinos» con el formato de los archivos, el índice, la carga, el selector, las reglas de agrupación y los estados de la tabla.
+
 ## [261128c] - 2026-11-28
 
 ### Changed (i18n)

@@ -2009,19 +2009,92 @@ test("reino carga su script despues de i18n y de app", () => {
   assert.ok(appPos < kingdomPos, "reino.js debe cargarse despues de app.js");
 });
 
-test("reino declara las cinco secciones informative del reino", () => {
+test("reino declara las tres secciones informativas del reino", () => {
   const html = read("pages/reino.html");
 
   assert.match(html, /id="textKingdomInfo"/);
-  assert.match(html, /id="textKingdomTerritories"/);
-  assert.match(html, /id="textKingdomAlliance"/);
-  assert.match(html, /id="textKingdomTips"/);
+  assert.match(html, /id="textKingdomWar"/);
   assert.match(html, /id="textKingdomPlans"/);
 
-  assert.match(html, /id="kingdomTerritoryBody"/);
-  assert.match(html, /id="kingdomTipsList"/);
+  assert.match(html, /id="kingdomWarBody"/);
   assert.match(html, /id="kingdomPlansList"/);
-  assert.match(html, /id="kingdomAllianceCoords"/);
+});
+
+test("reino ya no declara las secciones de territorios, ubicacion y consejos", () => {
+  const html = read("pages/reino.html");
+  const js = read("js/reino.js");
+
+  for (const removed of [
+    "textKingdomTerritories", "kingdomTerritoryMessage", "kingdomTerritoryEmpty",
+    "kingdomTerritoryBody", "kingdomThName", "kingdomThType", "kingdomThCoords", "kingdomThStatus",
+    "textKingdomAlliance", "kingdomAllianceMessage", "kingdomAllianceLocation",
+    "kingdomAllianceCoords", "kingdomAllianceReference",
+    "textKingdomTips", "kingdomTipsMessage", "kingdomTipsList", "kingdomTipsEmpty"
+  ]) {
+    assert.ok(!html.includes(removed), "reino.html no debe declarar " + removed);
+    assert.ok(!js.includes(removed), "reino.js no debe usar " + removed);
+  }
+});
+
+test("la clasificacion de Guerra de Reinos ofrece selector de evento y filtro de reino", () => {
+  const html = read("pages/reino.html");
+
+  assert.match(html, /<select[^>]*id="kingdomWarEvent"/);
+  assert.match(html, /<select[^>]*id="kingdomWarKingdomFilter"/);
+  assert.match(html, /type="checkbox" id="kingdomWarGroupAlliance"/);
+  assert.match(html, /id="kingdomWarThRank"/);
+  assert.match(html, /id="kingdomWarThPlayer"/);
+  assert.match(html, /id="kingdomWarThPoints"/);
+  assert.match(html, /id="kingdomWarThAlliance"/);
+  assert.match(html, /id="kingdomWarThKingdom"/);
+  assert.match(html, /id="kingdomWarSummary"/);
+});
+
+test("la tabla de clasificacion ordena las columnas por rango, reino, alianza, jugador y puntos", () => {
+  const html = read("pages/reino.html");
+
+  const order = ["kingdomWarThRank", "kingdomWarThKingdom", "kingdomWarThAlliance", "kingdomWarThPlayer", "kingdomWarThPoints"];
+  const positions = order.map((id) => html.indexOf('id="' + id + '"'));
+
+  assert.ok(positions.every((position) => position >= 0), "deben existir las cinco cabeceras");
+  for (let i = 1; i < positions.length; i++) {
+    assert.ok(positions[i] > positions[i - 1], order[i] + " debe ir despues de " + order[i - 1]);
+  }
+});
+
+test("reino ya no ofrece el check de agrupacion por Reino", () => {
+  const html = read("pages/reino.html");
+  const js = read("js/reino.js");
+
+  assert.ok(!html.includes("kingdomWarGroupKingdom"), "reino.html no debe declarar el check por Reino");
+  assert.ok(!js.includes("kingdomWarGroupKingdom"), "reino.js no debe usar el check por Reino");
+  assert.ok(!js.includes("GROUP_KINGDOM"), "reino.js no debe declarar la agrupacion por Reino");
+});
+
+test("el filtro de reino ofrece ambos, oponente y nuestro reino", () => {
+  const js = read("js/reino.js");
+
+  assert.match(js, /var FILTER_BOTH = "both"/);
+  assert.match(js, /var FILTER_OPPONENT = "opponent"/);
+  assert.match(js, /var FILTER_OWN = "own"/);
+  assert.match(js, /var OWN_KINGDOM = "277"/);
+});
+
+test("la agrupacion por Alianza suma puntos y cuenta jugadores dentro de cada Reino", () => {
+  const js = read("js/reino.js");
+
+  assert.match(js, /row\.kingdom \+ "\|" \+ row\.alliance/);
+  assert.match(js, /index\[key\]\.points \+= row\.points/);
+  assert.match(js, /index\[key\]\.players \+= 1/);
+  assert.match(js, /player: String\(item\.players\)/);
+});
+
+test("la clasificacion se carga desde db/kvk con un indice de eventos", () => {
+  const js = read("js/reino.js");
+
+  assert.match(js, /var KVK_BASE = "\.\.\/db\/kvk\/"/);
+  assert.match(js, /var KVK_INDEX = KVK_BASE \+ "index\.json"/);
+  assert.ok(fs.existsSync(path.join(root, "db/kvk/index.json")));
 });
 
 test("el plano 3D de la Ciudad Real se monta en su contenedor propio", () => {
@@ -2147,11 +2220,12 @@ test("los textos propios del reino estan traducidos en los once idiomas", () => 
   const keys = [
     "pageKingdomTitle", "pageKingdomLead",
     "kingdomInfoTitle", "kingdomInfoMessage",
-    "kingdomTerritoryTitle", "kingdomTerritoryMessage",
-    "kingdomTerritoryName", "kingdomTerritoryType", "kingdomTerritoryCoords", "kingdomTerritoryStatus",
-    "kingdomAllianceTitle", "kingdomAllianceMessage",
-    "kingdomAllianceLocation", "kingdomAllianceCoords", "kingdomAllianceReference",
-    "kingdomTipsTitle", "kingdomTipsMessage",
+    "kingdomWarTitle", "kingdomWarMessage",
+    "kingdomWarEventLabel", "kingdomWarGroupAlliance",
+    "kingdomWarKingdomFilterLabel", "kingdomWarFilterBoth", "kingdomWarFilterOpponent",
+    "kingdomWarRank", "kingdomWarPlayer", "kingdomWarPoints",
+    "kingdomWarAlliance", "kingdomWarKingdom", "kingdomWarSummary",
+    "kingdomWarLoading", "kingdomWarEmpty", "kingdomWarError",
     "kingdomPlansTitle", "kingdomPlansMessage",
     "kingdomPending"
   ];

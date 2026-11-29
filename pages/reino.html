@@ -64,57 +64,49 @@
     </section>
 
     <section class="subpage-banner">
-      <h3 class="subtitle-info banner-subpage" id="textKingdomTerritories" data-i18n="kingdomTerritoryTitle">Territorios definidos</h3>
+      <h3 class="subtitle-info banner-subpage" id="textKingdomWar" data-i18n="kingdomWarTitle">Guerra de Reinos</h3>
     </section>
 
     <section class="block-content-info">
-      <p class="message-info" id="kingdomTerritoryMessage" data-i18n-text="kingdomTerritoryMessage"></p>
+      <p class="message-info" id="kingdomWarMessage" data-i18n-text="kingdomWarMessage"></p>
+
+      <div class="kingdom-war-controls">
+        <div class="kingdom-war-field">
+          <label class="kingdom-war-label" for="kingdomWarEvent" id="kingdomWarEventLabel"
+                 data-i18n-text="kingdomWarEventLabel"></label>
+          <select class="form-control kingdom-war-select" id="kingdomWarEvent"></select>
+        </div>
+        <div class="kingdom-war-field">
+          <label class="kingdom-war-label" for="kingdomWarKingdomFilter" id="kingdomWarKingdomFilterLabel"
+                 data-i18n-text="kingdomWarKingdomFilterLabel"></label>
+          <select class="form-control kingdom-war-select" id="kingdomWarKingdomFilter"></select>
+        </div>
+        <div class="kingdom-war-checks">
+          <div class="kingdom-war-check">
+            <input class="check" type="checkbox" id="kingdomWarGroupAlliance">
+            <label for="kingdomWarGroupAlliance" data-i18n-text="kingdomWarGroupAlliance"></label>
+          </div>
+        </div>
+      </div>
+
+      <p class="kingdom-war-summary" id="kingdomWarSummary"></p>
+
       <div class="kingdom-table-wrap">
-        <table class="kingdom-table">
+        <table class="kingdom-table kingdom-war-table">
           <thead>
             <tr>
-              <th id="kingdomThName"></th>
-              <th id="kingdomThType"></th>
-              <th id="kingdomThCoords"></th>
-              <th id="kingdomThStatus"></th>
+              <th id="kingdomWarThRank"></th>
+              <th id="kingdomWarThKingdom"></th>
+              <th id="kingdomWarThAlliance"></th>
+              <th id="kingdomWarThPlayer"></th>
+              <th id="kingdomWarThPoints"></th>
             </tr>
           </thead>
-          <tbody id="kingdomTerritoryBody"></tbody>
+          <tbody id="kingdomWarBody"></tbody>
         </table>
       </div>
-      <p class="kingdom-empty" id="kingdomTerritoryEmpty" data-i18n-text="kingdomTerritoryEmpty"></p>
-    </section>
 
-    <section class="subpage-banner">
-      <h3 class="subtitle-info banner-subpage" id="textKingdomAlliance" data-i18n="kingdomAllianceTitle">Ubicación de la Alianza UXM</h3>
-    </section>
-
-    <section class="block-content-info">
-      <p class="message-info" id="kingdomAllianceMessage" data-i18n-text="kingdomAllianceMessage"></p>
-      <div class="kingdom-info-grid">
-        <div class="kingdom-info-card">
-          <p class="kingdom-info-label" data-i18n-text="kingdomAllianceLocation"></p>
-          <p class="kingdom-info-value" id="kingdomAllianceLocation">—</p>
-        </div>
-        <div class="kingdom-info-card">
-          <p class="kingdom-info-label" data-i18n-text="kingdomAllianceCoords"></p>
-          <p class="kingdom-info-value" id="kingdomAllianceCoords">—</p>
-        </div>
-        <div class="kingdom-info-card">
-          <p class="kingdom-info-label" data-i18n-text="kingdomAllianceReference"></p>
-          <p class="kingdom-info-value" id="kingdomAllianceReference">—</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="subpage-banner">
-      <h3 class="subtitle-info banner-subpage" id="textKingdomTips" data-i18n="kingdomTipsTitle">Consejos</h3>
-    </section>
-
-    <section class="block-content-info">
-      <p class="message-info" id="kingdomTipsMessage" data-i18n-text="kingdomTipsMessage"></p>
-      <ul class="kingdom-list" id="kingdomTipsList"></ul>
-      <p class="kingdom-empty" id="kingdomTipsEmpty" data-i18n-text="kingdomTipsEmpty"></p>
+      <p class="kingdom-empty" id="kingdomWarEmpty" data-i18n-text="kingdomWarEmpty"></p>
     </section>
 
     <section class="subpage-banner">

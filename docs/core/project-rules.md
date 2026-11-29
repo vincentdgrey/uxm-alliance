@@ -42,12 +42,13 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `js/app.js` | Lógica del sitio: navegación, idiomas, contenido y video |
 | `js/alliance-bonuses.js` | Datos de los bonos de la Alianza (`window.ALLIANCE_BONUSES`) |
 | `js/activities-daily.js` | Script único de la subpágina de actividades diarias: datos, cronogramas y utilidades |
-| `js/reino.js` | Datos y renderizado de la subpágina Reino (objeto `KINGDOM`) |
+| `js/reino.js` | Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto `KINGDOM`) |
 | `js/reino-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
 | `js/strategy-library.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
 | `js/video-cards.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
 | `media/subpages/*.svg` | Fondos temáticos de las portadas de subpágina |
 | `db/library/*.json` | Temas de la Biblioteca Estratégica e índice manual |
+| `db/kvk/*.json` | Eventos de Guerra de Reinos e índice manual |
 | `tests/ui-contract.test.cjs` | Contrato funcional y visual del sitio |
 
 **Todas las subpáginas viven en `./pages/`.** Solo `index.html` permanece en la raíz.
@@ -390,7 +391,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 | `DAILY` | 82 | Actividades diarias del Duelo de Alianzas por día (noday, server_time, server_duration) |
 
 - Los archivos `db/*.json` son **obsoletos**: se conservan como histórico, no los carga el sitio y no deben editarse ni usarse como referencia.
-- Excepción activa: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica.
+- Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos.
 - La estructura `src/` también es obsoleta y no se enlaza.
 - Al modificar datos deben respetarse las referencias: todo `CALENDAR.codebs` existe en `ACTIVITIES`, todo `ACTIVITY_CODE.codebs` vacío o existente en `ACTIVITIES`, todo `DAILY.code_task` en `ACTIVITY_CODE`, todo `DAILY.event` en `EVENT_CODE` y toda fase usada en `PHASES`.
 - Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 11 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
@@ -591,23 +592,45 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 
 ### Secciones
 
-- La página declara cinco secciones informativas, cada una con su encabezado traducido mediante `data-i18n`:
+- La página declara tres secciones informativas, cada una con su encabezado traducido mediante `data-i18n`:
   1. **Información del Reino** (`kingdomInfoTitle`): tarjetas con Reino, Alianza y Coalición.
-  2. **Territorios definidos** (`kingdomTerritoryTitle`): tabla con las columnas Territorio, Tipo, Coordenadas y Estado.
-  3. **Ubicación de la Alianza UXM** (`kingdomAllianceTitle`): tarjetas con Ubicación, Coordenadas y Referencia.
-  4. **Consejos** (`kingdomTipsTitle`): lista de recomendaciones.
-  5. **Planes de Batalla** (`kingdomPlansTitle`): tarjetas con título, resumen y pasos.
+  2. **Guerra de Reinos** (`kingdomWarTitle`): clasificación personal del evento seleccionado, con selector de evento y checks de agrupación.
+  3. **Planes de Batalla** (`kingdomPlansTitle`): tarjetas con título, resumen y pasos.
+- Se retiraron las secciones anteriores **Territorios definidos**, **Ubicación de la Alianza UXM** y **Consejos**, junto con sus textos i18n, sus estilos y el código que las pintaba.
 
 ### Datos
 
-- Los datos de la página viven en el objeto `KINGDOM` de `js/reino.js`:
-  - `territories`: lista de objetos con `name`, `type`, `coords` y `status`.
-  - `allianceLocation`: objeto con `location`, `coords` y `reference`.
-  - `tips`: lista de textos.
+- Los datos del Reino viven en el objeto `KINGDOM` de `js/reino.js`:
   - `plans`: lista de objetos con `title`, `summary` y `steps`.
-- La página es estática y no usa `fetch`: no hay dependencias de red ni peticiones CORS.
-- Mientras una lista esté vacía, se muestra el estado «Información pendiente» (`kingdomPending`) en lugar de datos inventados. No se publican territorios, coordenadas, consejos ni planes que no hayan sido confirmados por el usuario.
+- Los valores de Reino, Alianza y Coalición son literales en `pages/reino.html`, dentro de las tarjetas de **Información del Reino**: no se duplican en JavaScript.
+- Mientras una lista esté vacía, se muestra el estado «Información pendiente» (`kingdomPending`) en lugar de datos inventados. No se publican planes que no hayan sido confirmados por el usuario.
 - Al cargar contenido nuevo en `KINGDOM` no se modifica el HTML: basta con editar el objeto del script.
+
+### Clasificación personal de Guerra de Reinos
+
+- La sección **Guerra de Reinos** muestra la clasificación personal de cada evento de KvK y vive en `db/kvk/`, una excepción activa al carácter histórico del resto de `db/`.
+- **Formato de los archivos**: `db/kvk/kvk-<reino>-<yymmdd>.json`. El `<reino>` es el reino contrincante (el nuestro es `277`) y `<yymmdd>` es la fecha del evento en forma corta. El ejemplo vigente es `kvk-283-261128.json`, que corresponde al evento del `2026-11-28` contra el reino `283`.
+- **Estructura del JSON**: el archivo es una lista de eventos. Cada evento declara `opponents` (reino contrincante), `event_date` (fecha `aaaa-mm-dd`) y `ranking` (lista de registros). Cada registro usa las claves del juego: `Clasificación`, `Player`, `Puntos`, `Alianza` y `Reino`. **Estas claves no se renombran**: son la fuente de verdad y `js/reino.js` las traduce a propiedades inglesas al leerlas.
+- **El nombre del jugador se guarda limpio**: la propiedad `Player` no incluye el prefijo `[ALIANZA]` ni el sufijo `#REINO`, porque ambos datos ya están en `Alianza` y `Reino`. Solo se aplica `trim()` para quitar los espacios de los extremos; los espacios internos de un nombre compuesto se conservan. No se admite la clave antigua `Doctor`: un archivo que la use se considera con el esquema anterior.
+- **Índice**: `db/kvk/index.json` enumera los archivos disponibles con la misma forma que `db/library/index.json` (`{ "files": [...] }`). El sitio es estático y no puede enumerar una carpeta en tiempo de ejecución, así que **cada evento nuevo se registra en el índice**.
+- **Carga**: `js/reino.js` descarga el índice, valida el nombre de cada archivo con el patrón `kvk-(\d+)-(\d{6}).json` y los ordena por fecha descendente. Solo se descarga el JSON del evento seleccionado.
+- **Selector de evento**: la etiqueta de cada opción es la fecha corta y el reino rival, con el formato `261128 #283`. Se selecciona por defecto el evento más reciente.
+- **Selector de reino** (`kingdomWarKingdomFilter`): filtra los registros del evento antes de cualquier agrupación, con tres opciones:
+  - `Ambos` (`both`): los dos reinos del evento.
+  - `Oponente` (`opponent`): solo el reino contrincante, deducido del evento seleccionado.
+  - `277` (`own`): solo nuestro reino. El valor `277` es un identificador del juego y no se traduce.
+- **Agrupación por Alianza** (`kingdomWarGroupAlliance`): un único check, activado o desactivado.
+  - Desactivado: **clasificación personal**, una fila por jugador.
+  - Activado: una fila por combinación **Reino + Alianza**, sin mezclar las alianzas de un reino con las de otro. La columna Jugador muestra la **cantidad de jugadores** del grupo y la columna Puntos la **suma** de sus puntos. Los datos de Reino y Alianza permanecen visibles.
+- **Orden de las columnas**: Clasificación, Reino, Alianza, Jugador y Puntos. La alianza se muestra entre corchetes (`[DTF]`), aunque el JSON guarde solo `DTF`.
+- **Clasificación**: en la vista personal se conserva la posición original del evento, incluso al filtrar por reino: el primer jugador del reino 277 sigue mostrando la posición 3. En la vista agrupada las posiciones se **recalculan desde 1** dentro del filtro activo, con los grupos ordenados por puntos descendentes.
+- Los puntos se formatean con `Intl.NumberFormat` según el idioma activo, conservando el valor numérico original.
+- El resumen (`kingdomWarSummary`) se calcula sobre los **jugadores filtrados**, no sobre las filas mostradas: el total de puntos no cambia al agrupar.
+- Al cambiar de evento se restablece el filtro a `Ambos` y se desactiva la agrupación, de modo que se muestran todos los registros del nuevo evento.
+- La tabla se pinta siempre con `textContent`: los datos del evento nunca se inyectan como HTML.
+- Estados previstos: `kingdomWarLoading` durante la carga, `kingdomWarEmpty` cuando no hay clasificaciones y `kingdomWarError` cuando el evento no se puede leer.
+- Los textos viven en `js/i18n/reino/i18n.js` en los once idiomas: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupAlliance`, `kingdomWarKingdomFilterLabel`, `kingdomWarFilterBoth`, `kingdomWarFilterOpponent`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
+- La subpágina sí usa `fetch`, pero solo contra archivos locales del mismo sitio (el índice y el evento seleccionado), sin API externa ni CORS de terceros. El resto de la página sigue siendo estática.
 
 ### Plano 3D de la Ciudad Real
 
