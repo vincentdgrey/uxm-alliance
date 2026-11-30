@@ -151,6 +151,8 @@
     { "code": "DEMONW", "group": "DY", "icon": "shield-warrior", "point": "", "codebs": "" },
     { "code": "DEMONR", "group": "DY", "icon": "shield-ranger", "point": "", "codebs": "" },
     { "code": "DEMONZ", "group": "DY", "icon": "shield-warlock", "point": "", "codebs": "" },
+
+    { "code": "UNDEAD", "group": "US", "icon": "", "point": "", "codebs": "" },
   ];
 
   var EVENT_CODE = [
@@ -164,9 +166,9 @@
     { "event": "EQ",  "es": "Mejora de Equipo",      "en": "Gear Upgrade",        "view":5 },
     { "event": "BEX", "es": "Batalla del Elixir",    "en": "Elixir Scramble",     "view":6 },
     { "event": "CUM", "es": "Valle Cúmulos de Cristal", "en": "Cristal Cruster Valley" , "view":7 },
+    { "event": "US",  "es": "Asedio de No Muertos", "en": "Undead Siege",         "view":8 },
 
-    { "event": "BS",  "es": "Batalla Supervivencia", "en": "Battle Survival",     "view":8 },
-    { "event": "US",  "es": "Asedio de No Muertos", "en": "Undead Siege",         "view":9 },
+    { "event": "BS",  "es": "Batalla Supervivencia", "en": "Battle Survival",     "view":10 },
   ];
 
   var PHASES = [
@@ -180,6 +182,8 @@
   ];
 
   var DAILY = [
+    { "noday": 1, "day": "Mon", "event": "US", "phase": "PH01", "code_task": "UNDEAD", "server_time": "" },
+
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "FALCON", "server_time": "", "flag": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVESS", "server_time": "" },
@@ -347,6 +351,14 @@
 
   function fmtCounter(sec) {
     return pad(Math.floor(sec / 3600)) + ":" + pad(Math.floor((sec % 3600) / 60)) + ":" + pad(sec % 60);
+  }
+
+  /* Hora de inicio en formato HH:MM, convertida a la zona horaria del
+     navegador. El instante de origen esta expresado en segundos desde la
+     medianoche del dia en curso (UTC-2). */
+  function fmtStartTime(startDayMs, startSec) {
+    var loc = new Date(startDayMs + startSec * 1000 + SRC_TO_UTC_MS);
+    return pad(loc.getHours()) + ":" + pad(loc.getMinutes());
   }
 
   function nowSecondsSrc() {
@@ -675,12 +687,12 @@
       if (durationSec === null) durationSec = 0;
       var endSec = startSec + durationSec;
       if (nowSec < startSec) {
-        return { state: STATE_COUNTDOWN, text: "T-" + fmtCounter(startSec - nowSec) };
+        return { state: STATE_COUNTDOWN, text: "T-" + fmtCounter(startSec - nowSec), startSec: startSec };
       }
       if (nowSec < endSec) {
-        return { state: STATE_PROGRESS, text: "+ " + fmtCounter(nowSec - startSec) };
+        return { state: STATE_PROGRESS, text: "+ " + fmtCounter(nowSec - startSec), startSec: startSec };
       }
-      return { state: STATE_FINISHED, text: FINISHED_LABEL };
+      return { state: STATE_FINISHED, text: FINISHED_LABEL, startSec: startSec };
     }
 
     /* Estado del contador para una tarea vinculada a un horario de Battle
@@ -712,16 +724,17 @@
         var elapsed = nowSec - currentSlot.sec;
         /* La duracion predeterminada de una tarea vinculada es de 4 horas. */
         if (elapsed >= LINKED_DEFAULT_DURATION) {
-          return { state: STATE_FINISHED, text: FINISHED_LABEL, remainingSec: 0 };
+          return { state: STATE_FINISHED, text: FINISHED_LABEL, remainingSec: 0, startSec: currentSlot.sec };
         }
         return {
           state: STATE_PROGRESS,
           text: "+" + fmtCounter(elapsed),
-          remainingSec: LINKED_DEFAULT_DURATION - elapsed
+          remainingSec: LINKED_DEFAULT_DURATION - elapsed,
+          startSec: currentSlot.sec
         };
       }
       if (nextSlot) {
-        return { state: STATE_COUNTDOWN, text: "T-" + fmtCounter(nextSlot.sec - nowSec) };
+        return { state: STATE_COUNTDOWN, text: "T-" + fmtCounter(nextSlot.sec - nowSec), startSec: nextSlot.sec };
       }
       return { state: STATE_FINISHED, text: FINISHED_LABEL };
     }
@@ -984,6 +997,28 @@
       }
     }
 
+    /* Compone la celda de contador con el valor principal y, debajo, la hora
+       de inicio. La hora de inicio solo se muestra en las filas del dia actual
+       que estan en cuenta regresiva. El valor principal vive en su propio
+       nodo para poder actualizarlo sin reconstruir la celda completa. */
+    function appendCounterCell(tr, text, startText) {
+      var td = document.createElement("td");
+      td.className = "ad-time";
+
+      var valueEl = document.createElement("span");
+      valueEl.className = "ad-counter-value";
+      valueEl.textContent = text;
+      td.appendChild(valueEl);
+
+      var startEl = document.createElement("span");
+      startEl.className = "ad-countdown-start";
+      startEl.textContent = startText || "";
+      td.appendChild(startEl);
+
+      tr.appendChild(td);
+      return { td: td, valueEl: valueEl, startEl: startEl };
+    }
+
     function buildRow(r, offset, startDayMs, nowSec) {
       var tr = document.createElement("tr");
       var timeTxt = "";
@@ -991,6 +1026,8 @@
       var a = actMap[r.code_task];
       var codebs = a && a.codebs;
       var timeCell = null;
+      var counterValueEl = null;
+      var counterStartEl = null;
       var flag = r.flag ? String(r.flag).toLowerCase() : "";
       var ani = r.ani ? String(r.ani).toLowerCase() : "";
       var hasSchedule = !!r.server_time || !!codebs;
@@ -1004,16 +1041,30 @@
         if (remaining < 0) remaining = 0;
         state = STATE_COUNTDOWN;
         timeTxt = "T-" + fmtCounter(remaining);
-        timeCell = appendCell(tr, timeTxt, "ad-time");
-        counters.push({ td: timeCell, tr: tr, offStartSec: r.startSec });
+        /* La hora de inicio se muestra solo en el dia actual. */
+        var offStartText = offset === 0 ? "⏱ " + fmtStartTime(startDayMs, r.startSec) : "";
+        var offCell = appendCounterCell(tr, timeTxt, offStartText);
+        timeCell = offCell.td;
+        counterValueEl = offCell.valueEl;
+        counterStartEl = offCell.startEl;
+        counters.push({
+          td: timeCell, tr: tr, offStartSec: r.startSec,
+          valueEl: counterValueEl, startEl: counterStartEl, startText: offStartText
+        });
       } else if (offset === 0 && r.server_time) {
         /* El dia actual usa la hora propia del servidor y su duracion. */
         var own = serverCounterState(r.server_time, r.server_duration, nowSec);
         state = own.state;
         timeTxt = own.text;
-        timeCell = appendCell(tr, timeTxt, "ad-time");
+        /* Bajo la cuenta regresiva se muestra la hora de inicio. */
+        var ownStartText = state === STATE_COUNTDOWN ? "⏱ " + fmtStartTime(startDayMs, own.startSec) : "";
+        var ownCell = appendCounterCell(tr, timeTxt, ownStartText);
+        timeCell = ownCell.td;
+        counterValueEl = ownCell.valueEl;
+        counterStartEl = ownCell.startEl;
         counters.push({
-          td: timeCell, tr: tr, serverTime: r.server_time, serverDuration: r.server_duration
+          td: timeCell, tr: tr, serverTime: r.server_time, serverDuration: r.server_duration,
+          valueEl: counterValueEl, startEl: counterStartEl, startText: ownStartText
         });
       } else if (offset === 0 && codebs) {
         /* El dia actual muestra el contador del horario vinculado. */
@@ -1037,8 +1088,16 @@
             elapsedEl: elapsedEl, remainingEl: remainingEl
           });
         } else {
-          timeCell = appendCell(tr, timeTxt, "ad-time");
-          counters.push({ td: timeCell, tr: tr, codebs: codebs, noday: r.noday });
+          /* Bajo la cuenta regresiva se muestra la hora de inicio. */
+          var linkedStartText = state === STATE_COUNTDOWN ? "⏱ " + fmtStartTime(startDayMs, linked.startSec) : "";
+          var linkedCell = appendCounterCell(tr, timeTxt, linkedStartText);
+          timeCell = linkedCell.td;
+          counterValueEl = linkedCell.valueEl;
+          counterStartEl = linkedCell.startEl;
+          counters.push({
+            td: timeCell, tr: tr, codebs: codebs, noday: r.noday,
+            valueEl: counterValueEl, startEl: counterStartEl, startText: linkedStartText
+          });
         }
       } else if (offset > 0 && hasSchedule) {
         /* Los dias futuros muestran la fecha de la tarea, sin contadores. */
@@ -1407,6 +1466,14 @@
              y el tiempo restante de la duracion de cuatro horas. */
           counter.elapsedEl.textContent = result.text;
           counter.remainingEl.textContent = result.state === STATE_PROGRESS ? "" + fmtCounter(result.remainingSec) : "";
+        } else if (counter.valueEl) {
+          /* El contador se compone de dos nodos: el valor y, debajo, la hora
+             de inicio. La hora de inicio solo es visible mientras la fila
+             esta en cuenta regresiva. */
+          counter.valueEl.textContent = result.text;
+          if (counter.startEl) {
+            counter.startEl.textContent = result.state === STATE_COUNTDOWN ? counter.startText || "" : "";
+          }
         } else {
           counter.td.textContent = result.text;
         }
