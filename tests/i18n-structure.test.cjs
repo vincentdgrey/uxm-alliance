@@ -70,7 +70,7 @@ test("los codigos de actividades coinciden con ACTIVITY_CODE", () => {
   vm.createContext(context);
   vm.runInContext("var ACTIVITY_CODE = " + match[1], context);
   const rows = context.ACTIVITY_CODE;
-  assert.equal(rows.length, 62);
+  assert.equal(rows.length, 65);
 
   const i18n = loadI18n("actividades-diarias");
   const canonicalCodes = Object.keys(i18n.es.adActivities);
@@ -97,7 +97,7 @@ test("las traducciones pendientes de integrar en los datos son solo CHEESE7", ()
   for (const language of languages) {
     const codes = Object.keys(i18n[language].adActivities);
     const pending = codes.filter((code) => !expectedCodes.includes(code));
-    assert.deepEqual(pending, ["CHEESE7", "UNDEAD"], language);
+    assert.deepEqual(pending, ["CHEESE7"], language);
   }
 });
 
@@ -107,28 +107,32 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
     CON1SP: { objective: "Usa Aceleración de Construcción, Activa Ministerio Construcción", resource: "Acelerador Construcción" },
     TCH1SP: { objective: "Usa Aceleración de Investigación, Activa Ministerio Investigación", resource: "Acelerador Desarrollo" },
     TCHMGH: { objective: "Aumenta el Poder de Tecnología, Buscar Investigaciones con Pergamino de Estudio", resource: "Pergamino de Estudio" },
-    SHRDSR: { objective: "Consume Fragmento de Héroe SR, prioriza en tu héroe a Promover, ejemplo Robin", resource: "Fragmento de Héroe SR" },
-    SHRDSS: { objective: "Consume Fragmento de Héroe SSR, prioriza en tu héroe a Promover, ejemplo Claire o Bella", resource: "Fragmento de Héroe SSR" },
-    SHRDUR: { objective: "Consume Fragmento de Héroe UR, prioriza DPS > Soporte > Tanque", resource: "Fragmento de Héroe UR" },
+    SHRDSR: { objective: "Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin", resource: "Fragmento de Héroe SR" },
+    SHRDSS: { objective: "Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella", resource: "Fragmento de Héroe SSR" },
+    SHRDUR: { objective: "Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque", resource: "Fragmento de Héroe UR" },
     SKILLB: { objective: "Usa Insignia de Habilidad, Prioridad Aumentar Habilidad Héroe UR", resource: "Insignia de Habilidad" },
     SOLD1TRN: { objective: "Usa Aceleración de Entrenamiento, Activa Ministerio de Guerra", resource: "Acelerador Entrenamiento" },
     SOLDT10: { objective: "Entrena Soldado, Prioridad Promover T7 a T8", resource: "Soldados T6 > T7 > T8" },
     ELIXIR: { objective: "Generar Puntos por Capturar Edificios", resource: "Castillo del Elixir" },
-    CRVNUR: { objective: "Envía Caravanas UR", resource: "4 Caravanas" },
-    OPENUR: { objective: "Ejecuta Operaciones Encubiertas UR, mínimo 6 UR, la última más difícil dejarla en SSR", resource: "7 Operaciones Encubiertas" },
+    CRVNUR: { objective: "Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte", resource: "Caravanas" },
+    OPENUR: { objective: "Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]", resource: "Operaciones Encubiertas" },
     ANTX: { objective: "Consume Antitoxinas x660, priorizar primer escuadrón UR", resource: "Suministros Antídoto" },
-    HERBS: { objective: "Recolecta Hierbas x60, todo el día", resource: "Jardín de Hierbas Nv.10, 8H, 1.1M" },
-    GRAIN: { objective: "Recolecta Trigo/Madera x100", resource: "Granja Nv.10, 6.5H, 2.2M" },
+    STMN: { objective: "Puntos por usar tu Resistencia, usa y compra, disponible 24 botellas en Tienda VIP", resource: "Botella Resistencia" },
+    DYBOTT: { objective: "Guarda Botellas de Resistencia para la Próxima Fase del Cuervo, siguiente Reinicio del juego", resource: "Botella Resistencia" },
+    DYBOTWAR: { objective: "Guarda Botellas de Resistencia para la Fase de Guerra", resource: "Botella Resistencia" },
+    HERBS: { objective: "Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10", resource: "Jardín de Hierbas" },
+    GRAIN: { objective: "Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10", resource: "Granja" },
+    WOOD: { objective: "Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10", resource: "Aserradero" },
+    DYGRAIN: { objective: "Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]", resource: "Granja" },
+    DYWOOD: { objective: "Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]", resource: "Aserradero" },
+    DYHERBS: { objective: "Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]", resource: "Jardín de Hierbas" },
     CONMGH: { objective: "Aumenta el Poder de Un Edificio, Prefiere tiempos de construcción cortos", resource: "Mejora Edificio" },
     SCRAMBLE: { objective: "100K Puntos de Honor, Captura/Defiende una Granja en el lodo", resource: "Granjas de la Ciudad Real" },
     KWAR: { objective: "1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados", resource: "Guerra de Reinos (KvK)" },
-    CUMULUS: { objective: "Recolecta Cristal Purificado en Cúmulos, 30min duración", resource: "Cúmulos de Cristal" },
-    STMN: { objective: "Consume Energía/Stamina, comprar 24 botellas en Shop VIP", resource: "Botella de Energía/Stamina" },
-    DYBOTWAR: { objective: "Guarda Botellas de Energía/Stamina para la Fase de Guerra", resource: "Botella de Energía/Stamina" },
-    DYHERBS: { objective: "Comienza a Recolectar Hierbas", resource: "Jardín de Hierbas Nv.10, 8H, 1.1M" },
+    CUMULUS: { objective: "150K Cristales Purificados en Evento, 30min duración", resource: "Cúmulos de Cristal" },
     EPIUR: { objective: "Obtén Fragmentos de Epígrafe UR, usar toda clase de cofre Epígrafe", resource: "Cofres de Epígrafes" },
-    RAVESS: { objective: "Consume Esencia de Cuervo, Prioridad", resource: "Esencia de Cuervo" },
-    RAVFRT: { objective: "Consume Fruta de Cuervo", resource: "Fruta de Cuervo" },
+    RAVESS: { objective: "Consume Esencia de Cuervo, Prioridad Nido de Cuervo", resource: "Esencia de Cuervo" },
+    RAVFRT: { objective: "Consume Fruta de Cuervo, Prioridad Nido de Cuervo", resource: "Fruta de Cuervo" },
     RAVCH1: { objective: "Abre Cofre de Equipo de Cuervo", resource: "Cofre de Cuervo" },
     TCKSUR: { objective: "Recluta Supervivientes, usando TODOS los Tickets de Superviviente", resource: "Ticket de Superviviente" },
     FREETS: { objective: "Usa SOLO 1 Ticket GRATIS de Superviviente", resource: "Ticket de Superviviente" },
@@ -136,14 +140,14 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
     FREETH: { objective: "Usa SOLO 1 Ticket GRATIS de Héroe", resource: "Ticket de Héroe" },
     HEA1SP: { objective: "Usa Aceleración de Curación, Buff de Curación +150%", resource: "Acelerador Curación" },
     DYHOSPITAL: { objective: "NO Cures Soldados; Mantener en el Hospital, para usar aceleradores curación el día de Guerra", resource: "Hospital" },
-    DYELITE: { objective: "Monstruos Elite Plaga, obtén Ticket de Héroe y Antitoxina", resource: "Monstruos" },
+    DYELITE: { objective: "Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera, ", resource: "Monstruos" },
     EQGEAR: { objective: "Usa Piedra de Equipo, Prioridad en Equipo UR", resource: "Piedra de Equipo" },
     EQBPRN: { objective: "Usa Plano de Equipo, Promueve Estadísticas Adicionales UR", resource: "Plano el Equipo" },
     SHIELD: { objective: "Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H", resource: "Escudo" },
     DYSOLDIER: { objective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra", resource: "Soldado T7" },
     DYWALL: { objective: "Retira tus soldados del Muro; Día de Guerra", resource: "Muro Santuario" },
-    CHEESE7: { objective: "335M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1", resource: "Trampa del Queso" },
-    UNDEAD: { objective: "Resistir 20 Oleadas del Asedio de No Muertos, Colocar/Reforzar soldados en el Muro", resource: "Soldados en Muro" },
+    CHEESE7: { objective: "350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1", resource: "Trampa del Queso" },
+    UNDEAD: { objective: "Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado", resource: "Murallas" },
     DEMONW: { objective: "Rey Demonio Guerrero, Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
     DEMONR: { objective: "Rey Demonio Montaraz, Daño Héroe Brujo +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
     DEMONZ: { objective: "Rey Demonio Brujo, Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
@@ -152,7 +156,7 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
     BSRAVEN: { objective: "★ Insignias de Habilidad, Oportunidad de usar Stamina/Energía en [15] Rallys ó Fruta de Cuervo", resource: "Cuervo" },
     BSSOLDIER: { objective: "★ Insignias de Habilidad, Oportunidad de entrenar [2.800] Soldados ó Acelerar [17H] Entrenamiento", resource: "Soldados" },
     BSTECH: { objective: "★ Insignias de Habilidad, Oportunidad al Terminar Investigación [subir 30.000 poder] ó Acelerar [50H]", resource: "Investigación" },
-    BSTRAIN: { objective: "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia Tema Soldados", resource: "Soldados" },
+    BSTRAIN: { objective: "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia de Soldados", resource: "Soldados" },
     OFFBUILD: { objective: "Próxima Batalla Supervivencia, Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H] Construcción", resource: "Edificios" },
     OFFHERO: { objective: "Próxima Batalla Supervivencia, Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe", resource: "Heroes" },
     OFFRAVEN: { objective: "Próxima Batalla Supervivencia, Usar Stamina/Energía en [15] Rallys ó Fruta de Cuervo", resource: "Cuervo" },
@@ -168,7 +172,7 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
 test("todas las traducciones de actividades cubren los codigos canonicos", () => {
   const i18n = loadI18n("actividades-diarias");
   const canonicalCodes = Object.keys(i18n.es.adActivities);
-  assert.equal(canonicalCodes.length, 63);
+  assert.equal(canonicalCodes.length, 66);
 
   for (const lang of languages) {
     const activities = i18n[lang].adActivities;

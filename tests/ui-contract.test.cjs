@@ -628,10 +628,10 @@ test("las variables de datos son la fuente de verdad y estan completas", () => {
 
   assert.equal(activities.length, 6);
   assert.equal(calendar.length, 42);
-  assert.equal(activityCode.length, 47);
-  assert.equal(eventCode.length, 8);
+  assert.equal(activityCode.length, 65);
+  assert.equal(eventCode.length, 9);
   assert.equal(phases.length, 7);
-  assert.equal(daily.length, 80);
+  assert.equal(daily.length, 92);
 
   /* Cada variable se declara una sola vez. */
   for (const name of ["ACTIVITIES", "CALENDAR", "ACTIVITY_CODE", "EVENT_CODE", "PHASES", "DAILY"]) {
@@ -700,7 +700,7 @@ test("los datos de los cronogramas mantienen su integridad referencial", () => {
   /* Toda hora propia del servidor declara su duracion en formato hh:mm:ss. */
   const clock = /^([0-9]{2}):([0-9]{2}):([0-9]{2})$/;
   const serverRows = daily.filter((row) => row.server_time);
-  assert.equal(serverRows.length, 10);
+  assert.equal(serverRows.length, 13);
   for (const row of serverRows) {
     assert.match(row.server_time, clock, "server_time de " + row.code_task + " debe usar hh:mm:ss");
     assert.match(row.server_duration, clock, "server_duration de " + row.code_task + " debe usar hh:mm:ss");
@@ -911,7 +911,7 @@ test("el consejo de tiempo de entrenamiento es una fila BS bajo la actividad en 
   /* La redaccion canonica en español es la acordada. */
   assert.equal(
     i18n.es.adActivities.BSTRAIN.objective,
-    "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia Tema Soldados"
+    "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia de Soldados"
   );
   assert.equal(i18n.es.adActivities.BSTRAIN.resource, "Soldados");
 });
@@ -951,7 +951,29 @@ test("el contador BS muestra el tiempo restante de la duracion de cuatro horas",
   assert.match(js, /counter\.remainingEl\.textContent = result\.state === STATE_PROGRESS \? "" \+ fmtCounter\(result\.remainingSec\) : ""/);
 
   /* Estilo del tiempo restante, bajo el contador. */
-  assert.match(css, /\.ad-bs-remaining \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#666/s);
+  assert.match(css, /\.ad-bs-remaining,\s*\n\.ad-countdown-start \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#666/s);
+});
+
+test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el contador", () => {
+  const js = read("js/activities-daily.js");
+
+  /* La hora de inicio se formatea en HH:MM con la zona horaria del
+     navegador, a partir del instante en UTC-2. */
+  assert.match(js, /function fmtStartTime\(startDayMs, startSec\)/);
+  assert.match(js, /new Date\(startDayMs \+ startSec \* 1000 \+ SRC_TO_UTC_MS\)/);
+  assert.match(js, /return pad\(loc\.getHours\(\)\) \+ ":" \+ pad\(loc\.getMinutes\(\)\)/);
+
+  /* La celda de contador se compone de un nodo de valor y otro de inicio. */
+  assert.match(js, /valueEl\.className = "ad-counter-value"/);
+  assert.match(js, /startEl\.className = "ad-countdown-start"/);
+  assert.match(js, /"⏱ " \+ fmtStartTime\(startDayMs/);
+
+  /* El tick actualiza el valor en su propio nodo, sin vaciar la celda. */
+  assert.match(js, /counter\.valueEl\.textContent = result\.text/);
+  assert.match(js, /counter\.startEl\.textContent = result\.state === STATE_COUNTDOWN \? counter\.startText \|\| "" : ""/);
+
+  /* La mejora es exclusiva del dia en curso. */
+  assert.match(js, /offset === 0 \? "⏱ " \+ fmtStartTime\(startDayMs, r\.startSec\) : ""/);
 });
 
 test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
@@ -1682,11 +1704,11 @@ test("las actividades, fases y eventos del duelo de alianzas se traducen en los 
 
   /* El codigo de cada actividad debe estar en el mapa de los 11 idiomas. */
   const activityCode = [...js.matchAll(/"code": "([A-Z0-9]+)"/g)].map((m) => m[1]);
-  assert.equal(activityCode.length, 61);
+  assert.equal(activityCode.length, 65);
 
   /* El español es la fuente de verdad: define el orden canonico de las traducciones. */
   const canonicalCodes = Object.keys(i18n.es.adActivities);
-  assert.equal(canonicalCodes.length, 63);
+  assert.equal(canonicalCodes.length, 66);
   for (const code of activityCode) {
     assert.ok(canonicalCodes.includes(code), "el canon debe traducir " + code);
   }
@@ -1705,7 +1727,7 @@ test("las actividades, fases y eventos del duelo de alianzas se traducen en los 
     for (const phase of Object.keys(texts.adPhases)) assert.equal(typeof texts.adPhases[phase], "string", language + "/" + phase);
 
     assert.ok(texts.adEvents, language + " debe declarar adEvents");
-    assert.deepEqual(Object.keys(texts.adEvents), ["DY", "AD", "KVK", "ROY", "BS", "EQ", "BEX", "CUM", "CHE"]);
+    assert.deepEqual(Object.keys(texts.adEvents), ["DY", "AD", "KVK", "ROY", "BS", "EQ", "BEX", "CUM", "CHE", "US"]);
     for (const event of Object.keys(texts.adEvents)) assert.equal(typeof texts.adEvents[event], "string", language + "/" + event);
   }
 });
@@ -1961,7 +1983,7 @@ test("las traducciones japonesas no contienen textos corruptos", () => {
   assert.match(ja.rulesPositionR2, /^時折参加するプレイヤー/);
   assert.match(ja.rulesPositionR4, /^リーダーチーム：同盟を支援し、メンバーを励ます/);
   assert.match(ja.rulesPositionR5, /判断して追放します/);
-  assert.equal(ja.adActivities.RAVESS.objective, "レイベンのエッセンスを消費する、優先");
+  assert.equal(ja.adActivities.RAVESS.objective, "レイベンのエッセンスを消費する、優先度レイベンの巣");
   assert.equal(ja.adActivities.RAVESS.resource, "レイベンのエッセンス");
 
   /* Los valores del juego no se alteran al corregir. */

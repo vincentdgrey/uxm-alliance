@@ -31,6 +31,11 @@ function makeEl(tag) {
     setAttribute(k, v) { el.attributes[k] = v; },
     getAttribute(k) { return el.attributes[k]; },
     appendChild(c) { el.children.push(c); return c; },
+    removeChild(c) {
+      const index = el.children.indexOf(c);
+      if (index >= 0) el.children.splice(index, 1);
+      return c;
+    },
     addEventListener() {}
   };
   Object.defineProperty(el, "className", {
@@ -248,7 +253,7 @@ test("las animaciones ani recorren los colores indicados y respetan movimiento r
 /* ---------- Estados del contador ---------- */
 
 test("el contador con hora propia recorre cuenta regresiva, progreso y finalizado", () => {
-  /* El viernes SCRAMBLE comienza a las 12:00 UTC-2 y dura una hora. */
+  /* El viernes SCRAMBLE comienza a las 12:00 UTC-2 y dura dos horas. */
   const result = render(fridayAt(11, 59, 59));
   const row = rowByTaskCode(result, "SCRAMBLE");
 
@@ -260,7 +265,8 @@ test("el contador con hora propia recorre cuenta regresiva, progreso y finalizad
   assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
   assert.match(timeCellOf(row).textContent, /^\+/);
 
-  result.update(fridayAt(13, 0, 0));
+  /* Al cumplirse la duracion declarada, el contador queda finalizado. */
+  result.update(fridayAt(14, 0, 0));
   assert.deepEqual(stateClasses(row), ["ad-state-normal"]);
   assert.equal(timeCellOf(row).textContent, "--:--:--");
 });

@@ -134,12 +134,18 @@ function render(nowMs) {
 
 /* Instante UTC-2 de una hora concreta del viernes de la semana en curso. */
 function fridayAt(hour, minute, second) {
+  return dayAt(5, hour, minute, second);
+}
+
+/* Instante UTC-2 de una hora concreta del dia indicado de la semana en
+   curso. El indice usa la convencion de Date.getUTCDay(): 0 domingo. */
+function dayAt(dayOfWeek, hour, minute, second) {
   const now = new Date();
-  const daysSinceFriday = (now.getUTCDay() + 7 - 5) % 7;
-  const friday = new Date(Date.UTC(
-    now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysSinceFriday
+  const daysSince = (now.getUTCDay() + 7 - dayOfWeek) % 7;
+  const day = new Date(Date.UTC(
+    now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysSince
   ));
-  return Date.parse(friday.toISOString().slice(0, 10) + "T" +
+  return Date.parse(day.toISOString().slice(0, 10) + "T" +
     String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0") + ":" +
     String(second).padStart(2, "0") + "Z") + 2 * 3600 * 1000;
 }
@@ -169,6 +175,18 @@ function taskCellOf(row) {
 
 function timeCellOf(row) {
   return findByClass(row, "ad-time")[0] || null;
+}
+
+/* Valor principal del contador, sin la hora de inicio que va debajo. */
+function counterValueOf(row) {
+  const value = findByClass(row, "ad-counter-value")[0];
+  return value ? value.textContent : null;
+}
+
+/* Hora de inicio que aparece bajo el contador en cuenta regresiva. */
+function counterStartOf(row) {
+  const start = findByClass(row, "ad-countdown-start")[0];
+  return start ? start.textContent : null;
 }
 
 /* Clases de estado del contador declaradas en la fila. */
@@ -705,30 +723,36 @@ test("las actividades OFF solo existen en el dia actual y en el siguiente", () =
   }
 });
 
-test("el contador de las actividades OFF muestra solo la cuenta regresiva", () => {
+test("el contador de las actividades OFF muestra la cuenta regresiva y la hora de inicio", () => {
   const result = render(fridayAt(5, 0, 0));
   const build = battleRowByTaskCode(result, "OFFBUILD");
 
   assert.ok(build, "debe existir la fila OFFBUILD");
 
-  const counter = timeCellOf(build);
-  assert.equal(counter.textContent, "T-03:00:00");
+  /* El valor del contador vive en su propio nodo. */
+  assert.equal(counterValueOf(build), "T-03:00:00");
   assert.deepEqual(stateClasses(build), ["ad-state-countdown"]);
+
+  /* Bajo el contador se muestra la hora de inicio de la franja. */
+  assert.match(counterStartOf(build), /^⏱ \d{2}:\d{2}$/);
 
   /* No hay tiempo transcurrido ni tiempo restante de duracion. */
   assert.equal(findByClass(build, "ad-bs-elapsed").length, 0);
   assert.equal(findByClass(build, "ad-bs-remaining").length, 0);
 });
 
-test("el contador de las actividades OFF del dia siguiente puede superar las 24 horas", () => {
+test("las actividades OFF del dia siguiente no muestran la hora de inicio", () => {
   const result = render(fridayAt(5, 0, 0));
   const hero = battleRowByTaskCode(result, "OFFHERO", 1);
 
   assert.ok(hero, "debe existir la fila OFFHERO del dia siguiente");
 
   /* El sabado a las 00:00 esta a 19 horas de la franja en curso. */
-  assert.equal(timeCellOf(hero).textContent, "T-19:00:00");
+  assert.equal(counterValueOf(hero), "T-19:00:00");
   assert.deepEqual(stateClasses(hero), ["ad-state-countdown"]);
+
+  /* La hora de inicio es una mejora exclusiva del dia en curso. */
+  assert.equal(counterStartOf(hero), "");
 });
 
 test("el contador de las actividades OFF se actualiza en cada tick", () => {
@@ -736,7 +760,7 @@ test("el contador de las actividades OFF se actualiza en cada tick", () => {
   const build = battleRowByTaskCode(result, "OFFBUILD");
 
   result.update(fridayAt(5, 0, 1));
-  assert.equal(timeCellOf(build).textContent, "T-02:59:59");
+  assert.equal(counterValueOf(build), "T-02:59:59");
 });
 
 test("las actividades OFF marcan la fila completa como proxima", () => {
@@ -846,7 +870,7 @@ test("el consejo muestra el tiempo optimo en la columna Tarea", () => {
      optimo dura tres horas: el tiempo acaba a las 15:00. */
   assert.equal(
     task.textContent,
-    "Consejo: Tiempo de Entrenamiento Optimo 04:43:28, hasta la proxima Batalla de Supervivencia Tema Soldados"
+    "Consejo: Tiempo de Entrenamiento Optimo 04:43:28, hasta la proxima Batalla de Supervivencia de Soldados"
   );
 
   /* El tiempo vive en su propio nodo, para actualizarlo sin rehacer la
@@ -929,4 +953,113 @@ test("las actividades OFF ya no muestran el tiempo de entrenamiento", () => {
     assert.ok(!row.textContent.includes("[Train"), "no debe quedar el formato antiguo");
     assert.equal(findByClass(row, "ad-training-time").length, 0);
   }
+});
+
+/* ---------- Actividad con hora propia y hora de inicio ---------- */
+
+test("una actividad con hora propia muestra la hora de inicio bajo la cuenta regresiva", () => {
+  /* El domingo los cumulos de cristal comienzan a las 02:00 UTC-2. */
+  const result = render(dayAt(0, 1, 0, 0));
+  const row = rowByTaskCode(result, "CUMULUS");
+
+  assert.ok(row, "debe existir la fila CUMULUS");
+  assert.deepEqual(stateClasses(row), ["ad-state-countdown"]);
+  assert.match(counterValueOf(row), /^T-/);
+
+  /* Bajo el contador aparece la hora de inicio, convertida a la zona local. */
+  const start = counterStartOf(row);
+  assert.match(start, /^⏱ \d{2}:\d{2}$/);
+
+  /* La hora esperada se deriva del dato fuente y de la zona del navegador. */
+  const expected = new Date(dayAt(0, 2, 0, 0));
+  const hours = String(expected.getHours()).padStart(2, "0");
+  const minutes = String(expected.getMinutes()).padStart(2, "0");
+  assert.equal(start, "⏱ " + hours + ":" + minutes);
+});
+
+test("la hora de inicio desaparece cuando la actividad entra en curso", () => {
+  const result = render(dayAt(0, 1, 0, 0));
+  const row = rowByTaskCode(result, "CUMULUS");
+
+  assert.notEqual(counterStartOf(row), "");
+
+  /* A las 02:15 la actividad de 30 minutos esta en curso: el estado cambia
+     a progreso y la linea de hora de inicio se limpia. */
+  result.update(dayAt(0, 2, 15, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+  assert.equal(counterStartOf(row), "");
+  assert.match(counterValueOf(row), /^\+/);
+});
+
+test("las tablas de los dias futuros no muestran la hora de inicio", () => {
+  const result = render(dayAt(0, 1, 0, 0));
+
+  /* Los cumulos de cristal del lunes siguiente se muestran con la fecha. */
+  const monday = dayBodies(result, 1);
+  assert.ok(monday.length > 0, "debe existir la tabla del dia siguiente");
+
+  const rows = [];
+  for (const body of monday) {
+    for (const row of body.children) rows.push(row);
+  }
+
+  for (const row of rows) {
+    const start = findByClass(row, "ad-countdown-start")[0];
+    if (!start) continue;
+    assert.equal(start.textContent, "", "las tablas futuras no muestran la hora de inicio");
+  }
+});
+
+/* ---------- Evento Asedio de No Muertos ---------- */
+
+test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el lunes", () => {
+  /* El lunes a las 12:00 el evento US ya esta declarado. */
+  const result = render(dayAt(1, 12, 0, 0));
+
+  const events = dayBodies(result).map((body) => body.getAttribute("data-event"));
+  assert.ok(events.includes("US"), "debe existir un cuerpo propio para el evento US");
+
+  /* El evento US se ubica segun su valor view, antes que el grupo BS. */
+  const source = read("js/activities-daily.js");
+  const match = source.match(/var EVENT_CODE = (\[[\s\S]*?\n  \]);/);
+  const context = {};
+  vm.createContext(context);
+  vm.runInContext("var EVENT_CODE = " + match[1], context);
+  const byView = {};
+  context.EVENT_CODE.forEach((e) => { byView[e.event] = e.view; });
+
+  const sorted = events.slice().sort((a, b) => byView[a] - byView[b]);
+  assert.deepEqual(events, sorted, "los cuerpos deben seguir el orden view");
+});
+
+test("el evento Asedio de No Muertos separa sus grupos como los demas eventos", () => {
+  const result = render(dayAt(1, 12, 0, 0));
+
+  const bodies = dayBodies(result);
+  for (let i = 0; i < bodies.length; i++) {
+    const body = bodies[i];
+    if (!body.children.length) continue;
+    const last = body.children[body.children.length - 1];
+    const isLast = i === bodies.length - 1;
+
+    if (isLast) {
+      assert.ok(!String(last.className).includes("ad-event-separator"), "el ultimo grupo no lleva separador");
+    } else {
+      assert.ok(String(last.className).includes("ad-event-separator"), "cada grupo se cierra con separador");
+    }
+  }
+});
+
+test("la fila del evento Asedio de No Muertos muestra su codigo y su icono", () => {
+  const result = render(dayAt(1, 12, 0, 0));
+
+  const row = rowByTaskCode(result, "UNDEAD");
+  assert.ok(row, "debe existir la fila UNDEAD");
+
+  const icon = findByClass(row, "ad-task-icon")[0];
+  assert.equal(icon.getAttribute("data-code"), "UNDEAD");
+
+  /* La columna Evento muestra el nombre traducido del evento. */
+  const event = findByClass(row, "ad-event")[0];
+  assert.equal(event.textContent, "Asedio de No Muertos");
 });

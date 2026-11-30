@@ -86,6 +86,7 @@
 
     { "code": "HERBS", "group": "FARM", "icon": "garden", "point": 12.5, "codebs": "" },
     { "code": "GRAIN", "group": "FARM", "icon": "farm", "point": 12.5, "codebs": "" },
+    { "code": "WOOD", "group": "FARM", "icon": "lumberyard", "point": 12.5, "codebs": "" },
 
     { "code": "CON1SP", "group": "BUILD", "icon": "speedup-build", "point": 150, "codebs": "BUILD" },
     { "code": "CONMGH", "group": "BUILD", "icon": "might-building", "point": 29, "codebs": "BUILD" },
@@ -122,6 +123,8 @@
     { "code": "DYBOTT", "group": "FOCUS", "icon": "stamina-bottle", "point": "", "codebs": "" },
     { "code": "DYBOTWAR", "group": "FOCUS", "icon": "stamina-bottle", "point": "", "codebs": "" },
     { "code": "DYHERBS", "group": "FOCUS", "icon": "garden", "point": "", "codebs": "" },
+    { "code": "DYGRAIN", "group": "FOCUS", "icon": "farm", "point": "", "codebs": "" },
+    { "code": "DYWOOD", "group": "FOCUS", "icon": "lumberyard", "point": "", "codebs": "" },
     { "code": "DYSOLDIER", "group": "FOCUS", "icon": "soldier-t7", "point": "", "codebs": "SOLDIER" },
     { "code": "DYHOSPITAL", "group": "FOCUS", "icon": "speedup-healing", "point": "", "codebs": "" },
     { "code": "SHIELD", "group": "FOCUS", "icon": "shield", "point": "", "codebs": "" },
@@ -152,7 +155,7 @@
     { "code": "DEMONR", "group": "DY", "icon": "shield-ranger", "point": "", "codebs": "" },
     { "code": "DEMONZ", "group": "DY", "icon": "shield-warlock", "point": "", "codebs": "" },
 
-    { "code": "UNDEAD", "group": "US", "icon": "", "point": "", "codebs": "" },
+    { "code": "UNDEAD", "group": "US", "icon": "undead-siege", "point": "", "codebs": "" },
   ];
 
   var EVENT_CODE = [
@@ -184,12 +187,14 @@
   var DAILY = [
     { "noday": 1, "day": "Mon", "event": "US", "phase": "PH01", "code_task": "UNDEAD", "server_time": "" },
 
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "", "ani": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "FALCON", "server_time": "", "flag": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVESS", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVFRT", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "STMN", "server_time": "", "ani": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "EPIUR", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "GRAIN", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "WOOD", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "HERBS", "server_time": "" },
 
     { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "FREETH", "server_time": "" },
@@ -281,7 +286,8 @@
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYELITE", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYBOTT", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYHERBS", "server_time": "16:30:00", "server_duration": "08:00:00" },
+    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYGRAIN", "server_time": "16:30:00", "server_duration": "08:00:00" },
+    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYWOOD", "server_time": "16:30:00", "server_duration": "08:00:00" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "FREETH", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "SAVETS", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYSOLDIER", "server_time": "" },
