@@ -289,6 +289,12 @@ tr.bs-current td.bs-event::after {
   padding: 6px 4px;
   text-align: right;
 }
+.ad-state-normal .ad-time {
+  color: #aaa;
+}
+.ad-state-countdown .ad-time {
+  color: #aaa;
+}
 /* ---------- Indicadores flag y animaciones ani ----------
    El indicador flag de la fuente de verdad se aplica a la columna Tarea
    mediante la clase ad-task-flag-<indicador> de la celda.
@@ -443,8 +449,10 @@ tr.bs-current td.bs-event::after {
   color: #df1b1b;
   font-size: 16px;
 }
-/* Tiempo restante de la duracion de cuatro horas, bajo el contador BS. */
-.ad-bs-remaining {
+/* Tiempo restante de la duracion de cuatro horas, bajo el contador BS.
+   La hora de inicio de las cuentas regresivas comparte este mismo estilo. */
+.ad-bs-remaining,
+.ad-countdown-start {
   display: block;
   font-size: 10px;
   color: #666;
