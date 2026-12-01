@@ -1,5 +1,43 @@
 # Changelog
 
+## [261130b] - 2026-11-30
+
+### Changed (actividades)
+- **La actividad `BS` en curso muestra la hora de término de la franja** en su columna Contador, con el formato `⚑︎ HH:MM` y en rojo oscuro `#8a0000`: por ejemplo `+02:47:39` sobre `⚑︎ 07:00`. En `js/activities-daily.js` la hora se calcula con `fmtEndTime()` a partir de `startSec + LINKED_DEFAULT_DURATION` y se muestra en un nodo `<span class="ad-countdown-end">`, clase nueva y propia.
+- **El icono de término es la bandera monocroma `⚑︎`** (`BS_FINISH_ICON`, con presentación de texto) y no el emoji `🏁`, porque el emoji no hereda la propiedad CSS `color` y quedaría con sus propios colores. La bandera y la hora comparten el mismo rojo oscuro por estar en un mismo nodo.
+- **El tiempo restante de la duración de cuatro horas se traslada a la columna Recurso**, debajo del texto del recurso, y **solo se muestra durante la última hora** de la franja: con `01:00:00` o más de margen permanece oculto y aparece a partir de `00:59:59`. La regla la aplica `bsRemainingText()` con el umbral `BS_REMAINING_VISIBLE_SEC = 3600`.
+- **El tiempo restante anima su color** del rojo oscuro `#8a0000` al rojo escarlata `#ff2400`, con la animación `uxm-ad-bs-remaining` (1.8 s, ease-in-out, infinita). Se desactiva con `prefers-reduced-motion: reduce`.
+- **La fila del consejo de entrenamiento (`BSTRAIN`) muestra la hora de término en su columna Contador**, con el mismo formato `⚑︎ HH:MM` y el nodo `ad-countdown-end`. El valor es la hora actual más el tiempo restante de `ad-training-advice-time`, que equivale al instante `trainEndSec` del fin del entrenamiento óptimo.
+
+### Changed (tests)
+- `tests/activity-points.test.cjs` comprueba la hora de término de la franja `BS`, la ausencia de `ad-countdown-start` en esa fila, el umbral de una hora del tiempo restante con su actualización en cada tick, que el restante vive en la columna Recurso y la hora de término del consejo.
+- `tests/ui-contract.test.cjs` comprueba las clases `ad-countdown-end` y `ad-countdown-start`, el umbral `BS_REMAINING_VISIBLE_SEC`, la regla `bsRemainingText()`, la bandera monocroma, la animación del tiempo restante con su alternativa de movimiento reducido y el contador del consejo.
+
+### Changed (docs)
+- `docs/core/project-rules.md` actualiza la descripción del contador de la fila `BS` en curso, la ubicación y visibilidad del tiempo restante, la hora de término del consejo y el estilo de la hora de inicio frente al de término.
+
+## [261130a] - 2026-11-30
+
+### Added (actividades)
+- **Bajo la cuenta regresiva del día actual se muestra la hora de inicio** con el formato `⏱ HH:MM`, por ejemplo `T-03:00:00` sobre `⏱ 07:00`. En `js/activities-daily.js` la celda de contador se compone de dos nodos, `<span class="ad-counter-value">` y `<span class="ad-countdown-start">`, y la hora se formatea con `fmtStartTime()`, que convierte el instante de origen (UTC-2) a la zona horaria del navegador. La línea solo aparece en la tabla del día en curso y se limpia cuando la fila deja el estado `[COUNTDOWN]`. El estilo se comparte con `.ad-bs-remaining` en `css/activities-daily.css`.
+- **Nuevo evento «Asedio de No Muertos» (`US`) el lunes**, con `view: 8` en `EVENT_CODE` y su fila en `DAILY` (día 1, fase `PH01`). Ocupa un cuerpo de tabla propio `<tbody data-event="US">` y se separa de los demás grupos como cualquier otro evento, según el valor `view`. `BS` pasa a `view: 10`.
+- **Nuevas tareas de recolección**: `WOOD` (icono `lumberyard`) y `DYGRAIN` / `DYWOOD` (iconos `farm` y `lumberyard`) en `ACTIVITY_CODE`, con sus filas en `DAILY` (lunes y domingo).
+- **Nuevos iconos vinculados** en `media/glyph/`: `farm.png`, `lumberyard.png` y `undead-siege.png` (para `UNDEAD`).
+
+### Changed (i18n)
+- Se propaga a los diez idiomas restantes, con el español como fuente, la redacción manual más reciente de `texts.es.adActivities`: `STMN`, `DYBOTT` y `DYBOTWAR` usan la terminología de **Resistencia**; `CRVNUR` y `OPENUR` declaran las cuatro caravanas, la séptima operación opcional y las marcas `[UR]` / `[SSR]`; `SHRDSR`, `SHRDSS` y `SHRDUR` marcan la rareza entre corchetes; `DYELITE` describe el uso de resistencia en monstruos de evento; y los recursos de `HERBS`, `DYHERBS`, `GRAIN`, `DYGRAIN`, `WOOD` y `DYWOOD` quedan sin el sufijo de nivel. `UNDEAD` adopta el recurso `Murallas`.
+- Se corrigen las erratas `Reiciono` → `Reinicio` y `Soldados {}` → `Soldados` en el texto español.
+- `CHEESE7` pasa a ser la **única** traducción pendiente de integrar en los datos; `UNDEAD` ya está registrada en `ACTIVITY_CODE`, `EVENT_CODE` y `DAILY`.
+
+### Changed (tests)
+- `tests/i18n-structure.test.cjs` exige 65 actividades y 66 claves canónicas, deja `CHEESE7` como única pendiente y protege los textos manuales vigentes, incluidos `DYBOTT` y `DYELITE`.
+- `tests/ui-contract.test.cjs` exige 65 actividades, 9 eventos, 92 filas de `DAILY` y 13 filas con horario propio; comprueba `adEvents` con `US` y el contrato de la hora de inicio bajo el contador.
+- `tests/activity-points.test.cjs` comprueba los dos nodos del contador (`ad-counter-value` y `ad-countdown-start`) y que la hora de inicio no aparece en las tablas de los días siguientes.
+- `tests/activity-flags.test.cjs` incorpora `removeChild` en su entorno mínimo y ajusta el test del contador propio a la duración vigente de `SCRAMBLE` (2 h).
+
+### Changed (docs)
+- `docs/core/project-rules.md` actualiza los recuentos de datos, el orden de eventos, la documentación de la hora de inicio bajo el contador, los iconos vinculados y las redacciones manuales vigentes.
+
 ## [261128e] - 2026-11-28
 
 ### Changed (datos)

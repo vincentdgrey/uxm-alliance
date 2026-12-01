@@ -86,6 +86,7 @@
 
     { "code": "HERBS", "group": "FARM", "icon": "garden", "point": 12.5, "codebs": "" },
     { "code": "GRAIN", "group": "FARM", "icon": "farm", "point": 12.5, "codebs": "" },
+    { "code": "WOOD", "group": "FARM", "icon": "lumberyard", "point": 12.5, "codebs": "" },
 
     { "code": "CON1SP", "group": "BUILD", "icon": "speedup-build", "point": 150, "codebs": "BUILD" },
     { "code": "CONMGH", "group": "BUILD", "icon": "might-building", "point": 29, "codebs": "BUILD" },
@@ -122,6 +123,8 @@
     { "code": "DYBOTT", "group": "FOCUS", "icon": "stamina-bottle", "point": "", "codebs": "" },
     { "code": "DYBOTWAR", "group": "FOCUS", "icon": "stamina-bottle", "point": "", "codebs": "" },
     { "code": "DYHERBS", "group": "FOCUS", "icon": "garden", "point": "", "codebs": "" },
+    { "code": "DYGRAIN", "group": "FOCUS", "icon": "farm", "point": "", "codebs": "" },
+    { "code": "DYWOOD", "group": "FOCUS", "icon": "lumberyard", "point": "", "codebs": "" },
     { "code": "DYSOLDIER", "group": "FOCUS", "icon": "soldier-t7", "point": "", "codebs": "SOLDIER" },
     { "code": "DYHOSPITAL", "group": "FOCUS", "icon": "speedup-healing", "point": "", "codebs": "" },
     { "code": "SHIELD", "group": "FOCUS", "icon": "shield", "point": "", "codebs": "" },
@@ -152,7 +155,7 @@
     { "code": "DEMONR", "group": "DY", "icon": "shield-ranger", "point": "", "codebs": "" },
     { "code": "DEMONZ", "group": "DY", "icon": "shield-warlock", "point": "", "codebs": "" },
 
-    { "code": "UNDEAD", "group": "US", "icon": "", "point": "", "codebs": "" },
+    { "code": "UNDEAD", "group": "US", "icon": "undead-siege", "point": "", "codebs": "" },
   ];
 
   var EVENT_CODE = [
@@ -184,12 +187,14 @@
   var DAILY = [
     { "noday": 1, "day": "Mon", "event": "US", "phase": "PH01", "code_task": "UNDEAD", "server_time": "" },
 
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "", "ani": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "FALCON", "server_time": "", "flag": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVESS", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVFRT", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "STMN", "server_time": "", "ani": "S" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "EPIUR", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "GRAIN", "server_time": "" },
+    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "WOOD", "server_time": "" },
     { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "HERBS", "server_time": "" },
 
     { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "FREETH", "server_time": "" },
@@ -281,7 +286,8 @@
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYELITE", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYBOTT", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYHERBS", "server_time": "16:30:00", "server_duration": "08:00:00" },
+    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYGRAIN", "server_time": "16:30:00", "server_duration": "08:00:00" },
+    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYWOOD", "server_time": "16:30:00", "server_duration": "08:00:00" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "FREETH", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "SAVETS", "server_time": "" },
     { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYSOLDIER", "server_time": "" },
@@ -358,6 +364,14 @@
      medianoche del dia en curso (UTC-2). */
   function fmtStartTime(startDayMs, startSec) {
     var loc = new Date(startDayMs + startSec * 1000 + SRC_TO_UTC_MS);
+    return pad(loc.getHours()) + ":" + pad(loc.getMinutes());
+  }
+
+  /* Hora de termino en formato HH:MM, convertida a la zona horaria del
+     navegador. El instante de origen esta expresado en segundos desde la
+     medianoche del dia en curso (UTC-2). */
+  function fmtEndTime(startDayMs, endSec) {
+    var loc = new Date(startDayMs + endSec * 1000 + SRC_TO_UTC_MS);
     return pad(loc.getHours()) + ":" + pad(loc.getMinutes());
   }
 
@@ -678,6 +692,13 @@
     var FINISHED_LABEL = "--:--:--";
     /* Duracion predeterminada de una tarea vinculada a Battle Survival. */
     var LINKED_DEFAULT_DURATION = 4 * 3600;
+    /* El tiempo restante de la duracion solo se muestra durante la ultima
+       hora de la franja en curso. */
+    var BS_REMAINING_VISIBLE_SEC = 3600;
+    /* Icono que simboliza la hora de termino de la actividad. Se usa la
+       bandera monocroma con presentacion de texto, para que herede el color
+       rojo oscuro del nodo que la contiene. */
+    var BS_FINISH_ICON = "⚑︎";
 
     /* Estado del contador para una tarea con hora propia del servidor. */
     function serverCounterState(serverTime, serverDuration, nowSec) {
@@ -744,6 +765,16 @@
       tr.classList.toggle("ad-state-countdown", state === STATE_COUNTDOWN);
       tr.classList.toggle("ad-state-progress", state === STATE_PROGRESS);
       tr.classList.toggle("ad-state-normal", state !== STATE_COUNTDOWN && state !== STATE_PROGRESS);
+    }
+
+    /* Tiempo restante de la duracion de la franja BS. Solo es visible
+       durante la ultima hora: con una hora o mas de margen permanece
+       oculto. */
+    function bsRemainingText(state, remainingSec) {
+      if (state !== STATE_PROGRESS) return "";
+      if (remainingSec === undefined || remainingSec === null) return "";
+      if (remainingSec >= BS_REMAINING_VISIBLE_SEC) return "";
+      return fmtCounter(remainingSec);
     }
 
     /* Fecha MM/DD de la tabla para las tareas de dias futuros. */
@@ -975,6 +1006,30 @@
       counters.push({ tr: cell.parentNode, timeEl: timeEl, trainEndSec: trainEndSec });
     }
 
+    /* Escribe en la columna de contador del consejo la hora en que termina
+       el entrenamiento optimo. Se calcula como la hora actual mas el tiempo
+       restante, que es exactamente el instante de fin del entrenamiento. */
+    function appendTrainingAdviceCounter(timeCell, trainEndSec, startDayMs) {
+      if (!timeCell) return;
+
+      var endEl = document.createElement("span");
+      endEl.className = "ad-countdown-end";
+      endEl.textContent = trainingAdviceEndText(trainEndSec, startDayMs);
+      timeCell.appendChild(endEl);
+
+      counters.push({
+        tr: timeCell.parentNode, endEl: endEl, trainEndSec: trainEndSec,
+        startDayMs: startDayMs
+      });
+    }
+
+    /* Hora de termino del entrenamiento optimo del consejo, en HH:MM y con
+       la zona horaria del navegador. El instante de origen esta expresado en
+       segundos desde la medianoche del dia en curso (UTC-2). */
+    function trainingAdviceEndText(trainEndSec, startDayMs) {
+      return BS_FINISH_ICON + " " + fmtEndTime(startDayMs, trainEndSec);
+    }
+
     /* Reconstruye el texto de la tarea separando cada estrella para poder
        colorearla. Solo se usa en las actividades de Battle Survival. */
     function appendStars(cell, text) {
@@ -1028,6 +1083,8 @@
       var timeCell = null;
       var counterValueEl = null;
       var counterStartEl = null;
+      /* Nodo del tiempo restante BS, que se anade a la celda del recurso. */
+      var bsRemainingEl = null;
       var flag = r.flag ? String(r.flag).toLowerCase() : "";
       var ani = r.ani ? String(r.ani).toLowerCase() : "";
       var hasSchedule = !!r.server_time || !!codebs;
@@ -1072,20 +1129,32 @@
         state = linked.state;
         timeTxt = linked.text;
         if (r.isBs) {
-          /* Las actividades BS muestran el contador y, debajo, el tiempo
-             restante de la duracion de cuatro horas. */
+          /* Las actividades BS muestran el tiempo transcurrido y, debajo, la
+             hora de termino de la franja. El tiempo restante de la duracion
+             de cuatro horas vive en la columna Recurso y solo se muestra
+             durante la ultima hora. */
           timeCell = appendCell(tr, "", "ad-time");
           var elapsedEl = document.createElement("span");
           elapsedEl.className = "ad-bs-elapsed";
           elapsedEl.textContent = timeTxt;
           timeCell.appendChild(elapsedEl);
+          var bsEndText = linked.state === STATE_PROGRESS
+            ? BS_FINISH_ICON + " " + fmtEndTime(startDayMs, linked.startSec + LINKED_DEFAULT_DURATION)
+            : "";
+          var bsEndEl = document.createElement("span");
+          bsEndEl.className = "ad-countdown-end";
+          bsEndEl.textContent = bsEndText;
+          timeCell.appendChild(bsEndEl);
+          /* El nodo del tiempo restante se crea aqui, pero se anade a la
+             celda del recurso mas abajo. */
           var remainingEl = document.createElement("span");
           remainingEl.className = "ad-bs-remaining";
-          remainingEl.textContent = linked.state === STATE_PROGRESS ? fmtCounter(linked.remainingSec) : "";
-          timeCell.appendChild(remainingEl);
+          remainingEl.textContent = bsRemainingText(linked.state, linked.remainingSec);
+          bsRemainingEl = remainingEl;
           counters.push({
             td: timeCell, tr: tr, codebs: codebs, noday: r.noday, isBs: true,
-            elapsedEl: elapsedEl, remainingEl: remainingEl
+            elapsedEl: elapsedEl, endEl: bsEndEl, endText: bsEndText,
+            remainingEl: remainingEl
           });
         } else {
           /* Bajo la cuenta regresiva se muestra la hora de inicio. */
@@ -1118,11 +1187,13 @@
       if (flag) taskCell.classList.add("ad-task-flag-" + flag);
       /* Las actividades OFF marcan la fila completa como proxima. */
       if (r.isOff) tr.classList.add(OFF_TASK_CLASS);
-      /* El consejo de entrenamiento anuncia el tiempo restante y no lleva
-         contador en su propia columna. */
+      /* El consejo de entrenamiento anuncia el tiempo restante y muestra en
+         su columna de contador la hora en que termina el entrenamiento
+         optimo, calculada como la hora actual mas ese tiempo restante. */
       if (r.isTrainingAdvice) {
         tr.classList.add(TRAINING_ADVICE_CLASS);
         appendTrainingAdviceText(taskCell, objectiveText, r.trainEndSec, nowSec);
+        appendTrainingAdviceCounter(timeCell, r.trainEndSec, startDayMs);
       }
       /* En las actividades BS la estrella de habilidad se pinta en rojo. */
       if (r.isBs) appendStars(taskCell, objectiveText);
@@ -1139,7 +1210,10 @@
       }
 
       /* 5. Recurso */
-      appendCell(tr, a ? activityText(r.code_task, "resource") : "", "ad-resource");
+      var resourceCell = appendCell(tr, a ? activityText(r.code_task, "resource") : "", "ad-resource");
+      /* El tiempo restante de la duracion BS se coloca bajo el texto del
+         recurso, no en la columna del contador. */
+      if (bsRemainingEl) resourceCell.appendChild(bsRemainingEl);
 
       /* 6. Evento */
       appendCell(tr, eventLabel(r), "ad-event");
@@ -1444,10 +1518,16 @@
         var counter = counters[i];
         if (counter.trainEndSec !== undefined) {
           /* El consejo de entrenamiento cuenta hasta el final del
-             entrenamiento optimo de la proxima actividad SOLDIER. */
+             entrenamiento optimo de la proxima actividad SOLDIER. Su columna
+             de contador muestra la hora de termino de ese entrenamiento. */
           var trainLeft = counter.trainEndSec - nowSec;
           if (trainLeft < 0) trainLeft = 0;
-          counter.timeEl.textContent = fmtCounter(trainLeft);
+          if (counter.timeEl) {
+            counter.timeEl.textContent = fmtCounter(trainLeft);
+          }
+          if (counter.endEl) {
+            counter.endEl.textContent = trainingAdviceEndText(counter.trainEndSec, counter.startDayMs);
+          }
           continue;
         }
         var result;
@@ -1463,9 +1543,16 @@
         }
         if (counter.isBs) {
           /* El contador BS se compone de dos nodos: el tiempo transcurrido
-             y el tiempo restante de la duracion de cuatro horas. */
+             y la hora de termino de la franja. El tiempo restante de la
+             duracion vive en la columna Recurso y solo se muestra durante
+             la ultima hora. */
           counter.elapsedEl.textContent = result.text;
-          counter.remainingEl.textContent = result.state === STATE_PROGRESS ? "" + fmtCounter(result.remainingSec) : "";
+          if (counter.endEl) {
+            counter.endEl.textContent = result.state === STATE_PROGRESS ? counter.endText || "" : "";
+          }
+          if (counter.remainingEl) {
+            counter.remainingEl.textContent = bsRemainingText(result.state, result.remainingSec);
+          }
         } else if (counter.valueEl) {
           /* El contador se compone de dos nodos: el valor y, debajo, la hora
              de inicio. La hora de inicio solo es visible mientras la fila

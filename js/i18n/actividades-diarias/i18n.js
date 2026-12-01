@@ -20,31 +20,34 @@
         adActivities:{
           ANTX:{ objective:"Consume Antitoxinas x660, priorizar primer escuadrón UR",resource:"Suministros Antídoto"},
 
-          STMN: { objective:"Consume Energía/Stamina, comprar 24 botellas en Shop VIP",resource:"Botella de Energía/Stamina"},
-          DYBOTT: {objective:"Guarda Botellas de Energía/Stamina para la Próxima Fase del Cuervo, siguiente Reinicio del juego",resource:"Botella de Energía/Stamina"},
-          DYBOTWAR: {objective:"Guarda Botellas de Energía/Stamina para la Fase de Guerra",resource:"Botella de Energía/Stamina"},
+          STMN: { objective:"Puntos por usar tu Resistencia, usa y compra, disponible 24 botellas en Tienda VIP",resource:"Botella Resistencia"},
+          DYBOTT: {objective:"Guarda Botellas de Resistencia para la Próxima Fase del Cuervo, siguiente Reinicio del juego",resource:"Botella Resistencia"},
+          DYBOTWAR: {objective:"Guarda Botellas de Resistencia para la Fase de Guerra",resource:"Botella Resistencia"},
 
           FALCON: { objective:"Completa Misiones del Halcón, 10 ó 11 cada 6 Horas",resource:"Torre del Halcón"},
           DYFALCON: {objective:"Inicia Misiones Halcón, pero no las completes, mantiene en espera 35 ó 40 ",resource:"Torre del Halcón"},
 
-          DYHERBS: {objective:"Comienza a Recolectar Hierbas",resource:"Jardín de Hierbas Nv.10, 8H, 1.1M"},
-          HERBS: {objective:"Recolecta Hierbas x60, todo el día",resource:"Jardín de Hierbas Nv.10, 8H, 1.1M"},
-          GRAIN: {objective:"Recolecta Trigo/Madera x100",resource:"Granja Nv.10, 6.5H, 2.2M"},
+          DYHERBS: {objective:"Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]",resource:"Jardín de Hierbas"},
+          HERBS: {objective:"Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10",resource:"Jardín de Hierbas"},
+          DYGRAIN:{objective:"Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]",resource:"Granja"},
+          GRAIN: {objective:"Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10",resource:"Granja"},
+          DYWOOD:{objective:"Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]",resource:"Aserradero"},
+          WOOD: {objective:"Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10",resource:"Aserradero"},
 
           EPIUR: {objective:"Obtén Fragmentos de Epígrafe UR, usar toda clase de cofre Epígrafe",resource:"Cofres de Epígrafes"},
-          RAVESS:{objective:"Consume Esencia de Cuervo, Prioridad",resource:"Esencia de Cuervo"},
-          RAVFRT:{objective:"Consume Fruta de Cuervo",resource:"Fruta de Cuervo"},
+          RAVESS:{objective:"Consume Esencia de Cuervo, Prioridad Nido de Cuervo",resource:"Esencia de Cuervo"},
+          RAVFRT:{objective:"Consume Fruta de Cuervo, Prioridad Nido de Cuervo",resource:"Fruta de Cuervo"},
           RAVCH1:{objective:"Abre Cofre de Equipo de Cuervo",resource:"Cofre de Cuervo"},
 
           CON1SP:{objective:"Usa Aceleración de Construcción, Activa Ministerio Construcción",resource:"Acelerador Construcción"},
           CONMGH:{objective:"Aumenta el Poder de Un Edificio, Prefiere tiempos de construcción cortos",resource:"Mejora Edificio"},
 
-          STDSCR:{objective:"Usa Pergamino de Estudio en la investigación",resource:"Recompensa del Duelo de Alianzas"},
+          STDSCR:{objective:"Usa Pergamino de Estudio, investigaciones Duelo, Caravana y Tropa Elite",resource:"Recompensa del Duelo de Alianzas"},
           TCH1SP:{objective:"Usa Aceleración de Investigación, Activa Ministerio Investigación",resource:"Acelerador Desarrollo"},
           TCHMGH:{objective:"Aumenta el Poder de Tecnología, Buscar Investigaciones con Pergamino de Estudio",resource:"Pergamino de Estudio"},
           
-          CRVNUR:{objective:"Envía Caravanas UR",resource:"4 Caravanas"},
-          OPENUR:{objective:"Ejecuta Operaciones Encubiertas UR, mínimo 6 UR, la última más difícil dejarla en SSR",resource:"7 Operaciones Encubiertas"},
+          CRVNUR:{objective:"Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte",resource:"Caravanas"},
+          OPENUR:{objective:"Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]",resource:"Operaciones Encubiertas"},
           
           TCKSUR:{objective:"Recluta Supervivientes, usando TODOS los Tickets de Superviviente",resource:"Ticket de Superviviente"},
           SAVETS:{objective:"GUARDA TODOS los Tickets de Superviviente",resource:"Ticket de Superviviente"},
@@ -54,9 +57,9 @@
           SAVETH:{objective:"GUARDA TODOS los Tickets de Héroe",resource:"Ticket de Héroe"},
           FREETH:{objective:"Usa SOLO 1 Ticket GRATIS de Héroe",resource:"Ticket de Héroe"},
 
-          SHRDSR:{objective:"Consume Fragmento de Héroe SR, prioriza en tu héroe a Promover, ejemplo Robin",resource:"Fragmento de Héroe SR"},
-          SHRDSS:{objective:"Consume Fragmento de Héroe SSR, prioriza en tu héroe a Promover, ejemplo Claire o Bella",resource:"Fragmento de Héroe SSR"},
-          SHRDUR:{objective:"Consume Fragmento de Héroe UR, prioriza DPS > Soporte > Tanque",resource:"Fragmento de Héroe UR"},
+          SHRDSR:{objective:"Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin",resource:"Fragmento de Héroe SR"},
+          SHRDSS:{objective:"Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella",resource:"Fragmento de Héroe SSR"},
+          SHRDUR:{objective:"Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque",resource:"Fragmento de Héroe UR"},
           SKILLB:{objective:"Usa Insignia de Habilidad, Prioridad Aumentar Habilidad Héroe UR",resource:"Insignia de Habilidad"},
 
           SOLD1TRN:{objective:"Usa Aceleración de Entrenamiento, Activa Ministerio de Guerra",resource:"Acelerador Entrenamiento"},
@@ -70,7 +73,7 @@
           HEA1SP:{objective:"Usa Aceleración de Curación, Buff de Curación +150%",resource:"Acelerador Curación"},
           DYHOSPITAL:{objective:"NO Cures Soldados; Mantener en el Hospital, para usar aceleradores curación el día de Guerra",resource:"Hospital"},
           
-          DYELITE:{objective:"Monstruos Elite Plaga, obtén Ticket de Héroe y Antitoxina",resource:"Monstruos"},
+          DYELITE:{objective:"Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera, ",resource:"Monstruos"},
           
           EQGEAR:{objective:"Usa Piedra de Equipo, Prioridad en Equipo UR",resource:"Piedra de Equipo"},
           EQBPRN:{objective:"Usa Plano de Equipo, Promueve Estadísticas Adicionales UR",resource:"Plano el Equipo"},
@@ -81,8 +84,8 @@
           KWAR:{objective:"1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados",resource:"Guerra de Reinos (KvK)"},
           CUMULUS:{objective:"150K Cristales Purificados en Evento, 30min duración",resource:"Cúmulos de Cristal"},
 
-          CHEESE7:{objective:"335M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1",resource:"Trampa del Queso"},
-          UNDEAD:{objective:"Resistir 20 Oleadas del Asedio de No Muertos, Colocar/Reforzar soldados en el Muro",resource:"Soldados en Muro"},
+          CHEESE7:{objective:"350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1",resource:"Trampa del Queso"},
+          UNDEAD:{objective:"Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado",resource:"Murallas"},
           DEMONW:{objective:"Rey Demonio Guerrero, Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
           DEMONR:{objective:"Rey Demonio Montaraz, Daño Héroe Brujo +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
           DEMONZ:{objective:"Rey Demonio Brujo, Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
@@ -139,31 +142,34 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
         adActivities:{
           ANTX:{objective:"Consume 660 Antitoxins, prioritize the first UR squad",resource:"Antidote Supplies"},
 
-          STMN:{objective:"Consume Energy/Stamina, buy 24 bottles in the VIP Shop",resource:"Energy/Stamina Bottle"},
-          DYBOTT:{objective:"Save Energy/Stamina Bottles for the Next Raven Phase, next game Reset",resource:"Energy/Stamina Bottle"},
-          DYBOTWAR:{objective:"Save Energy/Stamina Bottles for the War Phase",resource:"Energy/Stamina Bottle"},
+          STMN:{objective:"Points for using your Endurance, use and buy, 24 bottles available in the VIP Shop",resource:"Endurance Bottle"},
+          DYBOTT:{objective:"Save Endurance Bottles for the Next Raven Phase, next game Reset",resource:"Endurance Bottle"},
+          DYBOTWAR:{objective:"Save Endurance Bottles for the War Phase",resource:"Endurance Bottle"},
 
           FALCON:{objective:"Complete Falcon Missions, 10 or 11 every 6 Hours",resource:"Falcon Tower"},
           DYFALCON:{objective:"Start Falcon Missions, but do not complete them, keep 35 or 40 pending",resource:"Falcon Tower"},
 
-          DYHERBS:{objective:"Start Gathering Herbs",resource:"Herb Garden Lv.10, 8H, 1.1M"},
-          HERBS:{objective:"Gather x60 Herbs, all day",resource:"Herb Garden Lv.10, 8H, 1.1M"},
-          GRAIN:{objective:"Gather x100 Grain/Timber",resource:"Farm Lv.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"Opportunity, Start Gathering Herbs Lv.10 [8H 1.1M]",resource:"Herb Garden"},
+          HERBS:{objective:"Gather x60 Herbs in Herb Garden [8H 1.1M], Low Priority Lv.10",resource:"Herb Garden"},
+          DYGRAIN:{objective:"Opportunity, Start Gathering Grain Lv.10 [6.5H 2.2M]",resource:"Farm"},
+          GRAIN:{objective:"Gather x100 Grain in Farm [6.5H 2.2M], High Priority Lv.10",resource:"Farm"},
+          DYWOOD:{objective:"Opportunity, Start Gathering Timber Lv.10 [6.5H 2.2M]",resource:"Lumberyard"},
+          WOOD:{objective:"Gather x100 Timber in Lumberyard [6.5H 2.2M], High Priority Lv.10",resource:"Lumberyard"},
 
           EPIUR:{objective:"Get UR Epigraph Shards, use every kind of Epigraph Chest",resource:"Epigraph Chests"},
-          RAVESS:{objective:"Consume Raven Essence, Priority",resource:"Raven Essence"},
-          RAVFRT:{objective:"Consume Raven Fruit",resource:"Raven Fruit"},
+          RAVESS:{objective:"Consume Raven Essence, Priority Raven Nest",resource:"Raven Essence"},
+          RAVFRT:{objective:"Consume Raven Fruit, Priority Raven Nest",resource:"Raven Fruit"},
           RAVCH1:{objective:"Open Raven Gear Chest",resource:"Raven Chest"},
 
           CON1SP:{objective:"Use Construction Speedup, Activate Construction Ministry",resource:"Construction Speedup"},
           CONMGH:{objective:"Increase the Might of a Building, Prefer shorter construction times",resource:"Upgrade Building"},
 
-          STDSCR:{objective:"Use Study Scroll in research",resource:"Alliance Duel Reward"},
+          STDSCR:{objective:"Use Study Scroll in research, Duel, Caravan and Elite Troop research",resource:"Alliance Duel Reward"},
           TCH1SP:{objective:"Use Research Speedup, Activate Research Ministry",resource:"Research Speedup"},
           TCHMGH:{objective:"Increase Tech Might, Find Research with Study Scrolls",resource:"Study Scroll"},
 
-          CRVNUR:{objective:"Dispatch UR Caravans",resource:"4 Caravan"},
-          OPENUR:{objective:"Execute UR Covert Operations, minimum 6 UR, leave the hardest one at SSR",resource:"7 Black Ops"},
+          CRVNUR:{objective:"Dispatch 4 Caravans [UR], 1 at a time with the strongest squad",resource:"Caravans"},
+          OPENUR:{objective:"Execute 7 Covert Operations [UR], minimum 6 [UR], the seventh hardest one optional [SSR]",resource:"Covert Operations"},
 
           TCKSUR:{objective:"Recruit Survivors, using ALL Survivor Tickets",resource:"Survivor Ticket"},
           SAVETS:{objective:"SAVE ALL Survivor Tickets",resource:"Survivor Ticket"},
@@ -173,9 +179,9 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
           SAVETH:{objective:"SAVE ALL Hero Tickets",resource:"Hero Ticket"},
           FREETH:{objective:"Use ONLY 1 FREE Hero Ticket",resource:"Hero Ticket"},
 
-          SHRDSR:{objective:"Consume SR Hero Shard, prioritize promoting your Hero, example Robin",resource:"SR Hero Shard"},
-          SHRDSS:{objective:"Consume SSR Hero Shard, prioritize promoting your Hero, example Claire or Bella",resource:"SSR Hero Shard"},
-          SHRDUR:{objective:"Consume UR Hero Shard, prioritize DPS > Support > Tank",resource:"UR Hero Shard"},
+          SHRDSR:{objective:"Consume Hero Shard [SR], prioritize promoting your Hero, example Robin",resource:"Hero Shard SR"},
+          SHRDSS:{objective:"Consume Hero Shard [SSR], prioritize promoting your Hero, example Claire or Bella",resource:"Hero Shard SSR"},
+          SHRDUR:{objective:"Consume Hero Shard [UR], prioritize DPS > Support > Tank",resource:"Hero Shard UR"},
           SKILLB:{objective:"Use Skill Badge, Priority Increase UR Hero Skill",resource:"Skill Badge"},
 
           SOLD1TRN:{objective:"Use Training Boost, Activate Ministry of War",resource:"Training Boost"},
@@ -189,7 +195,7 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
           HEA1SP:{objective:"Use Healing Speedup, Healing Buff +150%",resource:"Healing Speedup"},
           DYHOSPITAL:{objective:"Do NOT cure Soldiers; Keep them in the Hospital to use healing speedups on the War Day",resource:"Hospital"},
 
-          DYELITE:{objective:"Monsters Elite Blight, get Hero Ticket & Antitoxin",resource:"Monsters"},
+          DYELITE:{objective:"Use Endurance on Event Monsters, Special Rewards gold thief/countess/nurse",resource:"Monsters"},
 
           EQGEAR:{objective:"Use Gearstone, Priority at UR Equipment",resource:"Gearstone"},
           EQBPRN:{objective:"Use Gear Blueprint, Promote Additional Stats UR",resource:"Gear Blueprint"},
@@ -199,8 +205,8 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
           SCRAMBLE:{objective:"100K Honor Points, Capture/Defend a Farm in the mud",resource:"Royal City Farms"},
           KWAR:{objective:"1.5M Honor Points, Defeat/Lose/Heal Soldiers",resource:"Kingdom War (KvK)"},
           CUMULUS:{objective:"150K Purified Crystals in the Event, 30min duration",resource:"Cumulus Crystal"},
-          CHEESE7:{objective:"335M Damage to the Cheese Thief Lv.7, 30min duration, 1.4B damage for MVP1",resource:"Cheese Trap"},
-          UNDEAD:{objective:"Withstand 20 Waves of the Undead Siege, Place/Reinforce soldiers on the Wall",resource:"Soldiers on the Wall"},
+          CHEESE7:{objective:"350M Damage to the Cheese Thief Lv.7, 30min duration, 1.4B damage for MVP1",resource:"Cheese Trap"},
+          UNDEAD:{objective:"Withstand 20 Waves of the Undead, Place/Reinforce soldiers on the Wall, Scheduled Event",resource:"Walls"},
           DEMONW:{objective:"Demon King Warrior, Ranger Hero Damage +50%, 4 DPS + 1 Support",resource:"Demon King"},
           DEMONR:{objective:"Demon King Ranger, Wizard Hero Damage +50%, 4 DPS + 1 Support",resource:"Demon King"},
           DEMONZ:{objective:"Demon King Wizard, Warrior Hero Damage +50%, 4 DPS + 1 Support",resource:"Demon King"},
@@ -238,31 +244,34 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
         adActivities:{
           ANTX:{objective:"Consuma 660 Antitoxinas, priorize o primeiro esquadrão UR",resource:"Suprimentos de Antídoto"},
 
-          STMN:{objective:"Consuma Energia/Stamina, compre 24 garrafas na Shop VIP",resource:"Garrafa de Energia/Stamina"},
-          DYBOTT:{objective:"Guarde Garrafas de Energia/Stamina para a Próxima Fase do Corvo, próximo Reinício do jogo",resource:"Garrafa de Energia/Stamina"},
-          DYBOTWAR:{objective:"Guarde Garrafas de Energia/Stamina para a Fase de Guerra",resource:"Garrafa de Energia/Stamina"},
+          STMN:{objective:"Pontos por usar sua Resistência, use e compre, 24 garrafas disponíveis na Shop VIP",resource:"Garrafa de Resistência"},
+          DYBOTT:{objective:"Guarde Garrafas de Resistência para a Próxima Fase do Corvo, próximo Reinício do jogo",resource:"Garrafa de Resistência"},
+          DYBOTWAR:{objective:"Guarde Garrafas de Resistência para a Fase de Guerra",resource:"Garrafa de Resistência"},
 
           FALCON:{objective:"Complete Missões do Falcão, 10 ou 11 a cada 6 Horas",resource:"Torre do Falcão"},
           DYFALCON:{objective:"Inicie Missões do Falcão, mas não as complete, mantenha 35 ou 40 em espera",resource:"Torre do Falcão"},
 
-          DYHERBS:{objective:"Comece a Coletar Ervas",resource:"Jardim de Ervas Nv.10, 8H, 1.1M"},
-          HERBS:{objective:"Colete x60 Ervas, o dia inteiro",resource:"Jardim de Ervas Nv.10, 8H, 1.1M"},
-          GRAIN:{objective:"Colete x100 Trigo/Madeira",resource:"Fazenda Nv.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"Oportunidade, Comece a Coletar Ervas Nv.10 [8H 1.1M]",resource:"Jardim de Ervas"},
+          HERBS:{objective:"Colete x60 Ervas no Jardim de Ervas [8H 1.1M], Prioridade Baixa Nv.10",resource:"Jardim de Ervas"},
+          DYGRAIN:{objective:"Oportunidade, Comece a Coletar Grão Nv.10 [6.5H 2.2M]",resource:"Fazenda"},
+          GRAIN:{objective:"Colete x100 Grão na Fazenda [6.5H 2.2M], Prioridade Alta Nv.10",resource:"Fazenda"},
+          DYWOOD:{objective:"Oportunidade, Comece a Coletar Madeira Nv.10 [6.5H 2.2M]",resource:"Serraria"},
+          WOOD:{objective:"Colete x100 Madeira na Serraria [6.5H 2.2M], Prioridade Alta Nv.10",resource:"Serraria"},
 
           EPIUR:{objective:"Obtenha Fragmentos de Epígrafe UR, use todos os tipos de Cofre de Epígrafe",resource:"Cofres de Epígrafes"},
-          RAVESS:{objective:"Consuma Essência de Corvo, Prioridade",resource:"Essência de Corvo"},
-          RAVFRT:{objective:"Consuma Fruta de Corvo",resource:"Fruta de Corvo"},
+          RAVESS:{objective:"Consuma Essência de Corvo, Prioridade Ninho de Corvo",resource:"Essência de Corvo"},
+          RAVFRT:{objective:"Consuma Fruta de Corvo, Prioridade Ninho de Corvo",resource:"Fruta de Corvo"},
           RAVCH1:{objective:"Abra Baú de Equipamento de Corvo",resource:"Baú de Corvo"},
 
           CON1SP:{objective:"Use Aceleração de Construção, Ative Ministério da Construção",resource:"Aceleração de Construção"},
           CONMGH:{objective:"Aumente o Poder de um Edifício, Prefira tempos de construção curtos",resource:"Melhore o Edifício"},
 
-          STDSCR:{objective:"Use Pergaminho de Estudo na pesquisa",resource:"Recompensa do Duelo de Alianças"},
+          STDSCR:{objective:"Use Pergaminho de Estudo nas pesquisas do Duelo, Caravana e Tropa Elite",resource:"Recompensa do Duelo de Alianças"},
           TCH1SP:{objective:"Use Aceleração de Pesquisa, Ative Ministério da Pesquisa",resource:"Aceleração de Pesquisa"},
           TCHMGH:{objective:"Aumente o Poder de Tecnologia, Pesquise com Pergaminhos de Estudo",resource:"Pergaminho de Estudo"},
 
-          CRVNUR:{objective:"Envie Caravanas UR",resource:"4 Caravanas"},
-          OPENUR:{objective:"Execute Operações Secretas UR, mínimo 6 UR, a última mais difícil deixe em SSR",resource:"7 Operações Secretas"},
+          CRVNUR:{objective:"Envie 4 Caravanas [UR], 1 de cada vez com o esquadrão mais forte",resource:"Caravanas"},
+          OPENUR:{objective:"Execute 7 Operações Secretas [UR], mínimo 6 [UR], a sétima mais difícil opcional [SSR]",resource:"Operações Secretas"},
 
           TCKSUR:{objective:"Recrute Sobreviventes, usando TODOS os Tickets de Sobrevivente",resource:"Ticket de Sobrevivente"},
           SAVETS:{objective:"GUARDE TODOS os Tickets de Sobrevivente",resource:"Ticket de Sobrevivente"},
@@ -272,9 +281,9 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
           SAVETH:{objective:"GUARDE TODOS os Tickets de Herói",resource:"Ticket de Herói"},
           FREETH:{objective:"Use SOMENTE 1 Ticket GRATUITO de Herói",resource:"Ticket de Herói"},
 
-          SHRDSR:{objective:"Consuma Fragmentos de Herói SR, priorize promover no seu Herói, exemplo Robin",resource:"Fragmento de Herói SR"},
-          SHRDSS:{objective:"Consuma Fragmentos de Herói SSR, priorize promover no seu Herói, exemplo Claire ou Bella",resource:"Fragmento de Herói SSR"},
-          SHRDUR:{objective:"Consuma Fragmentos de Herói UR, priorize DPS > Suporte > Tanque",resource:"Fragmento de Herói UR"},
+          SHRDSR:{objective:"Consuma Fragmento de Herói [SR], priorize promover no seu Herói, exemplo Robin",resource:"Fragmento de Herói SR"},
+          SHRDSS:{objective:"Consuma Fragmento de Herói [SSR], priorize promover no seu Herói, exemplo Claire ou Bella",resource:"Fragmento de Herói SSR"},
+          SHRDUR:{objective:"Consuma Fragmento de Herói [UR], priorize DPS > Suporte > Tanque",resource:"Fragmento de Herói UR"},
           SKILLB:{objective:"Use Emblema de Habilidade, Prioridade Aumentar a Habilidade do Herói UR",resource:"Emblema de Habilidade"},
 
           SOLD1TRN:{objective:"Use Aceleração de Treinamento, Ative Ministério da Guerra",resource:"Aceleração de Treinamento"},
@@ -288,7 +297,7 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
           HEA1SP:{objective:"Use Aceleração de Cura, Bônus de Cura +150%",resource:"Aceleração de Cura"},
           DYHOSPITAL:{objective:"NÃO cure Soldados; Mantenha-os no Hospital para usar aceleradores de cura no dia de Guerra",resource:"Hospital"},
 
-          DYELITE:{objective:"Monstros Elite Praga, obtenha Ticket de Herói e Antitoxina",resource:"Monstros"},
+          DYELITE:{objective:"Use Resistência nos Monstros de Evento, Recompensas Especiais ladrão de ouro/condesa/enfermeira",resource:"Monstros"},
 
           EQGEAR:{objective:"Use Pedra de Equipamento, Prioridade em Equipamento UR",resource:"Pedra de Equipamento"},
           EQBPRN:{objective:"Use Planta de Equipamento, Promova Estatísticas Adicionais UR",resource:"Planta de Equipamento"},
@@ -298,8 +307,8 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
           SCRAMBLE:{objective:"100K Pontos de Honra, Capture/Defenda uma Fazenda na Lama",resource:"Fazendas da Cidade Real"},
           KWAR:{objective:"1.5M Pontos de Honra, Derrote/Perca/Cure Soldados",resource:"Guerra de Reinos (KvK)"},
           CUMULUS:{objective:"150K Cristais Purificados no Evento, 30min de duração",resource:"Cúmulos de Cristal"},
-          CHEESE7:{objective:"335M de Dano ao Ladrão de Queijo Lv.7, 30min de duração, 1.4B de dano para o MVP1",resource:"Armadilha de Queijo"},
-          UNDEAD:{objective:"Resista a 20 Ondas do Cerco dos Mortos-Vivos, Coloque/Reforce soldados no Muro",resource:"Soldados no Muro"},
+          CHEESE7:{objective:"350M de Dano ao Ladrão de Queijo Lv.7, 30min de duração, 1.4B de dano para o MVP1",resource:"Armadilha de Queijo"},
+          UNDEAD:{objective:"Resista a 20 Ondas dos Mortos-Vivos, Coloque/Reforce soldados no Muro, Evento Programado",resource:"Muralhas"},
           DEMONW:{objective:"Rei Demônio Guerreiro, Dano do Herói Montaraz +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
           DEMONR:{objective:"Rei Demônio Montaraz, Dano do Herói Bruxo +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
           DEMONZ:{objective:"Rei Demônio Bruxo, Dano do Herói Guerreiro +50%, 4 DPS + 1 Suporte",resource:"Rei Demônio"},
@@ -337,31 +346,34 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
         adActivities:{
           ANTX:{objective:"Consuma 660 Antitossine, dai priorità al primo squadrone UR",resource:"Rifornimenti Antidoto"},
 
-          STMN:{objective:"Consuma Energia/Stamina, compra 24 bottiglie nel Shop VIP",resource:"Bottiglia di Energia/Stamina"},
-          DYBOTT:{objective:"Salva Bottiglie di Energia/Stamina per la Prossima Fase del Corvo, prossimo Reset del gioco",resource:"Bottiglia di Energia/Stamina"},
-          DYBOTWAR:{objective:"Salva Bottiglie di Energia/Stamina per la Fase di Guerra",resource:"Bottiglia di Energia/Stamina"},
+          STMN:{objective:"Punti per usare la tua Resistenza, usa e compra, 24 bottiglie disponibili nello Shop VIP",resource:"Bottiglia di Resistenza"},
+          DYBOTT:{objective:"Salva Bottiglie di Resistenza per la Prossima Fase del Corvo, prossimo Reset del gioco",resource:"Bottiglia di Resistenza"},
+          DYBOTWAR:{objective:"Salva Bottiglie di Resistenza per la Fase di Guerra",resource:"Bottiglia di Resistenza"},
 
           FALCON:{objective:"Completa Missioni del Falco, 10 o 11 ogni 6 Ore",resource:"Torre del Falco"},
           DYFALCON:{objective:"Avvia Missioni del Falco, ma non completarle, mantieni 35 o 40 in attesa",resource:"Torre del Falco"},
 
-          DYHERBS:{objective:"Inizia a Raccogliere Erbe",resource:"Giardino delle Erbe Lv.10, 8H, 1.1M"},
-          HERBS:{objective:"Raccogli x60 Erbe, tutto il giorno",resource:"Giardino delle Erbe Lv.10, 8H, 1.1M"},
-          GRAIN:{objective:"Raccogli x100 Grano/Legno",resource:"Fattoria Lv.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"Occasione, Inizia a Raccogliere Erbe Lv.10 [8H 1.1M]",resource:"Giardino delle Erbe"},
+          HERBS:{objective:"Raccogli x60 Erbe nel Giardino delle Erbe [8H 1.1M], Priorità Bassa Lv.10",resource:"Giardino delle Erbe"},
+          DYGRAIN:{objective:"Occasione, Inizia a Raccogliere Grano Lv.10 [6.5H 2.2M]",resource:"Fattoria"},
+          GRAIN:{objective:"Raccogli x100 Grano nella Fattoria [6.5H 2.2M], Priorità Alta Lv.10",resource:"Fattoria"},
+          DYWOOD:{objective:"Occasione, Inizia a Raccogliere Legno Lv.10 [6.5H 2.2M]",resource:"Segheria"},
+          WOOD:{objective:"Raccogli x100 Legno nella Segheria [6.5H 2.2M], Priorità Alta Lv.10",resource:"Segheria"},
 
           EPIUR:{objective:"Ottieni Frammenti di Epigrafe UR, usa ogni tipo di Cofano Epigrafe",resource:"Cofani di Epigrafi"},
-          RAVESS:{objective:"Consuma Essenza di Corvo, Priorità",resource:"Essenza di Corvo"},
-          RAVFRT:{objective:"Consuma Frutto di Corvo",resource:"Frutto di Corvo"},
+          RAVESS:{objective:"Consuma Essenza di Corvo, Priorità Nido di Corvo",resource:"Essenza di Corvo"},
+          RAVFRT:{objective:"Consuma Frutto di Corvo, Priorità Nido di Corvo",resource:"Frutto di Corvo"},
           RAVCH1:{objective:"Apri Cofano dell'Equipaggiamento del Corvo",resource:"Cofano del Corvo"},
 
           CON1SP:{objective:"Usa Accelerazione di Costruzione, Attiva il Ministero della Costruzione",resource:"Accelerazione di Costruzione"},
           CONMGH:{objective:"Aumenta la Potenza di un Edificio, Preferisci tempi di costruzione brevi",resource:"Migliora l'Edificio"},
 
-          STDSCR:{objective:"Usa Pergamena di Studio nella ricerca",resource:"Ricompensa del Duelo delle Alleanze"},
+          STDSCR:{objective:"Usa Pergamena di Studio nelle ricerche del Duelo, Carovane e Truppa Elite",resource:"Ricompensa del Duelo delle Alleanze"},
           TCH1SP:{objective:"Usa Accelerazione della Ricerca, Attiva il Ministero della Ricerca",resource:"Accelerazione della Ricerca"},
           TCHMGH:{objective:"Aumenta la Potenza della Tecnologia, Cerca ricerche con Pergamene di Studio",resource:"Pergamena di Studio"},
 
-          CRVNUR:{objective:"Invia Carovane UR",resource:"4 Carovane"},
-          OPENUR:{objective:"Esegui Operazioni Segrete UR, minimo 6 UR, lascia la più difficile a SSR",resource:"7 Operazioni Segrete"},
+          CRVNUR:{objective:"Invia 4 Carovane [UR], 1 alla volta con lo squadrone più forte",resource:"Carovane"},
+          OPENUR:{objective:"Esegui 7 Operazioni Segrete [UR], minimo 6 [UR], la settima più difficile opzionale [SSR]",resource:"Operazioni Segrete"},
 
           TCKSUR:{objective:"Recluta Sopravvissuti, usando TUTTI i Ticket del Sopravvissuto",resource:"Ticket del Sopravvissuto"},
           SAVETS:{objective:"SALVA TUTTI i Ticket del Sopravvissuto",resource:"Ticket del Sopravvissuto"},
@@ -371,9 +383,9 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SAVETH:{objective:"SALVA TUTTI i Ticket dell'Eroe",resource:"Ticket dell'Eroe"},
           FREETH:{objective:"Usa SOLO 1 Ticket GRATIS dell'Eroe",resource:"Ticket dell'Eroe"},
 
-          SHRDSR:{objective:"Consuma Frammento di Eroe SR, dai priorità alla promozione del tuo Eroe, esempio Robin",resource:"Frammento di Eroe SR"},
-          SHRDSS:{objective:"Consuma Frammento di Eroe SSR, dai priorità alla promozione del tuo Eroe, esempio Claire o Bella",resource:"Frammento di Eroe SSR"},
-          SHRDUR:{objective:"Consuma Frammento di Eroe UR, priorità DPS > Supporto > Tank",resource:"Frammento di Eroe UR"},
+          SHRDSR:{objective:"Consuma Frammento di Eroe [SR], dai priorità alla promozione del tuo Eroe, esempio Robin",resource:"Frammento di Eroe SR"},
+          SHRDSS:{objective:"Consuma Frammento di Eroe [SSR], dai priorità alla promozione del tuo Eroe, esempio Claire o Bella",resource:"Frammento di Eroe SSR"},
+          SHRDUR:{objective:"Consuma Frammento di Eroe [UR], priorità DPS > Supporto > Tank",resource:"Frammento di Eroe UR"},
           SKILLB:{objective:"Usa Distintivo di Abilità, Priorità Aumenta l'Abilità dell'Eroe UR",resource:"Distintivo di Abilità"},
 
           SOLD1TRN:{objective:"Usa Accelerazione di Addestramento, Attiva il Ministero della Guerra",resource:"Accelerazione di Addestramento"},
@@ -387,7 +399,7 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           HEA1SP:{objective:"Usa Accelerazione di Cura, Bonus di Cura +150%",resource:"Accelerazione di Cura"},
           DYHOSPITAL:{objective:"Non curare i Soldati; Tienili in Ospedale per usare acceleratori di guarigione il giorno della Guerra",resource:"Ospedale"},
 
-          DYELITE:{objective:"Mostri Elite Peste, ottieni Ticket dell'Eroe e Antitossina",resource:"Mostri"},
+          DYELITE:{objective:"Usa la Resistenza sui Mostri degli Eventi, Ricompense Speciali ladro d'oro/contessa/infermiera",resource:"Mostri"},
 
           EQGEAR:{objective:"Usa Pietra dell'Equipaggiamento, Priorità su Equipaggiamento UR",resource:"Pietra dell'Equipaggiamento"},
           EQBPRN:{objective:"Usa Piano dell'Equipaggiamento, Promuovi Statistiche Aggiuntive UR",resource:"Piano dell'Equipaggiamento"},
@@ -397,8 +409,8 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SCRAMBLE:{objective:"100K Punti di Onore, Cattura/Defendi una Fattoria nel Fango",resource:"Fattorie della Città Reale"},
           KWAR:{objective:"1.5M Punti di Onore, Sconfiggi/Perdi/Cura Soldati",resource:"Guerra dei Regni (KvK)"},
           CUMULUS:{objective:"150K Cristallo Purificato nell'Evento, 30min di durata",resource:"Cumuli di Cristallo"},
-          CHEESE7:{objective:"335M di Danno al Ladro di Formaggio Lv.7, 30min di durata, 1.4B di danno per l'MVP1",resource:"Trappola del Formaggio"},
-          UNDEAD:{objective:"Resisti a 20 Ondate dell'Assedio dei Non Morti, Colloca/Rinforza soldati sul Muro",resource:"Soldati sul Muro"},
+          CHEESE7:{objective:"350M di Danno al Ladro di Formaggio Lv.7, 30min di durata, 1.4B di danno per l'MVP1",resource:"Trappola del Formaggio"},
+          UNDEAD:{objective:"Resisti a 20 Ondate dei Non Morti, Colloca/Rinforza soldati sul Muro, Evento Programmato",resource:"Mura"},
           DEMONW:{objective:"Re Demone Guerriero, Danno Eroe Montaraz +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
           DEMONR:{objective:"Re Demone Montaraz, Danno Eroe Mago +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
           DEMONZ:{objective:"Re Demone Mago, Danno Eroe Guerriero +50%, 4 DPS + 1 Supporto",resource:"Re Demone"},
@@ -436,31 +448,34 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
         adActivities:{
           ANTX:{ objective:"Verbrauche 660 Antitoxine, priorisiere die erste UR-Gruppe",resource:"Antidot-Vorräte"},
 
-          STMN: { objective:"Verbrauche Energie/Ausdauer, kaufe 24 Flaschen im VIP-Shop",resource:"Energie-/Ausdauerflasche"},
-          DYBOTT: {objective:"Bewahre Energie-/Ausdauerflaschen für die nächste Rabenphase auf, nächster Neustart des Spiels",resource:"Energie-/Ausdauerflasche"},
-          DYBOTWAR: {objective:"Bewahre Energie-/Ausdauerflaschen für die Kriegsphase auf",resource:"Energie-/Ausdauerflasche"},
+          STMN: { objective:"Punkte für die Nutzung deiner Ausdauer, benutzen und kaufen, 24 Flaschen im VIP-Shop verfügbar",resource:"Ausdauerflasche"},
+          DYBOTT: {objective:"Bewahre Ausdauerflaschen für die nächste Rabenphase auf, nächster Neustart des Spiels",resource:"Ausdauerflasche"},
+          DYBOTWAR: {objective:"Bewahre Ausdauerflaschen für die Kriegsphase auf",resource:"Ausdauerflasche"},
 
           FALCON: { objective:"Erledige Falkenmissionen, 10 oder 11 alle 6 Stunden",resource:"Falkenturm"},
           DYFALCON: {objective:"Starte Falkenmissionen, aber schließe sie nicht ab, halte 35 oder 40 offen",resource:"Falkenturm"},
 
-          DYHERBS: {objective:"Beginne Kräuter zu sammeln",resource:"Kräutergarten Lv.10, 8H, 1.1M"},
-          HERBS: {objective:"Sammle x60 Kräuter, den ganzen Tag",resource:"Kräutergarten Lv.10, 8H, 1.1M"},
-          GRAIN: {objective:"Sammle x100 Getreide/Holz",resource:"Farm Lv.10, 6.5H, 2.2M"},
+          DYHERBS: {objective:"Gelegenheit, Beginne Kräuter zu sammeln Lv.10 [8H 1.1M]",resource:"Kräutergarten"},
+          HERBS: {objective:"Sammle x60 Kräuter im Kräutergarten [8H 1.1M], Niedrige Priorität Lv.10",resource:"Kräutergarten"},
+          DYGRAIN: {objective:"Gelegenheit, Beginne Getreide zu sammeln Lv.10 [6.5H 2.2M]",resource:"Farm"},
+          GRAIN: {objective:"Sammle x100 Getreide auf der Farm [6.5H 2.2M], Hohe Priorität Lv.10",resource:"Farm"},
+          DYWOOD: {objective:"Gelegenheit, Beginne Holz zu sammeln Lv.10 [6.5H 2.2M]",resource:"Holzhof"},
+          WOOD: {objective:"Sammle x100 Holz auf dem Holzhof [6.5H 2.2M], Hohe Priorität Lv.10",resource:"Holzhof"},
 
           EPIUR: {objective:"Erhalte UR-Inschrift-Fragmente, nutze jede Art von Inschriftentruhe",resource:"Inschriftentruhen"},
-          RAVESS:{objective:"Verbrauche Rabenessenz, Priorität",resource:"Rabenessenz"},
-          RAVFRT:{objective:"Verbrauche Rabenfrucht",resource:"Rabenfrucht"},
+          RAVESS:{objective:"Verbrauche Rabenessenz, Priorität Rabennest",resource:"Rabenessenz"},
+          RAVFRT:{objective:"Verbrauche Rabenfrucht, Priorität Rabennest",resource:"Rabenfrucht"},
           RAVCH1:{objective:"Öffne Raben-Ausrüstungstruhe",resource:"Rabentruhe"},
 
           CON1SP:{objective:"Nutze Beschleunigung des Baus, aktiviere Bauministerium",resource:"Bau-Beschleunigung"},
           CONMGH:{objective:"Erhöhe die Stärke eines Gebäudes, kürzere Bauzeiten bevorzugt",resource:"Gebäude aufwerten"},
 
-          STDSCR:{objective:"Nutze die Studierrolle in der Forschung",resource:"Belohnung des Allianz-Duels"},
+          STDSCR:{objective:"Nutze die Studierrolle in der Forschung des Duells, der Karawanen und der Elite-Truppe",resource:"Belohnung des Allianz-Duels"},
           TCH1SP:{objective:"Nutze Forschungsbeschleunigung, aktiviere Forschungsministerium",resource:"Forschungsbeschleunigung"},
           TCHMGH:{objective:"Erhöhe die Technologiestärke, suche Forschung mit Studierrollen",resource:"Studierrolle"},
 
-          CRVNUR:{objective:"Entsende UR-Karawanen",resource:"4 Karawanen"},
-          OPENUR:{objective:"Führe UR-Geheime Operationen aus, mindestens 6 UR, die schwierigste auf SSR lassen",resource:"7 Geheime Operationen"},
+          CRVNUR:{objective:"Entsende 4 Karawanen [UR], 1 nach der anderen mit dem stärksten Trupp",resource:"Karawanen"},
+          OPENUR:{objective:"Führe 7 Geheime Operationen [UR] aus, mindestens 6 [UR], die siebte schwierigste optional [SSR]",resource:"Geheime Operationen"},
 
           TCKSUR:{objective:"Rekrutiere Überlebende, mit ALLEN Überlebenden-Tickets",resource:"Überlebenden-Ticket"},
           SAVETS:{objective:"BEWAHRE ALLE Überlebenden-Tickets auf",resource:"Überlebenden-Ticket"},
@@ -470,9 +485,9 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SAVETH:{objective:"BEWAHRE ALLE Helden-Tickets auf",resource:"Helden-Ticket"},
           FREETH:{objective:"Nutze NUR 1 KOSTENLOSES Helden-Ticket",resource:"Helden-Ticket"},
 
-          SHRDSR:{objective:"Verbrauche SR-Heldenfragment, priorisiere die Beförderung deines Helden, Beispiel Robin",resource:"SR-Heldenfragment"},
-          SHRDSS:{objective:"Verbrauche SSR-Heldenfragment, priorisiere die Beförderung deines Helden, Beispiel Claire oder Bella",resource:"SSR-Heldenfragment"},
-          SHRDUR:{objective:"Verbrauche UR-Heldenfragment, Priorität DPS > Support > Tank",resource:"UR-Heldenfragment"},
+          SHRDSR:{objective:"Verbrauche Heldenfragment [SR], priorisiere die Beförderung deines Helden, Beispiel Robin",resource:"Heldenfragment SR"},
+          SHRDSS:{objective:"Verbrauche Heldenfragment [SSR], priorisiere die Beförderung deines Helden, Beispiel Claire oder Bella",resource:"Heldenfragment SSR"},
+          SHRDUR:{objective:"Verbrauche Heldenfragment [UR], Priorität DPS > Support > Tank",resource:"Heldenfragment UR"},
           SKILLB:{objective:"Nutze das Fähigkeitsabzeichen, Priorität UR-Heldenfähigkeit erhöhen",resource:"Fähigkeitsabzeichen"},
 
           SOLD1TRN:{objective:"Nutze Trainingsbeschleunigung, aktiviere Kriegsministerium",resource:"Trainingsbeschleunigung"},
@@ -486,7 +501,7 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           HEA1SP:{objective:"Nutze Heilungsbeschleunigung, Heilungsbuff +150%",resource:"Heilungsbeschleunigung"},
           DYHOSPITAL:{objective:"Heile KEINE Soldaten; im Krankenhaus lassen, um am Kriegstag Heilungsbeschleuniger zu nutzen",resource:"Krankenhaus"},
 
-          DYELITE:{objective:"Elite-Monster der Pest, erhalte Helden-Ticket und Antitoxin",resource:"Monster"},
+          DYELITE:{objective:"Ausdauer bei Event-Monstern einsetzen, Spezielle Belohnungen Golddieb/Gräfin/Krankenpfleger",resource:"Monster"},
 
           EQGEAR:{objective:"Nutze Ausrüstungsstein, Priorität bei UR-Ausrüstung",resource:"Ausrüstungsstein"},
           EQBPRN:{objective:"Nutze Ausrüstungsbauplan, befördere UR-Zusatzwerte",resource:"Ausrüstungsbauplan"},
@@ -496,8 +511,8 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SCRAMBLE:{objective:"100K Ehrenpunkte, eroberte/verteidige eine Farm im Schlamm",resource:"Farmen der Königsstadt"},
           KWAR:{objective:"1.5M Ehrenpunkte, Soldaten besiegen/verlieren/heilen",resource:"Königreichskrieg (KvK)"},
           CUMULUS:{objective:"150K gereinigte Kristalle im Event, 30min Dauer",resource:"Kristallhaufen"},
-          CHEESE7:{objective:"335M Schaden am Käse-Dieb Lv.7, 30min Dauer, 1.4B Schaden für den MVP1",resource:"Käsefalle"},
-          UNDEAD:{objective:"Halte 20 Wellen der Belagerung der Untoten stand, Stelle/Verstärke Soldaten auf der Mauer",resource:"Soldaten auf der Mauer"},
+          CHEESE7:{objective:"350M Schaden am Käse-Dieb Lv.7, 30min Dauer, 1.4B Schaden für den MVP1",resource:"Käsefalle"},
+          UNDEAD:{objective:"Halte 20 Wellen der Untoten stand, Stelle/Verstärke Soldaten auf der Mauer, Geplantes Event",resource:"Mauern"},
           DEMONW:{objective:"Dämonenkönig Krieger, Schaden des Helden Montaraz +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
           DEMONR:{objective:"Dämonenkönig Montaraz, Schaden des Helden Magier +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
           DEMONZ:{objective:"Dämonenkönig Magier, Schaden des Helden Krieger +50%, 4 DPS + 1 Support",resource:"Dämonenkönig"},
@@ -554,31 +569,34 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
         adActivities:{
           ANTX:{objective:"Consommez 660 Antitoxines, priorisez la première escouade UR",resource:"Fournitures d'Antidote"},
 
-          STMN:{objective:"Consommez de l'Énergie/Endurance, achetez 24 bouteilles dans la Boutique VIP",resource:"Bouteille d'Énergie/Endurance"},
-          DYBOTT:{objective:"Sauvegardez des Bouteilles d'Énergie/Endurance pour la Prochaine Phase du Corbeau, prochaine Réinitialisation du jeu",resource:"Bouteille d'Énergie/Endurance"},
-          DYBOTWAR:{objective:"Sauvegardez des Bouteilles d'Énergie/Endurance pour la Phase de Guerre",resource:"Bouteille d'Énergie/Endurance"},
+          STMN:{objective:"Points pour l'usage de votre Endurance, utilisez et achetez, 24 bouteilles disponibles dans la Boutique VIP",resource:"Bouteille d'Endurance"},
+          DYBOTT:{objective:"Sauvegardez des Bouteilles d'Endurance pour la Prochaine Phase du Corbeau, prochaine Réinitialisation du jeu",resource:"Bouteille d'Endurance"},
+          DYBOTWAR:{objective:"Sauvegardez des Bouteilles d'Endurance pour la Phase de Guerre",resource:"Bouteille d'Endurance"},
 
           FALCON:{objective:"Terminez les Missions du Faucon, 10 ou 11 toutes les 6 Heures",resource:"Tour du Faucon"},
           DYFALCON:{objective:"Lancez des Missions du Faucon, mais ne les terminez pas, gardez 35 ou 40 en attente",resource:"Tour du Faucon"},
 
-          DYHERBS:{objective:"Commencez à Récolter des Herbes",resource:"Jardin d'Herbes Nv.10, 8H, 1.1M"},
-          HERBS:{objective:"Récoltez x60 Herbes, toute la journée",resource:"Jardin d'Herbes Nv.10, 8H, 1.1M"},
-          GRAIN:{objective:"Récoltez x100 Blé/Bois",resource:"Ferme Nv.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"Occasion, Commencez à Récolter des Herbes Nv.10 [8H 1.1M]",resource:"Jardin d'Herbes"},
+          HERBS:{objective:"Récoltez x60 Herbes au Jardin d'Herbes [8H 1.1M], Priorité Basse Nv.10",resource:"Jardin d'Herbes"},
+          DYGRAIN:{objective:"Occasion, Commencez à Récolter du Blé Nv.10 [6.5H 2.2M]",resource:"Ferme"},
+          GRAIN:{objective:"Récoltez x100 Blé à la Ferme [6.5H 2.2M], Priorité Haute Nv.10",resource:"Ferme"},
+          DYWOOD:{objective:"Occasion, Commencez à Récolter du Bois Nv.10 [6.5H 2.2M]",resource:"Scierie"},
+          WOOD:{objective:"Récoltez x100 Bois à la Scierie [6.5H 2.2M], Priorité Haute Nv.10",resource:"Scierie"},
 
           EPIUR:{objective:"Obtenez des Fragments d'Épigraphe UR, utilisez tous les types de Coffret d'Épigraphe",resource:"Coffrets d'Épigraphes"},
-          RAVESS:{objective:"Consommez de l'Essence de Corbeau, Priorité",resource:"Essence de Corbeau"},
-          RAVFRT:{objective:"Consommez un Fruit de Corbeau",resource:"Fruit de Corbeau"},
+          RAVESS:{objective:"Consommez de l'Essence de Corbeau, Priorité Nid de Corbeau",resource:"Essence de Corbeau"},
+          RAVFRT:{objective:"Consommez un Fruit de Corbeau, Priorité Nid de Corbeau",resource:"Fruit de Corbeau"},
           RAVCH1:{objective:"Ouvrez le Coffret d'Équipement du Corbeau",resource:"Coffret du Corbeau"},
 
           CON1SP:{objective:"Utilisez une Accélération de Construction, Activez le Ministère de la Construction",resource:"Accélération de Construction"},
           CONMGH:{objective:"Augmentez la Puissance d'un Bâtiment, Préférez des temps de construction plus courts",resource:"Améliorez le Bâtiment"},
 
-          STDSCR:{objective:"Utilisez un Parchemin d'Étude dans la recherche",resource:"Récompense du Duel d'Alliance"},
+          STDSCR:{objective:"Utilisez un Parchemin d'Étude dans les recherches du Duel, des Caravanes et de la Troupe Elite",resource:"Récompense du Duel d'Alliance"},
           TCH1SP:{objective:"Utilisez une Accélération de Recherche, Activez le Ministère de la Recherche",resource:"Accélération de Recherche"},
           TCHMGH:{objective:"Augmentez la Puissance de Technologie, Recherchez avec des Parchemins d'Étude",resource:"Parchemin d'Étude"},
 
-          CRVNUR:{objective:"Envoyez des Caravanes UR",resource:"4 Caravanes"},
-          OPENUR:{objective:"Effectuez des Opérations Secrètes UR, minimum 6 UR, laissez la plus difficile en SSR",resource:"7 Opérations Secrètes"},
+          CRVNUR:{objective:"Envoyez 4 Caravanes [UR], 1 à la fois avec l'escouade la plus forte",resource:"Caravanes"},
+          OPENUR:{objective:"Effectuez 7 Opérations Secrètes [UR], minimum 6 [UR], la septième la plus difficile optionnelle [SSR]",resource:"Opérations Secrètes"},
 
           TCKSUR:{objective:"Recrutez des Survivants, en utilisant TOUS les Tickets de Survivant",resource:"Ticket de Survivant"},
           SAVETS:{objective:"SAUVEGARDEZ TOUS les Tickets de Survivant",resource:"Ticket de Survivant"},
@@ -588,9 +606,9 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
           SAVETH:{objective:"SAUVEGARDEZ TOUS les Tickets de Héros",resource:"Ticket de Héros"},
           FREETH:{objective:"Utilisez UNIQUEMENT 1 Ticket GRATUIT de Héros",resource:"Ticket de Héros"},
 
-          SHRDSR:{objective:"Consommez un Fragment de Héros SR, priorisez la promotion de votre Héros, exemple Robin",resource:"Fragment de Héros SR"},
-          SHRDSS:{objective:"Consommez un Fragment de Héros SSR, priorisez la promotion de votre Héros, exemple Claire ou Bella",resource:"Fragment de Héros SSR"},
-          SHRDUR:{objective:"Consommez un Fragment de Héros UR, priorité DPS > Support > Tank",resource:"Fragment de Héros UR"},
+          SHRDSR:{objective:"Consommez un Fragment de Héros [SR], priorisez la promotion de votre Héros, exemple Robin",resource:"Fragment de Héros SR"},
+          SHRDSS:{objective:"Consommez un Fragment de Héros [SSR], priorisez la promotion de votre Héros, exemple Claire ou Bella",resource:"Fragment de Héros SSR"},
+          SHRDUR:{objective:"Consommez un Fragment de Héros [UR], priorité DPS > Support > Tank",resource:"Fragment de Héros UR"},
           SKILLB:{objective:"Utilisez un Badge de Compétence, Priorité Augmentez la Compétence du Héros UR",resource:"Badge de Compétence"},
 
           SOLD1TRN:{objective:"Utilisez une Accélération d'Entraînement, Activez le Ministère de la Guerre",resource:"Accélération d'Entraînement"},
@@ -604,7 +622,7 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
           HEA1SP:{objective:"Utilisez une Accélération de Soin, Bonus de Soin +150%",resource:"Accélération de Soin"},
           DYHOSPITAL:{objective:"Ne soignez PAS les Soldats ; gardez-les à l'Hôpital pour utiliser des accélérateurs de soin le Jour de Guerre",resource:"Hôpital"},
 
-          DYELITE:{objective:"Monstres Elite Peste, obtenez un Ticket de Héros et un Antitoxine",resource:"Monstres"},
+          DYELITE:{objective:"Utilisez l'Endurance sur les Monstres d'Événement, Récompenses Spéciales voleur d'or/comtesse/infirmière",resource:"Monstres"},
 
           EQGEAR:{objective:"Utilisez une Pierre d'Équipement, Priorité sur l'Équipement UR",resource:"Pierre d'Équipement"},
           EQBPRN:{objective:"Utilisez un Plan d'Équipement, promouvez les Statistiques Additionnelles UR",resource:"Plan d'Équipement"},
@@ -614,8 +632,8 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
           SCRAMBLE:{objective:"100K Points d'Honneur, Capturez/Défendez une Ferme dans la Boue",resource:"Fermes de la Cité Royale"},
           KWAR:{objective:"1.5M Points d'Honneur, Vaincre/Perdre/Soigner des Soldats",resource:"Guerre des Royaumes (KvK)"},
           CUMULUS:{objective:"150K Cristaux Purifiés dans l'Evénement, 30min de durée",resource:"Cumuls de Cristal"},
-          CHEESE7:{objective:"335M de Dégâts au Voleur de Fromage Nv.7, 30min de durée, 1.4B de dégâts pour le MVP1",resource:"Piège à Fromage"},
-          UNDEAD:{objective:"Résistez à 20 Vagues du Siège des Morts-Vivants, Placez/Renforcez des soldats sur le Mur",resource:"Soldats sur le Mur"},
+          CHEESE7:{objective:"350M de Dégâts au Voleur de Fromage Nv.7, 30min de durée, 1.4B de dégâts pour le MVP1",resource:"Piège à Fromage"},
+          UNDEAD:{objective:"Résistez à 20 Vagues des Morts-Vivants, Placez/Renforcez des soldats sur le Mur, Événement Programmé",resource:"Murs"},
           DEMONW:{objective:"Roi Démon Guerrier, Dégâts du Héros Montaraz +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
           DEMONR:{objective:"Roi Démon Montaraz, Dégâts du Héros Mage +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
           DEMONZ:{objective:"Roi Démon Mage, Dégâts du Héros Guerrier +50%, 4 DPS + 1 Support",resource:"Roi Démon"},
@@ -653,31 +671,34 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
         adActivities:{
           ANTX:{objective:"解毒剤を660個消費する、最初のUR小隊を優先する",resource:"解毒剤の物資"},
 
-          STMN:{objective:"エネルギー/スタミナを消費し、VIPショップで24個購入",resource:"エネルギー/スタミナ瓶"},
-          DYBOTT:{objective:"次のレイベンフェーズ用にエネルギー/スタミナ瓶を保存、次のゲームリセット",resource:"エネルギー/スタミナ瓶"},
-          DYBOTWAR:{objective:"戦争フェーズ用にエネルギー/スタミナ瓶を保存",resource:"エネルギー/スタミナ瓶"},
+          STMN:{objective:"スタミナ使用によるポイント、使用と購入、VIPショップで24個購入可能",resource:"スタミナ瓶"},
+          DYBOTT:{objective:"次のレイベンフェーズ用にスタミナ瓶を保存、次のゲームリセット",resource:"スタミナ瓶"},
+          DYBOTWAR:{objective:"戦争フェーズ用にスタミナ瓶を保存",resource:"スタミナ瓶"},
 
           FALCON:{objective:"ファルコンミッションを完了する、6時間ごとに10または11",resource:"ファルコンの塔"},
           DYFALCON:{objective:"ファルコンミッションを開始するが完了しない、35または40を待機状態に保つ",resource:"ファルコンの塔"},
 
-          DYHERBS:{objective:"ハーブ採取を開始する",resource:"ハーブ園 Lv.10, 8H, 1.1M"},
-          HERBS:{objective:"ハーブを一日中x60採取する",resource:"ハーブ園 Lv.10, 8H, 1.1M"},
-          GRAIN:{objective:"穀物/木材をx100採取する",resource:"農園 Lv.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"機会、ハーブ採取を開始する Lv.10 [8H 1.1M]",resource:"ハーブ園"},
+          HERBS:{objective:"ハーブ園でx60ハーブ採取 [8H 1.1M]、優先度低 Lv.10",resource:"ハーブ園"},
+          DYGRAIN:{objective:"機会、穀物採取を開始する Lv.10 [6.5H 2.2M]",resource:"農園"},
+          GRAIN:{objective:"農園でx100穀物採取 [6.5H 2.2M]、優先度高 Lv.10",resource:"農園"},
+          DYWOOD:{objective:"機会、木材採取を開始する Lv.10 [6.5H 2.2M]",resource:"製材場"},
+          WOOD:{objective:"製材場でx100木材採取 [6.5H 2.2M]、優先度高 Lv.10",resource:"製材場"},
 
           EPIUR:{objective:"UR碑片を獲得する、すべての種類の碑の宝箱を使う",resource:"碑の宝箱"},
-          RAVESS:{objective:"レイベンのエッセンスを消費する、優先",resource:"レイベンのエッセンス"},
-          RAVFRT:{objective:"レイベンの果物を消費する",resource:"レイベンの果物"},
+          RAVESS:{objective:"レイベンのエッセンスを消費する、優先度レイベンの巣",resource:"レイベンのエッセンス"},
+          RAVFRT:{objective:"レイベンの果物を消費する、優先度レイベンの巣",resource:"レイベンの果物"},
           RAVCH1:{objective:"レイベンの装備宝箱を開く",resource:"レイベンの宝箱"},
 
           CON1SP:{objective:"建設速度アップを使う、建設大臣の役職を発動",resource:"建設速度アップ"},
           CONMGH:{objective:"1つの建物の威力を上げる、より短い建設時間を優先",resource:"建物を強化"},
 
-          STDSCR:{objective:"研究で学習巻軸を使う",resource:"同盟対決の報酬"},
+          STDSCR:{objective:"研究で学習巻軸を使う、決闘・隊商・エリート部隊の研究",resource:"同盟対決の報酬"},
           TCH1SP:{objective:"研究速度アップを使う、研究大臣の役職を発動",resource:"研究速度アップ"},
           TCHMGH:{objective:"技術の威力を上げる、学習巻軸で研究を行う",resource:"学習巻軸"},
 
-          CRVNUR:{objective:"UR隊商を派遣する",resource:"隊商 4つ"},
-          OPENUR:{objective:"UR秘密作戦を実行する、最低6回UR、最も難しいものはSSRのままにする",resource:"秘密作戦 7回"},
+          CRVNUR:{objective:"4回UR隊商を派遣、1回ずつ最強の部隊で",resource:"隊商"},
+          OPENUR:{objective:"UR秘密作戦を7回実行、最低6回UR、7回目は最も難しいものは任意 [SSR]",resource:"秘密作戦"},
 
           TCKSUR:{objective:"生存者をリクルートする、すべての生存者のチケットを使う",resource:"生存者のチケット"},
           SAVETS:{objective:"生存者のチケットをすべて保存する",resource:"生存者のチケット"},
@@ -687,9 +708,9 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
           SAVETH:{objective:"英雄のチケットをすべて保存する",resource:"英雄のチケット"},
           FREETH:{objective:"無料の英雄チケット1枚だけを使う",resource:"英雄のチケット"},
 
-          SHRDSR:{objective:"SR英雄の欠片を消費する、英雄の昇格を優先、例:ロビン",resource:"SR英雄の欠片"},
-          SHRDSS:{objective:"SSR英雄の欠片を消費する、英雄の昇格を優先、例:クレアまたはベラ",resource:"SSR英雄の欠片"},
-          SHRDUR:{objective:"UR英雄の欠片を消費する、DPS > サポート > タンクの順を優先",resource:"UR英雄の欠片"},
+          SHRDSR:{objective:"英雄の欠片[SR]を消費する、英雄の昇格を優先、例:ロビン",resource:"SR英雄の欠片"},
+          SHRDSS:{objective:"英雄の欠片[SSR]を消費する、英雄の昇格を優先、例:クレアまたはベラ",resource:"SSR英雄の欠片"},
+          SHRDUR:{objective:"英雄の欠片[UR]を消費する、DPS > サポート > タンクの順を優先",resource:"UR英雄の欠片"},
           SKILLB:{objective:"スキルバッジを使う、優先してUR英雄のスキルを上げる",resource:"スキルバッジ"},
 
           SOLD1TRN:{objective:"訓練速度アップを使う、戦争大臣の役職を発動",resource:"訓練速度アップ"},
@@ -703,7 +724,7 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
           HEA1SP:{objective:"治療速度アップを使う、治療バフ +150%",resource:"治療速度アップ"},
           DYHOSPITAL:{objective:"兵士を治療しない。戦争当日に治療加速剤を使えるよう病院に保管する",resource:"病院"},
 
-          DYELITE:{objective:"エリートモンスター、英雄チケットと解毒剤を獲得",resource:"モンスター"},
+          DYELITE:{objective:"イベントモンスターにスタミナを使用、特別な報酬 金泥棒/伯爵夫人/看護師",resource:"モンスター"},
 
           EQGEAR:{objective:"装備石を使う、優先してUR装備へ",resource:"装備石"},
           EQBPRN:{objective:"装備設計図を使い、URの追加ステータスを昇格",resource:"装備設計図"},
@@ -713,8 +734,8 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
           SCRAMBLE:{objective:"100K Honorポイント、泥の農園を占領/防衛",resource:"王都農園"},
           KWAR:{objective:"1.5M Honorポイント、兵士を撃破/失う/回復",resource:"王国戦争 (KvK)"},
           CUMULUS:{objective:"イベントで150K精製クリスタルを採取する、30分間",resource:"クリスタルの山"},
-          CHEESE7:{objective:"チーズ泥棒 Lv.7 に335Mダメージ、30分間、1.4BダメージでMVP1",resource:"チーズの罠"},
-          UNDEAD:{objective:"アンデッドSiegeの20波に耐える、壁に兵士を配置/増援する",resource:"壁の兵士"},
+          CHEESE7:{objective:"チーズ泥棒 Lv.7 に350Mダメージ、30分間、1.4BダメージでMVP1",resource:"チーズの罠"},
+          UNDEAD:{objective:"アンデッドの20波に耐える、壁に兵士を配置/増援する、開催予定イベント",resource:"城壁"},
           DEMONW:{objective:"デーモンキング ウォリアー、モンタラーズ英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
           DEMONR:{objective:"デーモンキング モンタラーズ、ウィザード英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
           DEMONZ:{objective:"デーモンキング ウィザード、ウォリアー英雄のダメージ +50%、4 DPS + 1 Support",resource:"デーモンキング"},
@@ -752,31 +773,34 @@ pageDailyLead:"Подробности ежедневных активносте�
         adActivities:{
           ANTX:{objective:"Потребить 660 Антитоксинов, приоритет первому отряду UR",resource:"Припасы Антидота"},
 
-          STMN:{objective:"Потребить Энергию/Стамину, купить 24 бутылки в VIP-магазине",resource:"Бутылка Энергии/Стамины"},
-          DYBOTT:{objective:"Сохранить Бутылки Энергии/Стамины для Следующей Фазы Ворона, следующий сброс игры",resource:"Бутылка Энергии/Стамины"},
-          DYBOTWAR:{objective:"Сохранить Бутылки Энергии/Стамины для Фазы Войны",resource:"Бутылка Энергии/Стамины"},
+          STMN:{objective:"Очки за использование Выносливости, используй и покупай, 24 бутылки в VIP-магазине",resource:"Бутылка Выносливости"},
+          DYBOTT:{objective:"Сохранить Бутылки Выносливости для Следующей Фазы Ворона, следующий сброс игры",resource:"Бутылка Выносливости"},
+          DYBOTWAR:{objective:"Сохранить Бутылки Выносливости для Фазы Войны",resource:"Бутылка Выносливости"},
 
           FALCON:{objective:"Завершить Миссии Сокола, 10 или 11 каждые 6 Часов",resource:"Башня Сокола"},
           DYFALCON:{objective:"Начать Миссии Сокола, но не завершать их, держите 35 или 40 в ожидании",resource:"Башня Сокола"},
 
-          DYHERBS:{objective:"Начать собирать Травы",resource:"Травяной Сад Ур.10, 8H, 1.1M"},
-          HERBS:{objective:"Собирать x60 Трав весь день",resource:"Травяной Сад Ур.10, 8H, 1.1M"},
-          GRAIN:{objective:"Собрать x100 Зерна/Древесины",resource:"Ферма Ур.10, 6.5H, 2.2M"},
+          DYHERBS:{objective:"Возможность, Начать собирать Травы Ур.10 [8H 1.1M]",resource:"Травяной Сад"},
+          HERBS:{objective:"Собирать x60 Трав в Травяном Саду [8H 1.1M], Низкий Приоритет Ур.10",resource:"Травяной Сад"},
+          DYGRAIN:{objective:"Возможность, Начать собирать Зерно Ур.10 [6.5H 2.2M]",resource:"Ферма"},
+          GRAIN:{objective:"Собрать x100 Зерна на Ферме [6.5H 2.2M], Высокий Приоритет Ур.10",resource:"Ферма"},
+          DYWOOD:{objective:"Возможность, Начать собирать Древесину Ур.10 [6.5H 2.2M]",resource:"Лесопилка"},
+          WOOD:{objective:"Собрать x100 Древесины на Лесопилке [6.5H 2.2M], Высокий Приоритет Ур.10",resource:"Лесопилка"},
 
           EPIUR:{objective:"Получить Осколки Эпиграфа UR, используйте все виды Сундуков Эпиграфов",resource:"Сундуки Эпиграфов"},
-          RAVESS:{objective:"Потребить Эссенцию Ворона, Приоритет",resource:"Эссенция Ворона"},
-          RAVFRT:{objective:"Потребить Плод Ворона",resource:"Плод Ворона"},
+          RAVESS:{objective:"Потребить Эссенцию Ворона, Приоритет Гнездо Ворона",resource:"Эссенция Ворона"},
+          RAVFRT:{objective:"Потребить Плод Ворона, Приоритет Гнездо Ворона",resource:"Плод Ворона"},
           RAVCH1:{objective:"Открыть Сундук Снаряжения Ворона",resource:"Сундук Ворона"},
 
           CON1SP:{objective:"Использовать Ускорение Строительства, Активировать Министерство Строительства",resource:"Ускорение Строительства"},
           CONMGH:{objective:"Увеличить Мощь Одного Здания, Предпочтительны более короткие сроки строительства",resource:"Улучшить Здание"},
 
-          STDSCR:{objective:"Использовать Свиток Изучения в исследовании",resource:"Награда за Дуэль Альянсов"},
+          STDSCR:{objective:"Использовать Свиток Изучения в исследованиях Дуэли, Караванов и Элитных Отрядов",resource:"Награда за Дуэль Альянсов"},
           TCH1SP:{objective:"Использовать Ускорение Исследований, Активировать Министерство Исследований",resource:"Ускорение Исследований"},
           TCHMGH:{objective:"Увеличить Мощь Технологии, Искать исследования с помощью Свитков Изучения",resource:"Свиток Изучения"},
 
-          CRVNUR:{objective:"Отправить 4 Каравана UR",resource:"4 Каравана"},
-          OPENUR:{objective:"Выполнить 7 Скрытых Операций UR, минимум 6 UR, самую сложную оставить на SSR",resource:"7 Скрытых Операций"},
+          CRVNUR:{objective:"Отправить 4 Каравана [UR], по одному с самым сильным отрядом",resource:"Караваны"},
+          OPENUR:{objective:"Выполнить 7 Скрытых Операций [UR], минимум 6 [UR], самая сложная седьмая по желанию [SSR]",resource:"Скрытые Операции"},
 
           TCKSUR:{objective:"Нанять Выживших, используйте ВСЕ Билеты Выжившего",resource:"Билет Выжившего"},
           SAVETS:{objective:"СОХРАНИТЬ ВСЕ Билеты Выжившего",resource:"Билет Выжившего"},
@@ -786,9 +810,9 @@ pageDailyLead:"Подробности ежедневных активносте�
           SAVETH:{objective:"СОХРАНИТЬ ВСЕ Билеты Героя",resource:"Билет Героя"},
           FREETH:{objective:"Использовать ТОЛЬКО 1 Бесплатный Билет Героя",resource:"Билет Героя"},
 
-          SHRDSR:{objective:"Потребить Осколок Героя SR, приоритет повышению Героя, например Роджер",resource:"Осколок Героя SR"},
-          SHRDSS:{objective:"Потребить Осколок Героя SSR, приоритет повышению Героя, например Клэр или Белла",resource:"Осколок Героя SSR"},
-          SHRDUR:{objective:"Потребить Осколок Героя UR, приоритет DPS > Поддержка > Танк",resource:"Осколок Героя UR"},
+          SHRDSR:{objective:"Потребить Осколок Героя [SR], приоритет повышению Героя, например Роджер",resource:"Осколок Героя SR"},
+          SHRDSS:{objective:"Потребить Осколок Героя [SSR], приоритет повышению Героя, например Клэр или Белла",resource:"Осколок Героя SSR"},
+          SHRDUR:{objective:"Потребить Осколок Героя [UR], приоритет DPS > Поддержка > Танк",resource:"Осколок Героя UR"},
           SKILLB:{objective:"Использовать Значок Навыка, Приоритет повысить Навык Героя UR",resource:"Значок Навыка"},
 
           SOLD1TRN:{objective:"Использовать Ускорение Обучения, Активировать Министерство Обучения",resource:"Ускорение Обучения"},
@@ -802,7 +826,7 @@ pageDailyLead:"Подробности ежедневных активносте�
           HEA1SP:{objective:"Использовать Ускорение Лечения, Бонус Лечения +150%",resource:"Ускорение Лечения"},
           DYHOSPITAL:{objective:"Не лечить Солдат; держите их в Госпитале для ускорителей лечения в День Войны",resource:"Госпиталь"},
 
-          DYELITE:{objective:"Элитные Монстры, Чума, получить Билет Героя и Антитоксин",resource:"Монстры"},
+          DYELITE:{objective:"Использовать Выносливость на Монстрах Событий, Особые награды вор золота/графиня/медсестра",resource:"Монстры"},
 
           EQGEAR:{objective:"Использовать Камень Снаряжения, Приоритет на Снаряжении UR",resource:"Камень Снаряжения"},
           EQBPRN:{objective:"Использовать Чертёж Снаряжения, повысить Доп. характеристики UR",resource:"Чертёж Снаряжения"},
@@ -812,8 +836,8 @@ pageDailyLead:"Подробности ежедневных активносте�
           SCRAMBLE:{objective:"100K Очков Чести, Захватить/Защитить Ферму в Грязи",resource:"Фермы Королевского Города"},
           KWAR:{objective:"1.5M Очков Чести, Победить/Потерять/Вылечить Солдат",resource:"Война Королевств (KvK)"},
           CUMULUS:{objective:"Собрать 150K Очищенного Кристалла в Событии, 30мин",resource:"Кристальные Холмы"},
-          CHEESE7:{objective:"Нанести 335M урона Вору Сыра Ур.7, 30мин, 1.4B урона для MVP1",resource:"Сырная Ловушка"},
-          UNDEAD:{objective:"Выдержать 20 волн Осады Нежити, Разместить/Усилить солдат на Стене",resource:"Солдаты на Стене"},
+          CHEESE7:{objective:"Нанести 350M урона Вору Сыра Ур.7, 30мин, 1.4B урона для MVP1",resource:"Сырная Ловушка"},
+          UNDEAD:{objective:"Выдержать 20 волн Нежити, Разместить/Усилить солдат на Стене, Запланированное событие",resource:"Стены"},
           DEMONW:{objective:"Король Демон Воин, Урон Героя Монтараза +50%, 4 DPS + 1 Support",resource:"Король Демон"},
           DEMONR:{objective:"Король Демон Монтараз, Урон Героя Волшебника +50%, 4 DPS + 1 Support",resource:"Король Демон"},
           DEMONZ:{objective:"Король Демон Волшебник, Урон Героя Воина +50%, 4 DPS + 1 Support",resource:"Король Демон"},
@@ -850,31 +874,34 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
         adActivities:{
           ANTX:{objective:"消耗660解毒剂，优先第一UR小队",resource:"解毒剂补给"},
 
-          STMN:{objective:"消耗能量/体力，在VIP商店购买24瓶",resource:"能量/体力瓶"},
-          DYBOTT:{objective:"为下一渡鸦阶段保存能量/体力瓶，下次游戏重置",resource:"能量/体力瓶"},
-          DYBOTWAR:{objective:"为战争阶段保存能量/体力瓶",resource:"能量/体力瓶"},
+          STMN:{objective:"使用体力获得积分，使用并购买，VIP商店有24瓶",resource:"体力瓶"},
+          DYBOTT:{objective:"为下一渡鸦阶段保存体力瓶，下次游戏重置",resource:"体力瓶"},
+          DYBOTWAR:{objective:"为战争阶段保存体力瓶",resource:"体力瓶"},
 
           FALCON:{objective:"完成猎鹰任务，每6小时10或11次",resource:"猎鹰塔"},
           DYFALCON:{objective:"开始猎鹰任务，但不要完成，保持35或40个待处理",resource:"猎鹰塔"},
 
-          DYHERBS:{objective:"开始采集草药",resource:"草药园 10 级, 8H, 1.1M"},
-          HERBS:{objective:"全天采集x60草药",resource:"草药园 10 级, 8H, 1.1M"},
-          GRAIN:{objective:"采集x100谷物/木材",resource:"农场 10 级, 6.5H, 2.2M"},
+          DYHERBS:{objective:"机会，开始采集草药 10 级 [8H 1.1M]",resource:"草药园"},
+          HERBS:{objective:"在草药园采集 x60 草药 [8H 1.1M]，低优先级 10 级",resource:"草药园"},
+          DYGRAIN:{objective:"机会，开始采集谷物 10 级 [6.5H 2.2M]",resource:"农场"},
+          GRAIN:{objective:"在农场采集 x100 谷物 [6.5H 2.2M]，高优先级 10 级",resource:"农场"},
+          DYWOOD:{objective:"机会，开始采集木材 10 级 [6.5H 2.2M]",resource:"伐木场"},
+          WOOD:{objective:"在伐木场采集 x100 木材 [6.5H 2.2M]，高优先级 10 级",resource:"伐木场"},
 
           EPIUR:{objective:"获取UR碑文碎片，使用所有种类的碑文宝箱",resource:"碑文宝箱"},
-          RAVESS:{objective:"消耗渡鸦精华，优先",resource:"渡鸦精华"},
-          RAVFRT:{objective:"消耗渡鸦果实",resource:"渡鸦果实"},
+          RAVESS:{objective:"消耗渡鸦精华，优先渡鸦巢",resource:"渡鸦精华"},
+          RAVFRT:{objective:"消耗渡鸦果实，优先渡鸦巢",resource:"渡鸦果实"},
           RAVCH1:{objective:"打开渡鸦装备宝箱",resource:"渡鸦宝箱"},
 
           CON1SP:{objective:"使用建造加速，激活建设大臣",resource:"建造加速"},
           CONMGH:{objective:"提升一座建筑的威力，优先更短的建造时间",resource:"强化建筑"},
 
-          STDSCR:{objective:"在研究中使用研究卷轴",resource:"联盟对决奖励"},
+          STDSCR:{objective:"在研究中使用研究卷轴，对决、商队与精英部队研究",resource:"联盟对决奖励"},
           TCH1SP:{objective:"使用研究加速，激活研究大臣",resource:"研究加速"},
           TCHMGH:{objective:"提升科技战力，使用研究卷轴寻找研究",resource:"研究卷轴"},
 
-          CRVNUR:{objective:"派遣4支UR商队",resource:"4支商队"},
-          OPENUR:{objective:"执行7次UR秘密行动，至少6次UR，最难的一次保留为SSR",resource:"7次秘密行动"},
+          CRVNUR:{objective:"派遣4支UR商队，每次一支并使用最强部队",resource:"商队"},
+          OPENUR:{objective:"执行7次UR秘密行动，至少6次UR，第七次最难的为可选 [SSR]",resource:"秘密行动"},
 
           TCKSUR:{objective:"招募幸存者，使用所有幸存者票券",resource:"幸存者票券"},
           SAVETS:{objective:"保存所有幸存者票券",resource:"幸存者票券"},
@@ -884,9 +911,9 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SAVETH:{objective:"保存所有英雄票券",resource:"英雄票券"},
           FREETH:{objective:"仅使用1张免费英雄票券",resource:"英雄票券"},
 
-          SHRDSR:{objective:"消耗SR英雄碎片，优先晋升你的英雄，例如罗宾",resource:"SR英雄碎片"},
-          SHRDSS:{objective:"消耗SSR英雄碎片，优先晋升你的英雄，例如克莱尔或贝拉",resource:"SSR英雄碎片"},
-          SHRDUR:{objective:"消耗UR英雄碎片，优先输出 > 辅助 > 坦克",resource:"UR英雄碎片"},
+          SHRDSR:{objective:"消耗英雄碎片[SR]，优先晋升你的英雄，例如罗宾",resource:"SR英雄碎片"},
+          SHRDSS:{objective:"消耗英雄碎片[SSR]，优先晋升你的英雄，例如克莱尔或贝拉",resource:"SSR英雄碎片"},
+          SHRDUR:{objective:"消耗英雄碎片[UR]，优先输出 > 辅助 > 坦克",resource:"UR英雄碎片"},
           SKILLB:{objective:"使用技能徽章，优先提升UR英雄技能",resource:"技能徽章"},
 
           SOLD1TRN:{objective:"使用训练加速，激活战争大臣",resource:"训练加速"},
@@ -900,7 +927,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           HEA1SP:{objective:"使用治疗加速，治疗增益 +150%",resource:"治疗加速"},
           DYHOSPITAL:{objective:"不要治疗士兵；将他们保存在医院，以便在战争当天使用治疗加速器",resource:"医院"},
 
-          DYELITE:{objective:"精英怪物、瘟疫，获取英雄票券和解毒剂",resource:"怪物"},
+          DYELITE:{objective:"在活动怪物上使用体力，特别奖励金偷/伯爵夫人/护士",resource:"怪物"},
 
           EQGEAR:{objective:"在UR装备上使用装备石，优先",resource:"装备石"},
           EQBPRN:{objective:"使用装备图纸，晋升UR附加属性",resource:"装备图纸"},
@@ -910,8 +937,8 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SCRAMBLE:{objective:"100K 荣誉点数，占领/防守泥泞中的农场",resource:"王都农场"},
           KWAR:{objective:"1.5M 荣誉点数，击败/失去/治疗士兵",resource:"王国战争 (KvK)"},
           CUMULUS:{objective:"在活动中采集30分钟150K纯化水晶",resource:"水晶堆"},
-          CHEESE7:{objective:"对奶酪小偷 7 级造成335M伤害，持续30分钟，1.4B伤害达成MVP1",resource:"奶酪陷阱"},
-          UNDEAD:{objective:"抵挡亡灵围攻的20波，在城墙上布置/增援士兵",resource:"城墙上的士兵"},
+          CHEESE7:{objective:"对奶酪小偷 7 级造成350M伤害，持续30分钟，1.4B伤害达成MVP1",resource:"奶酪陷阱"},
+          UNDEAD:{objective:"抵挡亡灵的20波，在城墙上布置/增援士兵，预定活动",resource:"城墙"},
           DEMONW:{objective:"恶魔王 战士，山地人英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
           DEMONR:{objective:"恶魔王 山地人，巫师英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
           DEMONZ:{objective:"恶魔王 巫师，战士英雄伤害 +50%，4 伤害输出 + 1 辅助",resource:"恶魔王"},
@@ -969,16 +996,16 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           STMN:{
-            objective:"Enerji/Dayanıklılık tüket, VIP Shop'tan 24 şişe satın al",
-            resource:"Enerji/Dayanıklılık Şişesi"
+            objective:"Dayanıklılık kullanımı için Puan, kullan ve satın al, VIP Shop'ta 24 şişe mevcut",
+            resource:"Dayanıklılık Şişesi"
           },
           DYBOTT:{
-            objective:"Sonraki Karga Aşaması için Enerji/Dayanıklılık Şişelerini Kaydet, sonraki oyun sıfırlaması",
-            resource:"Enerji/Dayanıklılık Şişesi"
+            objective:"Sonraki Karga Aşaması için Dayanıklılık Şişelerini Kaydet, sonraki oyun sıfırlaması",
+            resource:"Dayanıklılık Şişesi"
           },
           DYBOTWAR:{
-            objective:"Savaş Aşaması için Enerji/Dayanıklılık Şişelerini Kaydet",
-            resource:"Enerji/Dayanıklılık Şişesi"
+            objective:"Savaş Aşaması için Dayanıklılık Şişelerini Kaydet",
+            resource:"Dayanıklılık Şişesi"
           },
 
           FALCON:{
@@ -991,16 +1018,28 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           DYHERBS:{
-            objective:"Ot Toplamaya Başla",
-            resource:"Bitki Bahçesi Sv.10, 8S, 1.1M"
+            objective:"Fırsat, Ot Toplamaya Başla Sv.10 [8S 1.1M]",
+            resource:"Bitki Bahçesi"
           },
           HERBS:{
-            objective:"Bütün gün x60 ot topla",
-            resource:"Bitki Bahçesi Sv.10, 8S, 1.1M"
+            objective:"Bitki Bahçesinde x60 Ot Topla [8S 1.1M], Düşük Öncelik Sv.10",
+            resource:"Bitki Bahçesi"
+          },
+          DYGRAIN:{
+            objective:"Fırsat, Tahıl Toplamaya Başla Sv.10 [6.5S 2.2M]",
+            resource:"Çiftlik"
           },
           GRAIN:{
-            objective:"x100 Tahıl/Odun Topla",
-            resource:"Çiftlik Sv.10, 6.5S, 2.2M"
+            objective:"Çiftlikte x100 Tahıl Topla [6.5S 2.2M], Yüksek Öncelik Sv.10",
+            resource:"Çiftlik"
+          },
+          DYWOOD:{
+            objective:"Fırsat, Odun Toplamaya Başla Sv.10 [6.5S 2.2M]",
+            resource:"Kerestehane"
+          },
+          WOOD:{
+            objective:"Kerestehanede x100 Odun Topla [6.5S 2.2M], Yüksek Öncelik Sv.10",
+            resource:"Kerestehane"
           },
 
           EPIUR:{
@@ -1008,11 +1047,11 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
             resource:"Epigraf Sandıkları"
           },
           RAVESS:{
-            objective:"Karga Özünü Tüket, Öncelik",
+            objective:"Karga Özünü Tüket, Öncelik Karga Yuvası",
             resource:"Karga Özü"
           },
           RAVFRT:{
-            objective:"Karga Meyvesini Tüket",
+            objective:"Karga Meyvesini Tüket, Öncelik Karga Yuvası",
             resource:"Karga Meyvesi"
           },
           RAVCH1:{
@@ -1030,7 +1069,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           STDSCR:{
-            objective:"Araştırmada Öğrenme Kâğıdı Kullan",
+            objective:"Düello, Karavan ve Elit Birlik araştırmalarında Öğrenme Kâğıdı Kullan",
             resource:"İttifak Düellosu Ödülü"
           },
           TCH1SP:{
@@ -1043,12 +1082,12 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           CRVNUR:{
-            objective:"4 UR Kervanı Gönder",
-            resource:"4 Kervan"
+            objective:"4 UR Kervanı Gönder, her seferinde en güçlü birlik ile 1 tanesi",
+            resource:"Kervan"
           },
           OPENUR:{
-            objective:"UR Gizli Operasyonları Yap, en az 6 UR, en zor olanı SSR'de bırak",
-            resource:"7 Gizli Operasyon"
+            objective:"7 Gizli Operasyon Yap [UR], en az 6 [UR], en zor olan yedinci isteğe bağlı [SSR]",
+            resource:"Gizli Operasyon"
           },
 
           TCKSUR:{
@@ -1078,15 +1117,15 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           SHRDSR:{
-            objective:"SR Kahraman Parçası Tüket, Kahramanını Yükseltmeye Öncelik Ver, örnek Robin",
+            objective:"Kahraman Parçası [SR] Tüket, Kahramanını Yükseltmeye Öncelik Ver, örnek Robin",
             resource:"SR Kahraman Parçası"
           },
           SHRDSS:{
-            objective:"SSR Kahraman Parçası Tüket, Kahramanını Yükseltmeye Öncelik Ver, örnek Claire veya Bella",
+            objective:"Kahraman Parçası [SSR] Tüket, Kahramanını Yükseltmeye Öncelik Ver, örnek Claire veya Bella",
             resource:"SSR Kahraman Parçası"
           },
           SHRDUR:{
-            objective:"UR Kahraman Parçası Tüket, Öncelik DPS > Destek > Tank",
+            objective:"Kahraman Parçası [UR] Tüket, Öncelik DPS > Destek > Tank",
             resource:"UR Kahraman Parçası"
           },
           SKILLB:{
@@ -1133,7 +1172,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           },
 
           DYELITE:{
-            objective:"Elit Canavar Vebası, Kahraman Bileti ve Antitoksin Al",
+            objective:"Etkinlik Canavarlarında Dayanıklılık Kullan, Özel Ödüller altın hırsızı/kontes/hemşire",
             resource:"Canavarlar"
           },
 
@@ -1167,12 +1206,12 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
             resource:"Kristal Yığınları"
           },
           CHEESE7:{
-            objective:"Peynir Hırsızı Sv.7'ye 335M Hasar, 30 dakika süre, MVP1 için 1.4B hasar",
+            objective:"Peynir Hırsızı Sv.7'ye 350M Hasar, 30 dakika süre, MVP1 için 1.4B hasar",
             resource:"Peynir Tuzağı"
           },
           UNDEAD:{
-            objective:"Ölüler Kuşatması'nın 20 Dalgasına Dayan, Surlara Asker Yerleştir/Güçlendir",
-            resource:"Surlardaki Askerler"
+            objective:"Ölüler Kuşatması'nın 20 Dalgasına Dayan, Surlara Asker Yerleştir/Güçlendir, Planlanmış Etkinlik",
+            resource:"Surlar"
           },
           DEMONW:{
             objective:"Şeytan Kralı Savaşçı, Montaraz Kahraman Hasarı +50%, 4 DPS + 1 Support",
@@ -1261,31 +1300,34 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
         adActivities:{
           ANTX:{ objective:"Zużyj 660 Antidotów, priorytet dla pierwszego oddziału UR",resource:"Zapasy Antydotów"},
 
-          STMN: { objective:"Zużyj energię/wytrzymałość, kup 24 butelki w Sklepie VIP",resource:"Butelka Energii/Wytrzymałości"},
-          DYBOTT: {objective:"Zachowaj butelki energii/wytrzymałości na Następną Fazę Kruka, następny reset gry",resource:"Butelka Energii/Wytrzymałości"},
-          DYBOTWAR: {objective:"Zachowaj butelki energii/wytrzymałości na Fazę Wojenną",resource:"Butelka Energii/Wytrzymałości"},
+          STMN: { objective:"Punkty za użycie Wytrzymałości, użyj i kup, 24 butelki dostępne w Sklepie VIP",resource:"Butelka Wytrzymałości"},
+          DYBOTT: {objective:"Zachowaj butelki wytrzymałości na Następną Fazę Kruka, następny reset gry",resource:"Butelka Wytrzymałości"},
+          DYBOTWAR: {objective:"Zachowaj butelki wytrzymałości na Fazę Wojenną",resource:"Butelka Wytrzymałości"},
 
           FALCON: { objective:"Ukończ Misje Sokoła, 10 lub 11 co 6 Godzin",resource:"Wieża Sokoła"},
           DYFALCON: {objective:"Rozpocznij Misje Sokoła, ale ich nie kończ, trzymaj 35 lub 40 w oczekiwaniu",resource:"Wieża Sokoła"},
 
-          DYHERBS: {objective:"Rozpocznij Zbieranie Ziół",resource:"Ogród Ziołowy Lv.10, 8H, 1.1M"},
-          HERBS: {objective:"Zbierz x60 Ziół, cały dzień",resource:"Ogród Ziołowy Lv.10, 8H, 1.1M"},
-          GRAIN: {objective:"Zbierz x100 Zboża/Drewna",resource:"Farma Lv.10, 6.5H, 2.2M"},
+          DYHERBS: {objective:"Szansa, Rozpocznij Zbieranie Ziół Lv.10 [8H 1.1M]",resource:"Ogród Ziołowy"},
+          HERBS: {objective:"Zbierz x60 Ziół w Ogrodzie Ziołowym [8H 1.1M], Niski Priorytet Lv.10",resource:"Ogród Ziołowy"},
+          DYGRAIN: {objective:"Szansa, Rozpocznij Zbieranie Zboża Lv.10 [6.5H 2.2M]",resource:"Farma"},
+          GRAIN: {objective:"Zbierz x100 Zboża na Fermie [6.5H 2.2M], Wysoki Priorytet Lv.10",resource:"Farma"},
+          DYWOOD: {objective:"Szansa, Rozpocznij Zbieranie Drewna Lv.10 [6.5H 2.2M]",resource:"Tartak"},
+          WOOD: {objective:"Zbierz x100 Drewna w Tartaku [6.5H 2.2M], Wysoki Priorytet Lv.10",resource:"Tartak"},
 
           EPIUR: {objective:"Zdobądź Fragmenty Epigrafu UR, użyj każdego rodzaju Skrzyni Epigrafu",resource:"Skrzynie Epigrafów"},
-          RAVESS:{objective:"Zużyj Esencję Kruka, Priorytet",resource:"Esencja Kruka"},
-          RAVFRT:{objective:"Zużyj Owoc Kruka",resource:"Owoc Kruka"},
+          RAVESS:{objective:"Zużyj Esencję Kruka, Priorytet Gniazdo Kruka",resource:"Esencja Kruka"},
+          RAVFRT:{objective:"Zużyj Owoc Kruka, Priorytet Gniazdo Kruka",resource:"Owoc Kruka"},
           RAVCH1:{objective:"Otwórz Skrzynię Wyposażenia Kruka",resource:"Skrzynia Kruka"},
 
           CON1SP:{objective:"Użyj Przyspieszenia Budowy, aktywuj Ministerstwo Budowy",resource:"Przyspieszenie Budowy"},
           CONMGH:{objective:"Zwiększ Moc Budynku, preferuj krótsze czasy budowy",resource:"Ulepsz Budynek"},
 
-          STDSCR:{objective:"Użyj Zwijki Nauki w badaniach",resource:"Nagroda Pojedynku Sojuszy"},
+          STDSCR:{objective:"Użyj Zwijki Nauki w badaniach Pojedynku, Karawan i Oddziałów Elite",resource:"Nagroda Pojedynku Sojuszy"},
           TCH1SP:{objective:"Użyj Przyspieszenia Badań, aktywuj Ministerstwo Badań",resource:"Przyspieszenie Badań"},
           TCHMGH:{objective:"Zwiększ Moc Technologii, szukaj badań ze Zwijkami Nauki",resource:"Zwijka Nauki"},
 
-          CRVNUR:{objective:"Wyślij 4 Karawany UR",resource:"4 Karawany"},
-          OPENUR:{objective:"Wykonaj Tajne Operacje UR, minimum 6 UR, najtrudniejszą zostaw na SSR",resource:"7 Tajnych Operacji"},
+          CRVNUR:{objective:"Wyślij 4 Karawany [UR], po jednej z najsilniejszym oddziałem",resource:"Karawany"},
+          OPENUR:{objective:"Wykonaj 7 Tajnych Operacji [UR], minimum 6 [UR], najtrudniejsza siódma opcjonalnie [SSR]",resource:"Tajne Operacje"},
 
           TCKSUR:{objective:"Zatrudnij Ocalałych, używając WSZYSTKICH Biletów Ocalałego",resource:"Bilet Ocalałego"},
           SAVETS:{objective:"ZACHOWAJ WSZYSTKIE Bilety Ocalałego",resource:"Bilet Ocalałego"},
@@ -1295,9 +1337,9 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SAVETH:{objective:"ZACHOWAJ WSZYSTKIE Bilety Bohatera",resource:"Bilet Bohatera"},
           FREETH:{objective:"Użyj TYLKO 1 DARMOWEGO Biletu Bohatera",resource:"Bilet Bohatera"},
 
-          SHRDSR:{objective:"Zużyj Fragment Bohatera SR, priorytet: awansuj Bohatera, przykład Robin",resource:"Fragment Bohatera SR"},
-          SHRDSS:{objective:"Zużyj Fragment Bohatera SSR, priorytet: awansuj Bohatera, przykład Claire lub Bella",resource:"Fragment Bohatera SSR"},
-          SHRDUR:{objective:"Zużyj Fragment Bohatera UR, priorytet: DPS > Wsparcie > Czołg",resource:"Fragment Bohatera UR"},
+          SHRDSR:{objective:"Zużyj Fragment Bohatera [SR], priorytet: awansuj Bohatera, przykład Robin",resource:"Fragment Bohatera SR"},
+          SHRDSS:{objective:"Zużyj Fragment Bohatera [SSR], priorytet: awansuj Bohatera, przykład Claire lub Bella",resource:"Fragment Bohatera SSR"},
+          SHRDUR:{objective:"Zużyj Fragment Bohatera [UR], priorytet: DPS > Wsparcie > Czołg",resource:"Fragment Bohatera UR"},
           SKILLB:{objective:"Użyj Odznaki Umiejętności, Priorytet: Zwiększ Umiejętność Bohatera UR",resource:"Odznaka Umiejętności"},
 
           SOLD1TRN:{objective:"Użyj Przyspieszenia Szkolenia, aktywuj Ministerstwo Wojny",resource:"Przyspieszenie Szkolenia"},
@@ -1311,7 +1353,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           HEA1SP:{objective:"Użyj Przyspieszenia Leczenia, Bonus Leczenia +150%",resource:"Przyspieszenie Leczenia"},
           DYHOSPITAL:{objective:"NIE lecz żołnierzy; zostaw ich w Szpitalu, aby użyć przyspieszeń leczenia w Dniu Wojny",resource:"Szpital"},
 
-          DYELITE:{objective:"Elitarna Zaraza Potworów, zdobądź Bilet Bohatera i Antidot",resource:"Potwory"},
+          DYELITE:{objective:"Użyj Wytrzymałości na Potworach Wydarzeń, Specjalne Nagrody złodziej złota/hrabina/pielęgniarka",resource:"Potwory"},
 
           EQGEAR:{objective:"Użyj Kamienia Ekwipunku, Priorytet: Ekwipunek UR",resource:"Kamień Ekwipunku"},
           EQBPRN:{objective:"Użyj Planu Ekwipunku, awansuj dodatkowe statystyki UR",resource:"Plan Ekwipunku"},
@@ -1321,8 +1363,8 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SCRAMBLE:{objective:"100K Punktów Honoru, zajmij/obroń farmę w błocie",resource:"Farmy Królewskiego Miasta"},
           KWAR:{objective:"1.5M Punktów Honoru, pokonaj/strac/ulecz żołnierzy",resource:"Wojna Królestw (KvK)"},
           CUMULUS:{objective:"Zbieraj 150K oczyszczony Kryształ w Wydarzeniu, 30min czasu",resource:"Kryształowe Skały"},
-          CHEESE7:{objective:"Zadaj 335M obrażeń Złodziejowi Ser Lv.7, 30min czasu, 1.4B obrażeń dla MVP1",resource:"Pułapka na Ser"},
-          UNDEAD:{objective:"Wytrzymaj 20 Fal Oblężenia Zombies, Postaw/Wzmocnij żołnierzy na Murze",resource:"Żołnierze na Murze"},
+          CHEESE7:{objective:"Zadaj 350M obrażeń Złodziejowi Ser Lv.7, 30min czasu, 1.4B obrażeń dla MVP1",resource:"Pułapka na Ser"},
+          UNDEAD:{objective:"Wytrzymaj 20 Fal Nieumarłych, Postaw/Wzmocnij żołnierzy na Murze, Zaplanowane wydarzenie",resource:"Mury"},
           DEMONW:{objective:"Król Demonów Wojownik, obrażenia Bohatera Montaraza +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
           DEMONR:{objective:"Król Demonów Montaraz, obrażenia Bohatera Czarodzieja +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
           DEMONZ:{objective:"Król Demonów Czarodziej, obrażenia Bohatera Wojownika +50%, 4 DPS + 1 Support",resource:"Król Demonów"},
