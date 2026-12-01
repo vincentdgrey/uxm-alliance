@@ -405,7 +405,8 @@ tr.bs-current td.bs-event::after {
   .ad-schedule tbody tr.ad-state-countdown > td.ad-time.ad-counter-ani-a,
   .ad-schedule tbody tr.ad-state-progress > td.ad-time.ad-counter-ani-a,
   .ad-schedule tbody tr.ad-state-progress > td.ad-time.ad-counter-ani-i,
-  .ad-schedule tbody tr.ad-state-progress > td.ad-time.ad-counter-ani-s {
+  .ad-schedule tbody tr.ad-state-progress > td.ad-time.ad-counter-ani-s,
+  .ad-bs-remaining {
     animation: none;
   }
 }
@@ -449,15 +450,45 @@ tr.bs-current td.bs-event::after {
   color: #df1b1b;
   font-size: 16px;
 }
-/* Tiempo restante de la duracion de cuatro horas, bajo el contador BS.
-   La hora de inicio de las cuentas regresivas comparte este mismo estilo. */
-.ad-bs-remaining,
+/* Hora de inicio de las cuentas regresivas, bajo el contador. */
 .ad-countdown-start {
   display: block;
   font-size: 10px;
-  color: #666;
+  color: #444;
   white-space: nowrap;
   text-align: right;
+}
+/* Hora de termino de una actividad, bajo el contador. La bandera y la hora
+   comparten el mismo rojo oscuro. */
+.ad-countdown-end {
+  display: block;
+  font-size: 10px;
+  color: #8a0000;
+  white-space: nowrap;
+  text-align: right;
+}
+/* Tiempo restante de la duracion de cuatro horas, bajo el texto del
+   recurso. Solo se muestra durante la ultima hora de la franja y anima su
+   color del rojo oscuro al rojo escarlata. */
+.ad-bs-remaining {
+  display: block;
+  font-size: 10px;
+  color: #8a0000;
+  white-space: nowrap;
+  text-align: right;
+  animation: uxm-ad-bs-remaining 1.8s ease-in-out infinite;
+}
+.ad-bs-remaining::before{
+  content: "⚠ ";
+  font-size: 0.75rem;
+}
+@keyframes uxm-ad-bs-remaining {
+  0%, 100% {
+    color: #770000;
+  }
+  50% {
+    color: #ff2200;
+  }
 }
 /* Nota sobre el caracter referencial de los puntos. */
 .ad-points-note {

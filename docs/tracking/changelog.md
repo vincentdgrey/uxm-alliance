@@ -1,5 +1,21 @@
 # Changelog
 
+## [261130b] - 2026-11-30
+
+### Changed (actividades)
+- **La actividad `BS` en curso muestra la hora de término de la franja** en su columna Contador, con el formato `⚑︎ HH:MM` y en rojo oscuro `#8a0000`: por ejemplo `+02:47:39` sobre `⚑︎ 07:00`. En `js/activities-daily.js` la hora se calcula con `fmtEndTime()` a partir de `startSec + LINKED_DEFAULT_DURATION` y se muestra en un nodo `<span class="ad-countdown-end">`, clase nueva y propia.
+- **El icono de término es la bandera monocroma `⚑︎`** (`BS_FINISH_ICON`, con presentación de texto) y no el emoji `🏁`, porque el emoji no hereda la propiedad CSS `color` y quedaría con sus propios colores. La bandera y la hora comparten el mismo rojo oscuro por estar en un mismo nodo.
+- **El tiempo restante de la duración de cuatro horas se traslada a la columna Recurso**, debajo del texto del recurso, y **solo se muestra durante la última hora** de la franja: con `01:00:00` o más de margen permanece oculto y aparece a partir de `00:59:59`. La regla la aplica `bsRemainingText()` con el umbral `BS_REMAINING_VISIBLE_SEC = 3600`.
+- **El tiempo restante anima su color** del rojo oscuro `#8a0000` al rojo escarlata `#ff2400`, con la animación `uxm-ad-bs-remaining` (1.8 s, ease-in-out, infinita). Se desactiva con `prefers-reduced-motion: reduce`.
+- **La fila del consejo de entrenamiento (`BSTRAIN`) muestra la hora de término en su columna Contador**, con el mismo formato `⚑︎ HH:MM` y el nodo `ad-countdown-end`. El valor es la hora actual más el tiempo restante de `ad-training-advice-time`, que equivale al instante `trainEndSec` del fin del entrenamiento óptimo.
+
+### Changed (tests)
+- `tests/activity-points.test.cjs` comprueba la hora de término de la franja `BS`, la ausencia de `ad-countdown-start` en esa fila, el umbral de una hora del tiempo restante con su actualización en cada tick, que el restante vive en la columna Recurso y la hora de término del consejo.
+- `tests/ui-contract.test.cjs` comprueba las clases `ad-countdown-end` y `ad-countdown-start`, el umbral `BS_REMAINING_VISIBLE_SEC`, la regla `bsRemainingText()`, la bandera monocroma, la animación del tiempo restante con su alternativa de movimiento reducido y el contador del consejo.
+
+### Changed (docs)
+- `docs/core/project-rules.md` actualiza la descripción del contador de la fila `BS` en curso, la ubicación y visibilidad del tiempo restante, la hora de término del consejo y el estilo de la hora de inicio frente al de término.
+
 ## [261130a] - 2026-11-30
 
 ### Added (actividades)

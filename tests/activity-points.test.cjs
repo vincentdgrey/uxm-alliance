@@ -619,31 +619,62 @@ test("el grupo Battle Survival se separa de los demas eventos", () => {
   }
 });
 
-test("el contador BS muestra el tiempo restante de la duracion de cuatro horas", () => {
+test("el contador BS muestra la hora de termino de la franja", () => {
   /* El viernes el horario de HEROE empieza a las 04:00 UTC-2. */
   const result = render(fridayAt(6, 47, 39));
   const hero = rowByTaskCode(result, "BSHERO");
 
   const elapsed = findByClass(hero, "ad-bs-elapsed")[0];
-  const remaining = findByClass(hero, "ad-bs-remaining")[0];
+  const end = findByClass(hero, "ad-countdown-end")[0];
 
   assert.equal(elapsed.textContent, "+02:47:39");
-  assert.equal(remaining.textContent, "01:12:21");
+  /* La franja termina a las 08:00 UTC-2, con la bandera de termino. */
+  assert.ok(end.textContent.startsWith("⚑"), "la hora de termino lleva la bandera");
+  assert.ok(/⚑\S* \d{2}:\d{2}$/.test(end.textContent), "el formato es bandera y HH:MM");
 
-  /* El tiempo restante se recalcula en cada tick. */
+  /* El tiempo transcurrido se recalcula en cada tick. */
   result.update(fridayAt(6, 48, 39));
   assert.equal(elapsed.textContent, "+02:48:39");
-  assert.equal(remaining.textContent, "01:11:21");
 });
 
-test("el tiempo restante aparece en la actividad BS en curso", () => {
-  /* A las 03:00 la franja en curso es la de RAVEN, que comenzo a las 00:00. */
+test("la hora de termino BS no usa la clase de hora de inicio", () => {
+  const result = render(fridayAt(6, 47, 39));
+  const hero = rowByTaskCode(result, "BSHERO");
+
+  assert.equal(findByClass(hero, "ad-countdown-start").length, 0, "no debe marcar la hora de inicio");
+  assert.equal(findByClass(hero, "ad-countdown-end").length, 1, "debe marcar la hora de termino");
+});
+
+test("el tiempo restante BS solo se muestra durante la ultima hora", () => {
+  /* A las 03:00 la franja en curso es la de RAVEN, que comenzo a las 00:00:
+     quedan exactamente cuatro horas, asi que el restante permanece oculto. */
   const result = render(fridayAt(3, 0, 0));
   const raven = rowByTaskCode(result, "BSRAVEN");
 
   assert.ok(raven, "debe existir la fila BSRAVEN");
   const remaining = findByClass(raven, "ad-bs-remaining")[0];
-  assert.equal(remaining.textContent, "01:00:00");
+  assert.equal(remaining.textContent, "", "con una hora de margen el restante no se muestra");
+
+  /* Un segundo despues ya queda menos de una hora y aparece. */
+  result.update(fridayAt(3, 0, 1));
+  assert.equal(remaining.textContent, "00:59:59");
+
+  /* Y se actualiza en cada tick. */
+  result.update(fridayAt(3, 0, 2));
+  assert.equal(remaining.textContent, "00:59:58");
+});
+
+test("el tiempo restante BS vive en la columna Recurso", () => {
+  const result = render(fridayAt(3, 0, 1));
+  const raven = rowByTaskCode(result, "BSRAVEN");
+
+  /* El restante cuelga del texto del recurso, no del contador. */
+  const resource = findByClass(raven, "ad-resource")[0];
+  assert.equal(findByClass(resource, "ad-bs-remaining").length, 1);
+
+  const time = findByClass(raven, "ad-time")[0];
+  assert.equal(findByClass(time, "ad-bs-remaining").length, 0, "el contador no lleva el restante");
+  assert.equal(findByClass(time, "ad-bs-elapsed").length, 1, "el contador lleva el transcurrido");
 });
 
 test("las estrellas de las tareas BS se pintan en rojo", () => {
@@ -849,15 +880,34 @@ test("el consejo se ubica debajo de la actividad BS en curso", () => {
   assert.ok(!advice.classList.contains("ad-off-task"), "el consejo no es una actividad proxima");
 });
 
-test("la columna Contador del consejo queda vacia", () => {
+test("la columna Contador del consejo muestra la hora de termino del entrenamiento", () => {
   const result = render(fridayAt(10, 16, 32));
 
   const advice = adviceRowOf(result);
   const counter = findByClass(advice, "ad-time")[0];
 
-  assert.equal(counter.textContent, "", "el consejo no muestra contador");
+  /* El consejo no lleva contador de tiempo transcurrido, solo la hora en
+     que acaba el entrenamiento optimo. */
   assert.equal(findByClass(advice, "ad-bs-elapsed").length, 0);
   assert.equal(findByClass(advice, "ad-bs-remaining").length, 0);
+
+  /* La hora es la actual mas el tiempo restante de entrenamiento optimo.
+     El viernes a las 10:16:32 UTC-2 el consejo marca 04:43:28, de modo que
+     el entrenamiento optimo acaba a las 15:00 UTC-2. */
+  const time = findByClass(advice, "ad-training-advice-time")[0];
+  assert.equal(time.textContent, "04:43:28");
+
+  const end = findByClass(advice, "ad-countdown-end")[0];
+  assert.ok(end, "debe existir la hora de termino en el contador");
+  assert.ok(end.textContent.startsWith("⚑"), "la hora de termino lleva la bandera");
+  assert.ok(/⚑\S* \d{2}:\d{2}$/.test(end.textContent), "el formato es bandera y HH:MM");
+
+  /* La hora local del navegador coincide con la calculada a partir del
+     instante UTC-2 de referencia. */
+  const expected = new Date(fridayAt(10, 16, 32) + 4 * 3600000 + 43 * 60000 + 28 * 1000);
+  const expectedLabel = String(expected.getHours()).padStart(2, "0") + ":" +
+    String(expected.getMinutes()).padStart(2, "0");
+  assert.equal(end.textContent.slice(-5), expectedLabel, "la hora coincide con el calculo");
 });
 
 test("el consejo muestra el tiempo optimo en la columna Tarea", () => {

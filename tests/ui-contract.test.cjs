@@ -886,8 +886,16 @@ test("el consejo de tiempo de entrenamiento es una fila BS bajo la actividad en 
   assert.match(js, /timeEl\.className = "ad-training-advice-time"/);
   assert.match(js, /timeEl\.textContent = fmtCounter\(trainEndSec - nowSec\)/);
 
+  /* La columna de contador muestra la hora de termino del entrenamiento
+     optimo, con la bandera y el formato HH:MM. */
+  assert.match(js, /function appendTrainingAdviceCounter\(timeCell, trainEndSec, startDayMs\)/);
+  assert.match(js, /function trainingAdviceEndText\(trainEndSec, startDayMs\)/);
+  assert.match(js, /endEl\.className = "ad-countdown-end"/);
+  assert.match(js, /BS_FINISH_ICON \+ " " \+ fmtEndTime\(startDayMs, trainEndSec\)/);
+
   /* Se actualiza en cada tick. */
   assert.match(js, /counter\.timeEl\.textContent = fmtCounter\(trainLeft\)/);
+  assert.match(js, /counter\.endEl\.textContent = trainingAdviceEndText\(counter\.trainEndSec, counter\.startDayMs\)/);
 
   /* El formato antiguo desaparece del codigo y de los estilos. */
   assert.doesNotMatch(js, /fmtTrainTime/);
@@ -938,20 +946,51 @@ test("el grupo Battle Survival se separa con la clase de separador de eventos", 
   assert.match(js, /lastRow\.className \+= " ad-event-separator"/);
 });
 
-test("el contador BS muestra el tiempo restante de la duracion de cuatro horas", () => {
+test("el contador BS muestra la hora de termino y el restante en la columna Recurso", () => {
   const js = read("js/activities-daily.js");
   const css = read("css/activities-daily.css");
 
   /* El estado vinculado expone el tiempo restante de la duracion. */
   assert.match(js, /remainingSec: LINKED_DEFAULT_DURATION - elapsed/);
 
-  /* El contador BS se compone de dos nodos actualizados en cada tick. */
-  assert.match(js, /elapsedEl\.className = "ad-bs-elapsed"/);
-  assert.match(js, /remainingEl\.className = "ad-bs-remaining"/);
-  assert.match(js, /counter\.remainingEl\.textContent = result\.state === STATE_PROGRESS \? "" \+ fmtCounter\(result\.remainingSec\) : ""/);
+  /* El restante solo es visible durante la ultima hora de la franja. */
+  assert.match(js, /var BS_REMAINING_VISIBLE_SEC = 3600/);
+  assert.match(js, /function bsRemainingText\(state, remainingSec\)/);
+  assert.match(js, /if \(remainingSec >= BS_REMAINING_VISIBLE_SEC\) return ""/);
 
-  /* Estilo del tiempo restante, bajo el contador. */
-  assert.match(css, /\.ad-bs-remaining,\s*\n\.ad-countdown-start \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#666/s);
+  /* El contador BS se compone del tiempo transcurrido y de la hora de
+     termino, con su propia clase. */
+  assert.match(js, /elapsedEl\.className = "ad-bs-elapsed"/);
+  assert.match(js, /bsEndEl\.className = "ad-countdown-end"/);
+  assert.match(js, /remainingEl\.className = "ad-bs-remaining"/);
+  assert.match(js, /counter\.remainingEl\.textContent = bsRemainingText\(result\.state, result\.remainingSec\)/);
+
+  /* El restante se anade a la celda del recurso, no a la del contador. */
+  assert.match(js, /if \(bsRemainingEl\) resourceCell\.appendChild\(bsRemainingEl\)/);
+
+  /* Estilo del tiempo restante, con la animacion del rojo oscuro al
+     rojo escarlata. */
+  assert.match(css, /\.ad-bs-remaining \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#8a0000[^}]*animation:\s*uxm-ad-bs-remaining/s);
+  assert.match(css, /@keyframes uxm-ad-bs-remaining \{[^}]*color:\s*#8a0000[^}]*\}[^}]*50% \{[^}]*color:\s*#ff2400/s);
+
+  /* La animacion se desactiva con movimiento reducido. */
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.ad-bs-remaining \{[^}]*animation:\s*none/s);
+});
+
+test("la hora de termino usa la clase propia y la bandera monocroma", () => {
+  const js = read("js/activities-daily.js");
+  const css = read("css/activities-daily.css");
+
+  /* La bandera monocroma hereda el color del nodo que la contiene. */
+  assert.match(js, /var BS_FINISH_ICON = "⚑/);
+  assert.match(js, /function fmtEndTime\(startDayMs, endSec\)/);
+
+  /* La clase de hora de termino es distinta de la de hora de inicio. */
+  assert.match(js, /startEl\.className = "ad-countdown-start"/);
+  assert.match(js, /bsEndEl\.className = "ad-countdown-end"/);
+
+  /* Estilo propio de la hora de termino, en rojo oscuro. */
+  assert.match(css, /\.ad-countdown-end \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#8a0000/s);
 });
 
 test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el contador", () => {
