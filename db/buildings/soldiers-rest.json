@@ -1,0 +1,474 @@
+[
+  {
+    "Lv": 1,
+    "Cost": {
+      "Grain": 10,
+      "Timber": 10
+    },
+    "Time": "00:00:03",
+    "Requires": "Sanctuary Lv.22, Season 1, day 1+",
+    "Troop Reception Rate": 0.18,
+    "Troop Reception Capacity": 400,
+    "Rest Cooldown": 216000,
+    "Help Accepted": 5,
+    "ability": 500,
+    "Power": 500
+  },
+  {
+    "Lv": 2,
+    "Cost": {
+      "Grain": 149,
+      "Timber": 149
+    },
+    "Time": "00:01:40",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.19,
+    "Troop Reception Capacity": 450,
+    "Rest Cooldown": 216000,
+    "Help Accepted": 5,
+    "ability": 1000,
+    "Power": 1000
+  },
+  {
+    "Lv": 3,
+    "Cost": {
+      "Grain": 675,
+      "Timber": 675
+    },
+    "Time": "00:03:00",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.2,
+    "Troop Reception Capacity": 500,
+    "Rest Cooldown": 212400,
+    "Help Accepted": 5,
+    "ability": 1500,
+    "Power": 1500
+  },
+  {
+    "Lv": 4,
+    "Cost": {
+      "Grain": 1700,
+      "Timber": 1700
+    },
+    "Time": "00:04:20",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.21,
+    "Troop Reception Capacity": 550,
+    "Rest Cooldown": 212400,
+    "Help Accepted": 5,
+    "ability": 2000,
+    "Power": 2000
+  },
+  {
+    "Lv": 5,
+    "Cost": {
+      "Grain": 14100,
+      "Timber": 14100
+    },
+    "Time": "00:10:00",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.22,
+    "Troop Reception Capacity": 600,
+    "Rest Cooldown": 212400,
+    "Help Accepted": 5,
+    "ability": 2500,
+    "Power": 2500
+  },
+  {
+    "Lv": 6,
+    "Cost": {
+      "Grain": 61100,
+      "Timber": 61100
+    },
+    "Time": "00:38:28",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.23,
+    "Troop Reception Capacity": 650,
+    "Rest Cooldown": 208800,
+    "Help Accepted": 6,
+    "ability": 3000,
+    "Power": 3000
+  },
+  {
+    "Lv": 7,
+    "Cost": {
+      "Grain": 119000,
+      "Timber": 119000
+    },
+    "Time": "01:06:28",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.24,
+    "Troop Reception Capacity": 700,
+    "Rest Cooldown": 208800,
+    "Help Accepted": 6,
+    "ability": 3500,
+    "Power": 3500
+  },
+  {
+    "Lv": 8,
+    "Cost": {
+      "Grain": 192000,
+      "Timber": 192000
+    },
+    "Time": "02:15:08",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.25,
+    "Troop Reception Capacity": 750,
+    "Rest Cooldown": 208800,
+    "Help Accepted": 6,
+    "ability": 4200,
+    "Power": 4200
+  },
+  {
+    "Lv": 9,
+    "Cost": {
+      "Grain": 313000,
+      "Timber": 313000,
+      "Herb": 50500
+    },
+    "Time": "03:04:28",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.26,
+    "Troop Reception Capacity": 800,
+    "Rest Cooldown": 205200,
+    "Help Accepted": 6,
+    "ability": 5100,
+    "Power": 5100
+  },
+  {
+    "Lv": 10,
+    "Cost": {
+      "Grain": 369000,
+      "Timber": 369000,
+      "Herb": 59800
+    },
+    "Time": "04:10:16",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.27,
+    "Troop Reception Capacity": 850,
+    "Rest Cooldown": 205200,
+    "Help Accepted": 6,
+    "ability": 6100,
+    "Power": 6100
+  },
+  {
+    "Lv": 11,
+    "Cost": {
+      "Grain": 934000,
+      "Timber": 934000,
+      "Herb": 151000
+    },
+    "Time": "05:25:33",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.28,
+    "Troop Reception Capacity": 900,
+    "Rest Cooldown": 205200,
+    "Help Accepted": 7,
+    "ability": 7600,
+    "Power": 7600
+  },
+  {
+    "Lv": 12,
+    "Cost": {
+      "Grain": 1600000,
+      "Timber": 1600000,
+      "Herb": 251000
+    },
+    "Time": "07:03:12",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.29,
+    "Troop Reception Capacity": 950,
+    "Rest Cooldown": 201600,
+    "Help Accepted": 7,
+    "ability": 9600,
+    "Power": 9600
+  },
+  {
+    "Lv": 13,
+    "Cost": {
+      "Grain": 1700000,
+      "Timber": 1700000,
+      "Herb": 277000
+    },
+    "Time": "09:10:10",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.3,
+    "Troop Reception Capacity": 1000,
+    "Rest Cooldown": 201600,
+    "Help Accepted": 7,
+    "ability": 11600,
+    "Power": 11600
+  },
+  {
+    "Lv": 14,
+    "Cost": {
+      "Grain": 2400000,
+      "Timber": 2400000,
+      "Herb": 391000
+    },
+    "Time": "11:55:13",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.31,
+    "Troop Reception Capacity": 1050,
+    "Rest Cooldown": 201600,
+    "Help Accepted": 7,
+    "ability": 14000,
+    "Power": 14000
+  },
+  {
+    "Lv": 15,
+    "Cost": {
+      "Grain": 3400000,
+      "Timber": 3400000,
+      "Herb": 545000
+    },
+    "Time": "16:41:18",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.32,
+    "Troop Reception Capacity": 1100,
+    "Rest Cooldown": 198000,
+    "Help Accepted": 7,
+    "ability": 16800,
+    "Power": 16800
+  },
+  {
+    "Lv": 16,
+    "Cost": {
+      "Grain": 6100000,
+      "Timber": 6100000,
+      "Herb": 963000
+    },
+    "Time": "23:21:50",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.33,
+    "Troop Reception Capacity": 1150,
+    "Rest Cooldown": 198000,
+    "Help Accepted": 8,
+    "ability": 20600,
+    "Power": 20600
+  },
+  {
+    "Lv": 17,
+    "Cost": {
+      "Grain": 7900000,
+      "Timber": 7900000,
+      "Herb": 1300000
+    },
+    "Time": "1d 08:42:33",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.34,
+    "Troop Reception Capacity": 1200,
+    "Rest Cooldown": 198000,
+    "Help Accepted": 8,
+    "ability": 24900,
+    "Power": 24900
+  },
+  {
+    "Lv": 18,
+    "Cost": {
+      "Grain": 14000000,
+      "Timber": 14000000,
+      "Herb": 2200000
+    },
+    "Time": "1d 21:47:35",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.35,
+    "Troop Reception Capacity": 1250,
+    "Rest Cooldown": 194400,
+    "Help Accepted": 8,
+    "ability": 30600,
+    "Power": 30600
+  },
+  {
+    "Lv": 19,
+    "Cost": {
+      "Grain": 17000000,
+      "Timber": 17000000,
+      "Herb": 2700000
+    },
+    "Time": "2d 16:06:36",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.36,
+    "Troop Reception Capacity": 1300,
+    "Rest Cooldown": 194400,
+    "Help Accepted": 8,
+    "ability": 36900,
+    "Power": 36900
+  },
+  {
+    "Lv": 20,
+    "Cost": {
+      "Grain": 30300000,
+      "Timber": 30300000,
+      "Herb": 4800000
+    },
+    "Time": "3d 17:45:15",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.37,
+    "Troop Reception Capacity": 1350,
+    "Rest Cooldown": 190800,
+    "Help Accepted": 8,
+    "ability": 45200,
+    "Power": 45200
+  },
+  {
+    "Lv": 21,
+    "Cost": {
+      "Grain": 42000000,
+      "Timber": 42000000,
+      "Herb": 6700000
+    },
+    "Time": "5d 00:15:09",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.38,
+    "Troop Reception Capacity": 1415,
+    "Rest Cooldown": 190800,
+    "Help Accepted": 9,
+    "ability": 55000,
+    "Power": 55000
+  },
+  {
+    "Lv": 22,
+    "Cost": {
+      "Grain": 54300000,
+      "Timber": 54300000,
+      "Herb": 8800000
+    },
+    "Time": "6d 12:19:41",
+    "Requires": "Sanctuary Lv.22",
+    "Troop Reception Rate": 0.39,
+    "Troop Reception Capacity": 1480,
+    "Rest Cooldown": 187200,
+    "Help Accepted": 9,
+    "ability": 66100,
+    "Power": 66100
+  },
+  {
+    "Lv": 23,
+    "Cost": {
+      "Grain": 68200000,
+      "Timber": 68200000,
+      "Herb": 11000000
+    },
+    "Time": "8d 11:13:35",
+    "Requires": "Sanctuary Lv.23",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1545,
+    "Rest Cooldown": 187200,
+    "Help Accepted": 9,
+    "ability": 78600,
+    "Power": 78600
+  },
+  {
+    "Lv": 24,
+    "Cost": {
+      "Grain": 84700000,
+      "Timber": 84700000,
+      "Herb": 14000000
+    },
+    "Time": "11d 20:31:02",
+    "Requires": "Sanctuary Lv.24",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1610,
+    "Rest Cooldown": 183600,
+    "Help Accepted": 9,
+    "ability": 92600,
+    "Power": 92600
+  },
+  {
+    "Lv": 25,
+    "Cost": {
+      "Grain": 139000000,
+      "Timber": 139000000,
+      "Herb": 22900000
+    },
+    "Time": "16d 14:19:26",
+    "Requires": "Sanctuary Lv.25",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1675,
+    "Rest Cooldown": 183600,
+    "Help Accepted": 9,
+    "ability": 110500,
+    "Power": 110500
+  },
+  {
+    "Lv": 26,
+    "Cost": {
+      "Grain": 199000000,
+      "Timber": 199000000,
+      "Herb": 31800000
+    },
+    "Time": "23d 05:39:12",
+    "Requires": "Sanctuary Lv.26",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1740,
+    "Rest Cooldown": 180000,
+    "Help Accepted": 10,
+    "ability": 131800,
+    "Power": 131800
+  },
+  {
+    "Lv": 27,
+    "Cost": {
+      "Grain": 259000000,
+      "Timber": 259000000,
+      "Herb": 41900000
+    },
+    "Time": "32d 12:42:54",
+    "Requires": "Sanctuary Lv.27",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1805,
+    "Rest Cooldown": 180000,
+    "Help Accepted": 10,
+    "ability": 156100,
+    "Power": 156100
+  },
+  {
+    "Lv": 28,
+    "Cost": {
+      "Grain": 370000000,
+      "Timber": 370000000,
+      "Herb": 59100000
+    },
+    "Time": "45d 13:00:03",
+    "Requires": "Sanctuary Lv.28",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1870,
+    "Rest Cooldown": 176400,
+    "Help Accepted": 10,
+    "ability": 185100,
+    "Power": 185100
+  },
+  {
+    "Lv": 29,
+    "Cost": {
+      "Grain": 523000000,
+      "Timber": 523000000,
+      "Herb": 83500000
+    },
+    "Time": "59d 04:54:03",
+    "Requires": "Sanctuary Lv.29",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 1935,
+    "Rest Cooldown": 176400,
+    "Help Accepted": 10,
+    "ability": 219500,
+    "Power": 219500
+  },
+  {
+    "Lv": 30,
+    "Cost": {
+      "Grain": 718000000,
+      "Timber": 718000000,
+      "Herb": 120000000
+    },
+    "Time": "76d 23:10:17",
+    "Requires": "Sanctuary Lv.30",
+    "Troop Reception Rate": 0.4,
+    "Troop Reception Capacity": 2000,
+    "Rest Cooldown": 172800,
+    "Help Accepted": 10,
+    "ability": 260000,
+    "Power": 260000
+  }
+]

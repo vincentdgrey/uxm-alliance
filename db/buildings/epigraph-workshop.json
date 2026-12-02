@@ -1,0 +1,354 @@
+[
+  {
+    "Lv": 1,
+    "Cost": {
+      "Grain": 10,
+      "Timber": 10
+    },
+    "Time": "00:00:02",
+    "Requires": "Sanctuary Lv.5, Server day 78+",
+    "ability": 600,
+    "Power": 600
+  },
+  {
+    "Lv": 2,
+    "Cost": {
+      "Grain": 150,
+      "Timber": 150
+    },
+    "Time": "00:00:11",
+    "Requires": "Sanctuary Lv.5",
+    "ability": 1200,
+    "Power": 1200
+  },
+  {
+    "Lv": 3,
+    "Cost": {
+      "Grain": 680,
+      "Timber": 680
+    },
+    "Time": "00:00:50",
+    "Requires": "Sanctuary Lv.5",
+    "ability": 2000,
+    "Power": 2000
+  },
+  {
+    "Lv": 4,
+    "Cost": {
+      "Grain": 1700,
+      "Timber": 1700
+    },
+    "Time": "00:01:55",
+    "Requires": "Sanctuary Lv.5",
+    "ability": 2600,
+    "Power": 2600
+  },
+  {
+    "Lv": 5,
+    "Cost": {
+      "Grain": 6800,
+      "Timber": 6800
+    },
+    "Time": "00:05:51",
+    "Requires": "Sanctuary Lv.5",
+    "ability": 3500,
+    "Power": 3500
+  },
+  {
+    "Lv": 6,
+    "Cost": {
+      "Grain": 20000,
+      "Timber": 20000
+    },
+    "Time": "00:11:42",
+    "Requires": "Sanctuary Lv.6",
+    "ability": 4000,
+    "Power": 4000
+  },
+  {
+    "Lv": 7,
+    "Cost": {
+      "Grain": 41000,
+      "Timber": 41000
+    },
+    "Time": "00:23:24",
+    "Requires": "Sanctuary Lv.7",
+    "ability": 4900,
+    "Power": 4900
+  },
+  {
+    "Lv": 8,
+    "Cost": {
+      "Grain": 65000,
+      "Timber": 65000
+    },
+    "Time": "00:46:48",
+    "Requires": "Sanctuary Lv.8",
+    "ability": 5600,
+    "Power": 5600
+  },
+  {
+    "Lv": 9,
+    "Cost": {
+      "Grain": 100000,
+      "Timber": 100000,
+      "Herb": 50000
+    },
+    "Time": "01:05:32",
+    "Requires": "Sanctuary Lv.9",
+    "ability": 6200,
+    "Power": 6200
+  },
+  {
+    "Lv": 10,
+    "Cost": {
+      "Grain": 120000,
+      "Timber": 120000,
+      "Herb": 60000
+    },
+    "Time": "01:25:11",
+    "Requires": "Sanctuary Lv.10",
+    "ability": 7000,
+    "Power": 7000
+  },
+  {
+    "Lv": 11,
+    "Cost": {
+      "Grain": 310000,
+      "Timber": 310000,
+      "Herb": 150000
+    },
+    "Time": "01:50:44",
+    "Requires": "Sanctuary Lv.11",
+    "ability": 7900,
+    "Power": 7900
+  },
+  {
+    "Lv": 12,
+    "Cost": {
+      "Grain": 530000,
+      "Timber": 530000,
+      "Herb": 250000
+    },
+    "Time": "02:23:57",
+    "Requires": "Sanctuary Lv.12",
+    "ability": 9300,
+    "Power": 9300
+  },
+  {
+    "Lv": 13,
+    "Cost": {
+      "Grain": 580000,
+      "Timber": 580000,
+      "Herb": 280000
+    },
+    "Time": "03:07:08",
+    "Requires": "Sanctuary Lv.13",
+    "ability": 10500,
+    "Power": 10500
+  },
+  {
+    "Lv": 14,
+    "Cost": {
+      "Grain": 810000,
+      "Timber": 810000,
+      "Herb": 390000
+    },
+    "Time": "04:03:17",
+    "Requires": "Sanctuary Lv.14",
+    "ability": 12000,
+    "Power": 12000
+  },
+  {
+    "Lv": 15,
+    "Cost": {
+      "Grain": 1100000,
+      "Timber": 1100000,
+      "Herb": 550000
+    },
+    "Time": "05:40:35",
+    "Requires": "Sanctuary Lv.15",
+    "ability": 13900,
+    "Power": 13900
+  },
+  {
+    "Lv": 16,
+    "Cost": {
+      "Grain": 2000000,
+      "Timber": 2000000,
+      "Herb": 970000
+    },
+    "Time": "07:56:49",
+    "Requires": "Sanctuary Lv.16",
+    "ability": 16200,
+    "Power": 16200
+  },
+  {
+    "Lv": 17,
+    "Cost": {
+      "Grain": 2600000,
+      "Timber": 2600000,
+      "Herb": 1300000
+    },
+    "Time": "11:07:33",
+    "Requires": "Sanctuary Lv.17",
+    "ability": 18900,
+    "Power": 18900
+  },
+  {
+    "Lv": 18,
+    "Cost": {
+      "Grain": 4600000,
+      "Timber": 4600000,
+      "Herb": 2200000
+    },
+    "Time": "15:34:34",
+    "Requires": "Sanctuary Lv.18",
+    "ability": 22500,
+    "Power": 22500
+  },
+  {
+    "Lv": 19,
+    "Cost": {
+      "Grain": 5500000,
+      "Timber": 5500000,
+      "Herb": 2700000
+    },
+    "Time": "21:48:23",
+    "Requires": "Sanctuary Lv.19",
+    "ability": 26600,
+    "Power": 26600
+  },
+  {
+    "Lv": 20,
+    "Cost": {
+      "Grain": 10000000,
+      "Timber": 10000000,
+      "Herb": 4800000
+    },
+    "Time": "1d 06:31:44",
+    "Requires": "Sanctuary Lv.20",
+    "ability": 31800,
+    "Power": 31800
+  },
+  {
+    "Lv": 21,
+    "Cost": {
+      "Grain": 14000000,
+      "Timber": 14000000,
+      "Herb": 6700000
+    },
+    "Time": "1d 15:41:15",
+    "Requires": "Sanctuary Lv.21",
+    "ability": 37900,
+    "Power": 37900
+  },
+  {
+    "Lv": 22,
+    "Cost": {
+      "Grain": 18000000,
+      "Timber": 18000000,
+      "Herb": 8700000
+    },
+    "Time": "2d 03:35:37",
+    "Requires": "Sanctuary Lv.22",
+    "ability": 45100,
+    "Power": 45100
+  },
+  {
+    "Lv": 23,
+    "Cost": {
+      "Grain": 23000000,
+      "Timber": 23000000,
+      "Herb": 11000000
+    },
+    "Time": "2d 19:04:18",
+    "Requires": "Sanctuary Lv.23",
+    "ability": 53000,
+    "Power": 53000
+  },
+  {
+    "Lv": 24,
+    "Cost": {
+      "Grain": 28000000,
+      "Timber": 28000000,
+      "Herb": 14000000
+    },
+    "Time": "3d 21:54:01",
+    "Requires": "Sanctuary Lv.24",
+    "ability": 61900,
+    "Power": 61900
+  },
+  {
+    "Lv": 25,
+    "Cost": {
+      "Grain": 48000000,
+      "Timber": 48000000,
+      "Herb": 23000000
+    },
+    "Time": "5d 11:27:37",
+    "Requires": "Sanctuary Lv.25",
+    "ability": 73500,
+    "Power": 73500
+  },
+  {
+    "Lv": 26,
+    "Cost": {
+      "Grain": 67000000,
+      "Timber": 67000000,
+      "Herb": 32000000
+    },
+    "Time": "7d 16:02:39",
+    "Requires": "Sanctuary Lv.26",
+    "ability": 87100,
+    "Power": 87100
+  },
+  {
+    "Lv": 27,
+    "Cost": {
+      "Grain": 88000000,
+      "Timber": 88000000,
+      "Herb": 42000000
+    },
+    "Time": "10d 17:39:43",
+    "Requires": "Sanctuary Lv.27",
+    "ability": 102500,
+    "Power": 102500
+  },
+  {
+    "Lv": 28,
+    "Cost": {
+      "Grain": 120000000,
+      "Timber": 120000000,
+      "Herb": 59000000
+    },
+    "Time": "15d 00:43:35",
+    "Requires": "Sanctuary Lv.28",
+    "ability": 120900,
+    "Power": 120900
+  },
+  {
+    "Lv": 29,
+    "Cost": {
+      "Grain": 170000000,
+      "Timber": 170000000,
+      "Herb": 83000000
+    },
+    "Time": "19d 12:56:40",
+    "Requires": "Sanctuary Lv.29",
+    "ability": 142600,
+    "Power": 142600
+  },
+  {
+    "Lv": 30,
+    "Cost": {
+      "Grain": 240000000,
+      "Timber": 240000000,
+      "Herb": 120000000
+    },
+    "Time": "25d 09:37:40",
+    "Requires": "Sanctuary Lv.30",
+    "ability": 168400,
+    "Power": 168400
+  }
+]
