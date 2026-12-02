@@ -63,11 +63,11 @@
           SKILLB:{objective:"Usa Insignia de Habilidad, Prioridad Aumentar Habilidad Héroe UR",resource:"Insignia de Habilidad"},
 
           SOLD1TRN:{objective:"Usa Aceleración de Entrenamiento, Activa Ministerio de Guerra",resource:"Acelerador Entrenamiento"},
-          SOLDT10:{objective:"Entrena Soldado, Prioridad Promover T7 a T8",resource:"Soldados T6 > T7 > T8"},
+          SOLDT10:{objective:"Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover",resource:"Soldado T10"},
           SOLDDFT:{objective:"Derrota Soldados, Duelo de Alianzas",resource:"Atacando"},
           SOLDLST:{objective:"Pierde Soldados, Duelo de Alianzas",resource:"Defensa"},
           SOLDMTC:{objective:"Derrota Soldados (partida específica)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra",resource:"Soldado T7"},
+          DYSOLDIER:{objective:"Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra",staticObjective:"Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra",resource:"Soldado T7"},
           DYWALL:{objective:"Retira tus soldados del Muro; Día de Guerra",resource:"Muro Santuario"},
 
           HEA1SP:{objective:"Usa Aceleración de Curación, Buff de Curación +150%",resource:"Acelerador Curación"},
@@ -86,9 +86,9 @@
 
           CHEESE7:{objective:"350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1",resource:"Trampa del Queso"},
           UNDEAD:{objective:"Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado",resource:"Murallas"},
-          DEMONW:{objective:"Rey Demonio Guerrero, Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
-          DEMONR:{objective:"Rey Demonio Montaraz, Daño Héroe Brujo +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
-          DEMONZ:{objective:"Rey Demonio Brujo, Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
+          DEMONW:{objective:"Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
+          DEMONR:{objective:"Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
+          DEMONZ:{objective:"Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero, 4 DPS + 1 Soporte",resource:"Rey Demonio"},
 
           BSBUILD:{objective:"★ Insignias de Habilidad, Oportunidad al Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H]",resource:"Edificios"},
           BSHERO:{objective:"★ Insignias de Habilidad, Oportunidad al Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe",resource:"Heroes"},
@@ -189,7 +189,7 @@ pageDailyLead:"Details of the daily activities that will help you improve every 
           SOLDDFT:{objective:"Defeating Soldiers, Alliance Duel",resource:"Attacking"},
           SOLDLST:{objective:"Losing Soldiers, Alliance Duel",resource:"Defense"},
           SOLDMTC:{objective:"Defeating Soldiers (specific match)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Train T6 or T7 Soldiers; Promote on the War Preparation Day",resource:"Soldier T7"},
+          DYSOLDIER:{objective:"Optimal Training Time {train-time} Train T6 or T7 Soldiers (Battle Survival {countdown-end}), Promote on the War Preparation Day",staticObjective:"Train T6 or T7 Soldiers; Promote on the War Preparation Day",resource:"Soldier T7"},
           DYWALL:{objective:"Withdraw your soldiers from the Wall; War Day",resource:"Sanctuary Wall"},
 
           HEA1SP:{objective:"Use Healing Speedup, Healing Buff +150%",resource:"Healing Speedup"},
@@ -291,7 +291,7 @@ pageDailyLead:"Detalhes das atividades diárias que o ajudarão a melhorar todos
           SOLDDFT:{objective:"Derrote Soldados, Duelo de Alianças",resource:"Atacando"},
           SOLDLST:{objective:"Perca Soldados, Duelo de Alianças",resource:"Defesa"},
           SOLDMTC:{objective:"Derrote Soldados (partida específica)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra",resource:"Soldado T7"},
+          DYSOLDIER:{objective:"Tempo Ótimo de Treinamento {train-time} Treine Soldados T6 ou T7 (Battle Survival {countdown-end}), Promova no Dia de Preparação para a Guerra",staticObjective:"Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra",resource:"Soldado T7"},
           DYWALL:{objective:"Retire seus soldados do Muro; Dia de Guerra",resource:"Muro do Santuário"},
 
           HEA1SP:{objective:"Use Aceleração de Cura, Bônus de Cura +150%",resource:"Aceleração de Cura"},
@@ -393,7 +393,7 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SOLDDFT:{objective:"Sconfiggi Soldati, Duelo delle Alleanze",resource:"Attacco"},
           SOLDLST:{objective:"Perdi Soldati, Duelo delle Alleanze",resource:"Difesa"},
           SOLDMTC:{objective:"Sconfiggi Soldati (partita specifica)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra",resource:"Soldato T7"},
+          DYSOLDIER:{objective:"Tempo di Addestramento Ottimale {train-time} Addestra Soldati T6 o T7 (Battle Survival {countdown-end}), Promuovi il Giorno di Preparazione alla Guerra",staticObjective:"Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra",resource:"Soldato T7"},
           DYWALL:{objective:"Ritira i tuoi soldati dal Muro; Giorno di Guerra",resource:"Muro del Santuario"},
 
           HEA1SP:{objective:"Usa Accelerazione di Cura, Bonus di Cura +150%",resource:"Accelerazione di Cura"},
@@ -495,7 +495,7 @@ pageDailyLead:"Dettagli delle attività giornaliere che ti aiuteranno a migliora
           SOLDDFT:{objective:"Besiege Soldaten, Allianz-Duell",resource:"Angriff"},
           SOLDLST:{objective:"Verliere Soldaten, Allianz-Duell",resource:"Verteidigung"},
           SOLDMTC:{objective:"Besiege Soldaten (bestimmtes Match)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern",resource:"Soldat T7"},
+          DYSOLDIER:{objective:"Optimale Trainingszeit {train-time} Trainiere T6- oder T7-Soldaten (Battle Survival {countdown-end}), am Vorkriegstag befördern",staticObjective:"Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern",resource:"Soldat T7"},
           DYWALL:{objective:"Ziehe deine Soldaten von der Mauer zurück; Kriegstag",resource:"Heiligtums-Mauer"},
 
           HEA1SP:{objective:"Nutze Heilungsbeschleunigung, Heilungsbuff +150%",resource:"Heilungsbeschleunigung"},
@@ -616,7 +616,7 @@ pageDailyLead:"Détails des activités quotidiennes qui vous aideront à vous am
           SOLDDFT:{objective:"Vaincre des Soldats, Duel d'Alliance",resource:"Attaque"},
           SOLDLST:{objective:"Perdre des Soldats, Duel d'Alliance",resource:"Défense"},
           SOLDMTC:{objective:"Vaincre des Soldats (match spécifique)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre",resource:"Soldat T7"},
+          DYSOLDIER:{objective:"Temps d'Entraînement Optimal {train-time} Entraînez des Soldats T6 ou T7 (Battle Survival {countdown-end}), promouvez-les le Jour de Préparation à la Guerre",staticObjective:"Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre",resource:"Soldat T7"},
           DYWALL:{objective:"Retirez vos soldats du Mur ; Jour de Guerre",resource:"Mur du Sanctuaire"},
 
           HEA1SP:{objective:"Utilisez une Accélération de Soin, Bonus de Soin +150%",resource:"Accélération de Soin"},
@@ -718,7 +718,7 @@ pageDailyLead:"毎日改善するためのデイリー活動の詳細。",
           SOLDDFT:{objective:"兵士を撃破する、同盟対決",resource:"攻撃"},
           SOLDLST:{objective:"兵士を失う、同盟対決",resource:"防御"},
           SOLDMTC:{objective:"兵士を撃破する（特定の戦闘）",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"T6またはT7兵士を訓練し、戦争準備日に昇格させる",resource:"兵士 T7"},
+          DYSOLDIER:{objective:"最適な訓練時間 {train-time} T6またはT7兵士を訓練 (Battle Survival {countdown-end})、戦争準備日に昇格させる",staticObjective:"T6またはT7兵士を訓練し、戦争準備日に昇格させる",resource:"兵士 T7"},
           DYWALL:{objective:"壁から兵士を撤退させる、戦争当日",resource:"聖域の壁"},
 
           HEA1SP:{objective:"治療速度アップを使う、治療バフ +150%",resource:"治療速度アップ"},
@@ -820,7 +820,7 @@ pageDailyLead:"Подробности ежедневных активносте�
           SOLDDFT:{objective:"Победить Солдат, Дуэль Альянсов",resource:"Атака"},
           SOLDLST:{objective:"Потерять Солдат, Дуэль Альянсов",resource:"Оборона"},
           SOLDMTC:{objective:"Победить Солдат (конкретный матч)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне",resource:"Солдат T7"},
+          DYSOLDIER:{objective:"Оптимальное время тренировки {train-time} Обучить Солдат T6 или T7 (Battle Survival {countdown-end}), повысить их в День Подготовки к Войне",staticObjective:"Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне",resource:"Солдат T7"},
           DYWALL:{objective:"Отозвать солдат со Стены; День Войны",resource:"Стена Святилища"},
 
           HEA1SP:{objective:"Использовать Ускорение Лечения, Бонус Лечения +150%",resource:"Ускорение Лечения"},
@@ -921,7 +921,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SOLDDFT:{objective:"击败士兵，联盟对决",resource:"攻击"},
           SOLDLST:{objective:"损失士兵，联盟对决",resource:"防御"},
           SOLDMTC:{objective:"击败士兵（指定战斗）",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"训练T6或T7士兵，并在战争准备日晋升他们",resource:"士兵 T7"},
+          DYSOLDIER:{objective:"最佳训练时间 {train-time} 训练T6或T7士兵 (Battle Survival {countdown-end})，并在战争准备日晋升他们",staticObjective:"训练T6或T7士兵，并在战争准备日晋升他们",resource:"士兵 T7"},
           DYWALL:{objective:"将士兵从城墙撤回；战争日",resource:"圣所城墙"},
 
           HEA1SP:{objective:"使用治疗加速，治疗增益 +150%",resource:"治疗加速"},
@@ -1154,7 +1154,8 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
             resource:"T8 vs T8"
           },
           DYSOLDIER:{
-            objective:"T6 veya T7 Askerleri Eğit, Savaş Hazırlık Gününde Yükselt",
+            objective:"Optimal Eğitim Süresi {train-time} T6 veya T7 Askerleri Eğit (Battle Survival {countdown-end}), Savaş Hazırlık Gününde Yükselt",
+            staticObjective:"T6 veya T7 Askerleri Eğit, Savaş Hazırlık Gününde Yükselt",
             resource:"Asker T7"
           },
           DYWALL:{
@@ -1347,7 +1348,7 @@ pageDailyLead:"每日活动的详细信息，帮助你每天不断进步。",
           SOLDDFT:{objective:"Pokonaj Żołnierzy, Pojedynek Sojuszy",resource:"Atak"},
           SOLDLST:{objective:"Strac żołnierzy, Pojedynek Sojuszy",resource:"Obrona"},
           SOLDMTC:{objective:"Pokonaj Żołnierzy (wybrane starcie)",resource:"T8 vs T8"},
-          DYSOLDIER:{objective:"Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny",resource:"Żołnierz T7"},
+          DYSOLDIER:{objective:"Optymalny Czas Szkolenia {train-time} Wyszkol żołnierzy T6 lub T7 (Battle Survival {countdown-end}), awansuj w Dniu Przygotowania do Wojny",staticObjective:"Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny",resource:"Żołnierz T7"},
           DYWALL:{objective:"Wycofaj swoich żołnierzy z Muru; Dzień Wojny",resource:"Mur Sanktuarium"},
 
           HEA1SP:{objective:"Użyj Przyspieszenia Leczenia, Bonus Leczenia +150%",resource:"Przyspieszenie Leczenia"},

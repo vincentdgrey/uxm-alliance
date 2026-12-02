@@ -243,7 +243,7 @@
     
     { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DEMONZ", "server_time": "" },
 
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "SOLDT10", "server_time": "", "ani": "S" },
+    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "SOLDT10", "server_time": "", "flag": "S", "ani": "S" },
     { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
     { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "FALCON", "server_time": "", "flag": "S" },
     { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "CON1SP", "server_time": "", "ani": "S" },
@@ -815,9 +815,10 @@
     var OFF_TASK_CLASS = "ad-off-task";
     /* Clase de fila que marca el consejo de tiempo de entrenamiento. */
     var TRAINING_ADVICE_CLASS = "ad-training-advice";
-    /* Codigo de la actividad que declara el consejo de tiempo de
-       entrenamiento optimo. */
-    var TRAINING_CODE = "BSTRAIN";
+    /* Codigo de la actividad de Consejo Diario que muestra el tiempo
+       optimo de entrenamiento y la hora de termino de la proxima Batalla
+       de Supervivencia de tema Soldados. */
+    var TRAINING_CODE = "DYSOLDIER";
     /* Codigo de horario que corresponde a Entrenar Soldados. */
     var TRAIN_CODEBS = "SOLDIER";
     /* Duracion del entrenamiento optimo: el consejo cuenta hasta tres horas
@@ -965,14 +966,15 @@
       };
     }
 
-    /* Fila del consejo de tiempo de entrenamiento optimo. Se ubica bajo la
-       actividad BS en curso y anuncia hasta cuando conviene entrenar antes
-       de la proxima Batalla de Supervivencia de tema Soldados. */
+    /* Fila del consejo de tiempo de entrenamiento optimo. Se ubica dentro
+       de la tarea de Consejo Diario DYSOLDIER del dia actual y anuncia
+       hasta cuando conviene entrenar antes de la proxima Batalla de
+       Supervivencia de tema Soldados. */
     function trainingAdviceRow(noday, trainEndSec) {
       return {
         noday: noday,
         day: DAY_ABBR[noday],
-        event: "BS",
+        event: "DY",
         phase: "",
         code_task: TRAINING_CODE,
         server_time: "",
@@ -982,43 +984,40 @@
     }
 
     /* Escribe el texto del consejo en la columna Tarea. La plantilla declara
-       el marcador {time}, que se reemplaza por un nodo propio con el tiempo
-       restante, de modo que solo ese nodo se actualiza en cada tick. */
-    function appendTrainingAdviceText(cell, template, trainEndSec, nowSec) {
-      var parts = String(template || "").split("{time}");
+       los marcadores {train-time} y {countdown-end}, que se reemplazan por
+       nodos propios, de modo que solo esos nodos se actualizan en cada
+       tick. */
+    function appendTrainingAdviceText(cell, template, trainEndSec, nowSec, startDayMs, noday) {
+      var parts = String(template || "").split(/(\{train-time\}|\{countdown-end\})/);
       cell.textContent = "";
 
-      var headEl = document.createElement("span");
-      headEl.className = "ad-training-advice-text";
-      headEl.textContent = parts[0] || "";
-      cell.appendChild(headEl);
+      var timeEl = null;
+      var endEl = null;
 
-      var timeEl = document.createElement("span");
-      timeEl.className = "ad-training-advice-time";
-      timeEl.textContent = fmtCounter(trainEndSec - nowSec);
-      cell.appendChild(timeEl);
-
-      var tailEl = document.createElement("span");
-      tailEl.className = "ad-training-advice-text";
-      tailEl.textContent = parts[1] || "";
-      cell.appendChild(tailEl);
-
-      counters.push({ tr: cell.parentNode, timeEl: timeEl, trainEndSec: trainEndSec });
-    }
-
-    /* Escribe en la columna de contador del consejo la hora en que termina
-       el entrenamiento optimo. Se calcula como la hora actual mas el tiempo
-       restante, que es exactamente el instante de fin del entrenamiento. */
-    function appendTrainingAdviceCounter(timeCell, trainEndSec, startDayMs) {
-      if (!timeCell) return;
-
-      var endEl = document.createElement("span");
-      endEl.className = "ad-countdown-end";
-      endEl.textContent = trainingAdviceEndText(trainEndSec, startDayMs);
-      timeCell.appendChild(endEl);
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i];
+        if (!part) continue;
+        if (part === "{train-time}") {
+          timeEl = document.createElement("span");
+          timeEl.className = "ad-training-advice-time";
+          timeEl.textContent = fmtCounter(trainEndSec - nowSec);
+          cell.appendChild(timeEl);
+        } else if (part === "{countdown-end}") {
+          endEl = document.createElement("span");
+          endEl.className = "ad-countdown-end";
+          endEl.textContent = trainingAdviceEndText(trainEndSec, startDayMs);
+          cell.appendChild(endEl);
+        } else {
+          var textEl = document.createElement("span");
+          textEl.className = "ad-training-advice-text";
+          textEl.textContent = part;
+          cell.appendChild(textEl);
+        }
+      }
 
       counters.push({
-        tr: timeCell.parentNode, endEl: endEl, trainEndSec: trainEndSec,
+        tr: cell.parentNode, timeEl: timeEl, endEl: endEl,
+        trainEndSec: trainEndSec, trainNoday: noday,
         startDayMs: startDayMs
       });
     }
@@ -1028,6 +1027,27 @@
        segundos desde la medianoche del dia en curso (UTC-2). */
     function trainingAdviceEndText(trainEndSec, startDayMs) {
       return BS_FINISH_ICON + " " + fmtEndTime(startDayMs, trainEndSec);
+    }
+
+    /* Recalcula el instante de fin del entrenamiento optimo del consejo.
+       La proxima franja SOLDIER depende de la franja en curso, de modo que
+       el valor se renueva cuando cambia de franja. */
+    function updateTrainingAdviceEnd(noday, nowSec) {
+      var trainSlot = nextTrainSlot(noday, nowSec);
+      if (!trainSlot) return;
+      for (var i = 0; i < counters.length; i++) {
+        var counter = counters[i];
+        if (counter.trainEndSec === undefined) continue;
+        counter.trainEndSec = trainSlot.endSec;
+        if (counter.timeEl) {
+          var trainLeft = trainSlot.endSec - nowSec;
+          if (trainLeft < 0) trainLeft = 0;
+          counter.timeEl.textContent = fmtCounter(trainLeft);
+        }
+        if (counter.endEl) {
+          counter.endEl.textContent = trainingAdviceEndText(trainSlot.endSec, counter.startDayMs);
+        }
+      }
     }
 
     /* Reconstruye el texto de la tarea separando cada estrella para poder
@@ -1182,18 +1202,23 @@
       appendIconCell(tr, "ad-task-icon", r.code_task);
 
       /* 3. Tarea: el indicador flag solo afecta a esta columna. */
-      var objectiveText = a ? (activityText(r.code_task, "objective") || r.code_task) : r.code_task;
+      /* Los dias futuros muestran la redaccion estatica de la actividad,
+         sin los marcadores dinamicos del consejo. */
+      var objectiveField = (offset > 0 && activityText(r.code_task, "staticObjective"))
+        ? "staticObjective"
+        : "objective";
+      var objectiveText = a ? (activityText(r.code_task, objectiveField) || r.code_task) : r.code_task;
       var taskCell = appendCell(tr, objectiveText, "ad-objective");
       if (flag) taskCell.classList.add("ad-task-flag-" + flag);
       /* Las actividades OFF marcan la fila completa como proxima. */
       if (r.isOff) tr.classList.add(OFF_TASK_CLASS);
-      /* El consejo de entrenamiento anuncia el tiempo restante y muestra en
-         su columna de contador la hora en que termina el entrenamiento
-         optimo, calculada como la hora actual mas ese tiempo restante. */
+      /* El consejo de entrenamiento se integra en la tarea DYSOLDIER del
+         dia actual: anuncia el tiempo restante del entrenamiento optimo y la
+         hora en que este termina, ambos dentro del texto de la columna
+         Tarea. */
       if (r.isTrainingAdvice) {
         tr.classList.add(TRAINING_ADVICE_CLASS);
-        appendTrainingAdviceText(taskCell, objectiveText, r.trainEndSec, nowSec);
-        appendTrainingAdviceCounter(timeCell, r.trainEndSec, startDayMs);
+        appendTrainingAdviceText(taskCell, objectiveText, r.trainEndSec, nowSec, startDayMs, r.noday);
       }
       /* En las actividades BS la estrella de habilidad se pinta en rojo. */
       if (r.isBs) appendStars(taskCell, objectiveText);
@@ -1289,7 +1314,7 @@
 
         var phase = document.createElement("span");
         phase.className = "ad-title-phase";
-        phase.textContent = phaseTitle(noday) + (k === 0 ? " .. " : "");
+        phase.textContent = phaseTitle(noday) + (k === 0 ? "." : "");
         if (k === 0) {
           /* El contador vive en su propio nodo para poder colorearlo
              por separado del resto del titulo y actualizarlo sin
@@ -1360,6 +1385,16 @@
           }
 
           eventRows.forEach(function (r) {
+            /* La tarea de Consejo Diario DYSOLDIER del dia actual incorpora
+               el consejo de entrenamiento optimo: tiempo restante y hora de
+               termino de la proxima Batalla de Supervivencia de tema
+               Soldados. */
+            if (k === 0 && r.code_task === TRAINING_CODE) {
+              var trainSlot = nextTrainSlot(noday, nowSec);
+              if (trainSlot) {
+                r = trainingAdviceRow(noday, trainSlot.endSec);
+              }
+            }
             body.appendChild(buildRow(r, k, startDayMs, nowSec));
           });
 
@@ -1406,10 +1441,9 @@
        siguiente, cada uno en su contenedor propio.
 
        En el dia actual se escribe la actividad BS de la franja en curso, con
-       su contador en estado [PROGRESS], el consejo de tiempo de
-       entrenamiento optimo y todas las actividades OFF que quedan en el dia,
-       con su contador en estado [COUNTDOWN] y el estilo de fila proxima. El
-       listado se reduce en una actividad cada cuatro horas.
+       su contador en estado [PROGRESS], y todas las actividades OFF que
+       quedan en el dia, con su contador en estado [COUNTDOWN] y el estilo de
+       fila proxima. El listado se reduce en una actividad cada cuatro horas.
 
        En el dia siguiente se escriben las seis actividades del dia, todas en
        estado [COUNTDOWN]. La cuenta regresiva se calcula desde el instante
@@ -1427,10 +1461,6 @@
       var currentSlot = bsSchedule[slotIndexAt(noday, nowSec)];
       var currentAct = currentSlot ? bsByCodebs[currentSlot.codebs] : null;
 
-      /* La proxima actividad SOLDIER, posterior a la franja en curso, aporta
-         el tiempo de entrenamiento optimo. */
-      var trainSlot = nextTrainSlot(noday, nowSec);
-
       /* Se retiran las filas anteriores de los grupos y sus contadores. */
       if (body) {
         while (body.children.length) {
@@ -1443,26 +1473,15 @@
         }
       }
       counters = counters.filter(function (counter) {
-        return !counter.isBs && counter.offStartSec === undefined && counter.trainEndSec === undefined;
+        return !counter.isBs && counter.offStartSec === undefined;
       });
 
-      /* Grupo del dia actual: la actividad BS en curso, el consejo de
-         entrenamiento y las OFF que quedan en el dia. */
+      /* Grupo del dia actual: la actividad BS en curso y las OFF que quedan
+         en el dia. */
       if (body && currentAct) {
         var bsRowEl = buildRow(bsRow(currentAct, noday), 0, startDayMs, nowSec);
         bsRowEl.classList.add("ad-bs-task");
         body.appendChild(bsRowEl);
-
-        /* El consejo va bajo la actividad en curso: indica hasta cuando
-           conviene entrenar antes de la proxima Batalla de Supervivencia de
-           tema Soldados. */
-        if (trainSlot) {
-          var adviceRowEl = buildRow(
-            trainingAdviceRow(noday, trainSlot.endSec), 0, startDayMs, nowSec
-          );
-          adviceRowEl.classList.add("ad-bs-task");
-          body.appendChild(adviceRowEl);
-        }
 
         var todaySlots = remainingDaySlots(noday, nowSec);
         for (var s = 0; s < todaySlots.length; s++) {
@@ -1512,14 +1531,18 @@
         buildBattleTaskRows(currentSlotNoday, nowSec, Date.UTC(
           origin.getUTCFullYear(), origin.getUTCMonth(), origin.getUTCDate()
         ));
+        /* El consejo de entrenamiento puede apuntar a otra franja SOLDIER:
+           se recalcula su instante de fin. */
+        updateTrainingAdviceEnd(currentSlotNoday, nowSec);
       }
 
       for (var i = 0; i < counters.length; i++) {
         var counter = counters[i];
         if (counter.trainEndSec !== undefined) {
           /* El consejo de entrenamiento cuenta hasta el final del
-             entrenamiento optimo de la proxima actividad SOLDIER. Su columna
-             de contador muestra la hora de termino de ese entrenamiento. */
+             entrenamiento optimo de la proxima actividad SOLDIER. La hora de
+             termino de ese entrenamiento se muestra junto al texto de la
+             tarea, en la posicion {countdown-end}. */
           var trainLeft = counter.trainEndSec - nowSec;
           if (trainLeft < 0) trainLeft = 0;
           if (counter.timeEl) {

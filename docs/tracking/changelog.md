@@ -1,5 +1,32 @@
 # Changelog
 
+## [261202a] - 2026-12-02
+
+### Added (actividades)
+- **El tiempo restante de la duración de Battle Survival lleva delante un aviso de alerta `⚠ `**, declarado con la regla `.ad-bs-remaining:not(:empty)::before { content: "⚠ "; }` en `css/activities-daily.css`. El símbolo es el carácter **U+26A0** (`⚠`) y no la entidad `&#x1F78B;`, que corresponde a otro carácter. La pseudo-clase `:not(:empty)` hace que el aviso aparezca exactamente en la misma ventana que el contador: solo durante la última hora de la franja, a partir de `00:59:59`.
+
+### Changed (actividades)
+- **El consejo de tiempo de entrenamiento óptimo se integra en la tarea de Consejo Diario `DYSOLDIER`** y deja de ser una fila propia de Batalla Supervivencia. La fila `BSTRAIN` desaparece del grupo `BS`: ese grupo muestra únicamente la actividad en curso y las actividades `OFF...` pendientes del día.
+  - En `js/activities-daily.js`, `TRAINING_CODE` pasa de `"BSTRAIN"` a `"DYSOLDIER"` y `buildBattleTaskRows()` ya no crea la fila de consejo. La actividad `BSTRAIN` permanece en `ACTIVITY_CODE` y en las traducciones como entrada de catálogo, pero no se renderiza.
+  - **La columna Tarea de `DYSOLDIER` muestra los dos datos del consejo**: el marcador `{train-time}` se sustituye por un `<span class="ad-training-advice-time">` con el tiempo restante en formato `HH:MM:SS`, y el marcador `{countdown-end}` por un `<span class="ad-countdown-end">` con la hora de término en formato `⚑︎ HH:MM`. `appendTrainingAdviceText()` reparte la plantilla con `split(/(\{train-time\}|\{countdown-end\})/)` y solo esos dos nodos se actualizan en cada tick.
+  - **La columna Contador conserva el contador propio de la tarea**, vinculado al horario `SOLDIER`. La hora de término del entrenamiento óptimo ya no se escribe en esa celda, sino dentro del texto de la Tarea.
+  - `appendTrainingAdviceCounter()` se elimina y la hora de término se muestra **en línea** dentro de la frase, mediante la regla `.ad-training-advice .ad-objective .ad-countdown-end { display: inline; font-size: inherit; text-align: left; }`, que no altera el rojo oscuro `#8a0000` ni la bandera.
+  - El cálculo conserva `nextTrainSlot()` y `TRAIN_OPTIMAL_DURATION` (tres horas desde el inicio de la próxima `SOLDIER`). La nueva función `updateTrainingAdviceEnd()` recalcula el instante de fin cuando cambia la franja de Battle Survival, y el filtro de contadores de `buildBattleTaskRows()` deja de descartar los contadores con `trainEndSec`.
+  - **El consejo solo aparece en la fila `DYSOLDIER` del día actual**. La tarea existe de domingo a jueves, por lo que el viernes y el sábado no muestran consejo.
+  - **Los días futuros usan la redacción estática** `adActivities.DYSOLDIER.staticObjective`, sin marcadores, seleccionada por `buildRow()` mediante `activityText(code, "staticObjective")`.
+
+### Changed (i18n)
+- Se propaga a los diez idiomas restantes, con el español como fuente, la redacción manual de `texts.es.adActivities.DYSOLDIER.objective`: «Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra». Los marcadores `{train-time}` y `{countdown-end}` se conservan literalmente en los once idiomas.
+- `DYSOLDIER` declara un segundo campo de objetivo, **`staticObjective`**, que conserva la redacción anterior («Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra») y se usa en los paneles de los días futuros. También se traduce a los once idiomas.
+
+### Changed (tests)
+- `tests/activity-points.test.cjs` reescribe la sección del consejo: la fila de consejo es ahora la tarea `DYSOLDIER` del día actual, se comprueban los dos marcadores y los dos nodos de la columna Tarea, la ausencia de la fila `BSTRAIN` en el grupo BS, la redacción estática en los días futuros y la ausencia de consejo los viernes y sábados. Los recuentos de filas del grupo BS pasan de `pending + 2` a `pending + 1`.
+- `tests/ui-contract.test.cjs` verifica el contrato de la tarea `DYSOLDIER`: `TRAINING_CODE = "DYSOLDIER"`, la ausencia de la fila de consejo en el grupo BS, los dos marcadores y el campo `staticObjective` en los once idiomas, la redacción canónica en español, la regla CSS del aviso `⚠` y la presentación en línea de la hora de término.
+- `tests/i18n-structure.test.cjs` actualiza el texto español esperado de `DYSOLDIER` con el nuevo objetivo y el campo `staticObjective`.
+
+### Changed (docs)
+- `docs/core/project-rules.md` documenta la integración del consejo en `DYSOLDIER`, la desaparición de la fila `BSTRAIN`, el aviso `⚠` del tiempo restante, la redacción estática de los días futuros y la nueva redacción manual de `DYSOLDIER` con sus dos marcadores.
+
 ## [261130b] - 2026-11-30
 
 ### Changed (actividades)

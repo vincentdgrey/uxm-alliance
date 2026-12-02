@@ -858,7 +858,7 @@ test("el grupo Battle Survival escribe la actividad en curso y las que quedan de
   assert.doesNotMatch(css, /ad-bs-hidden/);
 });
 
-test("el consejo de tiempo de entrenamiento es una fila BS bajo la actividad en curso", () => {
+test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", () => {
   const js = read("js/activities-daily.js");
   const css = read("css/activities-daily.css");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
@@ -873,29 +873,55 @@ test("el consejo de tiempo de entrenamiento es una fila BS bajo la actividad en 
      SOLDIER. */
   assert.match(js, /endSec: startSec \+ TRAIN_OPTIMAL_DURATION/);
 
-  /* La actividad que declara el consejo. */
-  assert.match(js, /var TRAINING_CODE = "BSTRAIN"/);
-  assert.match(js, /\{ "code": "BSTRAIN", "group": "BS", "icon": "boost-training", "point": "", "codebs": "" \}/);
+  /* La actividad que declara el consejo es la tarea de Consejo Diario
+     DYSOLDIER, no una fila propia de Battle Survival. */
+  assert.match(js, /var TRAINING_CODE = "DYSOLDIER"/);
+  assert.doesNotMatch(js, /adviceRowEl/);
 
-  /* La fila se escribe bajo la actividad BS en curso. */
+  /* La fila se marca con la clase del consejo. */
   assert.match(js, /function trainingAdviceRow\(noday, trainEndSec\)/);
   assert.match(js, /tr\.classList\.add\(TRAINING_ADVICE_CLASS\)/);
 
-  /* El texto de la tarea se compone con un nodo propio para el tiempo. */
-  assert.match(js, /function appendTrainingAdviceText\(cell, template, trainEndSec, nowSec\)/);
+  /* El texto de la tarea se compone con nodos propios para el tiempo y para
+     la hora de termino. */
+  assert.match(js, /function appendTrainingAdviceText\(cell, template, trainEndSec, nowSec, startDayMs, noday\)/);
   assert.match(js, /timeEl\.className = "ad-training-advice-time"/);
   assert.match(js, /timeEl\.textContent = fmtCounter\(trainEndSec - nowSec\)/);
-
-  /* La columna de contador muestra la hora de termino del entrenamiento
-     optimo, con la bandera y el formato HH:MM. */
-  assert.match(js, /function appendTrainingAdviceCounter\(timeCell, trainEndSec, startDayMs\)/);
-  assert.match(js, /function trainingAdviceEndText\(trainEndSec, startDayMs\)/);
   assert.match(js, /endEl\.className = "ad-countdown-end"/);
+
+  /* La hora de termino del entrenamiento optimo, con la bandera y el
+     formato HH:MM. */
+  assert.match(js, /function trainingAdviceEndText\(trainEndSec, startDayMs\)/);
   assert.match(js, /BS_FINISH_ICON \+ " " \+ fmtEndTime\(startDayMs, trainEndSec\)/);
 
   /* Se actualiza en cada tick. */
   assert.match(js, /counter\.timeEl\.textContent = fmtCounter\(trainLeft\)/);
   assert.match(js, /counter\.endEl\.textContent = trainingAdviceEndText\(counter\.trainEndSec, counter\.startDayMs\)/);
+
+  /* La plantilla declara los dos marcadores en los once idiomas. */
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  for (const language of languages) {
+    const activity = i18n[language].adActivities.DYSOLDIER;
+    assert.ok(activity, language + " debe declarar la actividad DYSOLDIER");
+    assert.ok(activity.objective.includes("{train-time}"), language + " debe declarar el marcador {train-time}");
+    assert.ok(activity.objective.includes("{countdown-end}"), language + " debe declarar el marcador {countdown-end}");
+    assert.ok(activity.resource.length > 0, language + " debe declarar el recurso");
+    /* Los dias futuros usan la redaccion estatica, sin marcadores. */
+    assert.ok(activity.staticObjective.length > 0, language + " debe declarar la redaccion estatica");
+    assert.ok(!activity.staticObjective.includes("{train-time}"), language + " la redaccion estatica no lleva {train-time}");
+    assert.ok(!activity.staticObjective.includes("{countdown-end}"), language + " la redaccion estatica no lleva {countdown-end}");
+  }
+
+  /* La redaccion canonica en español es la acordada. */
+  assert.equal(
+    i18n.es.adActivities.DYSOLDIER.objective,
+    "Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra"
+  );
+  assert.equal(
+    i18n.es.adActivities.DYSOLDIER.staticObjective,
+    "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra"
+  );
+  assert.equal(i18n.es.adActivities.DYSOLDIER.resource, "Soldado T7");
 
   /* El formato antiguo desaparece del codigo y de los estilos. */
   assert.doesNotMatch(js, /fmtTrainTime/);
@@ -907,21 +933,8 @@ test("el consejo de tiempo de entrenamiento es una fila BS bajo la actividad en 
   assert.match(css, /\.ad-training-advice-time \{[^}]*color:\s*#df1b1b[^}]*font-weight:\s*700/s);
   assert.match(css, /\.ad-training-advice > td\.ad-objective \{[^}]*font-weight:\s*100/s);
 
-  /* La plantilla declara el marcador {time} en los once idiomas. */
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
-  for (const language of languages) {
-    const activity = i18n[language].adActivities.BSTRAIN;
-    assert.ok(activity, language + " debe declarar la actividad BSTRAIN");
-    assert.ok(activity.objective.includes("{time}"), language + " debe declarar el marcador {time}");
-    assert.ok(activity.resource.length > 0, language + " debe declarar el recurso");
-  }
-
-  /* La redaccion canonica en español es la acordada. */
-  assert.equal(
-    i18n.es.adActivities.BSTRAIN.objective,
-    "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia de Soldados"
-  );
-  assert.equal(i18n.es.adActivities.BSTRAIN.resource, "Soldados");
+  /* La hora de termino se muestra en linea dentro de la frase. */
+  assert.match(css, /\.ad-training-advice \.ad-objective \.ad-countdown-end \{[^}]*display:\s*inline/s);
 });
 
 test("el encabezado y el separador del dia actual usan el verde de batalla", () => {
@@ -975,6 +988,10 @@ test("el contador BS muestra la hora de termino y el restante en la columna Recu
 
   /* La animacion se desactiva con movimiento reducido. */
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.ad-bs-remaining \{[^}]*animation:\s*none/s);
+
+  /* El aviso de alerta se muestra delante del tiempo restante, y solo
+     cuando el contador tiene valor. */
+  assert.match(css, /\.ad-bs-remaining:not\(:empty\)::before \{[^}]*content:\s*"⚠ "/s);
 });
 
 test("la hora de termino usa la clase propia y la bandera monocroma", () => {
