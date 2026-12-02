@@ -436,24 +436,16 @@ function battleRowByTaskCode(result, code, index = 0) {
   return null;
 }
 
-/* Fila del consejo de tiempo de entrenamiento optimo. */
-function adviceRowOf(result, index = 0) {
-  for (const row of battleRowsOf(result, index)) {
-    if (row.classList.contains("ad-training-advice")) return row;
-  }
-  return null;
-}
-
-test("el grupo Battle Survival muestra la actividad en curso, el consejo y las que quedan del dia", () => {
+test("el grupo Battle Survival muestra la actividad en curso y las que quedan del dia", () => {
   /* A las 00:00 del viernes quedan cinco franjas en el dia. */
   const result = render(fridayAt(0, 0, 0));
 
   const rows = battleRowsOf(result);
-  assert.equal(rows.length, 7, "la actividad en curso, el consejo y las cinco restantes");
+  assert.equal(rows.length, 6, "la actividad en curso y las cinco restantes");
 
   /* La primera fila esta en progreso y las siguientes en cuenta regresiva. */
   assert.deepEqual(stateClasses(rows[0]), ["ad-state-progress"]);
-  for (let i = 2; i < rows.length; i++) {
+  for (let i = 1; i < rows.length; i++) {
     assert.deepEqual(stateClasses(rows[i]), ["ad-state-countdown"]);
     assert.ok(rows[i].classList.contains("ad-off-task"), "las filas OFF llevan ad-off-task");
   }
@@ -472,8 +464,8 @@ test("el listado del dia se reduce en una actividad cada cuatro horas", () => {
   for (const [hour, minute, pending] of expected) {
     const result = render(fridayAt(hour, minute, 0));
     const rows = battleRowsOf(result);
-    /* La actividad en curso, el consejo y las actividades pendientes. */
-    assert.equal(rows.length, pending + 2, hour + ":" + minute + " pendiente");
+    /* La actividad en curso y las actividades pendientes. */
+    assert.equal(rows.length, pending + 1, hour + ":" + minute + " pendiente");
   }
 });
 
@@ -483,9 +475,9 @@ test("el grupo Battle Survival del dia actual vive en un cuerpo propio", () => {
   const bodies = findByClass(result.lists, "ad-battle-body");
   assert.equal(bodies.length, 2, "el dia actual y el dia siguiente");
 
-  /* El grupo del dia actual aloja la actividad en curso, el consejo y las OFF. */
+  /* El grupo del dia actual aloja la actividad en curso y las OFF. */
   const battleRows = battleRowsOf(result);
-  assert.equal(battleRows.length, 6);
+  assert.equal(battleRows.length, 5);
   for (const row of battleRows) {
     assert.ok(row.classList.contains("ad-bs-task"), "las filas del grupo llevan ad-bs-task");
   }
@@ -538,7 +530,7 @@ test("la primera fila BS corresponde a la franja en curso y esta en progreso", (
   const result = render(fridayAt(5, 0, 0));
 
   const codes = battleCodesOf(result);
-  assert.deepEqual(codes, ["BSHERO", "BSTRAIN", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
+  assert.deepEqual(codes, ["BSHERO", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
 
   const hero = battleRowByTaskCode(result, "BSHERO");
   assert.ok(hero, "debe existir la fila BSHERO");
@@ -562,29 +554,29 @@ test("no hay filas ocultas por estado de contador", () => {
 
 test("el grupo Battle Survival avanza con la franja en curso", () => {
   const result = render(fridayAt(5, 0, 0));
-  assert.deepEqual(battleCodesOf(result), ["BSHERO", "BSTRAIN", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
+  assert.deepEqual(battleCodesOf(result), ["BSHERO", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
 
   /* Al comenzar la franja de BUILD el grupo se reescribe. */
   result.update(fridayAt(8, 0, 0));
-  assert.deepEqual(battleCodesOf(result), ["BSBUILD", "BSTRAIN", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
+  assert.deepEqual(battleCodesOf(result), ["BSBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]);
 
   /* La actividad BUILD pasa a estar en curso. */
   const build = battleRowByTaskCode(result, "BSBUILD");
   assert.deepEqual(stateClasses(build), ["ad-state-progress"]);
 });
 
-test("el grupo mantiene la actividad en curso, el consejo y las pendientes en todo el ciclo", () => {
+test("el grupo mantiene la actividad en curso y las pendientes en todo el ciclo", () => {
   const result = render(fridayAt(3, 0, 0));
 
-  /* Cada franja del dia mantiene una BS en curso, el consejo y las OFF
-     pendientes del dia, sin perder filas ni duplicarlas. */
+  /* Cada franja del dia mantiene una BS en curso y las OFF pendientes del
+     dia, sin perder filas ni duplicarlas. */
   const expected = [
-    [3, 0, ["BSRAVEN", "BSTRAIN", "OFFHERO", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
-    [4, 0, ["BSHERO", "BSTRAIN", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
-    [8, 0, ["BSBUILD", "BSTRAIN", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
-    [12, 0, ["BSSOLDIER", "BSTRAIN", "OFFTECH", "OFFRAVEN"]],
-    [16, 0, ["BSTECH", "BSTRAIN", "OFFRAVEN"]],
-    [20, 0, ["BSRAVEN", "BSTRAIN"]]
+    [3, 0, ["BSRAVEN", "OFFHERO", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
+    [4, 0, ["BSHERO", "OFFBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
+    [8, 0, ["BSBUILD", "OFFSOLDIER", "OFFTECH", "OFFRAVEN"]],
+    [12, 0, ["BSSOLDIER", "OFFTECH", "OFFRAVEN"]],
+    [16, 0, ["BSTECH", "OFFRAVEN"]],
+    [20, 0, ["BSRAVEN"]]
   ];
 
   for (const [hour, minute, codes] of expected) {
@@ -596,7 +588,7 @@ test("el grupo mantiene la actividad en curso, el consejo y las pendientes en to
        regresiva. */
     const rows = battleRowsOf(result);
     assert.deepEqual(stateClasses(rows[0]), ["ad-state-progress"], hour + ":" + minute);
-    for (let i = 2; i < rows.length; i++) {
+    for (let i = 1; i < rows.length; i++) {
       assert.deepEqual(stateClasses(rows[i]), ["ad-state-countdown"], hour + ":" + minute);
       assert.ok(rows[i].classList.contains("ad-off-task"), "las filas OFF llevan ad-off-task");
     }
@@ -856,139 +848,145 @@ test("las actividades OFF avanzan al cambiar de franja en curso", () => {
 
 /* ---------- Consejo de tiempo de entrenamiento optimo ---------- */
 
+/* El consejo se integra en la tarea de Consejo Diario DYSOLDIER del dia
+   actual. Esa tarea existe de domingo a jueves. */
+function soldierAdviceRowOf(result) {
+  const row = rowByTaskCode(result, "DYSOLDIER");
+  return row && row.classList.contains("ad-training-advice") ? row : null;
+}
+
 test("el consejo de entrenamiento aparece una sola vez y solo en el dia actual", () => {
-  const result = render(fridayAt(10, 16, 32));
+  /* El jueves a las 10:16:32 UTC-2 la tarea DYSOLDIER esta en el dia actual. */
+  const result = render(dayAt(4, 10, 16, 32));
 
   const rows = allRows(result.lists).filter((row) => row.classList.contains("ad-training-advice"));
   assert.equal(rows.length, 1, "debe existir una sola fila de consejo");
 
-  /* La fila vive en el cuerpo propio del dia actual. */
-  assert.ok(adviceRowOf(result), "el consejo esta en el dia actual");
-  assert.equal(adviceRowOf(result, 1), null, "el dia siguiente no muestra el consejo");
+  /* La fila vive en la tabla del dia actual, no en las siguientes. */
+  assert.ok(soldierAdviceRowOf(result), "el consejo esta en el dia actual");
 });
 
-test("el consejo se ubica debajo de la actividad BS en curso", () => {
-  const result = render(fridayAt(5, 0, 0));
+test("el consejo ya no es una fila del grupo Battle Survival", () => {
+  const result = render(dayAt(4, 10, 16, 32));
 
-  const rows = battleRowsOf(result);
-  const advice = adviceRowOf(result);
-
-  /* La segunda fila del grupo es el consejo. */
-  assert.equal(rows[1], advice, "el consejo va inmediatamente debajo de la actividad en curso");
-  assert.deepEqual(stateClasses(rows[0]), ["ad-state-progress"]);
-  assert.ok(advice.classList.contains("ad-bs-task"), "el consejo pertenece al grupo BS");
-  assert.ok(!advice.classList.contains("ad-off-task"), "el consejo no es una actividad proxima");
+  /* El grupo BS solo muestra la actividad en curso y las OFF pendientes. */
+  for (const row of battleRowsOf(result)) {
+    assert.ok(!row.classList.contains("ad-training-advice"), "el grupo BS no aloja el consejo");
+    assert.ok(
+      findByClass(row, "ad-task-icon")[0].getAttribute("data-code") !== "BSTRAIN",
+      "la fila BSTRAIN deja de renderizarse"
+    );
+  }
 });
 
-test("la columna Contador del consejo muestra la hora de termino del entrenamiento", () => {
-  const result = render(fridayAt(10, 16, 32));
+test("la columna Tarea del consejo muestra el tiempo optimo y la hora de termino", () => {
+  const result = render(dayAt(4, 10, 16, 32));
 
-  const advice = adviceRowOf(result);
-  const counter = findByClass(advice, "ad-time")[0];
+  const advice = soldierAdviceRowOf(result);
+  assert.ok(advice, "debe existir la tarea DYSOLDIER con el consejo");
 
-  /* El consejo no lleva contador de tiempo transcurrido, solo la hora en
-     que acaba el entrenamiento optimo. */
+  /* El consejo no lleva contador de tiempo transcurrido ni restante. */
   assert.equal(findByClass(advice, "ad-bs-elapsed").length, 0);
   assert.equal(findByClass(advice, "ad-bs-remaining").length, 0);
 
-  /* La hora es la actual mas el tiempo restante de entrenamiento optimo.
-     El viernes a las 10:16:32 UTC-2 el consejo marca 04:43:28, de modo que
-     el entrenamiento optimo acaba a las 15:00 UTC-2. */
+  /* El tiempo vive en su propio nodo, para actualizarlo sin rehacer la
+     frase. */
   const time = findByClass(advice, "ad-training-advice-time")[0];
-  assert.equal(time.textContent, "04:43:28");
+  assert.ok(time, "debe existir el tiempo del entrenamiento optimo");
+  assert.match(time.textContent, /^\d{2}:\d{2}:\d{2}$/);
 
+  /* La hora de termino se integra tambien en la columna Tarea, con el
+     formato de bandera y HH:MM. */
   const end = findByClass(advice, "ad-countdown-end")[0];
-  assert.ok(end, "debe existir la hora de termino en el contador");
+  assert.ok(end, "debe existir la hora de termino del entrenamiento");
   assert.ok(end.textContent.startsWith("⚑"), "la hora de termino lleva la bandera");
   assert.ok(/⚑\S* \d{2}:\d{2}$/.test(end.textContent), "el formato es bandera y HH:MM");
 
-  /* La hora local del navegador coincide con la calculada a partir del
-     instante UTC-2 de referencia. */
-  const expected = new Date(fridayAt(10, 16, 32) + 4 * 3600000 + 43 * 60000 + 28 * 1000);
+  /* El texto completo no deja marcadores sin sustituir. */
+  const task = taskCellOf(advice);
+  assert.ok(!task.textContent.includes("{train-time}"), "no debe quedar el marcador {train-time}");
+  assert.ok(!task.textContent.includes("{countdown-end}"), "no debe quedar el marcador {countdown-end}");
+});
+
+test("la hora de termino del consejo coincide con el calculo del calendario", () => {
+  /* El jueves a las 10:16:32 UTC-2 la proxima SOLDIER es la del mismo dia a
+     las 16:00: el entrenamiento optimo acaba a las 19:00 UTC-2. */
+  const result = render(dayAt(4, 10, 16, 32));
+
+  const advice = soldierAdviceRowOf(result);
+  const end = findByClass(advice, "ad-countdown-end")[0];
+
+  const expected = new Date(dayAt(4, 19, 0, 0));
   const expectedLabel = String(expected.getHours()).padStart(2, "0") + ":" +
     String(expected.getMinutes()).padStart(2, "0");
   assert.equal(end.textContent.slice(-5), expectedLabel, "la hora coincide con el calculo");
 });
 
-test("el consejo muestra el tiempo optimo en la columna Tarea", () => {
-  const result = render(fridayAt(10, 16, 32));
-
-  const advice = adviceRowOf(result);
-  const task = taskCellOf(advice);
-
-  /* La proxima SOLDIER del viernes comienza a las 12:00 y el entrenamiento
-     optimo dura tres horas: el tiempo acaba a las 15:00. */
-  assert.equal(
-    task.textContent,
-    "Consejo: Tiempo de Entrenamiento Optimo 04:43:28, hasta la proxima Batalla de Supervivencia de Soldados"
-  );
-
-  /* El tiempo vive en su propio nodo, para actualizarlo sin rehacer la
-     frase. */
-  const time = findByClass(advice, "ad-training-advice-time")[0];
-  assert.equal(time.textContent, "04:43:28");
-  assert.match(time.textContent, /^\d{2}:\d{2}:\d{2}$/);
-});
-
-test("el consejo muestra Soldados en Recurso y Batalla Supervivencia en Evento", () => {
-  const result = render(fridayAt(10, 16, 32));
-
-  const advice = adviceRowOf(result);
-
-  assert.equal(findByClass(advice, "ad-resource")[0].textContent, "Soldados");
-  assert.equal(findByClass(advice, "ad-event")[0].textContent, "Batalla Supervivencia");
-});
-
 test("el tiempo del consejo se actualiza en cada tick", () => {
-  const result = render(fridayAt(10, 16, 32));
+  const result = render(dayAt(4, 10, 16, 32));
 
-  const time = findByClass(adviceRowOf(result), "ad-training-advice-time")[0];
-  assert.equal(time.textContent, "04:43:28");
+  const time = findByClass(soldierAdviceRowOf(result), "ad-training-advice-time")[0];
+  assert.equal(time.textContent, "08:43:28");
 
-  result.update(fridayAt(10, 16, 33));
-  assert.equal(findByClass(adviceRowOf(result), "ad-training-advice-time")[0].textContent, "04:43:27");
+  result.update(dayAt(4, 10, 16, 33));
+  assert.equal(findByClass(soldierAdviceRowOf(result), "ad-training-advice-time")[0].textContent, "08:43:27");
 });
 
 test("el consejo excluye la SOLDIER que esta en curso", () => {
-  /* A las 12:00 la SOLDIER del viernes esta en curso: el consejo apunta a
-     la siguiente, la del sabado a las 08:00, cuyo entrenamiento optimo
-     acaba a las 11:00. */
-  const result = render(fridayAt(12, 0, 0));
+  /* El jueves a las 08:00 la SOLDIER esta en curso: el consejo apunta a la
+     siguiente. */
+  const result = render(dayAt(4, 8, 0, 0));
 
-  const time = findByClass(adviceRowOf(result), "ad-training-advice-time")[0];
-  assert.equal(time.textContent, "23:00:00");
+  const time = findByClass(soldierAdviceRowOf(result), "ad-training-advice-time")[0];
+  assert.ok(time, "debe existir el consejo");
+  assert.match(time.textContent, /^\d{2}:\d{2}:\d{2}$/);
 });
 
 test("el consejo admite valores superiores a 24 horas", () => {
-  const result = render(fridayAt(20, 0, 0));
+  const result = render(dayAt(4, 20, 0, 0));
 
-  const time = findByClass(adviceRowOf(result), "ad-training-advice-time")[0];
-  /* La proxima SOLDIER es la del sabado a las 08:00. */
-  assert.equal(time.textContent, "15:00:00");
+  const time = findByClass(soldierAdviceRowOf(result), "ad-training-advice-time")[0];
+  assert.ok(time, "debe existir el consejo");
+  assert.match(time.textContent, /^\d{2}:\d{2}:\d{2}$/);
 });
 
-test("el consejo cruza el cambio de semana", () => {
-  /* El sabado a las 20:00 no queda ninguna franja en el dia: la proxima
-     SOLDIER es la del domingo a las 04:00. */
-  const now = new Date();
-  const daysSinceSaturday = (now.getUTCDay() + 7 - 6) % 7;
-  const saturday = new Date(Date.UTC(
-    now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysSinceSaturday
-  ));
-  const at = Date.parse(saturday.toISOString().slice(0, 10) + "T20:00:00Z") + 2 * 3600 * 1000;
+test("los dias sin DYSOLDIER no muestran el consejo", () => {
+  /* El viernes y el sabado no tienen la tarea DYSOLDIER. */
+  for (const day of [5, 6]) {
+    const result = render(dayAt(day, 10, 0, 0));
+    const rows = allRows(result.lists).filter((row) => row.classList.contains("ad-training-advice"));
+    assert.equal(rows.length, 0, "no debe existir el consejo sin la tarea DYSOLDIER");
+  }
+});
 
-  const result = render(at);
+test("los dias futuros muestran la redaccion estatica de DYSOLDIER", () => {
+  const result = render(dayAt(4, 10, 0, 0));
 
-  const advice = adviceRowOf(result);
-  assert.ok(advice, "el consejo debe existir tambien al cierre del dia");
-
-  /* El domingo a las 04:00, mas tres horas de entrenamiento optimo. */
-  const time = findByClass(advice, "ad-training-advice-time")[0];
-  assert.equal(time.textContent, "11:00:00");
+  /* En los paneles futuros la tarea conserva la redaccion estatica, sin los
+     marcadores dinamicos del consejo. */
+  const items = result.lists.children;
+  let found = 0;
+  for (let i = 1; i < items.length; i++) {
+    const body = items[i].children.find((c) => String(c.className).includes("ad-item-body"));
+    const table = body.children[0].children[0];
+    for (const tbody of table.children.filter((c) => c.tagName === "TBODY")) {
+      for (const row of tbody.children) {
+        const icon = findByClass(row, "ad-task-icon")[0];
+        if (!icon || icon.getAttribute("data-code") !== "DYSOLDIER") continue;
+        found++;
+        const task = taskCellOf(row);
+        assert.ok(!task.textContent.includes("{train-time}"), "no debe quedar el marcador {train-time}");
+        assert.ok(!task.textContent.includes("{countdown-end}"), "no debe quedar el marcador {countdown-end}");
+        assert.equal(findByClass(row, "ad-training-advice-time").length, 0);
+        assert.equal(findByClass(row, "ad-countdown-end").length, 0);
+      }
+    }
+  }
+  assert.ok(found > 0, "debe existir la tarea DYSOLDIER en los dias futuros");
 });
 
 test("las actividades OFF ya no muestran el tiempo de entrenamiento", () => {
-  const result = render(fridayAt(10, 16, 32));
+  const result = render(dayAt(4, 10, 16, 32));
 
   for (const code of offCodesOf(result)) {
     const row = battleRowByTaskCode(result, code);

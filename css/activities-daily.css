@@ -184,6 +184,9 @@ tr.bs-current td.bs-event::after {
   font-size: 1rem;
   font-family: "JetBrainsMono", Arial, Helvetica, sans-serif;
 }
+.ad-item.ad-today .ad-title-phase .ad-countdown {
+  display: block;
+}
 .ad-title-reset {
   flex: 0 0 auto;
   margin-left: auto;
@@ -432,9 +435,9 @@ tr.bs-current td.bs-event::after {
   font-size: 0.6rem;
   white-space: nowrap;
 }
-/* Consejo de tiempo de entrenamiento optimo: fila de Batalla Supervivencia
-   que anuncia hasta cuando conviene entrenar antes de la proxima Batalla de
-   Supervivencia de tema Soldados. */
+/* Consejo de tiempo de entrenamiento optimo: tarea de Consejo Diario
+   DYSOLDIER que anuncia hasta cuando conviene entrenar antes de la proxima
+   Batalla de Supervivencia de tema Soldados. */
 .ad-training-advice > td.ad-objective {
   font-weight: 100;
 }
@@ -444,6 +447,13 @@ tr.bs-current td.bs-event::after {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   font-family: 'Courier New', Courier, monospace;
+}
+/* La hora de termino del entrenamiento optimo se integra en la frase de la
+   columna Tarea, de modo que se muestra en linea. */
+.ad-training-advice .ad-objective .ad-countdown-end {
+  display: inline;
+  font-size: inherit;
+  text-align: left;
 }
 /* Estrella de habilidad de las actividades de Battle Survival. */
 .ad-bs-task .ad-bs-star {
@@ -478,9 +488,10 @@ tr.bs-current td.bs-event::after {
   text-align: right;
   animation: uxm-ad-bs-remaining 1.8s ease-in-out infinite;
 }
-.ad-bs-remaining::before{
+/* Aviso de alerta delante del tiempo restante. Solo aparece cuando el
+   contador tiene valor, es decir durante la ultima hora de la franja. */
+.ad-bs-remaining:not(:empty)::before {
   content: "⚠ ";
-  font-size: 0.75rem;
 }
 @keyframes uxm-ad-bs-remaining {
   0%, 100% {
