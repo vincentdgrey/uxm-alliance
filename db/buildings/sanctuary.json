@@ -1,0 +1,474 @@
+[
+  {
+    "Lv": 1,
+    "Cost": {
+      "Grain": 29,
+      "Timber": 29
+    },
+    "Time": "00:00:02",
+    "Requires": "-",
+    "Hero Level Cap": 5,
+    "Hero HP": 1600,
+    "Hero ATK": 25,
+    "Hero DEF": 25,
+    "ability": 900,
+    "Power": 900
+  },
+  {
+    "Lv": 2,
+    "Cost": {
+      "Grain": 32,
+      "Timber": 32
+    },
+    "Time": "00:00:02",
+    "Requires": "-",
+    "Hero Level Cap": 5,
+    "Hero HP": 3300,
+    "Hero ATK": 48,
+    "Hero DEF": 48,
+    "ability": 1600,
+    "Power": 1600
+  },
+  {
+    "Lv": 3,
+    "Cost": {
+      "Grain": 983,
+      "Timber": 983
+    },
+    "Time": "00:00:03",
+    "Requires": "Clinic ★17",
+    "Hero Level Cap": 5,
+    "Hero HP": 5000,
+    "Hero ATK": 70,
+    "Hero DEF": 70,
+    "ability": 2500,
+    "Power": 2500
+  },
+  {
+    "Lv": 4,
+    "Cost": {
+      "Grain": 2600,
+      "Timber": 2600
+    },
+    "Time": "00:05:00",
+    "Requires": "Lumber Depot Lv.1, Granary Lv.1, Herb Storage Lv.1, Clinic ★19",
+    "Hero Level Cap": 15,
+    "Hero HP": 6600,
+    "Hero ATK": 94,
+    "Hero DEF": 94,
+    "ability": 3400,
+    "Power": 3400
+  },
+  {
+    "Lv": 5,
+    "Cost": {
+      "Grain": 19700,
+      "Timber": 19700
+    },
+    "Time": "00:10:58",
+    "Requires": "Walls Lv.3, Clinic ★28",
+    "Hero Level Cap": 25,
+    "Hero HP": 8300,
+    "Hero ATK": 120,
+    "Hero DEF": 120,
+    "ability": 4400,
+    "Power": 4400
+  },
+  {
+    "Lv": 6,
+    "Cost": {
+      "Grain": 92700,
+      "Timber": 92700
+    },
+    "Time": "00:34:23",
+    "Requires": "Walls Lv.5, Clinic ★47",
+    "Hero Level Cap": 30,
+    "Hero HP": 10100,
+    "Hero ATK": 145,
+    "Hero DEF": 145,
+    "ability": 5300,
+    "Power": 5300
+  },
+  {
+    "Lv": 7,
+    "Cost": {
+      "Grain": 236000,
+      "Timber": 236000
+    },
+    "Time": "01:30:40",
+    "Requires": "Training Grounds Lv.4, Alliance Hall Lv.3, Clinic ★61",
+    "Hero Level Cap": 35,
+    "Hero HP": 11700,
+    "Hero ATK": 169,
+    "Hero DEF": 169,
+    "ability": 6200,
+    "Power": 6200
+  },
+  {
+    "Lv": 8,
+    "Cost": {
+      "Grain": 396000,
+      "Timber": 396000
+    },
+    "Time": "03:01:35",
+    "Requires": "Training Grounds Lv.6, Alliance Hall Lv.5, Clinic ★80",
+    "Hero Level Cap": 40,
+    "Hero HP": 13400,
+    "Hero ATK": 193,
+    "Hero DEF": 193,
+    "ability": 7000,
+    "Power": 7000
+  },
+  {
+    "Lv": 9,
+    "Cost": {
+      "Grain": 606000,
+      "Timber": 606000,
+      "Herb": 209000
+    },
+    "Time": "04:16:50",
+    "Requires": "Walls Lv.8, Alliance Hall Lv.7, Clinic ★96",
+    "Hero Level Cap": 45,
+    "Hero HP": 15100,
+    "Hero ATK": 217,
+    "Hero DEF": 217,
+    "ability": 8300,
+    "Power": 8300
+  },
+  {
+    "Lv": 10,
+    "Cost": {
+      "Grain": 749000,
+      "Timber": 749000,
+      "Herb": 233000
+    },
+    "Time": "05:35:23",
+    "Requires": "Walls Lv.9, Infirmary Lv.7, Clinic ★112",
+    "Hero Level Cap": 50,
+    "Hero HP": 16700,
+    "Hero ATK": 241,
+    "Hero DEF": 241,
+    "ability": 9700,
+    "Power": 9700
+  },
+  {
+    "Lv": 11,
+    "Cost": {
+      "Grain": 1900000,
+      "Timber": 1900000,
+      "Herb": 602000
+    },
+    "Time": "07:14:03",
+    "Requires": "Training Grounds Lv.10, Research Lab Lv.7, Clinic ★142",
+    "Hero Level Cap": 55,
+    "Hero HP": 18400,
+    "Hero ATK": 262,
+    "Hero DEF": 262,
+    "ability": 12000,
+    "Power": 12000
+  },
+  {
+    "Lv": 12,
+    "Cost": {
+      "Grain": 3100000,
+      "Timber": 3100000,
+      "Herb": 959000
+    },
+    "Time": "09:24:17",
+    "Requires": "Research Lab Lv.11, Walls Lv.10, Antitoxin Workshop Lv.7, Clinic ★155",
+    "Hero Level Cap": 60,
+    "Hero HP": 20200,
+    "Hero ATK": 288,
+    "Hero DEF": 288,
+    "ability": 14900,
+    "Power": 14900
+  },
+  {
+    "Lv": 13,
+    "Cost": {
+      "Grain": 3500000,
+      "Timber": 3500000,
+      "Herb": 1100000
+    },
+    "Time": "12:13:33",
+    "Requires": "Research Lab Lv.12, Alliance Hall Lv.11, Farm Lv.7, Clinic ★173",
+    "Hero Level Cap": 65,
+    "Hero HP": 21800,
+    "Hero ATK": 310,
+    "Hero DEF": 310,
+    "ability": 17700,
+    "Power": 17700
+  },
+  {
+    "Lv": 14,
+    "Cost": {
+      "Grain": 4900000,
+      "Timber": 4900000,
+      "Herb": 1600000
+    },
+    "Time": "15:53:38",
+    "Requires": "Research Lab Lv.13, Warrior Statue Lv.12, Lumberyard Lv.7, Clinic ★193",
+    "Hero Level Cap": 70,
+    "Hero HP": 23500,
+    "Hero ATK": 336,
+    "Hero DEF": 336,
+    "ability": 21200,
+    "Power": 21200
+  },
+  {
+    "Lv": 15,
+    "Cost": {
+      "Grain": 6500000,
+      "Timber": 6500000,
+      "Herb": 2300000
+    },
+    "Time": "22:15:05",
+    "Requires": "Research Lab Lv.14, Training Grounds Lv.14, Herb Garden Lv.7, Clinic ★201",
+    "Hero Level Cap": 75,
+    "Hero HP": 25200,
+    "Hero ATK": 358,
+    "Hero DEF": 358,
+    "ability": 25600,
+    "Power": 25600
+  },
+  {
+    "Lv": 16,
+    "Cost": {
+      "Grain": 11900000,
+      "Timber": 11900000,
+      "Herb": 4000000
+    },
+    "Time": "1d 07:09:06",
+    "Requires": "Research Lab Lv.15, Warrior Statue Lv.14, Granary Lv.7, Clinic ★215",
+    "Hero Level Cap": 80,
+    "Hero HP": 26800,
+    "Hero ATK": 386,
+    "Hero DEF": 386,
+    "ability": 30900,
+    "Power": 30900
+  },
+  {
+    "Lv": 17,
+    "Cost": {
+      "Grain": 16700000,
+      "Timber": 16700000,
+      "Herb": 5100000
+    },
+    "Time": "1d 19:36:44",
+    "Requires": "Research Lab Lv.16, Barracks Lv.15, Lumber Depot Lv.7, Clinic ★225",
+    "Hero Level Cap": 85,
+    "Hero HP": 28500,
+    "Hero ATK": 407,
+    "Hero DEF": 407,
+    "ability": 37400,
+    "Power": 37400
+  },
+  {
+    "Lv": 18,
+    "Cost": {
+      "Grain": 28200000,
+      "Timber": 28200000,
+      "Herb": 9300000
+    },
+    "Time": "2d 13:03:27",
+    "Requires": "Research Lab Lv.17, Training Grounds Lv.17, Herb Storage Lv.7, Clinic ★231",
+    "Hero Level Cap": 90,
+    "Hero HP": 30200,
+    "Hero ATK": 431,
+    "Hero DEF": 431,
+    "ability": 45700,
+    "Power": 45700
+  },
+  {
+    "Lv": 19,
+    "Cost": {
+      "Grain": 32700000,
+      "Timber": 32700000,
+      "Herb": 11300000
+    },
+    "Time": "3d 13:28:48",
+    "Requires": "Research Lab Lv.18, Warrior Statue Lv.17, Antitoxin Workshop Lv.10, Clinic ★237",
+    "Hero Level Cap": 95,
+    "Hero HP": 31900,
+    "Hero ATK": 456,
+    "Hero DEF": 456,
+    "ability": 54900,
+    "Power": 54900
+  },
+  {
+    "Lv": 20,
+    "Cost": {
+      "Grain": 60000000,
+      "Timber": 60000000,
+      "Herb": 18400000
+    },
+    "Time": "4d 23:40:20",
+    "Requires": "Research Lab Lv.19, Alliance Hall Lv.18, Farm Lv.10, Clinic ★247",
+    "Hero Level Cap": 100,
+    "Hero HP": 33600,
+    "Hero ATK": 479,
+    "Hero DEF": 479,
+    "ability": 67300,
+    "Power": 67300
+  },
+  {
+    "Lv": 21,
+    "Cost": {
+      "Grain": 85500000,
+      "Timber": 85500000,
+      "Herb": 27600000
+    },
+    "Time": "6d 16:20:11",
+    "Requires": "Research Lab Lv.20, Training Grounds Lv.20, Lumberyard Lv.10, Clinic ★254",
+    "Hero Level Cap": 105,
+    "Hero HP": 35300,
+    "Hero ATK": 504,
+    "Hero DEF": 504,
+    "ability": 81500,
+    "Power": 81500
+  },
+  {
+    "Lv": 22,
+    "Cost": {
+      "Grain": 111000000,
+      "Timber": 111000000,
+      "Herb": 36700000
+    },
+    "Time": "8d 16:26:15",
+    "Requires": "Research Lab Lv.21, Warrior Statue Lv.21, Herb Garden Lv.10, Clinic ★260",
+    "Hero Level Cap": 110,
+    "Hero HP": 36900,
+    "Hero ATK": 528,
+    "Hero DEF": 528,
+    "ability": 98300,
+    "Power": 98300
+  },
+  {
+    "Lv": 23,
+    "Cost": {
+      "Grain": 145000000,
+      "Timber": 145000000,
+      "Herb": 42800000
+    },
+    "Time": "11d 06:58:07",
+    "Requires": "Research Lab Lv.22, Infirmary Lv.22, Granary Lv.10, Clinic ★270",
+    "Hero Level Cap": 115,
+    "Hero HP": 38600,
+    "Hero ATK": 554,
+    "Hero DEF": 554,
+    "ability": 116700,
+    "Power": 116700
+  },
+  {
+    "Lv": 24,
+    "Cost": {
+      "Grain": 171000000,
+      "Timber": 171000000,
+      "Herb": 56300000
+    },
+    "Time": "15d 19:21:22",
+    "Requires": "Research Lab Lv.23, Walls Lv.23, Lumber Depot Lv.10, Clinic ★282",
+    "Hero Level Cap": 120,
+    "Hero HP": 40400,
+    "Hero ATK": 579,
+    "Hero DEF": 579,
+    "ability": 137300,
+    "Power": 137300
+  },
+  {
+    "Lv": 25,
+    "Cost": {
+      "Grain": 278000000,
+      "Timber": 278000000,
+      "Herb": 97500000
+    },
+    "Time": "22d 03:05:55",
+    "Requires": "Research Lab Lv.24, Training Grounds Lv.24, Herb Storage Lv.10, Clinic ★292",
+    "Hero Level Cap": 125,
+    "Hero HP": 42000,
+    "Hero ATK": 603,
+    "Hero DEF": 603,
+    "ability": 164400,
+    "Power": 164400
+  },
+  {
+    "Lv": 26,
+    "Cost": {
+      "Grain": 387000000,
+      "Timber": 387000000,
+      "Herb": 124000000
+    },
+    "Time": "30d 23:32:17",
+    "Requires": "Research Lab Lv.25, Warrior Statue Lv.25, Antitoxin Workshop Lv.13, Clinic ★304",
+    "Hero Level Cap": 130,
+    "Hero HP": 43700,
+    "Hero ATK": 624,
+    "Hero DEF": 624,
+    "ability": 195900,
+    "Power": 195900
+  },
+  {
+    "Lv": 27,
+    "Cost": {
+      "Grain": 548000000,
+      "Timber": 548000000,
+      "Herb": 169000000
+    },
+    "Time": "43d 08:57:12",
+    "Requires": "Research Lab Lv.26, Training Grounds Lv.26, Farm Lv.13, Clinic ★314",
+    "Hero Level Cap": 135,
+    "Hero HP": 45400,
+    "Hero ATK": 647,
+    "Hero DEF": 647,
+    "ability": 232300,
+    "Power": 232300
+  },
+  {
+    "Lv": 28,
+    "Cost": {
+      "Grain": 731000000,
+      "Timber": 731000000,
+      "Herb": 237000000
+    },
+    "Time": "60d 17:20:04",
+    "Requires": "Research Lab Lv.27, Barracks Lv.27, Lumberyard Lv.13, Clinic ★326",
+    "Hero Level Cap": 140,
+    "Hero HP": 47000,
+    "Hero ATK": 674,
+    "Hero DEF": 674,
+    "ability": 275200,
+    "Power": 275200
+  },
+  {
+    "Lv": 29,
+    "Cost": {
+      "Grain": 1000000000,
+      "Timber": 1000000000,
+      "Herb": 316000000
+    },
+    "Time": "78d 22:32:04",
+    "Requires": "Research Lab Lv.28, Alliance Hall Lv.28, Herb Garden Lv.13, Clinic ★326",
+    "Hero Level Cap": 145,
+    "Hero HP": 48700,
+    "Hero ATK": 695,
+    "Hero DEF": 695,
+    "ability": 325300,
+    "Power": 325300
+  },
+  {
+    "Lv": 30,
+    "Cost": {
+      "Grain": 1400000000,
+      "Timber": 1400000000,
+      "Herb": 441000000
+    },
+    "Time": "102d 14:53:43",
+    "Requires": "Research Lab Lv.29, Training Grounds Lv.29, Antitoxin Workshop Lv.15, Clinic ★326",
+    "Hero Level Cap": 150,
+    "Hero HP": 50500,
+    "Hero ATK": 723,
+    "Hero DEF": 723,
+    "ability": 384300,
+    "Power": 384300
+  }
+]
