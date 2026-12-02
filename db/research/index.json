@@ -1,6 +1,7 @@
 {
   "files": [
     "development.json",
-    "economy.json"
+    "economy.json",
+    "hero.json"
   ]
 }
