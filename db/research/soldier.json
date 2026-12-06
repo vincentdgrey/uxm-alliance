@@ -1,0 +1,2494 @@
+﻿{
+  "category": "Research",
+  "group": "Soldier",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 20,
+    "levels": 100,
+    "totalCost": {
+      "Grain": 1574937200,
+      "Timber": 1574937200,
+      "Herb": 4751840800
+    },
+    "totalTime": "26947:56:40",
+    "totalTimeSeconds": 97012600,
+    "totalTimeDays": 1122.83
+  },
+  "technologies": [
+    {
+      "Id": "n4003",
+      "Name": "Survival Training III",
+      "Description": "Soldier HP↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 10000,
+            "Timber": 10000,
+            "Herb": 30200
+          },
+          "Time": "00:32:00",
+          "TimeSeconds": 1920,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 31000,
+            "Timber": 31000,
+            "Herb": 91900
+          },
+          "Time": "00:42:00",
+          "TimeSeconds": 2520,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 60400,
+            "Timber": 60400,
+            "Herb": 179000
+          },
+          "Time": "00:54:00",
+          "TimeSeconds": 3240,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 95700,
+            "Timber": 95700,
+            "Herb": 294000
+          },
+          "Time": "01:10:40",
+          "TimeSeconds": 4240,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 158000,
+            "Timber": 158000,
+            "Herb": 460000
+          },
+          "Time": "01:31:50",
+          "TimeSeconds": 5510,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3510
+        }
+      ]
+    },
+    {
+      "Id": "n4001",
+      "Name": "Attack Training III",
+      "Description": "Increases Soldier ATK · at max level: +5%",
+      "After": [
+        "Survival Training III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 10100,
+            "Timber": 10100,
+            "Herb": 30600
+          },
+          "Time": "00:32:00",
+          "TimeSeconds": 1920,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30800,
+            "Timber": 30800,
+            "Herb": 92100
+          },
+          "Time": "00:42:00",
+          "TimeSeconds": 2520,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 59700,
+            "Timber": 59700,
+            "Herb": 181000
+          },
+          "Time": "00:54:00",
+          "TimeSeconds": 3240,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 98500,
+            "Timber": 98500,
+            "Herb": 297000
+          },
+          "Time": "01:10:40",
+          "TimeSeconds": 4240,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 2420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 158000,
+            "Timber": 158000,
+            "Herb": 474000
+          },
+          "Time": "01:31:50",
+          "TimeSeconds": 5510,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 3520
+        }
+      ]
+    },
+    {
+      "Id": "n4002",
+      "Name": "DEF Drill III",
+      "Description": "Increases Soldier DEF · at max level: +5%",
+      "After": [
+        "Survival Training III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 10200,
+            "Timber": 10200,
+            "Herb": 30500
+          },
+          "Time": "00:32:00",
+          "TimeSeconds": 1920,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30200,
+            "Timber": 30200,
+            "Herb": 90800
+          },
+          "Time": "00:42:00",
+          "TimeSeconds": 2520,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 59800,
+            "Timber": 59800,
+            "Herb": 184000
+          },
+          "Time": "00:54:00",
+          "TimeSeconds": 3240,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 96700,
+            "Timber": 96700,
+            "Herb": 291000
+          },
+          "Time": "01:10:40",
+          "TimeSeconds": 4240,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 2420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 154000,
+            "Timber": 154000,
+            "Herb": 458000
+          },
+          "Time": "01:31:50",
+          "TimeSeconds": 5510,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training III"
+            }
+          ],
+          "Power": 3510
+        }
+      ]
+    },
+    {
+      "Id": "n4004",
+      "Name": "Load Training III",
+      "Description": "Increases Soldier Load · at max level: +5%",
+      "After": [
+        "Attack Training III",
+        "DEF Drill III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 10200,
+            "Timber": 10200,
+            "Herb": 30300
+          },
+          "Time": "00:32:00",
+          "TimeSeconds": 1920,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Attack Training III"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Drill III"
+            }
+          ],
+          "Power": 310
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30200,
+            "Timber": 30200,
+            "Herb": 90400
+          },
+          "Time": "00:42:00",
+          "TimeSeconds": 2520,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Attack Training III"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Drill III"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 60100,
+            "Timber": 60100,
+            "Herb": 184000
+          },
+          "Time": "00:54:00",
+          "TimeSeconds": 3240,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training III"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill III"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 97600,
+            "Timber": 97600,
+            "Herb": 297000
+          },
+          "Time": "01:10:40",
+          "TimeSeconds": 4240,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training III"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill III"
+            }
+          ],
+          "Power": 2420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 153000,
+            "Timber": 153000,
+            "Herb": 459000
+          },
+          "Time": "01:31:50",
+          "TimeSeconds": 5510,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Attack Training III"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Drill III"
+            }
+          ],
+          "Power": 3520
+        }
+      ]
+    },
+    {
+      "Id": "n4005",
+      "Name": "Attack Training IV",
+      "Description": "Increases Soldier ATK · at max level: +5%",
+      "After": [
+        "Load Training III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 156000,
+            "Timber": 156000,
+            "Herb": 469000
+          },
+          "Time": "01:31:00",
+          "TimeSeconds": 5460,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training III"
+            }
+          ],
+          "Power": 1110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 189000,
+            "Timber": 189000,
+            "Herb": 552000
+          },
+          "Time": "02:16:00",
+          "TimeSeconds": 8160,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 467000,
+            "Timber": 467000,
+            "Herb": 1400000
+          },
+          "Time": "03:23:20",
+          "TimeSeconds": 12200,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 783000,
+            "Timber": 783000,
+            "Herb": 2400000
+          },
+          "Time": "05:08:20",
+          "TimeSeconds": 18500,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 881000,
+            "Timber": 881000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9120
+        }
+      ]
+    },
+    {
+      "Id": "n4006",
+      "Name": "DEF Drill IV",
+      "Description": "Increases Soldier DEF · at max level: +5%",
+      "After": [
+        "Load Training III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 154000,
+            "Timber": 154000,
+            "Herb": 464000
+          },
+          "Time": "01:31:00",
+          "TimeSeconds": 5460,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training III"
+            }
+          ],
+          "Power": 1110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 186000,
+            "Timber": 186000,
+            "Herb": 558000
+          },
+          "Time": "02:16:00",
+          "TimeSeconds": 8160,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 460000,
+            "Timber": 460000,
+            "Herb": 1400000
+          },
+          "Time": "03:23:20",
+          "TimeSeconds": 12200,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 802000,
+            "Timber": 802000,
+            "Herb": 2400000
+          },
+          "Time": "05:08:20",
+          "TimeSeconds": 18500,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 878000,
+            "Timber": 878000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9110
+        }
+      ]
+    },
+    {
+      "Id": "n4007",
+      "Name": "Survival Training IV",
+      "Description": "Soldier HP↑ · at max level: +5%",
+      "After": [
+        "Attack Training IV",
+        "DEF Drill IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 159000,
+            "Timber": 159000,
+            "Herb": 461000
+          },
+          "Time": "01:31:00",
+          "TimeSeconds": 5460,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Attack Training IV"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Drill IV"
+            }
+          ],
+          "Power": 1120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 190000,
+            "Timber": 190000,
+            "Herb": 570000
+          },
+          "Time": "02:16:00",
+          "TimeSeconds": 8160,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Attack Training IV"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Drill IV"
+            }
+          ],
+          "Power": 2310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 464000,
+            "Timber": 464000,
+            "Herb": 1400000
+          },
+          "Time": "03:23:20",
+          "TimeSeconds": 12200,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training IV"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill IV"
+            }
+          ],
+          "Power": 4210
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 794000,
+            "Timber": 794000,
+            "Herb": 2400000
+          },
+          "Time": "05:08:20",
+          "TimeSeconds": 18500,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training IV"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill IV"
+            }
+          ],
+          "Power": 6610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 886000,
+            "Timber": 886000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Attack Training IV"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Drill IV"
+            }
+          ],
+          "Power": 9120
+        }
+      ]
+    },
+    {
+      "Id": "n4008",
+      "Name": "Load Training IV",
+      "Description": "Increases Soldier Load · at max level: +5%",
+      "After": [
+        "Survival Training IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 157000,
+            "Timber": 157000,
+            "Herb": 465000
+          },
+          "Time": "01:31:00",
+          "TimeSeconds": 5460,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training IV"
+            }
+          ],
+          "Power": 1110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 184000,
+            "Timber": 184000,
+            "Herb": 557000
+          },
+          "Time": "02:16:00",
+          "TimeSeconds": 8160,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training IV"
+            }
+          ],
+          "Power": 2310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 474000,
+            "Timber": 474000,
+            "Herb": 1400000
+          },
+          "Time": "03:23:20",
+          "TimeSeconds": 12200,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training IV"
+            }
+          ],
+          "Power": 4220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 783000,
+            "Timber": 783000,
+            "Herb": 2400000
+          },
+          "Time": "05:08:20",
+          "TimeSeconds": 18500,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training IV"
+            }
+          ],
+          "Power": 6610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 884000,
+            "Timber": 884000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training IV"
+            }
+          ],
+          "Power": 9130
+        }
+      ]
+    },
+    {
+      "Id": "n4009",
+      "Name": "Attack Training V",
+      "Description": "Increases Soldier ATK · at max level: +5%",
+      "After": [
+        "Load Training IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 857000,
+            "Timber": 857000,
+            "Herb": 2600000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training IV"
+            }
+          ],
+          "Power": 2520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1200000,
+            "Timber": 1200000,
+            "Herb": 3700000
+          },
+          "Time": "19:18:20",
+          "TimeSeconds": 69500,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5200000
+          },
+          "Time": "1d 12:40:00",
+          "TimeSeconds": 132000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5100000
+          },
+          "Time": "1d 12:56:40",
+          "TimeSeconds": 133000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3100000,
+            "Timber": 3100000,
+            "Herb": 9300000
+          },
+          "Time": "2d 18:40:00",
+          "TimeSeconds": 240000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17220
+        }
+      ]
+    },
+    {
+      "Id": "n4010",
+      "Name": "DEF Drill V",
+      "Description": "Increases Soldier DEF · at max level: +5%",
+      "After": [
+        "Load Training IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 874000,
+            "Timber": 874000,
+            "Herb": 2600000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training IV"
+            }
+          ],
+          "Power": 2520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1200000,
+            "Timber": 1200000,
+            "Herb": 3600000
+          },
+          "Time": "19:18:20",
+          "TimeSeconds": 69500,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5100000
+          },
+          "Time": "1d 12:40:00",
+          "TimeSeconds": 132000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5200000
+          },
+          "Time": "1d 12:56:40",
+          "TimeSeconds": 133000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9200000
+          },
+          "Time": "2d 18:40:00",
+          "TimeSeconds": 240000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17210
+        }
+      ]
+    },
+    {
+      "Id": "n4011",
+      "Name": "Survival Training V",
+      "Description": "Soldier HP↑ · at max level: +5%",
+      "After": [
+        "Attack Training V",
+        "DEF Drill V"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 879000,
+            "Timber": 879000,
+            "Herb": 2600000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Attack Training V"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Drill V"
+            }
+          ],
+          "Power": 2520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1200000,
+            "Timber": 1200000,
+            "Herb": 3700000
+          },
+          "Time": "19:18:20",
+          "TimeSeconds": 69500,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Attack Training V"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Drill V"
+            }
+          ],
+          "Power": 5510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5200000
+          },
+          "Time": "1d 12:40:00",
+          "TimeSeconds": 132000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training V"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill V"
+            }
+          ],
+          "Power": 9010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5100000
+          },
+          "Time": "1d 12:56:40",
+          "TimeSeconds": 133000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training V"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill V"
+            }
+          ],
+          "Power": 12510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9000000
+          },
+          "Time": "2d 18:40:00",
+          "TimeSeconds": 240000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Attack Training V"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Drill V"
+            }
+          ],
+          "Power": 17220
+        }
+      ]
+    },
+    {
+      "Id": "n4012",
+      "Name": "Load Training V",
+      "Description": "Increases Soldier Load · at max level: +5%",
+      "After": [
+        "Survival Training V"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 882000,
+            "Timber": 882000,
+            "Herb": 2600000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training V"
+            }
+          ],
+          "Power": 2520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1200000,
+            "Timber": 1200000,
+            "Herb": 3600000
+          },
+          "Time": "19:18:20",
+          "TimeSeconds": 69500,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training V"
+            }
+          ],
+          "Power": 5510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5100000
+          },
+          "Time": "1d 12:40:00",
+          "TimeSeconds": 132000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training V"
+            }
+          ],
+          "Power": 9010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700000,
+            "Timber": 1700000,
+            "Herb": 5100000
+          },
+          "Time": "1d 12:56:40",
+          "TimeSeconds": 133000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training V"
+            }
+          ],
+          "Power": 12510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9000000
+          },
+          "Time": "2d 18:40:00",
+          "TimeSeconds": 240000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training V"
+            }
+          ],
+          "Power": 17220
+        }
+      ]
+    },
+    {
+      "Id": "n4013",
+      "Name": "Attack Training VI",
+      "Description": "Increases Soldier ATK · at max level: +7.5%",
+      "After": [
+        "Load Training V"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9100000
+          },
+          "Time": "2d 18:06:40",
+          "TimeSeconds": 238000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training V"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3900000,
+            "Timber": 3900000,
+            "Herb": 11700000
+          },
+          "Time": "4d 16:13:20",
+          "TimeSeconds": 404000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 11:43:20",
+          "TimeSeconds": 647000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 13:23:20",
+          "TimeSeconds": 653000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8200000,
+            "Timber": 8200000,
+            "Herb": 24900000
+          },
+          "Time": "11d 08:13:20",
+          "TimeSeconds": 980000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31710
+        }
+      ]
+    },
+    {
+      "Id": "n4014",
+      "Name": "DEF Drill VI",
+      "Description": "Increases Soldier DEF · at max level: +7.5%",
+      "After": [
+        "Load Training V"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9100000
+          },
+          "Time": "2d 18:06:40",
+          "TimeSeconds": 238000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training V"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3900000,
+            "Timber": 3900000,
+            "Herb": 11700000
+          },
+          "Time": "4d 16:13:20",
+          "TimeSeconds": 404000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 11:43:20",
+          "TimeSeconds": 647000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 13:23:20",
+          "TimeSeconds": 653000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8200000,
+            "Timber": 8200000,
+            "Herb": 24900000
+          },
+          "Time": "11d 08:13:20",
+          "TimeSeconds": 980000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31710
+        }
+      ]
+    },
+    {
+      "Id": "n4015",
+      "Name": "Survival Training VI",
+      "Description": "Soldier HP↑ · at max level: +7.5%",
+      "After": [
+        "Attack Training VI",
+        "DEF Drill VI"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9100000
+          },
+          "Time": "2d 18:06:40",
+          "TimeSeconds": 238000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Attack Training VI"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Drill VI"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3900000,
+            "Timber": 3900000,
+            "Herb": 11700000
+          },
+          "Time": "4d 16:13:20",
+          "TimeSeconds": 404000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Attack Training VI"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Drill VI"
+            }
+          ],
+          "Power": 10010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 11:43:20",
+          "TimeSeconds": 647000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training VI"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill VI"
+            }
+          ],
+          "Power": 17020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 20400000
+          },
+          "Time": "7d 13:23:20",
+          "TimeSeconds": 653000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training VI"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill VI"
+            }
+          ],
+          "Power": 24010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8200000,
+            "Timber": 8200000,
+            "Herb": 24900000
+          },
+          "Time": "11d 08:13:20",
+          "TimeSeconds": 980000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Attack Training VI"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Drill VI"
+            }
+          ],
+          "Power": 31720
+        }
+      ]
+    },
+    {
+      "Id": "n4016",
+      "Name": "Load Training VI",
+      "Description": "Increases Soldier Load · at max level: +5%",
+      "After": [
+        "Survival Training VI"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9300000
+          },
+          "Time": "2d 18:06:40",
+          "TimeSeconds": 238000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training VI"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3900000,
+            "Timber": 3900000,
+            "Herb": 12000000
+          },
+          "Time": "4d 16:13:20",
+          "TimeSeconds": 404000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training VI"
+            }
+          ],
+          "Power": 10020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7000000,
+            "Timber": 7000000,
+            "Herb": 21100000
+          },
+          "Time": "7d 11:43:20",
+          "TimeSeconds": 647000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training VI"
+            }
+          ],
+          "Power": 17010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6900000,
+            "Timber": 6900000,
+            "Herb": 20700000
+          },
+          "Time": "7d 13:23:20",
+          "TimeSeconds": 653000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training VI"
+            }
+          ],
+          "Power": 24030
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8300000,
+            "Timber": 8300000,
+            "Herb": 24600000
+          },
+          "Time": "11d 08:13:20",
+          "TimeSeconds": 980000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training VI"
+            }
+          ],
+          "Power": 31720
+        }
+      ]
+    },
+    {
+      "Id": "n4017",
+      "Name": "Attack Training VII",
+      "Description": "Increases Soldier ATK · at max level: +7.5%",
+      "After": [
+        "Load Training VI"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8400000,
+            "Timber": 8400000,
+            "Herb": 25300000
+          },
+          "Time": "11d 05:26:40",
+          "TimeSeconds": 970000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training VI"
+            }
+          ],
+          "Power": 7720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21000000,
+            "Timber": 21000000,
+            "Herb": 62000000
+          },
+          "Time": "21d 23:46:40",
+          "TimeSeconds": 1900000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19930
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 34500000,
+            "Timber": 34500000,
+            "Herb": 102000000
+          },
+          "Time": "37d 03:40:00",
+          "TimeSeconds": 3210000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 72700000,
+            "Timber": 72700000,
+            "Herb": 218000000
+          },
+          "Time": "54d 01:13:20",
+          "TimeSeconds": 4670000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 130000000,
+            "Timber": 130000000,
+            "Herb": 389000000
+          },
+          "Time": "77d 21:26:40",
+          "TimeSeconds": 6730000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 88310
+        }
+      ]
+    },
+    {
+      "Id": "n4018",
+      "Name": "DEF Drill VII",
+      "Description": "Increases Soldier DEF · at max level: +7.5%",
+      "After": [
+        "Load Training VI"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8300000,
+            "Timber": 8300000,
+            "Herb": 24800000
+          },
+          "Time": "11d 05:26:40",
+          "TimeSeconds": 970000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Load Training VI"
+            }
+          ],
+          "Power": 7720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20800000,
+            "Timber": 20800000,
+            "Herb": 63500000
+          },
+          "Time": "21d 23:46:40",
+          "TimeSeconds": 1900000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19920
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33600000,
+            "Timber": 33600000,
+            "Herb": 102000000
+          },
+          "Time": "37d 03:40:00",
+          "TimeSeconds": 3210000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73400000,
+            "Timber": 73400000,
+            "Herb": 221000000
+          },
+          "Time": "54d 01:13:20",
+          "TimeSeconds": 4670000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 131000000,
+            "Timber": 131000000,
+            "Herb": 401000000
+          },
+          "Time": "77d 21:26:40",
+          "TimeSeconds": 6730000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 88320
+        }
+      ]
+    },
+    {
+      "Id": "n4019",
+      "Name": "Survival Training VII",
+      "Description": "Soldier HP↑ · at max level: +7.5%",
+      "After": [
+        "Attack Training VII",
+        "13_3_3"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000000,
+            "Timber": 15000000,
+            "Herb": 44300000
+          },
+          "Time": "15d 17:46:40",
+          "TimeSeconds": 1360000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Drill VII"
+            }
+          ],
+          "Power": 10320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 27400000,
+            "Timber": 27400000,
+            "Herb": 82200000
+          },
+          "Time": "28d 14:06:40",
+          "TimeSeconds": 2470000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Drill VII"
+            }
+          ],
+          "Power": 24210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 42200000,
+            "Timber": 42200000,
+            "Herb": 127000000
+          },
+          "Time": "44d 16:13:20",
+          "TimeSeconds": 3860000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill VII"
+            }
+          ],
+          "Power": 41510
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 102000000,
+            "Timber": 102000000,
+            "Herb": 308000000
+          },
+          "Time": "64d 22:20:00",
+          "TimeSeconds": 5610000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill VII"
+            }
+          ],
+          "Power": 68210
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 181000000,
+            "Timber": 181000000,
+            "Herb": 556000000
+          },
+          "Time": "93d 12:26:40",
+          "TimeSeconds": 8080000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Drill VII"
+            }
+          ],
+          "Power": 104220
+        }
+      ]
+    },
+    {
+      "Id": "n4020",
+      "Name": "Load Training VII",
+      "Description": "Increases Soldier Load · at max level: +5%",
+      "After": [
+        "Survival Training VII"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21000000,
+            "Timber": 21000000,
+            "Herb": 62000000
+          },
+          "Time": "21d 23:46:40",
+          "TimeSeconds": 1900000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 12220
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33400000,
+            "Timber": 33400000,
+            "Herb": 103000000
+          },
+          "Time": "37d 03:40:00",
+          "TimeSeconds": 3210000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 27710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 71500000,
+            "Timber": 71500000,
+            "Herb": 213000000
+          },
+          "Time": "53d 14:06:40",
+          "TimeSeconds": 4630000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 50210
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 131000000,
+            "Timber": 131000000,
+            "Herb": 398000000
+          },
+          "Time": "77d 21:26:40",
+          "TimeSeconds": 6730000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 80610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 255000000,
+            "Timber": 255000000,
+            "Herb": 766000000
+          },
+          "Time": "112d 03:40:00",
+          "TimeSeconds": 9690000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 123120
+        }
+      ]
+    }
+  ]
+}

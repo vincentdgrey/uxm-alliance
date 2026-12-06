@@ -1,7 +1,7 @@
-{
+﻿{
   "category": "Research",
   "group": "Economy",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "summary": {
     "technologies": 23,
     "levels": 107,
@@ -14,22 +14,18 @@
     "totalTimeSeconds": 10429842,
     "totalTimeDays": 120.72
   },
-  "notes": {
-    "TimeFormat": "HH:MM:SS (days converted to hours); TimeSeconds = duration in seconds for calculations",
-    "CostFormat": "numeric units (500, 1500, 1300000...)",
-    "RequiresFormat": "[{\"Lv\":\"15\",\"Tech\":\"Research Lab\"}] - all entries must be active before this level can start",
-    "ExternalRequirement": "'Research Lab Lv.N' is a building requirement outside this group"
-  },
   "technologies": [
     {
+      "Id": "n2001",
       "Name": "Grain Output I",
       "Description": "Grain Output↑ · at max level: +10%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 500,
             "Timber": 500,
@@ -47,7 +43,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -65,7 +62,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -83,7 +81,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15100,
             "Timber": 15100,
@@ -101,7 +100,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48800,
             "Timber": 48800,
@@ -120,14 +120,16 @@
       ]
     },
     {
+      "Id": "n2002",
       "Name": "Timber Output I",
       "Description": "Timber Output↑ · at max level: +10%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 510,
             "Timber": 510,
@@ -145,7 +147,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -163,7 +166,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -181,7 +185,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15200,
             "Timber": 15200,
@@ -199,7 +204,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48100,
             "Timber": 48100,
@@ -218,14 +224,16 @@
       ]
     },
     {
+      "Id": "n2003",
       "Name": "Herb Output I",
       "Description": "Herb Output↑ · at max level: +10%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -243,7 +251,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -261,7 +270,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15300,
             "Timber": 15300,
@@ -279,7 +289,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 49500,
             "Timber": 49500,
@@ -297,7 +308,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93600,
             "Timber": 93600,
@@ -316,14 +328,18 @@
       ]
     },
     {
+      "Id": "n2004",
       "Name": "Grain Gathering I",
       "Description": "Grain Gathering Speed · at max level: +5%",
-      "After": "Grain Output I",
+      "After": [
+        "Grain Output I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -345,7 +361,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15200,
             "Timber": 15200,
@@ -363,7 +380,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48500,
             "Timber": 48500,
@@ -381,7 +399,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 95100,
             "Timber": 95100,
@@ -399,7 +418,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 395000,
             "Timber": 395000,
@@ -418,14 +438,18 @@
       ]
     },
     {
+      "Id": "n2005",
       "Name": "Timber Gathering I",
       "Description": "Timber Gathering Speed · at max level: +5%",
-      "After": "Timber Output I",
+      "After": [
+        "Timber Output I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -447,7 +471,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15100,
             "Timber": 15100,
@@ -465,7 +490,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48700,
             "Timber": 48700,
@@ -483,7 +509,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93600,
             "Timber": 93600,
@@ -501,7 +528,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 398000,
             "Timber": 398000,
@@ -520,14 +548,18 @@
       ]
     },
     {
+      "Id": "n2006",
       "Name": "Herb Gathering I",
       "Description": "Herb Gathering Speed · at max level: +5%",
-      "After": "Herb Output I",
+      "After": [
+        "Herb Output I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15000,
             "Timber": 15000,
@@ -549,7 +581,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 49500,
             "Timber": 49500,
@@ -567,7 +600,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93300,
             "Timber": 93300,
@@ -585,7 +619,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 390000,
             "Timber": 390000,
@@ -603,7 +638,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 606000,
             "Timber": 606000,
@@ -622,14 +658,20 @@
       ]
     },
     {
+      "Id": "n2007",
       "Name": "Additional Farmland",
       "Description": "Farm Limit · at max level: +1",
-      "After": "Grain Gathering I, Timber Gathering I, Herb Gathering I",
+      "After": [
+        "Grain Gathering I",
+        "Timber Gathering I",
+        "Herb Gathering I"
+      ],
       "MaxLevel": 1,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1",
+          "Bonus": 1,
+          "BonusPercent": false,
           "Cost": {
             "Grain": 48600,
             "Timber": 48600,
@@ -649,10 +691,6 @@
             {
               "Lv": "2",
               "Tech": "Timber Gathering I"
-            },
-            {
-              "Lv": "2",
-              "Tech": "Herb Gathering I"
             }
           ],
           "Power": 610
@@ -660,14 +698,18 @@
       ]
     },
     {
+      "Id": "n2008",
       "Name": "Grain Output II",
       "Description": "Grain Output↑ · at max level: +10%",
-      "After": "Additional Farmland",
+      "After": [
+        "Additional Farmland"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48100,
             "Timber": 48100,
@@ -689,7 +731,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 91800,
             "Timber": 91800,
@@ -707,7 +750,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 397000,
             "Timber": 397000,
@@ -725,7 +769,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 619000,
             "Timber": 619000,
@@ -743,13 +788,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4500000
           },
-          "Time": "33:20:00",
+          "Time": "1d 09:20:00",
           "TimeSeconds": 120000,
           "Requires": [
             {
@@ -762,14 +808,18 @@
       ]
     },
     {
+      "Id": "n2009",
       "Name": "Timber Output II",
       "Description": "Timber Output↑ · at max level: +10%",
-      "After": "Additional Farmland",
+      "After": [
+        "Additional Farmland"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 49300,
             "Timber": 49300,
@@ -791,7 +841,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93300,
             "Timber": 93300,
@@ -809,7 +860,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 401000,
             "Timber": 401000,
@@ -827,7 +879,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 608000,
             "Timber": 608000,
@@ -845,13 +898,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4500000
           },
-          "Time": "33:20:00",
+          "Time": "1d 09:20:00",
           "TimeSeconds": 120000,
           "Requires": [
             {
@@ -864,14 +918,18 @@
       ]
     },
     {
+      "Id": "n2010",
       "Name": "Herb Output II",
       "Description": "Herb Output↑ · at max level: +10%",
-      "After": "Additional Farmland",
+      "After": [
+        "Additional Farmland"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 77300,
             "Timber": 77300,
@@ -893,7 +951,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 237000,
             "Timber": 237000,
@@ -911,7 +970,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 441000,
             "Timber": 441000,
@@ -929,7 +989,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 866000,
             "Timber": 866000,
@@ -947,13 +1008,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2000000,
             "Timber": 2000000,
             "Herb": 5900000
           },
-          "Time": "56:40:00",
+          "Time": "2d 08:40:00",
           "TimeSeconds": 204000,
           "Requires": [
             {
@@ -966,14 +1028,18 @@
       ]
     },
     {
+      "Id": "n2011",
       "Name": "Grain Gathering II",
       "Description": "Grain Gathering Speed · at max level: +5%",
-      "After": "Grain Output II",
+      "After": [
+        "Grain Output II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 78600,
             "Timber": 78600,
@@ -995,7 +1061,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 229000,
             "Timber": 229000,
@@ -1013,7 +1080,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 428000,
             "Timber": 428000,
@@ -1031,7 +1099,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 872000,
             "Timber": 872000,
@@ -1049,13 +1118,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1900000,
             "Timber": 1900000,
             "Herb": 5900000
           },
-          "Time": "56:40:00",
+          "Time": "2d 08:40:00",
           "TimeSeconds": 204000,
           "Requires": [
             {
@@ -1068,14 +1138,18 @@
       ]
     },
     {
+      "Id": "n2012",
       "Name": "Timber Gathering II",
       "Description": "Timber Gathering Speed · at max level: +5%",
-      "After": "Timber Output II",
+      "After": [
+        "Timber Output II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 76500,
             "Timber": 76500,
@@ -1097,7 +1171,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 230000,
             "Timber": 230000,
@@ -1115,7 +1190,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 429000,
             "Timber": 429000,
@@ -1133,7 +1209,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 860000,
             "Timber": 860000,
@@ -1151,13 +1228,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1900000,
             "Timber": 1900000,
             "Herb": 5900000
           },
-          "Time": "56:40:00",
+          "Time": "2d 08:40:00",
           "TimeSeconds": 204000,
           "Requires": [
             {
@@ -1170,14 +1248,18 @@
       ]
     },
     {
+      "Id": "n2013",
       "Name": "Herb Gathering II",
       "Description": "Herb Gathering Speed · at max level: +5%",
-      "After": "Herb Output II",
+      "After": [
+        "Herb Output II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93900,
             "Timber": 93900,
@@ -1199,7 +1281,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 397000,
             "Timber": 397000,
@@ -1217,7 +1300,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 608000,
             "Timber": 608000,
@@ -1235,13 +1319,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4600000
           },
-          "Time": "33:20:00",
+          "Time": "1d 09:20:00",
           "TimeSeconds": 120000,
           "Requires": [
             {
@@ -1253,13 +1338,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3400000,
             "Timber": 3400000,
             "Herb": 10400000
           },
-          "Time": "90:50:00",
+          "Time": "3d 18:50:00",
           "TimeSeconds": 327000,
           "Requires": [
             {
@@ -1272,14 +1358,20 @@
       ]
     },
     {
+      "Id": "n2014",
       "Name": "Extra Lumberyard",
       "Description": "Lumberyard Limit · at max level: +1",
-      "After": "Grain Gathering II, Timber Gathering II, Herb Gathering II",
+      "After": [
+        "Grain Gathering II",
+        "Timber Gathering II",
+        "Herb Gathering II"
+      ],
       "MaxLevel": 1,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1",
+          "Bonus": 1,
+          "BonusPercent": false,
           "Cost": {
             "Grain": 236000,
             "Timber": 236000,
@@ -1299,10 +1391,6 @@
             {
               "Lv": "1",
               "Tech": "Timber Gathering II"
-            },
-            {
-              "Lv": "1",
-              "Tech": "Herb Gathering II"
             }
           ],
           "Power": 1330
@@ -1310,14 +1398,18 @@
       ]
     },
     {
+      "Id": "n2031",
       "Name": "Grain Output III",
       "Description": "Grain Output↑ · at max level: +10%",
-      "After": "Extra Lumberyard",
+      "After": [
+        "Extra Lumberyard"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 143000,
             "Timber": 143000,
@@ -1339,7 +1431,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 263000,
             "Timber": 263000,
@@ -1357,7 +1450,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 623000,
             "Timber": 623000,
@@ -1375,13 +1469,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1300000,
             "Timber": 1300000,
             "Herb": 3900000
           },
-          "Time": "33:12:30",
+          "Time": "1d 09:12:30",
           "TimeSeconds": 119550,
           "Requires": [
             {
@@ -1393,13 +1488,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2800000,
             "Timber": 2800000,
             "Herb": 8600000
           },
-          "Time": "84:43:20",
+          "Time": "3d 12:43:20",
           "TimeSeconds": 305000,
           "Requires": [
             {
@@ -1412,14 +1508,18 @@
       ]
     },
     {
+      "Id": "n2032",
       "Name": "Timber Output III",
       "Description": "Timber Output↑ · at max level: +10%",
-      "After": "Extra Lumberyard",
+      "After": [
+        "Extra Lumberyard"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 141000,
             "Timber": 141000,
@@ -1441,7 +1541,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 262000,
             "Timber": 262000,
@@ -1459,7 +1560,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 636000,
             "Timber": 636000,
@@ -1477,13 +1579,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1300000,
             "Timber": 1300000,
             "Herb": 3800000
           },
-          "Time": "33:12:30",
+          "Time": "1d 09:12:30",
           "TimeSeconds": 119550,
           "Requires": [
             {
@@ -1495,13 +1598,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2900000,
             "Timber": 2900000,
             "Herb": 8600000
           },
-          "Time": "84:43:20",
+          "Time": "3d 12:43:20",
           "TimeSeconds": 305000,
           "Requires": [
             {
@@ -1514,14 +1618,18 @@
       ]
     },
     {
+      "Id": "n2033",
       "Name": "Herb Output III",
       "Description": "Herb Output↑ · at max level: +10%",
-      "After": "Extra Lumberyard",
+      "After": [
+        "Extra Lumberyard"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 234000,
             "Timber": 234000,
@@ -1543,7 +1651,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 427000,
             "Timber": 427000,
@@ -1561,7 +1670,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 967000,
             "Timber": 967000,
@@ -1579,13 +1689,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2100000,
             "Timber": 2100000,
             "Herb": 6500000
           },
-          "Time": "54:40:50",
+          "Time": "2d 06:40:50",
           "TimeSeconds": 196850,
           "Requires": [
             {
@@ -1597,13 +1708,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 4700000,
             "Timber": 4700000,
             "Herb": 14300000
           },
-          "Time": "123:36:40",
+          "Time": "5d 03:36:40",
           "TimeSeconds": 445000,
           "Requires": [
             {
@@ -1616,14 +1728,18 @@
       ]
     },
     {
+      "Id": "n2034",
       "Name": "Grain Gathering III",
       "Description": "Grain Gathering Speed · at max level: +5%",
-      "After": "Grain Output III",
+      "After": [
+        "Grain Output III"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 234000,
             "Timber": 234000,
@@ -1645,7 +1761,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 420000,
             "Timber": 420000,
@@ -1663,7 +1780,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 973000,
             "Timber": 973000,
@@ -1681,13 +1799,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2200000,
             "Timber": 2200000,
             "Herb": 6600000
           },
-          "Time": "54:40:50",
+          "Time": "2d 06:40:50",
           "TimeSeconds": 196850,
           "Requires": [
             {
@@ -1699,13 +1818,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 4700000,
             "Timber": 4700000,
             "Herb": 14200000
           },
-          "Time": "123:36:40",
+          "Time": "5d 03:36:40",
           "TimeSeconds": 445000,
           "Requires": [
             {
@@ -1718,14 +1838,18 @@
       ]
     },
     {
+      "Id": "n2035",
       "Name": "Timber Gathering III",
       "Description": "Timber Gathering Speed · at max level: +5%",
-      "After": "Timber Output III",
+      "After": [
+        "Timber Output III"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000,
             "Timber": 236000,
@@ -1747,7 +1871,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 417000,
             "Timber": 417000,
@@ -1765,7 +1890,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 990000,
             "Timber": 990000,
@@ -1783,13 +1909,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2200000,
             "Timber": 2200000,
             "Herb": 6400000
           },
-          "Time": "54:40:50",
+          "Time": "2d 06:40:50",
           "TimeSeconds": 196850,
           "Requires": [
             {
@@ -1801,13 +1928,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 4700000,
             "Timber": 4700000,
             "Herb": 14400000
           },
-          "Time": "123:36:40",
+          "Time": "5d 03:36:40",
           "TimeSeconds": 445000,
           "Requires": [
             {
@@ -1820,14 +1948,18 @@
       ]
     },
     {
+      "Id": "n2036",
       "Name": "Herb Gathering III",
       "Description": "Herb Gathering Speed · at max level: +5%",
-      "After": "Herb Output III",
+      "After": [
+        "Herb Output III"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 265000,
             "Timber": 265000,
@@ -1849,7 +1981,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 629000,
             "Timber": 629000,
@@ -1867,13 +2000,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1300000,
             "Timber": 1300000,
             "Herb": 3900000
           },
-          "Time": "32:53:20",
+          "Time": "1d 08:53:20",
           "TimeSeconds": 118400,
           "Requires": [
             {
@@ -1885,13 +2019,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2800000,
             "Timber": 2800000,
             "Herb": 8500000
           },
-          "Time": "84:43:20",
+          "Time": "3d 12:43:20",
           "TimeSeconds": 305000,
           "Requires": [
             {
@@ -1903,13 +2038,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6900000,
             "Timber": 6900000,
             "Herb": 21000000
           },
-          "Time": "178:45:00",
+          "Time": "7d 10:45:00",
           "TimeSeconds": 643500,
           "Requires": [
             {
@@ -1922,14 +2058,20 @@
       ]
     },
     {
+      "Id": "n2037",
       "Name": "Grain Protection I",
       "Description": "Grain Protection Limit↑ · at max level: +25%",
-      "After": "Grain Gathering III, Timber Gathering III, Herb Gathering III",
+      "After": [
+        "Grain Gathering III",
+        "Timber Gathering III",
+        "Herb Gathering III"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 318000,
             "Timber": 318000,
@@ -1949,17 +2091,14 @@
             {
               "Lv": "1",
               "Tech": "Timber Gathering III"
-            },
-            {
-              "Lv": "1",
-              "Tech": "Herb Gathering III"
             }
           ],
           "Power": 1632
         },
         {
           "Lv": 2,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 754000,
             "Timber": 754000,
@@ -1977,13 +2116,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+15%",
+          "Bonus": 15,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1600000,
             "Timber": 1600000,
             "Herb": 4700000
           },
-          "Time": "39:28:00",
+          "Time": "1d 15:28:00",
           "TimeSeconds": 142080,
           "Requires": [
             {
@@ -1995,13 +2135,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+20%",
+          "Bonus": 20,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3400000,
             "Timber": 3400000,
             "Herb": 10200000
           },
-          "Time": "101:40:00",
+          "Time": "4d 05:40:00",
           "TimeSeconds": 366000,
           "Requires": [
             {
@@ -2013,13 +2154,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+25%",
+          "Bonus": 25,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 8300000,
             "Timber": 8300000,
             "Herb": 25200000
           },
-          "Time": "214:30:00",
+          "Time": "8d 22:30:00",
           "TimeSeconds": 772200,
           "Requires": [
             {
@@ -2032,14 +2174,20 @@
       ]
     },
     {
+      "Id": "n2038",
       "Name": "Protected Timber I",
       "Description": "Timber Protection Limit↑ · at max level: +25%",
-      "After": "Grain Gathering III, Timber Gathering III, Herb Gathering III",
+      "After": [
+        "Grain Gathering III",
+        "Timber Gathering III",
+        "Herb Gathering III"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 382000,
             "Timber": 382000,
@@ -2059,17 +2207,14 @@
             {
               "Lv": "1",
               "Tech": "Timber Gathering III"
-            },
-            {
-              "Lv": "1",
-              "Tech": "Herb Gathering III"
             }
           ],
           "Power": 1632
         },
         {
           "Lv": 2,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 905000,
             "Timber": 905000,
@@ -2087,13 +2232,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+15%",
+          "Bonus": 15,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1900000,
             "Timber": 1900000,
             "Herb": 5600000
           },
-          "Time": "39:28:00",
+          "Time": "1d 15:28:00",
           "TimeSeconds": 142080,
           "Requires": [
             {
@@ -2105,13 +2251,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+20%",
+          "Bonus": 20,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 4100000,
             "Timber": 4100000,
             "Herb": 12200000
           },
-          "Time": "101:40:00",
+          "Time": "4d 05:40:00",
           "TimeSeconds": 366000,
           "Requires": [
             {
@@ -2123,13 +2270,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+25%",
+          "Bonus": 25,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 9900000,
             "Timber": 9900000,
             "Herb": 30300000
           },
-          "Time": "214:30:00",
+          "Time": "8d 22:30:00",
           "TimeSeconds": 772200,
           "Requires": [
             {
@@ -2142,14 +2290,19 @@
       ]
     },
     {
+      "Id": "n2039",
       "Name": "Herb Protection I",
       "Description": "Herb Protection Limit↑ · at max level: +25%",
-      "After": "Grain Protection I, Protected Timber I",
+      "After": [
+        "Grain Protection I",
+        "Protected Timber I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 420000,
             "Timber": 420000,
@@ -2175,7 +2328,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 996000,
             "Timber": 996000,
@@ -2193,13 +2347,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+15%",
+          "Bonus": 15,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2100000,
             "Timber": 2100000,
             "Herb": 6200000
           },
-          "Time": "51:28:20",
+          "Time": "2d 03:28:20",
           "TimeSeconds": 185300,
           "Requires": [
             {
@@ -2211,13 +2366,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+20%",
+          "Bonus": 20,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 4500000,
             "Timber": 4500000,
             "Herb": 13400000
           },
-          "Time": "122:23:20",
+          "Time": "5d 02:23:20",
           "TimeSeconds": 440600,
           "Requires": [
             {
@@ -2229,13 +2385,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+25%",
+          "Bonus": 25,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 10900000,
             "Timber": 10900000,
             "Herb": 33300000
           },
-          "Time": "256:40:00",
+          "Time": "10d 16:40:00",
           "TimeSeconds": 924000,
           "Requires": [
             {

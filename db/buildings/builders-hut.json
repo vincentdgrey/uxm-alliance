@@ -1,0 +1,739 @@
+﻿{
+  "category": "Building",
+  "name": "Builder\u0027s Hut",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 851638453,
+      "Timber": 2567360287,
+      "Herb": 277231800
+    },
+    "totalTime": "4786:56:27",
+    "totalTimeSeconds": 17232987,
+    "totalTimeDays": 199.46,
+    "totalPower": 1300
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 7,
+        "Timber": 7,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "3",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 400
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 73,
+        "Timber": 228,
+        "Herb": 0
+      },
+      "Time": "00:00:20",
+      "TimeSeconds": 20,
+      "Requires": [
+        {
+          "Lv": "3",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 900
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 337,
+        "Timber": 952,
+        "Herb": 0
+      },
+      "Time": "00:01:00",
+      "TimeSeconds": 60,
+      "Requires": [
+        {
+          "Lv": "3",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "20",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 836,
+        "Timber": 2400,
+        "Herb": 0
+      },
+      "Time": "00:04:00",
+      "TimeSeconds": 240,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "30",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 6900,
+        "Timber": 20300,
+        "Herb": 0
+      },
+      "Time": "00:10:40",
+      "TimeSeconds": 640,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "60",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 20800,
+        "Timber": 63400,
+        "Herb": 0
+      },
+      "Time": "00:25:30",
+      "TimeSeconds": 1530,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "90",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 42500,
+        "Timber": 124000,
+        "Herb": 0
+      },
+      "Time": "00:49:48",
+      "TimeSeconds": 2988,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "120",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 63000,
+        "Timber": 184000,
+        "Herb": 0
+      },
+      "Time": "01:36:06",
+      "TimeSeconds": 5766,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "180",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 102000,
+        "Timber": 317000,
+        "Herb": 33600
+      },
+      "Time": "02:13:08",
+      "TimeSeconds": 7988,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "240",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 126000,
+        "Timber": 387000,
+        "Herb": 40200
+      },
+      "Time": "02:52:46",
+      "TimeSeconds": 10366,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "300",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 320000,
+        "Timber": 961000,
+        "Herb": 102000
+      },
+      "Time": "03:37:02",
+      "TimeSeconds": 13022,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "360",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 550000,
+        "Timber": 1700000,
+        "Herb": 174000
+      },
+      "Time": "04:42:08",
+      "TimeSeconds": 16928,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "420",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 584000,
+        "Timber": 1700000,
+        "Herb": 197000
+      },
+      "Time": "06:06:46",
+      "TimeSeconds": 22006,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "480",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 822000,
+        "Timber": 2400000,
+        "Herb": 248000
+      },
+      "Time": "07:56:49",
+      "TimeSeconds": 28609,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "540",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 1100000,
+        "Timber": 3300000,
+        "Herb": 362000
+      },
+      "Time": "11:07:32",
+      "TimeSeconds": 40052,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "600",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 2000000,
+        "Timber": 6100000,
+        "Herb": 661000
+      },
+      "Time": "15:34:33",
+      "TimeSeconds": 56073,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "660",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 2700000,
+        "Timber": 8100000,
+        "Herb": 814000
+      },
+      "Time": "21:48:22",
+      "TimeSeconds": 78502,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "720",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 4800000,
+        "Timber": 14500000,
+        "Herb": 1500000
+      },
+      "Time": "1d 06:31:44",
+      "TimeSeconds": 109904,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "780",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 5500000,
+        "Timber": 17100000,
+        "Herb": 1800000
+      },
+      "Time": "1d 18:44:24",
+      "TimeSeconds": 153864,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "840",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 10500000,
+        "Timber": 31400000,
+        "Herb": 3200000
+      },
+      "Time": "2d 11:50:10",
+      "TimeSeconds": 215410,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "900",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 14200000,
+        "Timber": 42700000,
+        "Herb": 4300000
+      },
+      "Time": "3d 08:10:06",
+      "TimeSeconds": 288606,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "960",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 17300000,
+        "Timber": 51800000,
+        "Herb": 5700000
+      },
+      "Time": "4d 08:13:07",
+      "TimeSeconds": 375187,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.02",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 23400000,
+        "Timber": 69300000,
+        "Herb": 7000000
+      },
+      "Time": "5d 15:29:04",
+      "TimeSeconds": 487744,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.08",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 27400000,
+        "Timber": 83200000,
+        "Herb": 9400000
+      },
+      "Time": "7d 21:40:41",
+      "TimeSeconds": 682841,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.14",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 49600000,
+        "Timber": 145000000,
+        "Herb": 15700000
+      },
+      "Time": "11d 01:32:58",
+      "TimeSeconds": 955978,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.2",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 67200000,
+        "Timber": 201000000,
+        "Herb": 23000000
+      },
+      "Time": "15d 11:46:09",
+      "TimeSeconds": 1338369,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.32",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 92300000,
+        "Timber": 273000000,
+        "Herb": 26800000
+      },
+      "Time": "21d 16:28:36",
+      "TimeSeconds": 1873716,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.44",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 118000000,
+        "Timber": 363000000,
+        "Herb": 39200000
+      },
+      "Time": "30d 08:40:02",
+      "TimeSeconds": 2623202,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.56",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 166000000,
+        "Timber": 508000000,
+        "Herb": 56700000
+      },
+      "Time": "39d 11:16:02",
+      "TimeSeconds": 3410162,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.68",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 247000000,
+        "Timber": 742000000,
+        "Herb": 80300000
+      },
+      "Time": "51d 07:26:52",
+      "TimeSeconds": 4433212,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.8",
+          "Percent": false,
+          "Name": "Free Speedup Time"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

@@ -2,6 +2,25 @@
   "files": [
     "development.json",
     "economy.json",
-    "hero.json"
+    "hero.json",
+
+    "soldier.json",
+    "full-development.json",
+    "prosperous-economy.json",
+
+    "squad-1.json",
+    "squad-2.json",
+    "squad-3.json",
+    "squad-4.json",
+
+    "alliance-duel.json",
+    "caravan-transport.json",
+    "elite-troop.json",
+
+    "offensive-tactics.json",
+    "defensive-tactics.json",
+    "ranger-mastery.json",
+    "warlock-mastery.json",
+    "warrior-mastery.json"
   ]
 }

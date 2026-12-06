@@ -1,0 +1,2909 @@
+﻿{
+  "category": "Research",
+  "group": "Alliance Duel",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 14,
+    "levels": 132,
+    "totalCost": {
+      "Grain": 0,
+      "Timber": 0,
+      "Herb": 0
+    },
+    "totalTime": "7804:29:40",
+    "totalTimeSeconds": 28096180,
+    "totalTimeDays": 325.19
+  },
+  "technologies": [
+    {
+      "Id": "n9001",
+      "Name": "Falcon Points",
+      "Description": "[Alliance Duel] Event - Falcon Quest Points increased · at max level: +50%",
+      "After": [],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:23:00",
+          "TimeSeconds": 1380,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:34:00",
+          "TimeSeconds": 2040,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:51:00",
+          "TimeSeconds": 3060,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "01:17:50",
+          "TimeSeconds": 4670,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "02:26:30",
+          "TimeSeconds": 8790,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6210
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:21:40",
+          "TimeSeconds": 33700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8010
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10410
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16610
+        }
+      ]
+    },
+    {
+      "Id": "n9002",
+      "Name": "Speedup Points",
+      "Description": "[Alliance Duel] Event - Speed Points increased · at max level: +50%",
+      "After": [
+        "Falcon Points"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:23:00",
+          "TimeSeconds": 1380,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:34:00",
+          "TimeSeconds": 2040,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 1220
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:51:00",
+          "TimeSeconds": 3060,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 2220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "01:17:50",
+          "TimeSeconds": 4670,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 3420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "02:26:30",
+          "TimeSeconds": 8790,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 6210
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:21:40",
+          "TimeSeconds": 33700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10420
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16620
+        }
+      ]
+    },
+    {
+      "Id": "n9003",
+      "Name": "Recruitment Points",
+      "Description": "[Alliance Duel] Event - Recruit Hero Points increased · at max level: +50%",
+      "After": [
+        "Falcon Points"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:23:00",
+          "TimeSeconds": 1380,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:34:00",
+          "TimeSeconds": 2040,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 1230
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "00:51:00",
+          "TimeSeconds": 3060,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 2220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "01:17:50",
+          "TimeSeconds": 4670,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 3410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "02:26:30",
+          "TimeSeconds": 8790,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Falcon Points"
+            }
+          ],
+          "Power": 6220
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:21:40",
+          "TimeSeconds": 33700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8010
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10430
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13130
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16610
+        }
+      ]
+    },
+    {
+      "Id": "n9004",
+      "Name": "Super Rewards",
+      "Description": "[Alliance Duel] Event - Unlock Tier 4-6 Rewards",
+      "After": [
+        "Speedup Points",
+        "Recruitment Points"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Speedup Points"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Recruitment Points"
+            }
+          ],
+          "Power": 1510
+        }
+      ]
+    },
+    {
+      "Id": "n9005",
+      "Name": "Arena Expert",
+      "Description": "[Alliance Duel] Event - All Points (Excluding Diamond Purchases) increased · at max level: +100%",
+      "After": [
+        "Super Rewards"
+      ],
+      "MaxLevel": 20,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Super Rewards"
+            }
+          ],
+          "Power": 1510
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7820
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9610
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:21:40",
+          "TimeSeconds": 33700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11420
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:21:40",
+          "TimeSeconds": 33700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13210
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15630
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 18010
+        },
+        {
+          "Lv": 11,
+          "Bonus": 55,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20410
+        },
+        {
+          "Lv": 12,
+          "Bonus": 60,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 22810
+        },
+        {
+          "Lv": 13,
+          "Bonus": 65,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 25520
+        },
+        {
+          "Lv": 14,
+          "Bonus": 70,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28210
+        },
+        {
+          "Lv": 15,
+          "Bonus": 75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30910
+        },
+        {
+          "Lv": 16,
+          "Bonus": 80,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 33620
+        },
+        {
+          "Lv": 17,
+          "Bonus": 85,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 37110
+        },
+        {
+          "Lv": 18,
+          "Bonus": 90,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 40620
+        },
+        {
+          "Lv": 19,
+          "Bonus": 95,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44110
+        },
+        {
+          "Lv": 20,
+          "Bonus": 100,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 47610
+        }
+      ]
+    },
+    {
+      "Id": "n9006",
+      "Name": "Building Points",
+      "Description": "[Alliance Duel] Event - Building Might Points increased · at max level: +50%",
+      "After": [
+        "Arena Expert"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Arena Expert"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:40",
+          "TimeSeconds": 33100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:40",
+          "TimeSeconds": 59500,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:20:00",
+          "TimeSeconds": 102000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11910
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27120
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41920
+        }
+      ]
+    },
+    {
+      "Id": "n9007",
+      "Name": "Technology Points",
+      "Description": "[Alliance Duel] Event - Tech Might Points increased · at max level: +50%",
+      "After": [
+        "Arena Expert"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Arena Expert"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:40",
+          "TimeSeconds": 33100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:40",
+          "TimeSeconds": 59500,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:20:00",
+          "TimeSeconds": 102000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11920
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27110
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34110
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41920
+        }
+      ]
+    },
+    {
+      "Id": "n9008",
+      "Name": "Training Points",
+      "Description": "[Alliance Duel] Event - Soldier Training Points increased · at max level: +50%",
+      "After": [
+        "Building Points",
+        "Technology Points"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Building Points"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Technology Points"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:40",
+          "TimeSeconds": 33100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:40",
+          "TimeSeconds": 59500,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:20:00",
+          "TimeSeconds": 102000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11920
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21010
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27110
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41920
+        }
+      ]
+    },
+    {
+      "Id": "n9009",
+      "Name": "Kill Points",
+      "Description": "[Alliance Duel] Event - Kills Points increased · at max level: +50%",
+      "After": [
+        "Building Points",
+        "Technology Points"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Building Points"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Technology Points"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:40",
+          "TimeSeconds": 33100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:40",
+          "TimeSeconds": 59500,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:20:00",
+          "TimeSeconds": 102000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11920
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21010
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27120
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34110
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41920
+        }
+      ]
+    },
+    {
+      "Id": "n9010",
+      "Name": "Top Rewards",
+      "Description": "[Alliance Duel] Event - Unlock Tier 7-9 Rewards",
+      "After": [
+        "Training Points",
+        "Kill Points"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "20",
+              "Tech": "Arena Expert"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Training Points"
+            }
+          ],
+          "Power": 5020
+        }
+      ]
+    },
+    {
+      "Id": "n9011",
+      "Name": "Caravan Trade Points",
+      "Description": "[Alliance Duel] Event - Caravan Trade Points increased · at max level: +50%",
+      "After": [
+        "Top Rewards"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Top Rewards"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:00",
+          "TimeSeconds": 33060,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:00",
+          "TimeSeconds": 59460,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:05:00",
+          "TimeSeconds": 101100,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 20:55:00",
+          "TimeSeconds": 161700,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11930
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:23:00",
+          "TimeSeconds": 242580,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 22:20:00",
+          "TimeSeconds": 339600,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 12:04:00",
+          "TimeSeconds": 475440,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27120
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 03:41:00",
+          "TimeSeconds": 618060,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 07:11:00",
+          "TimeSeconds": 803460,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41920
+        }
+      ]
+    },
+    {
+      "Id": "n9012",
+      "Name": "Covert Operation Points",
+      "Description": "[Alliance Duel] Event - Covert Operation Points increased · at max level: +50%",
+      "After": [
+        "Top Rewards"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Top Rewards"
+            }
+          ],
+          "Power": 1510
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:00",
+          "TimeSeconds": 33060,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:00",
+          "TimeSeconds": 59460,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:05:00",
+          "TimeSeconds": 101100,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 20:55:00",
+          "TimeSeconds": 161700,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11910
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:23:00",
+          "TimeSeconds": 242580,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 22:20:00",
+          "TimeSeconds": 339600,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 12:04:00",
+          "TimeSeconds": 475440,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27130
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 03:41:00",
+          "TimeSeconds": 618060,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34130
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 07:11:00",
+          "TimeSeconds": 803460,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41910
+        }
+      ]
+    },
+    {
+      "Id": "n9013",
+      "Name": "Survivor Recruitment Points",
+      "Description": "[Alliance Duel] Event - Survivor Recruit Points increased · at max level: +50%",
+      "After": [
+        "Top Rewards"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Top Rewards"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "09:11:00",
+          "TimeSeconds": 33060,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "16:31:00",
+          "TimeSeconds": 59460,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 04:05:00",
+          "TimeSeconds": 101100,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "1d 20:55:00",
+          "TimeSeconds": 161700,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11910
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:23:00",
+          "TimeSeconds": 242580,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 22:20:00",
+          "TimeSeconds": 339600,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21010
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 12:04:00",
+          "TimeSeconds": 475440,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27110
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 03:41:00",
+          "TimeSeconds": 618060,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34110
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 07:11:00",
+          "TimeSeconds": 803460,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41910
+        }
+      ]
+    },
+    {
+      "Id": "n9014",
+      "Name": "Arena Master",
+      "Description": "All Points↑ (Excluding Diamond Purchases) · at max level: +50%",
+      "After": [
+        "Caravan Trade Points",
+        "Covert Operation Points",
+        "Survivor Recruitment Points"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:23:00",
+          "TimeSeconds": 242580,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 19:23:00",
+          "TimeSeconds": 242580,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 3310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 22:20:00",
+          "TimeSeconds": 339600,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 5720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 22:20:00",
+          "TimeSeconds": 339600,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 8420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 12:04:00",
+          "TimeSeconds": 475440,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 11910
+        },
+        {
+          "Lv": 6,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "5d 12:04:00",
+          "TimeSeconds": 475440,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 15810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 35,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 03:41:00",
+          "TimeSeconds": 618060,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 21020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 03:41:00",
+          "TimeSeconds": 618060,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 27120
+        },
+        {
+          "Lv": 9,
+          "Bonus": 45,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 07:11:00",
+          "TimeSeconds": 803460,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 34110
+        },
+        {
+          "Lv": 10,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "9d 07:11:00",
+          "TimeSeconds": 803460,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Caravan Trade Points"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Covert Operation Points"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survivor Recruitment Points"
+            }
+          ],
+          "Power": 41910
+        }
+      ]
+    }
+  ]
+}

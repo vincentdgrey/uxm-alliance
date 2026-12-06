@@ -1,0 +1,739 @@
+﻿{
+  "category": "Building",
+  "name": "Lumber Depot",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 3807105342,
+      "Timber": 1267540450,
+      "Herb": 1233595000
+    },
+    "totalTime": "7180:03:53",
+    "totalTimeSeconds": 25848233,
+    "totalTimeDays": 299.17,
+    "totalPower": 600
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 14,
+        "Timber": 4,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "2",
+          "Tech": "Lumberyard"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.087",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 600
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 228,
+        "Timber": 73,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Lumberyard"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.881",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 1000,
+        "Timber": 337,
+        "Herb": 0
+      },
+      "Time": "00:01:47",
+      "TimeSeconds": 107,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Lumberyard"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.692",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 2600,
+        "Timber": 836,
+        "Herb": 0
+      },
+      "Time": "00:03:57",
+      "TimeSeconds": 237,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Lumberyard"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.341",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 19400,
+        "Timber": 6600,
+        "Herb": 0
+      },
+      "Time": "00:10:47",
+      "TimeSeconds": 647,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13.615",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 92100,
+        "Timber": 30400,
+        "Herb": 0
+      },
+      "Time": "00:38:00",
+      "TimeSeconds": 2280,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "27.14",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 186000,
+        "Timber": 63100,
+        "Herb": 0
+      },
+      "Time": "01:12:30",
+      "TimeSeconds": 4350,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "45.181",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 287000,
+        "Timber": 96100,
+        "Herb": 0
+      },
+      "Time": "02:22:35",
+      "TimeSeconds": 8555,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "90.172",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 471000,
+        "Timber": 160000,
+        "Herb": 155000
+      },
+      "Time": "03:11:08",
+      "TimeSeconds": 11468,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "135.109",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 546000,
+        "Timber": 185000,
+        "Herb": 178000
+      },
+      "Time": "04:18:00",
+      "TimeSeconds": 15480,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "180.176",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 1400000,
+        "Timber": 466000,
+        "Herb": 444000
+      },
+      "Time": "05:25:33",
+      "TimeSeconds": 19533,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "270.121",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 2300000,
+        "Timber": 754000,
+        "Herb": 748000
+      },
+      "Time": "07:03:12",
+      "TimeSeconds": 25392,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "450.118",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 2600000,
+        "Timber": 878000,
+        "Herb": 870000
+      },
+      "Time": "09:10:10",
+      "TimeSeconds": 33010,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "720.124",
+          "Percent": false,
+          "Name": "Protected Resource"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 3600000,
+        "Timber": 1200000,
+        "Herb": 1200000
+      },
+      "Time": "11:55:13",
+      "TimeSeconds": 42913,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.08",
+          "Percent": false,
+          "Name": "116"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 5100000,
+        "Timber": 1700000,
+        "Herb": 1500000
+      },
+      "Time": "16:41:18",
+      "TimeSeconds": 60078,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.44",
+          "Percent": false,
+          "Name": "194"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 9200000,
+        "Timber": 3000000,
+        "Herb": 3000000
+      },
+      "Time": "23:21:50",
+      "TimeSeconds": 84110,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.8",
+          "Percent": false,
+          "Name": "130"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 12300000,
+        "Timber": 4100000,
+        "Herb": 3800000
+      },
+      "Time": "1d 08:42:33",
+      "TimeSeconds": 117753,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.7",
+          "Percent": false,
+          "Name": "184"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 21400000,
+        "Timber": 7000000,
+        "Herb": 6700000
+      },
+      "Time": "1d 21:47:35",
+      "TimeSeconds": 164855,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.5",
+          "Percent": false,
+          "Name": "176"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 25000000,
+        "Timber": 8300000,
+        "Herb": 8000000
+      },
+      "Time": "2d 16:06:36",
+      "TimeSeconds": 230796,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.75",
+          "Percent": false,
+          "Name": "147"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 43800000,
+        "Timber": 14600000,
+        "Herb": 14200000
+      },
+      "Time": "3d 17:45:15",
+      "TimeSeconds": 323115,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "9.9",
+          "Percent": false,
+          "Name": "166"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 60800000,
+        "Timber": 20300000,
+        "Herb": 19400000
+      },
+      "Time": "5d 00:15:09",
+      "TimeSeconds": 432909,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13.5",
+          "Percent": false,
+          "Name": "124"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 83000000,
+        "Timber": 27300000,
+        "Herb": 24700000
+      },
+      "Time": "6d 12:19:41",
+      "TimeSeconds": 562781,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "18",
+          "Percent": false,
+          "Name": "198"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 103000000,
+        "Timber": 35100000,
+        "Herb": 33900000
+      },
+      "Time": "8d 11:13:35",
+      "TimeSeconds": 731615,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "22.5",
+          "Percent": false,
+          "Name": "181"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 124000000,
+        "Timber": 40900000,
+        "Herb": 39700000
+      },
+      "Time": "11d 20:31:02",
+      "TimeSeconds": 1024262,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "29.7",
+          "Percent": false,
+          "Name": "154"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 218000000,
+        "Timber": 71400000,
+        "Herb": 71200000
+      },
+      "Time": "16d 14:19:26",
+      "TimeSeconds": 1433966,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "36",
+          "Percent": false,
+          "Name": "138"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 303000000,
+        "Timber": 101000000,
+        "Herb": 95900000
+      },
+      "Time": "23d 05:39:12",
+      "TimeSeconds": 2007552,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "54",
+          "Percent": false,
+          "Name": "123"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 401000000,
+        "Timber": 134000000,
+        "Herb": 131000000
+      },
+      "Time": "32d 12:42:54",
+      "TimeSeconds": 2810574,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "81",
+          "Percent": false,
+          "Name": "109"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 542000000,
+        "Timber": 177000000,
+        "Herb": 185000000
+      },
+      "Time": "45d 13:00:03",
+      "TimeSeconds": 3934803,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "117",
+          "Percent": false,
+          "Name": "124"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 744000000,
+        "Timber": 251000000,
+        "Herb": 245000000
+      },
+      "Time": "59d 04:54:03",
+      "TimeSeconds": 5115243,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "162",
+          "Percent": false,
+          "Name": "189"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 1100000000,
+        "Timber": 367000000,
+        "Herb": 347000000
+      },
+      "Time": "76d 23:10:17",
+      "TimeSeconds": 6649817,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "225",
+          "Percent": false,
+          "Name": "183"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+﻿{
+  "category": "Building",
+  "name": "Barracks",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 2475590931,
+      "Timber": 821865990,
+      "Herb": 676627500
+    },
+    "totalTime": "4787:02:00",
+    "totalTimeSeconds": 17233320,
+    "totalTimeDays": 199.46,
+    "totalPower": 500
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 14,
+        "Timber": 4,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.027",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 500
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 43,
+        "Timber": 13,
+        "Herb": 0
+      },
+      "Time": "00:01:03",
+      "TimeSeconds": 63,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.275",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 974,
+        "Timber": 337,
+        "Herb": 0
+      },
+      "Time": "00:01:47",
+      "TimeSeconds": 107,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.549",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 2600,
+        "Timber": 836,
+        "Herb": 0
+      },
+      "Time": "00:03:57",
+      "TimeSeconds": 237,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.784",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 19800,
+        "Timber": 6700,
+        "Herb": 0
+      },
+      "Time": "00:13:01",
+      "TimeSeconds": 781,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.014",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 61500,
+        "Timber": 20200,
+        "Herb": 0
+      },
+      "Time": "00:30:56",
+      "TimeSeconds": 1856,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.221",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 115000,
+        "Timber": 39400,
+        "Herb": 0
+      },
+      "Time": "00:49:18",
+      "TimeSeconds": 2958,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.429",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 192000,
+        "Timber": 65600,
+        "Herb": 0
+      },
+      "Time": "01:28:36",
+      "TimeSeconds": 5316,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.612",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 307000,
+        "Timber": 98900,
+        "Herb": 81000
+      },
+      "Time": "02:14:08",
+      "TimeSeconds": 8048,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.813",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 379000,
+        "Timber": 123000,
+        "Herb": 96500
+      },
+      "Time": "02:56:05",
+      "TimeSeconds": 10565,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.034",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 913000,
+        "Timber": 304000,
+        "Herb": 250000
+      },
+      "Time": "03:37:02",
+      "TimeSeconds": 13022,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.218",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 1600000,
+        "Timber": 525000,
+        "Herb": 400000
+      },
+      "Time": "04:42:08",
+      "TimeSeconds": 16928,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.449",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 1700000,
+        "Timber": 571000,
+        "Herb": 492000
+      },
+      "Time": "06:06:46",
+      "TimeSeconds": 22006,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.639",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 2400000,
+        "Timber": 811000,
+        "Herb": 673000
+      },
+      "Time": "07:56:49",
+      "TimeSeconds": 28609,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.815",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 3300000,
+        "Timber": 1100000,
+        "Herb": 935000
+      },
+      "Time": "11:07:32",
+      "TimeSeconds": 40052,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.025",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 6200000,
+        "Timber": 2000000,
+        "Herb": 1600000
+      },
+      "Time": "15:34:33",
+      "TimeSeconds": 56073,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.224",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 8100000,
+        "Timber": 2700000,
+        "Herb": 2000000
+      },
+      "Time": "21:48:22",
+      "TimeSeconds": 78502,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.416",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 14500000,
+        "Timber": 4800000,
+        "Herb": 3600000
+      },
+      "Time": "1d 06:31:44",
+      "TimeSeconds": 109904,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.65",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 17000000,
+        "Timber": 5500000,
+        "Herb": 4300000
+      },
+      "Time": "1d 18:44:24",
+      "TimeSeconds": 153864,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.83",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 29100000,
+        "Timber": 9700000,
+        "Herb": 8000000
+      },
+      "Time": "2d 11:50:10",
+      "TimeSeconds": 215410,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.023",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 44000000,
+        "Timber": 14700000,
+        "Herb": 11200000
+      },
+      "Time": "3d 08:10:06",
+      "TimeSeconds": 288606,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.233",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 51900000,
+        "Timber": 17300000,
+        "Herb": 14900000
+      },
+      "Time": "4d 08:13:07",
+      "TimeSeconds": 375187,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.417",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 69800000,
+        "Timber": 23600000,
+        "Herb": 17900000
+      },
+      "Time": "5d 15:29:04",
+      "TimeSeconds": 487744,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.621",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 81000000,
+        "Timber": 26700000,
+        "Herb": 22400000
+      },
+      "Time": "7d 21:40:41",
+      "TimeSeconds": 682841,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.829",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 135000000,
+        "Timber": 46200000,
+        "Herb": 39500000
+      },
+      "Time": "11d 01:32:58",
+      "TimeSeconds": 955978,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.017",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 197000000,
+        "Timber": 65900000,
+        "Herb": 56100000
+      },
+      "Time": "15d 11:46:09",
+      "TimeSeconds": 1338369,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.225",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 251000000,
+        "Timber": 85100000,
+        "Herb": 70200000
+      },
+      "Time": "21d 16:28:36",
+      "TimeSeconds": 1873716,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.437",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 359000000,
+        "Timber": 117000000,
+        "Herb": 102000000
+      },
+      "Time": "30d 08:40:02",
+      "TimeSeconds": 2623202,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.626",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 506000000,
+        "Timber": 165000000,
+        "Herb": 139000000
+      },
+      "Time": "39d 11:16:02",
+      "TimeSeconds": 3410162,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.837",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 695000000,
+        "Timber": 232000000,
+        "Herb": 181000000
+      },
+      "Time": "51d 07:26:52",
+      "TimeSeconds": 4433212,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8.033",
+          "Percent": false,
+          "Name": "Troop Capacity"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

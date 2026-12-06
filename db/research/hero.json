@@ -1,7 +1,7 @@
-{
+﻿{
   "category": "Research",
   "group": "Hero",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "summary": {
     "technologies": 28,
     "levels": 140,
@@ -14,22 +14,18 @@
     "totalTimeSeconds": 290861920,
     "totalTimeDays": 3366.46
   },
-  "notes": {
-    "TimeFormat": "HH:MM:SS (days converted to hours); TimeSeconds = duration in seconds for calculations",
-    "CostFormat": "numeric units (500, 1500, 1300000...)",
-    "RequiresFormat": "[{\"Lv\":\"15\",\"Tech\":\"Research Lab\"}] - all entries must be active before this level can start",
-    "ExternalRequirement": "'Research Lab Lv.N' is a building requirement outside this group"
-  },
   "technologies": [
     {
+      "Id": "n3002",
       "Name": "Warrior ATK I",
       "Description": "Warrior Hero ATK↑ · at max level: +5%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 9300,
             "Timber": 9300,
@@ -47,7 +43,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 87300,
             "Timber": 87300,
@@ -65,7 +62,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 421000,
             "Timber": 421000,
@@ -83,7 +81,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
@@ -101,13 +100,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10500000
           },
-          "Time": "85:00:00",
+          "Time": "3d 13:00:00",
           "TimeSeconds": 306000,
           "Requires": [
             {
@@ -120,14 +120,16 @@
       ]
     },
     {
+      "Id": "n3006",
       "Name": "Ranger ATK I",
       "Description": "Ranger Hero ATK↑ · at max level: +5%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 9300,
             "Timber": 9300,
@@ -145,7 +147,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 87300,
             "Timber": 87300,
@@ -163,7 +166,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 421000,
             "Timber": 421000,
@@ -181,13 +185,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3300000
           },
-          "Time": "85:00:00",
+          "Time": "3d 13:00:00",
           "TimeSeconds": 306000,
           "Requires": [
             {
@@ -199,13 +204,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10500000
           },
-          "Time": "286:06:40",
+          "Time": "11d 22:06:40",
           "TimeSeconds": 1030000,
           "Requires": [
             {
@@ -218,14 +224,16 @@
       ]
     },
     {
+      "Id": "n3010",
       "Name": "Warlock ATK I",
       "Description": "Warlock Hero ATK↑ · at max level: +5%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 9300,
             "Timber": 9300,
@@ -243,7 +251,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 87300,
             "Timber": 87300,
@@ -261,13 +270,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 421000,
             "Timber": 421000,
             "Herb": 1200000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -279,13 +289,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3300000
           },
-          "Time": "286:06:40",
+          "Time": "11d 22:06:40",
           "TimeSeconds": 1030000,
           "Requires": [
             {
@@ -297,13 +308,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10500000
           },
-          "Time": "675:00:00",
+          "Time": "28d 03:00:00",
           "TimeSeconds": 2430000,
           "Requires": [
             {
@@ -316,14 +328,18 @@
       ]
     },
     {
+      "Id": "n3004",
       "Name": "Warrior DEF I",
       "Description": "Warrior Hero DEF↑ · at max level: +5%",
-      "After": "Warrior ATK I",
+      "After": [
+        "Warrior ATK I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 27400,
             "Timber": 27400,
@@ -345,7 +361,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 139000,
             "Timber": 139000,
@@ -363,7 +380,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 710000,
             "Timber": 710000,
@@ -385,13 +403,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4500000
           },
-          "Time": "27:48:20",
+          "Time": "1d 03:48:20",
           "TimeSeconds": 100100,
           "Requires": [
             {
@@ -403,13 +422,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18700000
           },
-          "Time": "136:06:40",
+          "Time": "5d 16:06:40",
           "TimeSeconds": 490000,
           "Requires": [
             {
@@ -422,14 +442,18 @@
       ]
     },
     {
+      "Id": "n3007",
       "Name": "Ranger DEF I",
       "Description": "Ranger Hero DEF↑ · at max level: +5%",
-      "After": "Ranger ATK I",
+      "After": [
+        "Ranger ATK I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 27400,
             "Timber": 27400,
@@ -451,7 +475,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 139000,
             "Timber": 139000,
@@ -469,7 +494,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 710000,
             "Timber": 710000,
@@ -491,13 +517,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4500000
           },
-          "Time": "85:00:00",
+          "Time": "3d 13:00:00",
           "TimeSeconds": 306000,
           "Requires": [
             {
@@ -509,13 +536,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18700000
           },
-          "Time": "286:06:40",
+          "Time": "11d 22:06:40",
           "TimeSeconds": 1030000,
           "Requires": [
             {
@@ -528,14 +556,18 @@
       ]
     },
     {
+      "Id": "n3011",
       "Name": "Warlock DEF I",
       "Description": "Warlock Hero DEF↑ · at max level: +5%",
-      "After": "Warlock ATK I",
+      "After": [
+        "Warlock ATK I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 27400,
             "Timber": 27400,
@@ -557,7 +589,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 139000,
             "Timber": 139000,
@@ -575,13 +608,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 710000,
             "Timber": 710000,
             "Herb": 2100000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -597,13 +631,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1500000,
             "Timber": 1500000,
             "Herb": 4500000
           },
-          "Time": "286:06:40",
+          "Time": "11d 22:06:40",
           "TimeSeconds": 1030000,
           "Requires": [
             {
@@ -615,13 +650,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18700000
           },
-          "Time": "675:00:00",
+          "Time": "28d 03:00:00",
           "TimeSeconds": 2430000,
           "Requires": [
             {
@@ -634,14 +670,18 @@
       ]
     },
     {
+      "Id": "n3003",
       "Name": "Warrior HP I",
       "Description": "Warrior Hero HP↑ · at max level: +5%",
-      "After": "Warrior DEF I",
+      "After": [
+        "Warrior DEF I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 88400,
             "Timber": 88400,
@@ -663,7 +703,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 418000,
             "Timber": 418000,
@@ -681,7 +722,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
@@ -703,7 +745,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3500000,
             "Timber": 3500000,
@@ -721,13 +764,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13700000,
             "Timber": 13700000,
             "Herb": 39600000
           },
-          "Time": "85:00:00",
+          "Time": "3d 13:00:00",
           "TimeSeconds": 306000,
           "Requires": [
             {
@@ -740,14 +784,18 @@
       ]
     },
     {
+      "Id": "n3008",
       "Name": "Ranger HP I",
       "Description": "Ranger Hero HP↑ · at max level: +5%",
-      "After": "Ranger DEF I",
+      "After": [
+        "Ranger DEF I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 88400,
             "Timber": 88400,
@@ -769,7 +817,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 418000,
             "Timber": 418000,
@@ -787,13 +836,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3200000
           },
-          "Time": "27:31:40",
+          "Time": "1d 03:31:40",
           "TimeSeconds": 99100,
           "Requires": [
             {
@@ -809,13 +859,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3500000,
             "Timber": 3500000,
             "Herb": 10800000
           },
-          "Time": "136:06:40",
+          "Time": "5d 16:06:40",
           "TimeSeconds": 490000,
           "Requires": [
             {
@@ -827,13 +878,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13700000,
             "Timber": 13700000,
             "Herb": 39600000
           },
-          "Time": "400:00:00",
+          "Time": "16d 16:00:00",
           "TimeSeconds": 1440000,
           "Requires": [
             {
@@ -846,14 +898,18 @@
       ]
     },
     {
+      "Id": "n3012",
       "Name": "Warlock HP I",
       "Description": "Warlock Hero HP↑ · at max level: +5%",
-      "After": "Warlock DEF I",
+      "After": [
+        "Warlock DEF I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 88400,
             "Timber": 88400,
@@ -875,13 +931,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 418000,
             "Timber": 418000,
             "Herb": 1200000
           },
-          "Time": "27:31:40",
+          "Time": "1d 03:31:40",
           "TimeSeconds": 99100,
           "Requires": [
             {
@@ -893,13 +950,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3200000
           },
-          "Time": "134:43:20",
+          "Time": "5d 14:43:20",
           "TimeSeconds": 485000,
           "Requires": [
             {
@@ -915,13 +973,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3500000,
             "Timber": 3500000,
             "Herb": 10800000
           },
-          "Time": "400:00:00",
+          "Time": "16d 16:00:00",
           "TimeSeconds": 1440000,
           "Requires": [
             {
@@ -933,13 +992,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13700000,
             "Timber": 13700000,
             "Herb": 39600000
           },
-          "Time": "811:06:40",
+          "Time": "33d 19:06:40",
           "TimeSeconds": 2920000,
           "Requires": [
             {
@@ -952,14 +1012,20 @@
       ]
     },
     {
+      "Id": "n3001",
       "Name": "Warrior Mastery I",
       "Description": "Warrior Hero DMG↑ · at max level: +5%",
-      "After": "Warrior HP I, Ranger HP I, Warlock HP I",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 169000,
             "Timber": 169000,
@@ -989,7 +1055,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 792000,
             "Timber": 792000,
@@ -1007,7 +1074,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2700000,
             "Timber": 2700000,
@@ -1037,7 +1105,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 7300000,
             "Timber": 7300000,
@@ -1055,13 +1124,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 24300000,
             "Timber": 24300000,
             "Herb": 74800000
           },
-          "Time": "50:00:00",
+          "Time": "2d 02:00:00",
           "TimeSeconds": 180000,
           "Requires": [
             {
@@ -1074,14 +1144,20 @@
       ]
     },
     {
+      "Id": "n3005",
       "Name": "Ranger Mastery I",
       "Description": "Ranger Hero DMG↑ · at max level: +5%",
-      "After": "Warrior HP I, Ranger HP I, Warlock HP I",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 169000,
             "Timber": 169000,
@@ -1111,7 +1187,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 792000,
             "Timber": 792000,
@@ -1129,7 +1206,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2700000,
             "Timber": 2700000,
@@ -1159,13 +1237,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 7300000,
             "Timber": 7300000,
             "Herb": 22000000
           },
-          "Time": "50:00:00",
+          "Time": "2d 02:00:00",
           "TimeSeconds": 180000,
           "Requires": [
             {
@@ -1177,13 +1256,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 24300000,
             "Timber": 24300000,
             "Herb": 74800000
           },
-          "Time": "204:10:00",
+          "Time": "8d 12:10:00",
           "TimeSeconds": 735000,
           "Requires": [
             {
@@ -1196,14 +1276,20 @@
       ]
     },
     {
+      "Id": "n3009",
       "Name": "Warlock Mastery I",
       "Description": "Warlock Hero DMG↑ · at max level: +5%",
-      "After": "Warrior HP I, Ranger HP I, Warlock HP I",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 169000,
             "Timber": 169000,
@@ -1233,7 +1319,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 792000,
             "Timber": 792000,
@@ -1251,13 +1338,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2700000,
             "Timber": 2700000,
             "Herb": 8300000
           },
-          "Time": "49:26:40",
+          "Time": "2d 01:26:40",
           "TimeSeconds": 178000,
           "Requires": [
             {
@@ -1281,13 +1369,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 7300000,
             "Timber": 7300000,
             "Herb": 22000000
           },
-          "Time": "204:10:00",
+          "Time": "8d 12:10:00",
           "TimeSeconds": 735000,
           "Requires": [
             {
@@ -1299,13 +1388,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 24300000,
             "Timber": 24300000,
             "Herb": 74800000
           },
-          "Time": "519:26:40",
+          "Time": "21d 15:26:40",
           "TimeSeconds": 1870000,
           "Requires": [
             {
@@ -1318,14 +1408,20 @@
       ]
     },
     {
+      "Id": "n3014",
       "Name": "Warrior ATK II",
       "Description": "Warrior Hero ATK↑ · at max level: +10%",
-      "After": "Warrior Mastery I, Ranger Mastery I, Warlock Mastery I",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
@@ -1355,13 +1451,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10700000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -1373,13 +1470,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13600000,
             "Timber": 13600000,
             "Herb": 39700000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1403,13 +1501,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92400000
           },
-          "Time": "675:00:00",
+          "Time": "28d 03:00:00",
           "TimeSeconds": 2430000,
           "Requires": [
             {
@@ -1421,13 +1520,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 91600000,
             "Timber": 91600000,
             "Herb": 271000000
           },
-          "Time": "1169:26:40",
+          "Time": "48d 17:26:40",
           "TimeSeconds": 4210000,
           "Requires": [
             {
@@ -1440,20 +1540,26 @@
       ]
     },
     {
+      "Id": "n3018",
       "Name": "Ranger ATK II",
       "Description": "Ranger Hero ATK↑ · at max level: +10%",
-      "After": "Warrior Mastery I, Ranger Mastery I, Warlock Mastery I",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3200000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -1477,13 +1583,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10700000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1495,13 +1602,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13600000,
             "Timber": 13600000,
             "Herb": 39700000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -1525,13 +1633,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92400000
           },
-          "Time": "1169:26:40",
+          "Time": "48d 17:26:40",
           "TimeSeconds": 4210000,
           "Requires": [
             {
@@ -1543,13 +1652,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 91600000,
             "Timber": 91600000,
             "Herb": 271000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -1562,20 +1672,26 @@
       ]
     },
     {
+      "Id": "n3022",
       "Name": "Warlock ATK II",
       "Description": "Warlock Hero ATK↑ · at max level: +10%",
-      "After": "Warrior Mastery I, Ranger Mastery I, Warlock Mastery I",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100000,
             "Timber": 1100000,
             "Herb": 3200000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1599,13 +1715,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10700000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -1617,13 +1734,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13600000,
             "Timber": 13600000,
             "Herb": 39700000
           },
-          "Time": "1155:33:20",
+          "Time": "48d 03:33:20",
           "TimeSeconds": 4160000,
           "Requires": [
             {
@@ -1647,13 +1765,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92400000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -1665,13 +1784,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 91600000,
             "Timber": 91600000,
             "Herb": 271000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -1684,14 +1804,18 @@
       ]
     },
     {
+      "Id": "n3015",
       "Name": "Warrior DEF II",
       "Description": "Warrior Hero DEF↑ · at max level: +10%",
-      "After": "Warrior ATK II",
+      "After": [
+        "Warrior ATK II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
@@ -1713,13 +1837,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13300000,
             "Timber": 13300000,
             "Herb": 39600000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -1731,13 +1856,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92500000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1753,13 +1879,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 89400000,
             "Timber": 89400000,
             "Herb": 277000000
           },
-          "Time": "675:00:00",
+          "Time": "28d 03:00:00",
           "TimeSeconds": 2430000,
           "Requires": [
             {
@@ -1771,13 +1898,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 230000000,
             "Timber": 230000000,
             "Herb": 694000000
           },
-          "Time": "1169:26:40",
+          "Time": "48d 17:26:40",
           "TimeSeconds": 4210000,
           "Requires": [
             {
@@ -1790,20 +1918,24 @@
       ]
     },
     {
+      "Id": "n3019",
       "Name": "Ranger DEF II",
       "Description": "Ranger Hero DEF↑ · at max level: +10%",
-      "After": "Ranger ATK II",
+      "After": [
+        "Ranger ATK II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10700000
           },
-          "Time": "84:10:00",
+          "Time": "3d 12:10:00",
           "TimeSeconds": 303000,
           "Requires": [
             {
@@ -1819,13 +1951,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13300000,
             "Timber": 13300000,
             "Herb": 39600000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1837,13 +1970,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92500000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -1859,13 +1993,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 89400000,
             "Timber": 89400000,
             "Herb": 277000000
           },
-          "Time": "1169:26:40",
+          "Time": "48d 17:26:40",
           "TimeSeconds": 4210000,
           "Requires": [
             {
@@ -1877,13 +2012,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 230000000,
             "Timber": 230000000,
             "Herb": 694000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -1896,20 +2032,24 @@
       ]
     },
     {
+      "Id": "n3023",
       "Name": "Warlock DEF II",
       "Description": "Warlock Hero DEF↑ · at max level: +10%",
-      "After": "Warlock ATK II",
+      "After": [
+        "Warlock ATK II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 3600000,
             "Timber": 3600000,
             "Herb": 10700000
           },
-          "Time": "283:20:00",
+          "Time": "11d 19:20:00",
           "TimeSeconds": 1020000,
           "Requires": [
             {
@@ -1925,13 +2065,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 13300000,
             "Timber": 13300000,
             "Herb": 39600000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -1943,13 +2084,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100000,
             "Timber": 30100000,
             "Herb": 92500000
           },
-          "Time": "1155:33:20",
+          "Time": "48d 03:33:20",
           "TimeSeconds": 4160000,
           "Requires": [
             {
@@ -1965,13 +2107,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 89400000,
             "Timber": 89400000,
             "Herb": 277000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -1983,13 +2126,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 230000000,
             "Timber": 230000000,
             "Herb": 694000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2002,20 +2146,24 @@
       ]
     },
     {
+      "Id": "n3016",
       "Name": "Warrior HP II",
       "Description": "Warrior Hero HP↑ · at max level: +10%",
-      "After": "Warrior DEF II",
+      "After": [
+        "Warrior DEF II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18600000
           },
-          "Time": "27:31:40",
+          "Time": "1d 03:31:40",
           "TimeSeconds": 99100,
           "Requires": [
             {
@@ -2031,13 +2179,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18500000,
             "Timber": 18500000,
             "Herb": 56700000
           },
-          "Time": "134:43:20",
+          "Time": "5d 14:43:20",
           "TimeSeconds": 485000,
           "Requires": [
             {
@@ -2049,13 +2198,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 39000000,
             "Timber": 39000000,
             "Herb": 114000000
           },
-          "Time": "397:13:20",
+          "Time": "16d 13:13:20",
           "TimeSeconds": 1430000,
           "Requires": [
             {
@@ -2071,13 +2221,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 118000000,
             "Timber": 118000000,
             "Herb": 350000000
           },
-          "Time": "811:06:40",
+          "Time": "33d 19:06:40",
           "TimeSeconds": 2920000,
           "Requires": [
             {
@@ -2089,13 +2240,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 233000000,
             "Timber": 233000000,
             "Herb": 684000000
           },
-          "Time": "1402:46:40",
+          "Time": "58d 10:46:40",
           "TimeSeconds": 5050000,
           "Requires": [
             {
@@ -2108,20 +2260,24 @@
       ]
     },
     {
+      "Id": "n3020",
       "Name": "Ranger HP II",
       "Description": "Ranger Hero HP↑ · at max level: +10%",
-      "After": "Ranger DEF II",
+      "After": [
+        "Ranger DEF II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18600000
           },
-          "Time": "134:43:20",
+          "Time": "5d 14:43:20",
           "TimeSeconds": 485000,
           "Requires": [
             {
@@ -2137,13 +2293,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18500000,
             "Timber": 18500000,
             "Herb": 56700000
           },
-          "Time": "397:13:20",
+          "Time": "16d 13:13:20",
           "TimeSeconds": 1430000,
           "Requires": [
             {
@@ -2155,13 +2312,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 39000000,
             "Timber": 39000000,
             "Herb": 114000000
           },
-          "Time": "802:46:40",
+          "Time": "33d 10:46:40",
           "TimeSeconds": 2890000,
           "Requires": [
             {
@@ -2177,13 +2335,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 118000000,
             "Timber": 118000000,
             "Herb": 350000000
           },
-          "Time": "1402:46:40",
+          "Time": "58d 10:46:40",
           "TimeSeconds": 5050000,
           "Requires": [
             {
@@ -2195,13 +2354,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 233000000,
             "Timber": 233000000,
             "Herb": 684000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2214,20 +2374,24 @@
       ]
     },
     {
+      "Id": "n3024",
       "Name": "Warlock HP II",
       "Description": "Warlock Hero HP↑ · at max level: +10%",
-      "After": "Warlock DEF II",
+      "After": [
+        "Warlock DEF II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 6200000,
             "Timber": 6200000,
             "Herb": 18600000
           },
-          "Time": "397:13:20",
+          "Time": "16d 13:13:20",
           "TimeSeconds": 1430000,
           "Requires": [
             {
@@ -2243,13 +2407,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18500000,
             "Timber": 18500000,
             "Herb": 56700000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -2261,13 +2426,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 39000000,
             "Timber": 39000000,
             "Herb": 114000000
           },
-          "Time": "963:53:20",
+          "Time": "40d 03:53:20",
           "TimeSeconds": 3470000,
           "Requires": [
             {
@@ -2283,13 +2449,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 118000000,
             "Timber": 118000000,
             "Herb": 350000000
           },
-          "Time": "1402:46:40",
+          "Time": "58d 10:46:40",
           "TimeSeconds": 5050000,
           "Requires": [
             {
@@ -2301,13 +2468,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 233000000,
             "Timber": 233000000,
             "Herb": 684000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2320,14 +2488,20 @@
       ]
     },
     {
+      "Id": "n3013",
       "Name": "Warrior Mastery II",
       "Description": "Warrior Hero DMG↑ · at max level: +10%",
-      "After": "Warrior HP II, Ranger HP II, Warlock HP II",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18700000,
             "Timber": 18700000,
@@ -2357,13 +2531,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30400000,
             "Timber": 30400000,
             "Herb": 93300000
           },
-          "Time": "49:26:40",
+          "Time": "2d 01:26:40",
           "TimeSeconds": 178000,
           "Requires": [
             {
@@ -2375,13 +2550,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64100000,
             "Timber": 64100000,
             "Herb": 196000000
           },
-          "Time": "202:13:20",
+          "Time": "8d 10:13:20",
           "TimeSeconds": 728000,
           "Requires": [
             {
@@ -2405,13 +2581,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 117000000,
             "Timber": 117000000,
             "Herb": 360000000
           },
-          "Time": "519:26:40",
+          "Time": "21d 15:26:40",
           "TimeSeconds": 1870000,
           "Requires": [
             {
@@ -2423,13 +2600,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 707000000
           },
-          "Time": "975:00:00",
+          "Time": "40d 15:00:00",
           "TimeSeconds": 3510000,
           "Requires": [
             {
@@ -2442,20 +2620,26 @@
       ]
     },
     {
+      "Id": "n3017",
       "Name": "Ranger Mastery II",
       "Description": "Ranger Hero DMG↑ · at max level: +10%",
-      "After": "Warrior HP II, Ranger HP II, Warlock HP II",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18700000,
             "Timber": 18700000,
             "Herb": 56100000
           },
-          "Time": "49:26:40",
+          "Time": "2d 01:26:40",
           "TimeSeconds": 178000,
           "Requires": [
             {
@@ -2479,13 +2663,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30400000,
             "Timber": 30400000,
             "Herb": 93300000
           },
-          "Time": "202:13:20",
+          "Time": "8d 10:13:20",
           "TimeSeconds": 728000,
           "Requires": [
             {
@@ -2497,13 +2682,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64100000,
             "Timber": 64100000,
             "Herb": 196000000
           },
-          "Time": "513:53:20",
+          "Time": "21d 09:53:20",
           "TimeSeconds": 1850000,
           "Requires": [
             {
@@ -2527,13 +2713,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 117000000,
             "Timber": 117000000,
             "Herb": 360000000
           },
-          "Time": "975:00:00",
+          "Time": "40d 15:00:00",
           "TimeSeconds": 3510000,
           "Requires": [
             {
@@ -2545,13 +2732,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 707000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -2564,20 +2752,26 @@
       ]
     },
     {
+      "Id": "n3021",
       "Name": "Warlock Mastery II",
       "Description": "Warlock Hero DMG↑ · at max level: +10%",
-      "After": "Warrior HP II, Ranger HP II, Warlock HP II",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 18700000,
             "Timber": 18700000,
             "Herb": 56100000
           },
-          "Time": "202:13:20",
+          "Time": "8d 10:13:20",
           "TimeSeconds": 728000,
           "Requires": [
             {
@@ -2601,13 +2795,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30400000,
             "Timber": 30400000,
             "Herb": 93300000
           },
-          "Time": "513:53:20",
+          "Time": "21d 09:53:20",
           "TimeSeconds": 1850000,
           "Requires": [
             {
@@ -2619,13 +2814,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64100000,
             "Timber": 64100000,
             "Herb": 196000000
           },
-          "Time": "963:53:20",
+          "Time": "40d 03:53:20",
           "TimeSeconds": 3470000,
           "Requires": [
             {
@@ -2649,13 +2845,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 117000000,
             "Timber": 117000000,
             "Herb": 360000000
           },
-          "Time": "1402:46:40",
+          "Time": "58d 10:46:40",
           "TimeSeconds": 5050000,
           "Requires": [
             {
@@ -2667,13 +2864,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 707000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2686,20 +2884,26 @@
       ]
     },
     {
+      "Id": "n3026",
       "Name": "Hero ATK",
       "Description": "Hero ATK↑ · at max level: +10%",
-      "After": "Warrior Mastery II, Ranger Mastery II, Warlock Mastery II",
+      "After": [
+        "Warrior Mastery II",
+        "Ranger Mastery II",
+        "Warlock Mastery II"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30800000,
             "Timber": 30800000,
             "Herb": 93700000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -2723,13 +2927,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64700000,
             "Timber": 64700000,
             "Herb": 195000000
           },
-          "Time": "963:53:20",
+          "Time": "40d 03:53:20",
           "TimeSeconds": 3470000,
           "Requires": [
             {
@@ -2741,13 +2946,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 120000000,
             "Timber": 120000000,
             "Herb": 352000000
           },
-          "Time": "1388:53:20",
+          "Time": "57d 20:53:20",
           "TimeSeconds": 5000000,
           "Requires": [
             {
@@ -2771,13 +2977,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 164000000,
             "Timber": 164000000,
             "Herb": 497000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -2789,13 +2996,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 697000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2808,20 +3016,24 @@
       ]
     },
     {
+      "Id": "n3028",
       "Name": "Hero HP",
       "Description": "Hero HP↑ · at max level: +10%",
-      "After": "Hero ATK",
+      "After": [
+        "Hero ATK"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30800000,
             "Timber": 30800000,
             "Herb": 93700000
           },
-          "Time": "802:46:40",
+          "Time": "33d 10:46:40",
           "TimeSeconds": 2890000,
           "Requires": [
             {
@@ -2837,13 +3049,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64700000,
             "Timber": 64700000,
             "Herb": 195000000
           },
-          "Time": "1155:33:20",
+          "Time": "48d 03:33:20",
           "TimeSeconds": 4160000,
           "Requires": [
             {
@@ -2855,13 +3068,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 120000000,
             "Timber": 120000000,
             "Herb": 352000000
           },
-          "Time": "1388:53:20",
+          "Time": "57d 20:53:20",
           "TimeSeconds": 5000000,
           "Requires": [
             {
@@ -2877,13 +3091,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 164000000,
             "Timber": 164000000,
             "Herb": 497000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -2895,13 +3110,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 697000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -2914,20 +3130,24 @@
       ]
     },
     {
+      "Id": "n3027",
       "Name": "Hero DEF",
       "Description": "Hero DEF↑ · at max level: +10%",
-      "After": "Hero ATK",
+      "After": [
+        "Hero ATK"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30800000,
             "Timber": 30800000,
             "Herb": 93700000
           },
-          "Time": "669:26:40",
+          "Time": "27d 21:26:40",
           "TimeSeconds": 2410000,
           "Requires": [
             {
@@ -2943,13 +3163,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 64700000,
             "Timber": 64700000,
             "Herb": 195000000
           },
-          "Time": "963:53:20",
+          "Time": "40d 03:53:20",
           "TimeSeconds": 3470000,
           "Requires": [
             {
@@ -2961,13 +3182,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 120000000,
             "Timber": 120000000,
             "Herb": 352000000
           },
-          "Time": "1388:53:20",
+          "Time": "57d 20:53:20",
           "TimeSeconds": 5000000,
           "Requires": [
             {
@@ -2983,13 +3205,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 164000000,
             "Timber": 164000000,
             "Herb": 497000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -3001,13 +3224,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 236000000,
             "Timber": 236000000,
             "Herb": 697000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {
@@ -3020,20 +3244,25 @@
       ]
     },
     {
+      "Id": "n3025",
       "Name": "Hero DMG",
       "Description": "Hero DMG Dealt↑ · at max level: +10%",
-      "After": "Hero HP, Hero DEF",
+      "After": [
+        "Hero HP",
+        "Hero DEF"
+      ],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 38300000,
             "Timber": 38300000,
             "Herb": 115000000
           },
-          "Time": "513:53:20",
+          "Time": "21d 09:53:20",
           "TimeSeconds": 1850000,
           "Requires": [
             {
@@ -3053,13 +3282,14 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 91100000,
             "Timber": 91100000,
             "Herb": 273000000
           },
-          "Time": "802:46:40",
+          "Time": "33d 10:46:40",
           "TimeSeconds": 2890000,
           "Requires": [
             {
@@ -3071,13 +3301,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 118000000,
             "Timber": 118000000,
             "Herb": 355000000
           },
-          "Time": "1155:33:20",
+          "Time": "48d 03:33:20",
           "TimeSeconds": 4160000,
           "Requires": [
             {
@@ -3097,13 +3328,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 166000000,
             "Timber": 166000000,
             "Herb": 497000000
           },
-          "Time": "1683:20:00",
+          "Time": "70d 03:20:00",
           "TimeSeconds": 6060000,
           "Requires": [
             {
@@ -3123,13 +3355,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 232000000,
             "Timber": 232000000,
             "Herb": 696000000
           },
-          "Time": "2019:26:40",
+          "Time": "84d 03:26:40",
           "TimeSeconds": 7270000,
           "Requires": [
             {

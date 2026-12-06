@@ -1,0 +1,37 @@
+﻿{
+  "category": "Building",
+  "name": "Raven Nest",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 1,
+    "totalCost": {
+      "Grain": 480,
+      "Timber": 360,
+      "Herb": 0
+    },
+    "totalTime": "00:00:02",
+    "totalTimeSeconds": 2,
+    "totalTimeDays": 0,
+    "totalPower": 100
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 480,
+        "Timber": 360,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [],
+      "Power": 100
+    }
+  ]
+}

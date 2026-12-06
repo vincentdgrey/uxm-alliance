@@ -1,0 +1,2238 @@
+﻿{
+  "category": "Research",
+  "group": "Squad 2",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 20,
+    "levels": 100,
+    "totalCost": {
+      "Grain": 916127000,
+      "Timber": 916127000,
+      "Herb": 2747600000
+    },
+    "totalTime": "24148:51:40",
+    "totalTimeSeconds": 86935900,
+    "totalTimeDays": 1006.2
+  },
+  "technologies": [
+    {
+      "Id": "n6001",
+      "Name": "Blight Slayer II",
+      "Description": "Squad 2 DMG to Monsters↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 924000,
+            "Timber": 924000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6700000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14210
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15500000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20310
+        }
+      ]
+    },
+    {
+      "Id": "n6002",
+      "Name": "Boost RES 2",
+      "Description": "Squad 2 Hero DMG Taken from Monsters↓ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 903000,
+            "Timber": 903000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 9000000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14230
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5100000,
+            "Timber": 5100000,
+            "Herb": 15400000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20310
+        }
+      ]
+    },
+    {
+      "Id": "n6003",
+      "Name": "Assault Drill II",
+      "Description": "Increases Squad 2 Hero ATK · at max level: +5%",
+      "After": [
+        "Blight Slayer II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Blight Slayer II"
+            }
+          ],
+          "Power": 3010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11630
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15600000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18500000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24420
+        }
+      ]
+    },
+    {
+      "Id": "n6004",
+      "Name": "Load Training II",
+      "Description": "Increases Squad 2 Hero DEF · at max level: +5%",
+      "After": [
+        "Boost RES 2"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Boost RES 2"
+            }
+          ],
+          "Power": 3010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9100000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15500000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18600000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24420
+        }
+      ]
+    },
+    {
+      "Id": "n6005",
+      "Name": "Survival Drill II",
+      "Description": "Increases Squad 2 Hero HP · at max level: +5%",
+      "After": [
+        "Assault Drill II",
+        "Load Training II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Assault Drill II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Load Training II"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15600000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18500000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24430
+        }
+      ]
+    },
+    {
+      "Id": "n6006",
+      "Name": "Resource Gathering II",
+      "Description": "Increases Squad 2 Gathering Speed · at max level: +20%",
+      "After": [
+        "Survival Drill II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2200000,
+            "Timber": 2200000,
+            "Herb": 6900000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill II"
+            }
+          ],
+          "Power": 4010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 16,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18800000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 33500000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30320
+        }
+      ]
+    },
+    {
+      "Id": "n6007",
+      "Name": "Heavy Duty 2",
+      "Description": "Squad 2 Load↑ · at max level: +15%",
+      "After": [
+        "Survival Drill II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill II"
+            }
+          ],
+          "Power": 4020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 9100000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15600000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19000000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 33500000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30320
+        }
+      ]
+    },
+    {
+      "Id": "n6008",
+      "Name": "Bounty Hunter II",
+      "Description": "Squad 2 March Speed to Monsters↑ · at max level: +10%",
+      "After": [
+        "Resource Gathering II",
+        "Heavy Duty 2"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 8900000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 2"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15500000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18900000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 33500000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15400000,
+            "Timber": 15400000,
+            "Herb": 46900000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36810
+        }
+      ]
+    },
+    {
+      "Id": "n6009",
+      "Name": "Decapitation Tactics II",
+      "Description": "Squad 2 March Speed to Doctors↑ · at max level: +10%",
+      "After": [
+        "Resource Gathering II",
+        "Heavy Duty 2"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 8800000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 2"
+            }
+          ],
+          "Power": 4610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15400000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18600000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 34300000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26330
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15500000,
+            "Timber": 15500000,
+            "Herb": 46400000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36810
+        }
+      ]
+    },
+    {
+      "Id": "n6010",
+      "Name": "Gathering March II",
+      "Description": "Squad 2 March Speed to Resource Spots↑ · at max level: +50%",
+      "After": [
+        "Resource Gathering II",
+        "Heavy Duty 2"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 2"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15500000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 19000000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11300000,
+            "Timber": 11300000,
+            "Herb": 33800000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 48000000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36810
+        }
+      ]
+    },
+    {
+      "Id": "n6011",
+      "Name": "Lightning March II",
+      "Description": "Squad 2 March Speed↑ · at max level: +5%",
+      "After": [
+        "Bounty Hunter II",
+        "Decapitation Tactics II",
+        "Gathering March II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Bounty Hunter II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Decapitation Tactics II"
+            }
+          ],
+          "Power": 4630
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15700000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18500000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 33800000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 46800000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36810
+        }
+      ]
+    },
+    {
+      "Id": "n6012",
+      "Name": "Rapid Assault II",
+      "Description": "Hero ATK↑ when Squad 2 attacks a city · at max level: +5%",
+      "After": [
+        "Lightning March II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15600000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March II"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18400000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34200000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 16000000,
+            "Timber": 16000000,
+            "Herb": 47000000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20300000,
+            "Timber": 20300000,
+            "Herb": 60800000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44210
+        }
+      ]
+    },
+    {
+      "Id": "n6013",
+      "Name": "Counterattack II",
+      "Description": "Hero ATK↑ when Squad 2 defends a city · at max level: +5%",
+      "After": [
+        "Lightning March II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March II"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18700000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11300000,
+            "Timber": 11300000,
+            "Herb": 33900000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15900000,
+            "Timber": 15900000,
+            "Herb": 46500000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32210
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20600000,
+            "Timber": 20600000,
+            "Herb": 62300000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44220
+        }
+      ]
+    },
+    {
+      "Id": "n6014",
+      "Name": "High Alert II",
+      "Description": "Hero DEF↑ when Squad 2 attacks a city · at max level: +5%",
+      "After": [
+        "Rapid Assault II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15700000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Rapid Assault II"
+            }
+          ],
+          "Power": 6120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18600000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 34000000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15700000,
+            "Timber": 15700000,
+            "Herb": 46900000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20400000,
+            "Timber": 20400000,
+            "Herb": 61300000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44220
+        }
+      ]
+    },
+    {
+      "Id": "n6015",
+      "Name": "Defensive Stance II",
+      "Description": "Hero DEF↑ when Squad 2 defends a city · at max level: +5%",
+      "After": [
+        "Counterattack II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15400000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Counterattack II"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18800000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 34100000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 46600000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20500000,
+            "Timber": 20500000,
+            "Herb": 61200000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44220
+        }
+      ]
+    },
+    {
+      "Id": "n6016",
+      "Name": "Bloody Battle II",
+      "Description": "Hero HP↑ when Squad 2 attacks a city · at max level: +5%",
+      "After": [
+        "High Alert II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15800000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "High Alert II"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18600000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 33500000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15900000,
+            "Timber": 15900000,
+            "Herb": 47500000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32210
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20300000,
+            "Timber": 20300000,
+            "Herb": 61200000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44210
+        }
+      ]
+    },
+    {
+      "Id": "n6017",
+      "Name": "Burn the Boats II",
+      "Description": "Hero HP↑ when Squad 2 defends a city · at max level: +5%",
+      "After": [
+        "Defensive Stance II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Defensive Stance II"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18600000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11000000,
+            "Timber": 11000000,
+            "Herb": 33800000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 46400000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20200000,
+            "Timber": 20200000,
+            "Herb": 61300000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44220
+        }
+      ]
+    },
+    {
+      "Id": "n6018",
+      "Name": "Physical DMG Mastery II",
+      "Description": "Squad 2 Hero Physical DMG↑ · at max level: +5%",
+      "After": [
+        "Bloody Battle II",
+        "Burn the Boats II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18500000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Bloody Battle II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Burn the Boats II"
+            }
+          ],
+          "Power": 6710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11300000,
+            "Timber": 11300000,
+            "Herb": 34200000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15400000,
+            "Timber": 15400000,
+            "Herb": 46700000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26110
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 62200000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 38120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25700000,
+            "Timber": 25700000,
+            "Herb": 77600000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 51520
+        }
+      ]
+    },
+    {
+      "Id": "n6019",
+      "Name": "Energy DMG Mastery II",
+      "Description": "Squad 2 Hero Energy DMG↑ · at max level: +5%",
+      "After": [
+        "Physical DMG Mastery II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 19100000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Physical DMG Mastery II"
+            }
+          ],
+          "Power": 6710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34300000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15900000,
+            "Timber": 15900000,
+            "Herb": 47500000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26120
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 62400000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 38120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25100000,
+            "Timber": 25100000,
+            "Herb": 75500000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 51520
+        }
+      ]
+    },
+    {
+      "Id": "n6020",
+      "Name": "Critical Strike II",
+      "Description": "Squad hero increases enemy troop Death Rate in PVP combat. · at max level: +5%",
+      "After": [
+        "Energy DMG Mastery II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11300000,
+            "Timber": 11300000,
+            "Herb": 33400000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Energy DMG Mastery II"
+            }
+          ],
+          "Power": 8920
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47000000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20800000,
+            "Timber": 20800000,
+            "Herb": 61600000
+          },
+          "Time": "21d 09:53:20",
+          "TimeSeconds": 1850000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 75800000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 44820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 31600000,
+            "Timber": 31600000,
+            "Herb": 94600000
+          },
+          "Time": "33d 19:06:40",
+          "TimeSeconds": 2920000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 59810
+        }
+      ]
+    }
+  ]
+}

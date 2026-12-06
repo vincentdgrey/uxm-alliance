@@ -1,0 +1,1189 @@
+﻿{
+  "category": "Building",
+  "name": "Warrior Statue",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 1278404375,
+      "Timber": 3836521209,
+      "Herb": 813928700
+    },
+    "totalTime": "7180:24:17",
+    "totalTimeSeconds": 25849457,
+    "totalTimeDays": 299.18,
+    "totalPower": 600
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 29,
+        "Timber": 89,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "1.6",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "25",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "25",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 600
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 73,
+        "Timber": 228,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "3.3",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "48",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "48",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 337,
+        "Timber": 992,
+        "Herb": 0
+      },
+      "Time": "00:01:40",
+      "TimeSeconds": 100,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "70",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "70",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 836,
+        "Timber": 2500,
+        "Herb": 0
+      },
+      "Time": "00:03:48",
+      "TimeSeconds": 228,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "19",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "6.6",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "94",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "94",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 9800,
+        "Timber": 29600,
+        "Herb": 0
+      },
+      "Time": "00:20:00",
+      "TimeSeconds": 1200,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "22",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "8.3",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "120",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "120",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 28900,
+        "Timber": 87800,
+        "Herb": 0
+      },
+      "Time": "00:38:32",
+      "TimeSeconds": 2312,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "25",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "10.1",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "145",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "145",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 58400,
+        "Timber": 172000,
+        "Herb": 0
+      },
+      "Time": "01:13:27",
+      "TimeSeconds": 4407,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "28",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "11.7",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "169",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "169",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 99000,
+        "Timber": 296000,
+        "Herb": 0
+      },
+      "Time": "02:23:29",
+      "TimeSeconds": 8609,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "31",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "13.4",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "193",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "193",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 163000,
+        "Timber": 480000,
+        "Herb": 99700
+      },
+      "Time": "03:18:34",
+      "TimeSeconds": 11914,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "34",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "15.1",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "217",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "217",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 187000,
+        "Timber": 552000,
+        "Herb": 119000
+      },
+      "Time": "04:20:08",
+      "TimeSeconds": 15608,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "37",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "16.7",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "241",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "241",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 489000,
+        "Timber": 1500000,
+        "Herb": 290000
+      },
+      "Time": "05:25:03",
+      "TimeSeconds": 19503,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "40",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "20.1",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "262",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "262",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 790000,
+        "Timber": 2400000,
+        "Herb": 496000
+      },
+      "Time": "07:03:12",
+      "TimeSeconds": 25392,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "43",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "23.5",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "288",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "288",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 878000,
+        "Timber": 2600000,
+        "Herb": 536000
+      },
+      "Time": "09:10:10",
+      "TimeSeconds": 33010,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "46",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "26.8",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "310",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "310",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 1200000,
+        "Timber": 3800000,
+        "Herb": 788000
+      },
+      "Time": "11:55:13",
+      "TimeSeconds": 42913,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "49",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "30.3",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "336",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "336",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 1700000,
+        "Timber": 5100000,
+        "Herb": 1100000
+      },
+      "Time": "16:41:18",
+      "TimeSeconds": 60078,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "52",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "33.6",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "358",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "358",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 3000000,
+        "Timber": 9100000,
+        "Herb": 1900000
+      },
+      "Time": "23:21:50",
+      "TimeSeconds": 84110,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "55",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "40.4",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "386",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "386",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 3900000,
+        "Timber": 11600000,
+        "Herb": 2500000
+      },
+      "Time": "1d 08:42:33",
+      "TimeSeconds": 117753,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "58",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "47",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "407",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "407",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 6900000,
+        "Timber": 21000000,
+        "Herb": 4500000
+      },
+      "Time": "1d 21:47:35",
+      "TimeSeconds": 164855,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "61",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "53.8",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "431",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "431",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 7900000,
+        "Timber": 23800000,
+        "Herb": 5100000
+      },
+      "Time": "2d 16:06:36",
+      "TimeSeconds": 230796,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "64",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "60.6",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "456",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "456",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 14900000,
+        "Timber": 44700000,
+        "Herb": 10000000
+      },
+      "Time": "3d 17:45:15",
+      "TimeSeconds": 323115,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "67",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "67.2",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "479",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "479",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 21600000,
+        "Timber": 64700000,
+        "Herb": 13100000
+      },
+      "Time": "5d 00:15:09",
+      "TimeSeconds": 432909,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "70",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "75.7",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "504",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "504",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 28300000,
+        "Timber": 85800000,
+        "Herb": 16800000
+      },
+      "Time": "6d 12:19:41",
+      "TimeSeconds": 562781,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "73",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "84.1",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "528",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "528",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 33900000,
+        "Timber": 99800000,
+        "Herb": 22100000
+      },
+      "Time": "8d 11:13:35",
+      "TimeSeconds": 731615,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "76",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "92.5",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "554",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "554",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 44400000,
+        "Timber": 134000000,
+        "Herb": 26600000
+      },
+      "Time": "11d 20:31:02",
+      "TimeSeconds": 1024262,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "79",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "101",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "579",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "579",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 72000000,
+        "Timber": 220000000,
+        "Herb": 46300000
+      },
+      "Time": "16d 14:19:26",
+      "TimeSeconds": 1433966,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "82",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "109.3",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "603",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "603",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 102000000,
+        "Timber": 306000000,
+        "Herb": 63000000
+      },
+      "Time": "23d 05:39:12",
+      "TimeSeconds": 2007552,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "85",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "117.7",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "624",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "624",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 125000000,
+        "Timber": 373000000,
+        "Herb": 81600000
+      },
+      "Time": "32d 12:42:54",
+      "TimeSeconds": 2810574,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "88",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "126.2",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "647",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "647",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 184000000,
+        "Timber": 561000000,
+        "Herb": 126000000
+      },
+      "Time": "45d 13:00:03",
+      "TimeSeconds": 3934803,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "92",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "134.6",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "674",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "674",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 259000000,
+        "Timber": 765000000,
+        "Herb": 163000000
+      },
+      "Time": "59d 04:54:03",
+      "TimeSeconds": 5115243,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "96",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "143",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "695",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "695",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 366000000,
+        "Timber": 1100000000,
+        "Herb": 228000000
+      },
+      "Time": "76d 23:10:17",
+      "TimeSeconds": 6649817,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "100",
+          "Percent": false,
+          "Name": "Warrior Hero CMD"
+        },
+        {
+          "Value": "151.5",
+          "Percent": false,
+          "Name": "Warrior Hero HP"
+        },
+        {
+          "Value": "723",
+          "Percent": false,
+          "Name": "Warrior Hero ATK"
+        },
+        {
+          "Value": "723",
+          "Percent": false,
+          "Name": "Warrior Hero DEF"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

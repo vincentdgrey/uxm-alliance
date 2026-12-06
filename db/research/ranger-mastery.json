@@ -1,0 +1,4806 @@
+﻿{
+  "category": "Research",
+  "group": "Ranger Mastery",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 23,
+    "levels": 200,
+    "totalCost": {
+      "Grain": 8433200000,
+      "Timber": 25274600000,
+      "Herb": 8433200000
+    },
+    "totalTime": "110461:50:00",
+    "totalTimeSeconds": 397662600,
+    "totalTimeDays": 4602.58
+  },
+  "technologies": [
+    {
+      "Id": "n17001",
+      "Name": "Ranger: HP I",
+      "Description": "Ranger Hero HP↑ · at max level: +2.5%",
+      "After": [],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3800
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12100
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16570
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21730
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26830
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32900
+        },
+        {
+          "Lv": 8,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 38930
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 46100
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 53270
+        }
+      ]
+    },
+    {
+      "Id": "n17002",
+      "Name": "Ranger: ATK I",
+      "Description": "Ranger Hero ATK↑ · at max level: +2.5%",
+      "After": [],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3800
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12100
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16570
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21730
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26830
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32900
+        },
+        {
+          "Lv": 8,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 38930
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 46100
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 53270
+        }
+      ]
+    },
+    {
+      "Id": "n17003",
+      "Name": "Ranger: DEF I",
+      "Description": "Ranger Hero DEF↑ · at max level: +2.5%",
+      "After": [],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3800
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13000000,
+            "Timber": 39000000,
+            "Herb": 13000000
+          },
+          "Time": "12d 18:06:40",
+          "TimeSeconds": 1102000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12100
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18200000,
+            "Timber": 54700000,
+            "Herb": 18200000
+          },
+          "Time": "15d 07:13:20",
+          "TimeSeconds": 1322000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16570
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21730
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 23700000,
+            "Timber": 71100000,
+            "Herb": 23700000
+          },
+          "Time": "18d 08:50:00",
+          "TimeSeconds": 1587000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26830
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32900
+        },
+        {
+          "Lv": 8,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 33200000,
+            "Timber": 99500000,
+            "Herb": 33200000
+          },
+          "Time": "22d 00:53:20",
+          "TimeSeconds": 1904000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 38930
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 46100
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46400000,
+            "Timber": 139000000,
+            "Herb": 46400000
+          },
+          "Time": "26d 10:43:20",
+          "TimeSeconds": 2285000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 53270
+        }
+      ]
+    },
+    {
+      "Id": "n17004",
+      "Name": "Ranger Synergy: HP I",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 HP in your team · at max level: +1%",
+      "After": [
+        "Ranger: HP I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 0.7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 0.9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: HP I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17005",
+      "Name": "Ranger Synergy: ATK I",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 ATK in your team · at max level: +1%",
+      "After": [
+        "Ranger: ATK I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 0.7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 0.9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: ATK I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17006",
+      "Name": "Ranger Synergy: DEF I",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 DEF in your team · at max level: +1%",
+      "After": [
+        "Ranger: DEF I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 0.7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 0.9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: DEF I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17007",
+      "Name": "Ranger Synergy: DMG I",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 Damage Dealt in your team · at max level: +0.5%",
+      "After": [
+        "Ranger Synergy: HP I",
+        "Ranger Synergy: ATK I",
+        "Ranger Synergy: DEF I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: HP I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: ATK I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: DEF I"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: HP I"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: ATK I"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: DEF I"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: HP I"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: ATK I"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: DEF I"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: HP I"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: ATK I"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: DEF I"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: HP I"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: ATK I"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: DEF I"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17008",
+      "Name": "Ranger: CMD I",
+      "Description": "Ranger Hero CMD↑ · at max level: +10",
+      "After": [
+        "Ranger Synergy: DMG I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Synergy: DMG I"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: DMG I"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Synergy: DMG I"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: DMG I"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger Synergy: DMG I"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17009",
+      "Name": "Ranger: HP II",
+      "Description": "Ranger Hero HP↑ · at max level: +5%",
+      "After": [
+        "Ranger: CMD I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 3.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17010",
+      "Name": "Ranger: ATK II",
+      "Description": "Ranger Hero ATK↑ · at max level: +5%",
+      "After": [
+        "Ranger: CMD I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 3.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17011",
+      "Name": "Ranger: DEF II",
+      "Description": "Ranger Hero DEF↑ · at max level: +5%",
+      "After": [
+        "Ranger: CMD I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 7600
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 24200
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 33130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 43470
+        },
+        {
+          "Lv": 6,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 53670
+        },
+        {
+          "Lv": 7,
+          "Bonus": 3.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 65800
+        },
+        {
+          "Lv": 8,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 77870
+        },
+        {
+          "Lv": 9,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 92200
+        },
+        {
+          "Lv": 10,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD I"
+            }
+          ],
+          "Power": 106530
+        }
+      ]
+    },
+    {
+      "Id": "n17012",
+      "Name": "Ranger: DMG I",
+      "Description": "Ranger Hero DMG↑ · at max level: +5%",
+      "After": [
+        "Ranger: HP II",
+        "Ranger: ATK II",
+        "Ranger: DEF II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: HP II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: ATK II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DEF II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: HP II"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: ATK II"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DEF II"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: HP II"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: ATK II"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: DEF II"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: HP II"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: ATK II"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: DEF II"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: HP II"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: ATK II"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: DEF II"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17013",
+      "Name": "Ranger: Ultimate Guard I",
+      "Description": "Ranger Hero gains additional DMG↓ in battle · at max level: +5%",
+      "After": [
+        "Ranger: DMG I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 22800
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 36300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 49700
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 65200
+        },
+        {
+          "Lv": 6,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 80500
+        },
+        {
+          "Lv": 7,
+          "Bonus": 3.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 98700
+        },
+        {
+          "Lv": 8,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 116800
+        },
+        {
+          "Lv": 9,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 138300
+        },
+        {
+          "Lv": 10,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: DMG I"
+            }
+          ],
+          "Power": 159800
+        }
+      ]
+    },
+    {
+      "Id": "n17014",
+      "Name": "Ranger Synergy: HP II",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 HP in your team · at max level: +2%",
+      "After": [
+        "Ranger: Ultimate Guard I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: Ultimate Guard I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30400
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 48400
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 66270
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 86930
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 107330
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 131600
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 155730
+        },
+        {
+          "Lv": 9,
+          "Bonus": 1.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 184400
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 213070
+        }
+      ]
+    },
+    {
+      "Id": "n17015",
+      "Name": "Ranger Synergy: ATK II",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 ATK in your team · at max level: +2%",
+      "After": [
+        "Ranger: Ultimate Guard I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: Ultimate Guard I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30400
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 48400
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 66270
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 86930
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 107330
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 131600
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 155730
+        },
+        {
+          "Lv": 9,
+          "Bonus": 1.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 184400
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 213070
+        }
+      ]
+    },
+    {
+      "Id": "n17016",
+      "Name": "Ranger Synergy: DEF II",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 DEF in your team · at max level: +2%",
+      "After": [
+        "Ranger: Ultimate Guard I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: Ultimate Guard I"
+            }
+          ],
+          "Power": 15200
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 30400
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 48400
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 66270
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 86930
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 107330
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 131600
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 155730
+        },
+        {
+          "Lv": 9,
+          "Bonus": 1.8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 184400
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 213070
+        }
+      ]
+    },
+    {
+      "Id": "n17017",
+      "Name": "Ranger Synergy: DMG II",
+      "Description": "Each Ranger Hero deployed in battle increases all Ranger Heroes\u0027 Damage Dealt in your team · at max level: +1.5%",
+      "After": [
+        "Ranger Synergy: HP II",
+        "Ranger Synergy: ATK II",
+        "Ranger Synergy: DEF II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: HP II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: ATK II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: DEF II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: HP II"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: ATK II"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: DEF II"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: HP II"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: ATK II"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger Synergy: DEF II"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1.2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: HP II"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: ATK II"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger Synergy: DEF II"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: HP II"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: ATK II"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger Synergy: DEF II"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17018",
+      "Name": "Ranger: CMD II",
+      "Description": "Ranger Hero CMD↑ · at max level: +10",
+      "After": [
+        "Ranger Synergy: DMG II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Synergy: DMG II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger Synergy: DMG II"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Synergy: DMG II"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger Synergy: DMG II"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger Synergy: DMG II"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17019",
+      "Name": "Ranger: HP III",
+      "Description": "Ranger Hero HP↑ · at max level: +7.5%",
+      "After": [
+        "Ranger: CMD II"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 22800
+        },
+        {
+          "Lv": 3,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 36300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 49700
+        },
+        {
+          "Lv": 5,
+          "Bonus": 3.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 65200
+        },
+        {
+          "Lv": 6,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 80500
+        },
+        {
+          "Lv": 7,
+          "Bonus": 5.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 98700
+        },
+        {
+          "Lv": 8,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 116800
+        },
+        {
+          "Lv": 9,
+          "Bonus": 6.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 138300
+        },
+        {
+          "Lv": 10,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 159800
+        }
+      ]
+    },
+    {
+      "Id": "n17020",
+      "Name": "Ranger: ATK III",
+      "Description": "Ranger Hero ATK↑ · at max level: +7.5%",
+      "After": [
+        "Ranger: CMD II"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 22800
+        },
+        {
+          "Lv": 3,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 36300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 49700
+        },
+        {
+          "Lv": 5,
+          "Bonus": 3.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 65200
+        },
+        {
+          "Lv": 6,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 80500
+        },
+        {
+          "Lv": 7,
+          "Bonus": 5.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 98700
+        },
+        {
+          "Lv": 8,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 116800
+        },
+        {
+          "Lv": 9,
+          "Bonus": 6.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 138300
+        },
+        {
+          "Lv": 10,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 159800
+        }
+      ]
+    },
+    {
+      "Id": "n17021",
+      "Name": "Ranger: DEF III",
+      "Description": "Ranger Hero DEF↑ · at max level: +7.5%",
+      "After": [
+        "Ranger: CMD II"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 22800
+        },
+        {
+          "Lv": 3,
+          "Bonus": 2.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 36300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 49700
+        },
+        {
+          "Lv": 5,
+          "Bonus": 3.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 65200
+        },
+        {
+          "Lv": 6,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 80500
+        },
+        {
+          "Lv": 7,
+          "Bonus": 5.25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 98700
+        },
+        {
+          "Lv": 8,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 116800
+        },
+        {
+          "Lv": 9,
+          "Bonus": 6.75,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 138300
+        },
+        {
+          "Lv": 10,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: CMD II"
+            }
+          ],
+          "Power": 159800
+        }
+      ]
+    },
+    {
+      "Id": "n17022",
+      "Name": "Ranger: DMG II",
+      "Description": "Ranger Hero DMG↑ · at max level: +5%",
+      "After": [
+        "Ranger: HP III",
+        "Ranger: ATK III",
+        "Ranger: DEF III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: HP III"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: ATK III"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DEF III"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: HP III"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: ATK III"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DEF III"
+            }
+          ],
+          "Power": 24900
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: HP III"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: ATK III"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Ranger: DEF III"
+            }
+          ],
+          "Power": 40300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: HP III"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: ATK III"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Ranger: DEF III"
+            }
+          ],
+          "Power": 58500
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: HP III"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: ATK III"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Ranger: DEF III"
+            }
+          ],
+          "Power": 79900
+        }
+      ]
+    },
+    {
+      "Id": "n17023",
+      "Name": "Ranger: Ultimate Guard II",
+      "Description": "Ranger Hero gains additional DMG↓ in battle · at max level: +5%",
+      "After": [
+        "Ranger: DMG II"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 11400
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 21700000,
+            "Timber": 65100000,
+            "Herb": 21700000
+          },
+          "Time": "15d 22:35:00",
+          "TimeSeconds": 1377300,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 22800
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 36300
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 91100000,
+            "Herb": 30400000
+          },
+          "Time": "19d 03:06:40",
+          "TimeSeconds": 1652800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 49700
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 65200
+        },
+        {
+          "Lv": 6,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39500000,
+            "Timber": 118000000,
+            "Herb": 39500000
+          },
+          "Time": "22d 22:53:20",
+          "TimeSeconds": 1983200,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 80500
+        },
+        {
+          "Lv": 7,
+          "Bonus": 3.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 98700
+        },
+        {
+          "Lv": 8,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 55300000,
+            "Timber": 166000000,
+            "Herb": 55300000
+          },
+          "Time": "27d 13:03:20",
+          "TimeSeconds": 2379800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 116800
+        },
+        {
+          "Lv": 9,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 138300
+        },
+        {
+          "Lv": 10,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 232000000,
+            "Herb": 77400000
+          },
+          "Time": "33d 01:16:40",
+          "TimeSeconds": 2855800,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Ranger: DMG II"
+            }
+          ],
+          "Power": 159800
+        }
+      ]
+    }
+  ]
+}

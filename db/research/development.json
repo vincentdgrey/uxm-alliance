@@ -1,7 +1,7 @@
-{
+﻿{
   "category": "Research",
   "group": "Development",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "summary": {
     "technologies": 18,
     "levels": 86,
@@ -14,22 +14,18 @@
     "totalTimeSeconds": 2840304,
     "totalTimeDays": 32.87
   },
-  "notes": {
-    "TimeFormat": "HH:MM:SS (days converted to hours); TimeSeconds = duration in seconds for calculations",
-    "CostFormat": "numeric units (600, 1500, 1300000...)",
-    "RequiresFormat": "[{\"Lv\":\"15\",\"Tech\":\"Research Lab\"}] - all entries must be active before this level can start",
-    "ExternalRequirement": "'Research Lab Lv.N' is a building requirement outside this group"
-  },
   "technologies": [
     {
+      "Id": "n1001",
       "Name": "Rapid Construction I",
       "Description": "Building Construction Speed↑ · at max level: +5%",
-      "After": "",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 600,
             "Timber": 600,
@@ -47,7 +43,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1000,
             "Timber": 1000,
@@ -65,7 +62,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -83,7 +81,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1700,
             "Timber": 1700,
@@ -101,7 +100,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -120,14 +120,16 @@
       ]
     },
     {
+      "Id": "n1004",
       "Name": "Research Upgrade I",
       "Description": "Research Speed↑ · at max level: +10%",
-      "After": "Rapid Construction I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -149,7 +151,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5000,
             "Timber": 5000,
@@ -167,7 +170,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15000,
             "Timber": 15000,
@@ -185,7 +189,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30100,
             "Timber": 30100,
@@ -203,7 +208,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 49400,
             "Timber": 49400,
@@ -222,14 +228,16 @@
       ]
     },
     {
+      "Id": "n1028",
       "Name": "Barracks Expansion I",
       "Description": "Increases soldier capacity in barracks · at max level: +5%",
-      "After": "Research Upgrade I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -251,7 +259,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1700,
             "Timber": 1700,
@@ -269,7 +278,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -287,7 +297,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5200,
             "Timber": 5200,
@@ -305,7 +316,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15000,
             "Timber": 15000,
@@ -324,14 +336,16 @@
       ]
     },
     {
+      "Id": "n1003",
       "Name": "Training Grounds Expansion I",
       "Description": "Increases Training Capacity · at max level: +2.5%",
-      "After": "Research Upgrade I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+0.5%",
+          "Bonus": 0.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -353,7 +367,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1700,
             "Timber": 1700,
@@ -371,7 +386,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+1.5%",
+          "Bonus": 1.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -389,7 +405,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5100,
             "Timber": 5100,
@@ -407,7 +424,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+2.5%",
+          "Bonus": 2.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15000,
             "Timber": 15000,
@@ -426,14 +444,16 @@
       ]
     },
     {
+      "Id": "n1002",
       "Name": "Infirmary Expansion I",
       "Description": "Infirmary Capacity · at max level: +5%",
-      "After": "Research Upgrade I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1100,
             "Timber": 1100,
@@ -455,7 +475,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 1700,
             "Timber": 1700,
@@ -473,7 +494,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -491,7 +513,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5200,
             "Timber": 5200,
@@ -509,7 +532,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15000,
             "Timber": 15000,
@@ -528,14 +552,16 @@
       ]
     },
     {
+      "Id": "n1006",
       "Name": "Training Specialization I",
       "Description": "Increases Training Speed · at max level: +5%",
-      "After": "Barracks Expansion I, Training Grounds Expansion I, Infirmary Expansion I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -565,7 +591,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5000,
             "Timber": 5000,
@@ -583,7 +610,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15400,
             "Timber": 15400,
@@ -601,7 +629,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30300,
             "Timber": 30300,
@@ -619,7 +648,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48800,
             "Timber": 48800,
@@ -638,14 +668,16 @@
       ]
     },
     {
+      "Id": "n1005",
       "Name": "Quick Bandage I",
       "Description": "Increases Healing Speed · at max level: +5%",
-      "After": "Barracks Expansion I, Training Grounds Expansion I, Infirmary Expansion I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 2500,
             "Timber": 2500,
@@ -675,7 +707,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5000,
             "Timber": 5000,
@@ -693,7 +726,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 15100,
             "Timber": 15100,
@@ -711,7 +745,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30200,
             "Timber": 30200,
@@ -729,7 +764,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 49400,
             "Timber": 49400,
@@ -748,14 +784,16 @@
       ]
     },
     {
+      "Id": "n1007",
       "Name": "Construction Master",
       "Description": "Construction Resource Cost↓ · at max level: +5%",
-      "After": "Training Specialization I, Quick Bandage I",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 5000,
             "Timber": 5000,
@@ -781,7 +819,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30300,
             "Timber": 30300,
@@ -799,7 +838,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 78700,
             "Timber": 78700,
@@ -817,7 +857,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 230000,
             "Timber": 230000,
@@ -835,7 +876,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 431000,
             "Timber": 431000,
@@ -854,14 +896,16 @@
       ]
     },
     {
+      "Id": "n1008",
       "Name": "Rapid Construction II",
       "Description": "Building Construction Speed↑ · at max level: +5%",
-      "After": "Construction Master",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 30600,
             "Timber": 30600,
@@ -883,7 +927,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 48500,
             "Timber": 48500,
@@ -901,7 +946,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 78100,
             "Timber": 78100,
@@ -919,7 +965,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93700,
             "Timber": 93700,
@@ -937,7 +984,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 233000,
             "Timber": 233000,
@@ -956,14 +1004,16 @@
       ]
     },
     {
+      "Id": "n1030",
       "Name": "Barracks Expansion II",
       "Description": "Increases soldier capacity in barracks · at max level: +5%",
-      "After": "Rapid Construction II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 79200,
             "Timber": 79200,
@@ -985,7 +1035,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93600,
             "Timber": 93600,
@@ -1003,7 +1054,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 238000,
             "Timber": 238000,
@@ -1021,7 +1073,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 394000,
             "Timber": 394000,
@@ -1039,7 +1092,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 428000,
             "Timber": 428000,
@@ -1058,14 +1112,16 @@
       ]
     },
     {
+      "Id": "n1010",
       "Name": "Training Grounds Expansion II",
       "Description": "Increases Training Capacity · at max level: +2.5%",
-      "After": "Rapid Construction II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+0.5%",
+          "Bonus": 0.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 78500,
             "Timber": 78500,
@@ -1087,7 +1143,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93900,
             "Timber": 93900,
@@ -1105,7 +1162,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+1.5%",
+          "Bonus": 1.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 238000,
             "Timber": 238000,
@@ -1123,7 +1181,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 395000,
             "Timber": 395000,
@@ -1141,7 +1200,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+2.5%",
+          "Bonus": 2.5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 429000,
             "Timber": 429000,
@@ -1160,14 +1220,16 @@
       ]
     },
     {
+      "Id": "n1009",
       "Name": "Infirmary Expansion II",
       "Description": "Infirmary Capacity · at max level: +5%",
-      "After": "Rapid Construction II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 79200,
             "Timber": 79200,
@@ -1189,7 +1251,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93600,
             "Timber": 93600,
@@ -1207,7 +1270,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 238000,
             "Timber": 238000,
@@ -1225,7 +1289,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 394000,
             "Timber": 394000,
@@ -1243,7 +1308,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 428000,
             "Timber": 428000,
@@ -1262,14 +1328,16 @@
       ]
     },
     {
+      "Id": "n1013",
       "Name": "Training Specialization II",
       "Description": "Increases Training Speed · at max level: +5%",
-      "After": "Barracks Expansion II, Training Grounds Expansion II, Infirmary Expansion II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 235000,
             "Timber": 235000,
@@ -1299,7 +1367,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 390000,
             "Timber": 390000,
@@ -1317,7 +1386,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 436000,
             "Timber": 436000,
@@ -1335,7 +1405,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 603000,
             "Timber": 603000,
@@ -1353,7 +1424,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 867000,
             "Timber": 867000,
@@ -1372,14 +1444,16 @@
       ]
     },
     {
+      "Id": "n1012",
       "Name": "Quick Bandage II",
       "Description": "Increases Healing Speed · at max level: +5%",
-      "After": "Barracks Expansion II, Training Grounds Expansion II, Infirmary Expansion II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 234000,
             "Timber": 234000,
@@ -1409,7 +1483,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 391000,
             "Timber": 391000,
@@ -1427,7 +1502,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 439000,
             "Timber": 439000,
@@ -1445,7 +1521,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 616000,
             "Timber": 616000,
@@ -1463,7 +1540,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 842000,
             "Timber": 842000,
@@ -1482,14 +1560,16 @@
       ]
     },
     {
+      "Id": "n1011",
       "Name": "Research Upgrade II",
       "Description": "Research Speed↑ · at max level: +10%",
-      "After": "Training Specialization II, Quick Bandage II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 93500,
             "Timber": 93500,
@@ -1515,7 +1595,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 229000,
             "Timber": 229000,
@@ -1533,7 +1614,8 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+6%",
+          "Bonus": 6,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 395000,
             "Timber": 395000,
@@ -1551,7 +1633,8 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+8%",
+          "Bonus": 8,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 438000,
             "Timber": 438000,
@@ -1569,7 +1652,8 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+10%",
+          "Bonus": 10,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 615000,
             "Timber": 615000,
@@ -1588,14 +1672,16 @@
       ]
     },
     {
+      "Id": "n1034",
       "Name": "Training Specialization III",
       "Description": "Increases Training Speed · at max level: +5%",
-      "After": "Research Upgrade II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 103000,
             "Timber": 103000,
@@ -1617,7 +1703,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 252000,
             "Timber": 252000,
@@ -1635,13 +1722,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 435000,
             "Timber": 435000,
             "Herb": 1300000
           },
-          "Time": "33:03:20",
+          "Time": "1d 09:03:20",
           "TimeSeconds": 119000,
           "Requires": [
             {
@@ -1653,13 +1741,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 482000,
             "Timber": 482000,
             "Herb": 1400000
           },
-          "Time": "90:50:00",
+          "Time": "3d 18:50:00",
           "TimeSeconds": 327000,
           "Requires": [
             {
@@ -1671,13 +1760,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 677000,
             "Timber": 677000,
             "Herb": 2000000
           },
-          "Time": "190:33:20",
+          "Time": "7d 22:33:20",
           "TimeSeconds": 686000,
           "Requires": [
             {
@@ -1690,14 +1780,16 @@
       ]
     },
     {
+      "Id": "n1033",
       "Name": "Quick Bandage III",
       "Description": "Increases Healing Speed · at max level: +5%",
-      "After": "Research Upgrade II",
+      "After": [],
       "MaxLevel": 5,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1%",
+          "Bonus": 1,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 103000,
             "Timber": 103000,
@@ -1719,7 +1811,8 @@
         },
         {
           "Lv": 2,
-          "Bonus": "+2%",
+          "Bonus": 2,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 252000,
             "Timber": 252000,
@@ -1737,13 +1830,14 @@
         },
         {
           "Lv": 3,
-          "Bonus": "+3%",
+          "Bonus": 3,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 435000,
             "Timber": 435000,
             "Herb": 1300000
           },
-          "Time": "33:03:20",
+          "Time": "1d 09:03:20",
           "TimeSeconds": 119000,
           "Requires": [
             {
@@ -1755,13 +1849,14 @@
         },
         {
           "Lv": 4,
-          "Bonus": "+4%",
+          "Bonus": 4,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 482000,
             "Timber": 482000,
             "Herb": 1400000
           },
-          "Time": "90:50:00",
+          "Time": "3d 18:50:00",
           "TimeSeconds": 327000,
           "Requires": [
             {
@@ -1773,13 +1868,14 @@
         },
         {
           "Lv": 5,
-          "Bonus": "+5%",
+          "Bonus": 5,
+          "BonusPercent": true,
           "Cost": {
             "Grain": 677000,
             "Timber": 677000,
             "Herb": 2000000
           },
-          "Time": "190:33:20",
+          "Time": "7d 22:33:20",
           "TimeSeconds": 686000,
           "Requires": [
             {
@@ -1792,14 +1888,16 @@
       ]
     },
     {
+      "Id": "n1014",
       "Name": "Extra Training Grounds",
       "Description": "Training Grounds Limit · at max level: +1",
-      "After": "Training Specialization III, Quick Bandage III",
+      "After": [],
       "MaxLevel": 1,
       "Levels": [
         {
           "Lv": 1,
-          "Bonus": "+1",
+          "Bonus": 1,
+          "BonusPercent": false,
           "Cost": {
             "Grain": 400000,
             "Timber": 400000,
