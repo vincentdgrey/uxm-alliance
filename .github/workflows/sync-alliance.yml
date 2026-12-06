@@ -1,0 +1,219 @@
+name: Sync Alliance JSON
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Cada 3 días a las 00:00 UTC
+    - cron: '0 0 */3 * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: sync-alliance-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Debug - Context info
+        run: |
+          echo "::group::DEBUG contexto"
+          echo "Repo      : ${{ github.repository }}"
+          echo "Ref       : ${{ github.ref }}"
+          echo "SHA       : ${{ github.sha }}"
+          echo "Run ID    : ${{ github.run_id }}"
+          echo "Actor     : ${{ github.actor }}"
+          echo "Evento    : ${{ github.event_name }}"
+          echo "UTC now   : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "Runner    : ${{ runner.os }} / ${{ runner.arch }}"
+          echo "::endgroup::"
+
+      - name: Checkout develop branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Debug - Verify branch and tooling
+        run: |
+          echo "::group::DEBUG rama y herramientas"
+          echo "Branch actual : $(git rev-parse --abbrev-ref HEAD)"
+          echo "Último commit : $(git log -1 --pretty='%h %s')"
+          echo "curl          : $(curl --version | head -n1)"
+          echo "python3       : $(python3 --version 2>&1 || echo 'NO INSTALADO')"
+          echo "::endgroup::"
+
+      - name: Download JSON via curl
+        id: download
+        env:
+          REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
+          TARGET: "./db/alliance/alliance-50358851.json"
+          # Si necesitas autenticación, descomenta y configura el secret:
+          # LASTASYLUM_COOKIE: ${{ secrets.LASTASYLUM_COOKIE }}
+        run: |
+          set -euo pipefail
+
+          echo "::group::DEBUG descarga"
+          echo "URL    : $REMOTE_URL"
+          echo "Target : $TARGET"
+          echo "Inicio : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+
+          mkdir -p "$(dirname "$TARGET")"
+
+          HTTP_CODE=$(curl -L -sS -o "$TARGET" \
+            -w "%{http_code}" \
+            --max-time 30 \
+            --retry 2 --retry-delay 2 --retry-connrefused \
+            -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+            -H "Accept: application/json" \
+            "$REMOTE_URL") || {
+              echo "::error::curl falló (exit $?)"
+              exit 1
+            }
+
+          echo "HTTP code    : $HTTP_CODE"
+          echo "Tamaño bytes : $(wc -c < "$TARGET" || echo 0)"
+          echo "Primeros 120 : $(head -c 120 "$TARGET" | tr '\n' ' ')"
+          echo "Fin          : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "::endgroup::"
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "::error::HTTP $HTTP_CODE (se esperaba 200). Posible bloqueo/WAF/credenciales."
+            exit 1
+          fi
+
+          if [ ! -s "$TARGET" ]; then
+            echo "::error::Archivo vacío."
+            exit 1
+          fi
+
+          if head -c 1 "$TARGET" | grep -q '<'; then
+            echo "::error::La respuesta parece HTML, no JSON. Revisa headers/cookies."
+            exit 1
+          fi
+
+          if ! python3 -c "import json,sys; json.load(open('$TARGET'))" 2>err.log; then
+            echo "::error::JSON inválido."
+            echo "Detalle:"; cat err.log
+            exit 1
+          fi
+          echo "OK: JSON válido."
+
+      - name: Add import timestamp to JSON (in-place, preserving structure)
+        id: stamp
+        env:
+          TARGET: "./db/alliance/alliance-50358851.json"
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG timestamp"
+
+          IMPORT_ISO=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          IMPORT_EPOCH=$(date -u +'%s')
+          echo "Import ISO   : $IMPORT_ISO"
+          echo "Import epoch : $IMPORT_EPOCH"
+
+          # Inyecta importedAt / importedAtEpoch manteniendo el orden original:
+          # - Si ya existían (re-ejecución), se reemplaza su valor en la misma posición.
+          # - Si no existían, se insertan justo después de "asOf" (o al final si no hay asOf).
+          # Se usa object_pairs_hook=list para preservar el orden exacto de claves.
+          python3 - "$TARGET" "$IMPORT_ISO" "$IMPORT_EPOCH" <<'PY'
+          import json, sys
+
+          path, iso, epoch_str = sys.argv[1], sys.argv[2], sys.argv[3]
+          epoch = int(epoch_str)
+
+          with open(path, "r", encoding="utf-8") as f:
+              # object_pairs_hook=list => conserva el orden de las claves originales
+              data = json.load(f, object_pairs_hook=list)
+
+          # Fallback: si la raíz no es una lista de pares (p. ej. array), la envolvemos
+          if not (isinstance(data, list) and all(
+              isinstance(p, tuple) and len(p) == 2 for p in data
+          )):
+              data = [("_raw", data)]
+
+          keys = [k for k, _ in data]
+          new_pairs = []
+          inserted = False
+          replaced_iso = replaced_epoch = False
+
+          for k, v in data:
+              if k == "importedAt":
+                  new_pairs.append((k, iso)); replaced_iso = True
+              elif k == "importedAtEpoch":
+                  new_pairs.append((k, epoch)); replaced_epoch = True
+              else:
+                  new_pairs.append((k, v))
+                  # Insertamos justo después de "asOf" solo si no existían ya
+                  if k == "asOf" and not (replaced_iso and replaced_epoch):
+                      if not replaced_iso:
+                          new_pairs.append(("importedAt", iso)); replaced_iso = True
+                      if not replaced_epoch:
+                          new_pairs.append(("importedAtEpoch", epoch)); replaced_epoch = True
+                      inserted = True
+
+          # Si no había "asOf" o no existían los campos, los añadimos al final
+          if not replaced_iso:
+              new_pairs.append(("importedAt", iso))
+          if not replaced_epoch:
+              new_pairs.append(("importedAtEpoch", epoch))
+
+          print(f"Claves originales : {keys}")
+          print(f"Insertado tras asOf: {inserted}")
+          print(f"Reemplazado ISO    : {replaced_iso}")
+          print(f"Reemplazado epoch  : {replaced_epoch}")
+
+          # Convertir de vuelta a dict preservando el orden (dict de Python 3.7+ lo respeta)
+          out = dict(new_pairs)
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("OK: metadatos inyectados respetando el orden original.")
+          PY
+
+          echo "::endgroup::"
+          echo "import_iso=$IMPORT_ISO" >> "$GITHUB_OUTPUT"
+
+          echo "::group::DEBUG archivo final (primeros 400 chars)"
+          head -c 400 "$TARGET"; echo
+          echo "::endgroup::"
+
+      - name: Debug - Diff preview
+        run: |
+          echo "::group::DEBUG diff"
+          git status --porcelain
+          echo "---"
+          git --no-pager diff --stat
+          echo "::endgroup::"
+
+      - name: Commit and push changes
+        env:
+          COMMIT_TS: ${{ steps.stamp.outputs.import_iso }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add ./db/alliance/alliance-50358851.json
+
+          if git diff --staged --quiet; then
+            echo "::notice::Sin cambios. Se omite commit."
+            exit 0
+          fi
+
+          git commit -m "chore(data): sync alliance 50358851 @ ${COMMIT_TS} [skip ci]"
+
+          echo "::group::DEBUG push"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:develop
+          echo "OK push."
+          echo "::endgroup::"
