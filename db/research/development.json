@@ -1,0 +1,1927 @@
+﻿{
+  "category": "Research",
+  "group": "Development",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 18,
+    "levels": 86,
+    "totalCost": {
+      "Grain": 16469900,
+      "Timber": 16469900,
+      "Herb": 49292700
+    },
+    "totalTime": "788:58:24",
+    "totalTimeSeconds": 2840304,
+    "totalTimeDays": 32.87
+  },
+  "technologies": [
+    {
+      "Id": "n1001",
+      "Name": "Rapid Construction I",
+      "Description": "Building Construction Speed↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 600,
+            "Timber": 600,
+            "Herb": 1500
+          },
+          "Time": "00:05:00",
+          "TimeSeconds": 300,
+          "Requires": [
+            {
+              "Lv": "1",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1000,
+            "Timber": 1000,
+            "Herb": 2300
+          },
+          "Time": "00:06:00",
+          "TimeSeconds": 360,
+          "Requires": [
+            {
+              "Lv": "2",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3400
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "3",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700,
+            "Timber": 1700,
+            "Herb": 5100
+          },
+          "Time": "00:10:06",
+          "TimeSeconds": 606,
+          "Requires": [
+            {
+              "Lv": "4",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7500
+          },
+          "Time": "00:13:08",
+          "TimeSeconds": 788,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 710
+        }
+      ]
+    },
+    {
+      "Id": "n1004",
+      "Name": "Research Upgrade I",
+      "Description": "Research Speed↑ · at max level: +10%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7600
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "3",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Construction I"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5000,
+            "Timber": 5000,
+            "Herb": 15000
+          },
+          "Time": "00:16:00",
+          "TimeSeconds": 960,
+          "Requires": [
+            {
+              "Lv": "4",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000,
+            "Timber": 15000,
+            "Herb": 45100
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100,
+            "Timber": 30100,
+            "Herb": 90800
+          },
+          "Time": "00:27:20",
+          "TimeSeconds": 1640,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1310
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 49400,
+            "Timber": 49400,
+            "Herb": 145000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1910
+        }
+      ]
+    },
+    {
+      "Id": "n1028",
+      "Name": "Barracks Expansion I",
+      "Description": "Increases soldier capacity in barracks · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3400
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Research Upgrade I"
+            }
+          ],
+          "Power": 110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700,
+            "Timber": 1700,
+            "Herb": 5000
+          },
+          "Time": "00:10:00",
+          "TimeSeconds": 600,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200,
+            "Timber": 5200,
+            "Herb": 15400
+          },
+          "Time": "00:16:10",
+          "TimeSeconds": 970,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000,
+            "Timber": 15000,
+            "Herb": 44900
+          },
+          "Time": "00:21:10",
+          "TimeSeconds": 1270,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1110
+        }
+      ]
+    },
+    {
+      "Id": "n1003",
+      "Name": "Training Grounds Expansion I",
+      "Description": "Increases Training Capacity · at max level: +2.5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3400
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Research Upgrade I"
+            }
+          ],
+          "Power": 110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700,
+            "Timber": 1700,
+            "Herb": 5000
+          },
+          "Time": "00:10:00",
+          "TimeSeconds": 600,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7500
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5100,
+            "Timber": 5100,
+            "Herb": 15500
+          },
+          "Time": "00:16:10",
+          "TimeSeconds": 970,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000,
+            "Timber": 15000,
+            "Herb": 46100
+          },
+          "Time": "00:21:10",
+          "TimeSeconds": 1270,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1120
+        }
+      ]
+    },
+    {
+      "Id": "n1002",
+      "Name": "Infirmary Expansion I",
+      "Description": "Infirmary Capacity · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3400
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Research Upgrade I"
+            }
+          ],
+          "Power": 110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1700,
+            "Timber": 1700,
+            "Herb": 5000
+          },
+          "Time": "00:10:00",
+          "TimeSeconds": 600,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200,
+            "Timber": 5200,
+            "Herb": 15400
+          },
+          "Time": "00:16:10",
+          "TimeSeconds": 970,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000,
+            "Timber": 15000,
+            "Herb": 44900
+          },
+          "Time": "00:21:10",
+          "TimeSeconds": 1270,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1110
+        }
+      ]
+    },
+    {
+      "Id": "n1006",
+      "Name": "Training Specialization I",
+      "Description": "Increases Training Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7600
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Barracks Expansion I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Grounds Expansion I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Infirmary Expansion I"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5000,
+            "Timber": 5000,
+            "Herb": 15400
+          },
+          "Time": "00:16:00",
+          "TimeSeconds": 960,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15400,
+            "Timber": 15400,
+            "Herb": 45800
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30300,
+            "Timber": 30300,
+            "Herb": 92500
+          },
+          "Time": "00:27:20",
+          "TimeSeconds": 1640,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48800,
+            "Timber": 48800,
+            "Herb": 148000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1920
+        }
+      ]
+    },
+    {
+      "Id": "n1005",
+      "Name": "Quick Bandage I",
+      "Description": "Increases Healing Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Barracks Expansion I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Grounds Expansion I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Infirmary Expansion I"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5000,
+            "Timber": 5000,
+            "Herb": 15300
+          },
+          "Time": "00:16:00",
+          "TimeSeconds": 960,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 410
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15100,
+            "Timber": 15100,
+            "Herb": 45100
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30200,
+            "Timber": 30200,
+            "Herb": 90800
+          },
+          "Time": "00:27:20",
+          "TimeSeconds": 1640,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1310
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 49400,
+            "Timber": 49400,
+            "Herb": 145000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1910
+        }
+      ]
+    },
+    {
+      "Id": "n1007",
+      "Name": "Construction Master",
+      "Description": "Construction Resource Cost↓ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5000,
+            "Timber": 5000,
+            "Herb": 15300
+          },
+          "Time": "00:16:00",
+          "TimeSeconds": 960,
+          "Requires": [
+            {
+              "Lv": "6",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Quick Bandage I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Training Specialization I"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30300,
+            "Timber": 30300,
+            "Herb": 90300
+          },
+          "Time": "00:27:00",
+          "TimeSeconds": 1620,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 78700,
+            "Timber": 78700,
+            "Herb": 236000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1530
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 230000,
+            "Timber": 230000,
+            "Herb": 690000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 431000,
+            "Timber": 431000,
+            "Herb": 1300000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4620
+        }
+      ]
+    },
+    {
+      "Id": "n1008",
+      "Name": "Rapid Construction II",
+      "Description": "Building Construction Speed↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30600,
+            "Timber": 30600,
+            "Herb": 90300
+          },
+          "Time": "00:27:00",
+          "TimeSeconds": 1620,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Construction Master"
+            }
+          ],
+          "Power": 520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48500,
+            "Timber": 48500,
+            "Herb": 147000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1110
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 78100,
+            "Timber": 78100,
+            "Herb": 237000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93700,
+            "Timber": 93700,
+            "Herb": 275000
+          },
+          "Time": "01:08:40",
+          "TimeSeconds": 4120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 233000,
+            "Timber": 233000,
+            "Herb": 693000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4110
+        }
+      ]
+    },
+    {
+      "Id": "n1030",
+      "Name": "Barracks Expansion II",
+      "Description": "Increases soldier capacity in barracks · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 79200,
+            "Timber": 79200,
+            "Herb": 229000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Construction II"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93600,
+            "Timber": 93600,
+            "Herb": 284000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 238000,
+            "Timber": 238000,
+            "Herb": 688000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 394000,
+            "Timber": 394000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 428000,
+            "Timber": 428000,
+            "Herb": 1300000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n1010",
+      "Name": "Training Grounds Expansion II",
+      "Description": "Increases Training Capacity · at max level: +2.5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 78500,
+            "Timber": 78500,
+            "Herb": 236000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Construction II"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93900,
+            "Timber": 93900,
+            "Herb": 282000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 238000,
+            "Timber": 238000,
+            "Herb": 696000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 395000,
+            "Timber": 395000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 429000,
+            "Timber": 429000,
+            "Herb": 1300000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n1009",
+      "Name": "Infirmary Expansion II",
+      "Description": "Infirmary Capacity · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 79200,
+            "Timber": 79200,
+            "Herb": 229000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Construction II"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93600,
+            "Timber": 93600,
+            "Herb": 284000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 238000,
+            "Timber": 238000,
+            "Herb": 688000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 394000,
+            "Timber": 394000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 428000,
+            "Timber": 428000,
+            "Herb": 1300000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n1013",
+      "Name": "Training Specialization II",
+      "Description": "Increases Training Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 235000,
+            "Timber": 235000,
+            "Herb": 711000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Barracks Expansion II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Training Grounds Expansion II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Infirmary Expansion II"
+            }
+          ],
+          "Power": 920
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 390000,
+            "Timber": 390000,
+            "Herb": 1200000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 436000,
+            "Timber": 436000,
+            "Herb": 1300000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 603000,
+            "Timber": 603000,
+            "Herb": 1800000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 867000,
+            "Timber": 867000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7810
+        }
+      ]
+    },
+    {
+      "Id": "n1012",
+      "Name": "Quick Bandage II",
+      "Description": "Increases Healing Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 234000,
+            "Timber": 234000,
+            "Herb": 709000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Barracks Expansion II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Training Grounds Expansion II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Infirmary Expansion II"
+            }
+          ],
+          "Power": 920
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 391000,
+            "Timber": 391000,
+            "Herb": 1200000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 439000,
+            "Timber": 439000,
+            "Herb": 1300000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 616000,
+            "Timber": 616000,
+            "Herb": 1800000
+          },
+          "Time": "04:53:20",
+          "TimeSeconds": 17600,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 842000,
+            "Timber": 842000,
+            "Herb": 2600000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7810
+        }
+      ]
+    },
+    {
+      "Id": "n1011",
+      "Name": "Research Upgrade II",
+      "Description": "Research Speed↑ · at max level: +10%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93500,
+            "Timber": 93500,
+            "Herb": 284000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Training Specialization II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Quick Bandage II"
+            }
+          ],
+          "Power": 1320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 229000,
+            "Timber": 229000,
+            "Herb": 690000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 395000,
+            "Timber": 395000,
+            "Herb": 1200000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 438000,
+            "Timber": 438000,
+            "Herb": 1300000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 615000,
+            "Timber": 615000,
+            "Herb": 1800000
+          },
+          "Time": "18:31:40",
+          "TimeSeconds": 66700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9410
+        }
+      ]
+    },
+    {
+      "Id": "n1034",
+      "Name": "Training Specialization III",
+      "Description": "Increases Training Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 103000,
+            "Timber": 103000,
+            "Herb": 312000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Research Upgrade II"
+            }
+          ],
+          "Power": 1720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 252000,
+            "Timber": 252000,
+            "Herb": 759000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 435000,
+            "Timber": 435000,
+            "Herb": 1300000
+          },
+          "Time": "1d 09:03:20",
+          "TimeSeconds": 119000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7120
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 482000,
+            "Timber": 482000,
+            "Herb": 1400000
+          },
+          "Time": "3d 18:50:00",
+          "TimeSeconds": 327000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12130
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 677000,
+            "Timber": 677000,
+            "Herb": 2000000
+          },
+          "Time": "7d 22:33:20",
+          "TimeSeconds": 686000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19410
+        }
+      ]
+    },
+    {
+      "Id": "n1033",
+      "Name": "Quick Bandage III",
+      "Description": "Increases Healing Speed · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 103000,
+            "Timber": 103000,
+            "Herb": 312000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Research Upgrade II"
+            }
+          ],
+          "Power": 1710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 252000,
+            "Timber": 252000,
+            "Herb": 759000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 435000,
+            "Timber": 435000,
+            "Herb": 1300000
+          },
+          "Time": "1d 09:03:20",
+          "TimeSeconds": 119000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7130
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 482000,
+            "Timber": 482000,
+            "Herb": 1400000
+          },
+          "Time": "3d 18:50:00",
+          "TimeSeconds": 327000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 677000,
+            "Timber": 677000,
+            "Herb": 2000000
+          },
+          "Time": "7d 22:33:20",
+          "TimeSeconds": 686000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19420
+        }
+      ]
+    },
+    {
+      "Id": "n1014",
+      "Name": "Extra Training Grounds",
+      "Description": "Training Grounds Limit · at max level: +1",
+      "After": [],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 400000,
+            "Timber": 400000,
+            "Herb": 1200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Training Specialization III"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Quick Bandage III"
+            }
+          ],
+          "Power": 1710
+        }
+      ]
+    }
+  ]
+}

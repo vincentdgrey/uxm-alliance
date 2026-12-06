@@ -1,0 +1,5188 @@
+﻿{
+  "category": "Research",
+  "group": "Elite Troop",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 23,
+    "levels": 221,
+    "totalCost": {
+      "Grain": 8165313000,
+      "Timber": 8165313000,
+      "Herb": 24479000000
+    },
+    "totalTime": "47442:56:40",
+    "totalTimeSeconds": 170794600,
+    "totalTimeDays": 1976.79
+  },
+  "technologies": [
+    {
+      "Id": "n11001",
+      "Name": "HP Boost I",
+      "Description": "Soldier HP · at max level: +1,000",
+      "After": [],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 100,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 921000,
+            "Timber": 921000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Top Rewards"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 200,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 921000,
+            "Timber": 921000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 300,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 921000,
+            "Timber": 921000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 400,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 500,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13820
+        },
+        {
+          "Lv": 6,
+          "Bonus": 600,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "16:41:40",
+          "TimeSeconds": 60100,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 700,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 800,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9000000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26420
+        },
+        {
+          "Lv": 9,
+          "Bonus": 900,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9000000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31010
+        },
+        {
+          "Lv": 10,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 5100000,
+            "Timber": 5100000,
+            "Herb": 15300000
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 37120
+        }
+      ]
+    },
+    {
+      "Id": "n11002",
+      "Name": "ATK Boost I",
+      "Description": "Soldier ATK · at max level: +2.39",
+      "After": [
+        "HP Boost I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.24,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 926000,
+            "Timber": 926000,
+            "Herb": 2700000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.48,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 900000,
+            "Timber": 900000,
+            "Herb": 2700000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 5210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.72,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 900000,
+            "Timber": 900000,
+            "Herb": 2700000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 7810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 10820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 13810
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.43,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 7000000
+          },
+          "Time": "16:41:40",
+          "TimeSeconds": 60100,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 17820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.67,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 7000000
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 21820
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 9000000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 26420
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.15,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 9000000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 31010
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.39,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15500000
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 37110
+        }
+      ]
+    },
+    {
+      "Id": "n11003",
+      "Name": "DEF Boost I",
+      "Description": "Soldier DEF · at max level: +2.39",
+      "After": [
+        "HP Boost I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.24,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 920000,
+            "Timber": 920000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.48,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 902000,
+            "Timber": 902000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 5220
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.72,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 902000,
+            "Timber": 902000,
+            "Herb": 2800000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 7830
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 10820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "09:16:40",
+          "TimeSeconds": 33400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 13810
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.43,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "16:41:40",
+          "TimeSeconds": 60100,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 17820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.67,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "16:50:00",
+          "TimeSeconds": 60600,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 21810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 26410
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.15,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8800000
+          },
+          "Time": "1d 04:36:40",
+          "TimeSeconds": 103000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 31020
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.39,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15500000
+          },
+          "Time": "1d 21:50:00",
+          "TimeSeconds": 165000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "HP Boost I"
+            }
+          ],
+          "Power": 37120
+        }
+      ]
+    },
+    {
+      "Id": "n11004",
+      "Name": "Survival Skills",
+      "Description": "Hero DMG Taken↓ · at max level: +15%",
+      "After": [
+        "ATK Boost I",
+        "DEF Boost I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "16:31:40",
+          "TimeSeconds": 59500,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 4010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 8620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 13220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15300000
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 19320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15300000
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "5",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 25420
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18500000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "6",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 32110
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18500000
+          },
+          "Time": "2d 20:36:40",
+          "TimeSeconds": 247000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "7",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 38820
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 34000000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "8",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 47710
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 34000000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "9",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 56610
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47000000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "ATK Boost I"
+            },
+            {
+              "Lv": "10",
+              "Tech": "DEF Boost I"
+            }
+          ],
+          "Power": 67110
+        }
+      ]
+    },
+    {
+      "Id": "n11005",
+      "Name": "DEF Drill VII",
+      "Description": "Increases Soldier DEF · at max level: +15%",
+      "After": [
+        "Survival Skills"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 4610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 9210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15400000
+          },
+          "Time": "1d 21:00:00",
+          "TimeSeconds": 162000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 15320
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15400000
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 21430
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6400000,
+            "Timber": 6400000,
+            "Herb": 18400000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 28110
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6400000,
+            "Timber": 6400000,
+            "Herb": 18400000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 34820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11000000,
+            "Timber": 11000000,
+            "Herb": 33500000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 43720
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11000000,
+            "Timber": 11000000,
+            "Herb": 33500000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 52610
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 47600000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 63120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 47600000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 73620
+        }
+      ]
+    },
+    {
+      "Id": "n11006",
+      "Name": "Attack Training VII",
+      "Description": "Increases Soldier ATK · at max level: +15%",
+      "After": [
+        "Survival Skills"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 9220
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15700000
+          },
+          "Time": "1d 21:00:00",
+          "TimeSeconds": 162000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 15310
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15700000
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 21420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18900000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 28120
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 18900000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 34820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34000000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 43710
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34000000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 52620
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 63120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 73610
+        }
+      ]
+    },
+    {
+      "Id": "n11007",
+      "Name": "Survival Training VII",
+      "Description": "Soldier HP↑ · at max level: +15%",
+      "After": [
+        "Survival Skills"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8700000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8700000
+          },
+          "Time": "1d 04:03:20",
+          "TimeSeconds": 101000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 9210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15500000
+          },
+          "Time": "1d 21:00:00",
+          "TimeSeconds": 162000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 15320
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15500000
+          },
+          "Time": "1d 21:16:40",
+          "TimeSeconds": 163000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 21410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18800000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 28110
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6100000,
+            "Timber": 6100000,
+            "Herb": 18800000
+          },
+          "Time": "2d 20:03:20",
+          "TimeSeconds": 245000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 34820
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 34200000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 43710
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 34200000
+          },
+          "Time": "4d 00:06:40",
+          "TimeSeconds": 346000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 52630
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 16000000,
+            "Timber": 16000000,
+            "Herb": 46500000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 63120
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 16000000,
+            "Timber": 16000000,
+            "Herb": 46500000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 73620
+        }
+      ]
+    },
+    {
+      "Id": "n11008",
+      "Name": "Training Specialization I",
+      "Description": "Increases Training Speed · at max level: +10%",
+      "After": [
+        "DEF Drill VII",
+        "Attack Training VII",
+        "Survival Training VII"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5300000,
+            "Timber": 5300000,
+            "Herb": 15600000
+          },
+          "Time": "1d 21:00:00",
+          "TimeSeconds": 162000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "DEF Drill VII"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Attack Training VII"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Training VII"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19000000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19000000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 33200000
+          },
+          "Time": "3d 23:16:40",
+          "TimeSeconds": 343000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 33200000
+          },
+          "Time": "3d 23:16:40",
+          "TimeSeconds": 343000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 37310
+        },
+        {
+          "Lv": 6,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15700000,
+            "Timber": 15700000,
+            "Herb": 46300000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 47810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15700000,
+            "Timber": 15700000,
+            "Herb": 46300000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 58310
+        },
+        {
+          "Lv": 8,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 62300000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 70310
+        },
+        {
+          "Lv": 9,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 62300000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82310
+        },
+        {
+          "Lv": 10,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25600000,
+            "Timber": 25600000,
+            "Herb": 77400000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 95720
+        }
+      ]
+    },
+    {
+      "Id": "n11009",
+      "Name": "Training Grounds Expansion I",
+      "Description": "Increases Training Capacity · at max level: +10%",
+      "After": [
+        "Training Specialization I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 5200000,
+            "Timber": 5200000,
+            "Herb": 15500000
+          },
+          "Time": "1d 21:00:00",
+          "TimeSeconds": 162000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Specialization I"
+            }
+          ],
+          "Power": 6110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18900000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18900000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34000000
+          },
+          "Time": "3d 23:16:40",
+          "TimeSeconds": 343000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 11400000,
+            "Timber": 11400000,
+            "Herb": 34000000
+          },
+          "Time": "3d 23:16:40",
+          "TimeSeconds": 343000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 37320
+        },
+        {
+          "Lv": 6,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 47400000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 47810
+        },
+        {
+          "Lv": 7,
+          "Bonus": 7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 47400000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 58330
+        },
+        {
+          "Lv": 8,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20000000,
+            "Timber": 20000000,
+            "Herb": 61400000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 70320
+        },
+        {
+          "Lv": 9,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20000000,
+            "Timber": 20000000,
+            "Herb": 61400000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82320
+        },
+        {
+          "Lv": 10,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25900000,
+            "Timber": 25900000,
+            "Herb": 76600000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 95710
+        }
+      ]
+    },
+    {
+      "Id": "n11010",
+      "Name": "HP Boost II",
+      "Description": "Soldier HP · at max level: +1,000",
+      "After": [
+        "Training Grounds Expansion I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 100,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19000000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Grounds Expansion I"
+            }
+          ],
+          "Power": 6720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 200,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11000000,
+            "Timber": 11000000,
+            "Herb": 33500000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 300,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11000000,
+            "Timber": 11000000,
+            "Herb": 33500000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24510
+        },
+        {
+          "Lv": 4,
+          "Bonus": 400,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47700000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 500,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 47700000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 45510
+        },
+        {
+          "Lv": 6,
+          "Bonus": 600,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20800000,
+            "Timber": 20800000,
+            "Herb": 62300000
+          },
+          "Time": "7d 05:20:00",
+          "TimeSeconds": 624000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57510
+        },
+        {
+          "Lv": 7,
+          "Bonus": 700,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20800000,
+            "Timber": 20800000,
+            "Herb": 62300000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 69510
+        },
+        {
+          "Lv": 8,
+          "Bonus": 800,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25200000,
+            "Timber": 25200000,
+            "Herb": 77000000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82920
+        },
+        {
+          "Lv": 9,
+          "Bonus": 900,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25200000,
+            "Timber": 25200000,
+            "Herb": 77000000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 96310
+        },
+        {
+          "Lv": 10,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 31900000,
+            "Timber": 31900000,
+            "Herb": 94200000
+          },
+          "Time": "11d 09:03:20",
+          "TimeSeconds": 983000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 111310
+        }
+      ]
+    },
+    {
+      "Id": "n11011",
+      "Name": "ATK Boost II",
+      "Description": "Soldier ATK · at max level: +2.39",
+      "After": [
+        "Training Grounds Expansion I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.24,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19100000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Grounds Expansion I"
+            }
+          ],
+          "Power": 6720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.48,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 34200000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.72,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11200000,
+            "Timber": 11200000,
+            "Herb": 34200000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 46400000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15600000,
+            "Timber": 15600000,
+            "Herb": 46400000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 45510
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.43,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20000000,
+            "Timber": 20000000,
+            "Herb": 61300000
+          },
+          "Time": "7d 05:20:00",
+          "TimeSeconds": 624000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57510
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.67,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20000000,
+            "Timber": 20000000,
+            "Herb": 61300000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 69510
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25900000,
+            "Timber": 25900000,
+            "Herb": 75400000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82910
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.15,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25900000,
+            "Timber": 25900000,
+            "Herb": 75400000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 96320
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.39,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 31600000,
+            "Timber": 31600000,
+            "Herb": 94100000
+          },
+          "Time": "11d 09:03:20",
+          "TimeSeconds": 983000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 111310
+        }
+      ]
+    },
+    {
+      "Id": "n11012",
+      "Name": "DEF Boost II",
+      "Description": "Soldier DEF · at max level: +2.39",
+      "After": [
+        "Training Grounds Expansion I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.24,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 6300000,
+            "Timber": 6300000,
+            "Herb": 19000000
+          },
+          "Time": "2d 19:30:00",
+          "TimeSeconds": 243000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Training Grounds Expansion I"
+            }
+          ],
+          "Power": 6720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.48,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 33200000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.72,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 11100000,
+            "Timber": 11100000,
+            "Herb": 33200000
+          },
+          "Time": "3d 22:26:40",
+          "TimeSeconds": 340000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 46400000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.2,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 15800000,
+            "Timber": 15800000,
+            "Herb": 46400000
+          },
+          "Time": "5d 13:20:00",
+          "TimeSeconds": 480000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 45520
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.43,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 60400000
+          },
+          "Time": "7d 05:20:00",
+          "TimeSeconds": 624000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57520
+        },
+        {
+          "Lv": 7,
+          "Bonus": 1.67,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 60400000
+          },
+          "Time": "7d 07:00:00",
+          "TimeSeconds": 630000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 69520
+        },
+        {
+          "Lv": 8,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 75100000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82920
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.15,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 75100000
+          },
+          "Time": "9d 11:46:40",
+          "TimeSeconds": 820000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 96320
+        },
+        {
+          "Lv": 10,
+          "Bonus": 2.39,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 32400000,
+            "Timber": 32400000,
+            "Herb": 96800000
+          },
+          "Time": "11d 09:03:20",
+          "TimeSeconds": 983000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 111320
+        }
+      ]
+    },
+    {
+      "Id": "n11013",
+      "Name": "Morale",
+      "Description": "Soldier Morale↑ · at max level: +25%",
+      "After": [
+        "HP Boost II",
+        "ATK Boost II",
+        "DEF Boost II"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 16000000,
+            "Timber": 16000000,
+            "Herb": 47600000
+          },
+          "Time": "5d 11:56:40",
+          "TimeSeconds": 475000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 10520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20700000,
+            "Timber": 20700000,
+            "Herb": 61000000
+          },
+          "Time": "7d 03:40:00",
+          "TimeSeconds": 618000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "2",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 22520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20700000,
+            "Timber": 20700000,
+            "Herb": 61000000
+          },
+          "Time": "7d 03:40:00",
+          "TimeSeconds": 618000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 34520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25200000,
+            "Timber": 25200000,
+            "Herb": 75100000
+          },
+          "Time": "9d 09:16:40",
+          "TimeSeconds": 811000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "4",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 47910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 12.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25200000,
+            "Timber": 25200000,
+            "Herb": 75100000
+          },
+          "Time": "9d 09:16:40",
+          "TimeSeconds": 811000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "5",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 61310
+        },
+        {
+          "Lv": 6,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 31800000,
+            "Timber": 31800000,
+            "Herb": 95200000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "6",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 76310
+        },
+        {
+          "Lv": 7,
+          "Bonus": 17.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 31800000,
+            "Timber": 31800000,
+            "Herb": 95200000
+          },
+          "Time": "11d 09:03:20",
+          "TimeSeconds": 983000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "7",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 91320
+        },
+        {
+          "Lv": 8,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53500000,
+            "Timber": 53500000,
+            "Herb": 165000000
+          },
+          "Time": "13d 15:46:40",
+          "TimeSeconds": 1180000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "8",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 110810
+        },
+        {
+          "Lv": 9,
+          "Bonus": 22.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53500000,
+            "Timber": 53500000,
+            "Herb": 165000000
+          },
+          "Time": "13d 15:46:40",
+          "TimeSeconds": 1180000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "9",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 130330
+        },
+        {
+          "Lv": 10,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 74700000,
+            "Timber": 74700000,
+            "Herb": 225000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "HP Boost II"
+            },
+            {
+              "Lv": "10",
+              "Tech": "ATK Boost II"
+            }
+          ],
+          "Power": 153410
+        }
+      ]
+    },
+    {
+      "Id": "n11014",
+      "Name": "DEF Drill VIII",
+      "Description": "Increases Soldier DEF · at max level: +15%",
+      "After": [
+        "Morale"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 60600000
+          },
+          "Time": "7d 03:40:00",
+          "TimeSeconds": 618000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 12010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25100000,
+            "Timber": 25100000,
+            "Herb": 77600000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 25430
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25100000,
+            "Timber": 25100000,
+            "Herb": 77600000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 38810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 94400000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 53810
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 94400000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 68810
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54600000,
+            "Timber": 54600000,
+            "Herb": 164000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 88310
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54600000,
+            "Timber": 54600000,
+            "Herb": 164000000
+          },
+          "Time": "13d 15:46:40",
+          "TimeSeconds": 1180000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 107810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 76200000,
+            "Timber": 76200000,
+            "Herb": 228000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 130920
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77400000,
+            "Timber": 77400000,
+            "Herb": 227000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 154020
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 101000000,
+            "Timber": 101000000,
+            "Herb": 291000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 180320
+        }
+      ]
+    },
+    {
+      "Id": "n11015",
+      "Name": "Attack Training VIII",
+      "Description": "Increases Soldier ATK · at max level: +15%",
+      "After": [
+        "Morale"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20100000,
+            "Timber": 20100000,
+            "Herb": 61300000
+          },
+          "Time": "7d 03:40:00",
+          "TimeSeconds": 618000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 12020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25800000,
+            "Timber": 25800000,
+            "Herb": 76900000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 25420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25800000,
+            "Timber": 25800000,
+            "Herb": 76900000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 38810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 95100000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 53810
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 95100000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 68820
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53600000,
+            "Timber": 53600000,
+            "Herb": 162000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 88310
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53600000,
+            "Timber": 53600000,
+            "Herb": 162000000
+          },
+          "Time": "13d 15:46:40",
+          "TimeSeconds": 1180000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 107820
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75600000,
+            "Timber": 75600000,
+            "Herb": 230000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 130920
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75600000,
+            "Timber": 75600000,
+            "Herb": 230000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 154010
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 99900000,
+            "Timber": 99900000,
+            "Herb": 296000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 180320
+        }
+      ]
+    },
+    {
+      "Id": "n11016",
+      "Name": "Survival Training VIII",
+      "Description": "Soldier HP↑ · at max level: +15%",
+      "After": [
+        "Morale"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 20700000,
+            "Timber": 20700000,
+            "Herb": 60200000
+          },
+          "Time": "7d 03:40:00",
+          "TimeSeconds": 618000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 12010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 76100000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 25420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 76100000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 38820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32200000,
+            "Timber": 32200000,
+            "Herb": 95000000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 53820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32200000,
+            "Timber": 32200000,
+            "Herb": 95000000
+          },
+          "Time": "11d 06:33:20",
+          "TimeSeconds": 974000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 68810
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54400000,
+            "Timber": 54400000,
+            "Herb": 163000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 88320
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54400000,
+            "Timber": 54400000,
+            "Herb": 163000000
+          },
+          "Time": "13d 15:46:40",
+          "TimeSeconds": 1180000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 107820
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 74800000,
+            "Timber": 74800000,
+            "Herb": 228000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 130910
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 74800000,
+            "Timber": 74800000,
+            "Herb": 228000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 154020
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 98300000,
+            "Timber": 98300000,
+            "Herb": 296000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Morale"
+            }
+          ],
+          "Power": 180320
+        }
+      ]
+    },
+    {
+      "Id": "n11017",
+      "Name": "Quick Bandage I",
+      "Description": "Increases Healing Speed · at max level: +10%",
+      "After": [
+        "DEF Drill VIII",
+        "Attack Training VIII",
+        "Survival Training VIII"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25300000,
+            "Timber": 25300000,
+            "Herb": 75100000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill VIII"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training VIII"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training VIII"
+            }
+          ],
+          "Power": 13410
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32100000,
+            "Timber": 32100000,
+            "Herb": 95400000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32100000,
+            "Timber": 32100000,
+            "Herb": 95400000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 43410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54100000,
+            "Timber": 54100000,
+            "Herb": 163000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 62920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54100000,
+            "Timber": 54100000,
+            "Herb": 163000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82410
+        },
+        {
+          "Lv": 6,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75000000,
+            "Timber": 75000000,
+            "Herb": 223000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 105530
+        },
+        {
+          "Lv": 7,
+          "Bonus": 7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75000000,
+            "Timber": 75000000,
+            "Herb": 223000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 128610
+        },
+        {
+          "Lv": 8,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 96700000,
+            "Timber": 96700000,
+            "Herb": 302000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 154920
+        },
+        {
+          "Lv": 9,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 96700000,
+            "Timber": 96700000,
+            "Herb": 302000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 181220
+        },
+        {
+          "Lv": 10,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 140000000,
+            "Timber": 140000000,
+            "Herb": 407000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 212430
+        }
+      ]
+    },
+    {
+      "Id": "n11018",
+      "Name": "Infirmary Expansion I",
+      "Description": "Infirmary Capacity · at max level: +10%",
+      "After": [
+        "DEF Drill VIII",
+        "Attack Training VIII",
+        "Survival Training VIII"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25700000,
+            "Timber": 25700000,
+            "Herb": 77200000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "DEF Drill VIII"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Attack Training VIII"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Training VIII"
+            }
+          ],
+          "Power": 13420
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32200000,
+            "Timber": 32200000,
+            "Herb": 97000000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28410
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32200000,
+            "Timber": 32200000,
+            "Herb": 97000000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 43420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53400000,
+            "Timber": 53400000,
+            "Herb": 160000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 62910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 53400000,
+            "Timber": 53400000,
+            "Herb": 160000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82420
+        },
+        {
+          "Lv": 6,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 76800000,
+            "Timber": 76800000,
+            "Herb": 225000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 105520
+        },
+        {
+          "Lv": 7,
+          "Bonus": 7,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 76800000,
+            "Timber": 76800000,
+            "Herb": 225000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 128620
+        },
+        {
+          "Lv": 8,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 99100000,
+            "Timber": 99100000,
+            "Herb": 296000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 154910
+        },
+        {
+          "Lv": 9,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 99100000,
+            "Timber": 99100000,
+            "Herb": 296000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 181220
+        },
+        {
+          "Lv": 10,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000000,
+            "Timber": 138000000,
+            "Herb": 421000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 212410
+        }
+      ]
+    },
+    {
+      "Id": "n11019",
+      "Name": "Survival Skills",
+      "Description": "Hero DMG Taken↓ · at max level: +15%",
+      "After": [
+        "Quick Bandage I",
+        "Infirmary Expansion I"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 25500000,
+            "Timber": 25500000,
+            "Herb": 75000000
+          },
+          "Time": "9d 07:03:20",
+          "TimeSeconds": 803000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Quick Bandage I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Infirmary Expansion I"
+            }
+          ],
+          "Power": 13420
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 95400000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28410
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 32000000,
+            "Timber": 32000000,
+            "Herb": 95400000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 43420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54700000,
+            "Timber": 54700000,
+            "Herb": 163000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 62910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 54700000,
+            "Timber": 54700000,
+            "Herb": 163000000
+          },
+          "Time": "13d 13:00:00",
+          "TimeSeconds": 1170000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 82410
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75500000,
+            "Timber": 75500000,
+            "Herb": 228000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 105510
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 75500000,
+            "Timber": 75500000,
+            "Herb": 228000000
+          },
+          "Time": "16d 10:26:40",
+          "TimeSeconds": 1420000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 128620
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 100000000,
+            "Timber": 100000000,
+            "Herb": 301000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 154910
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 100000000,
+            "Timber": 100000000,
+            "Herb": 301000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 181220
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 137000000,
+            "Timber": 137000000,
+            "Herb": 411000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 212420
+        }
+      ]
+    },
+    {
+      "Id": "n11020",
+      "Name": "HP Boost III",
+      "Description": "Soldier HP · at max level: +1,300",
+      "After": [
+        "Survival Skills"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 130,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 31400000,
+            "Timber": 31400000,
+            "Herb": 94600000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 15020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 260,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 53900000,
+            "Timber": 53900000,
+            "Herb": 160000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 34510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 390,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 53900000,
+            "Timber": 53900000,
+            "Herb": 160000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 54010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 520,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 76900000,
+            "Timber": 76900000,
+            "Herb": 232000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 77120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 650,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 76900000,
+            "Timber": 76900000,
+            "Herb": 232000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 100220
+        },
+        {
+          "Lv": 6,
+          "Bonus": 780,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 98300000,
+            "Timber": 98300000,
+            "Herb": 293000000
+          },
+          "Time": "19d 10:40:00",
+          "TimeSeconds": 1680000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 126520
+        },
+        {
+          "Lv": 7,
+          "Bonus": 910,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 98300000,
+            "Timber": 98300000,
+            "Herb": 293000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 152810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 140000000,
+            "Timber": 140000000,
+            "Herb": 411000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 184020
+        },
+        {
+          "Lv": 9,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 140000000,
+            "Timber": 140000000,
+            "Herb": 411000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 215210
+        },
+        {
+          "Lv": 10,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 194000000,
+            "Timber": 194000000,
+            "Herb": 573000000
+          },
+          "Time": "28d 08:33:20",
+          "TimeSeconds": 2450000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 252020
+        }
+      ]
+    },
+    {
+      "Id": "n11021",
+      "Name": "ATK Boost III",
+      "Description": "Soldier ATK · at max level: +3.18",
+      "After": [
+        "Survival Skills"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.32,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 32400000,
+            "Timber": 32400000,
+            "Herb": 94100000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 15010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.64,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 54000000,
+            "Timber": 54000000,
+            "Herb": 164000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 34520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 54000000,
+            "Timber": 54000000,
+            "Herb": 164000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 54020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1.27,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 76000000,
+            "Timber": 76000000,
+            "Herb": 224000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 77120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.59,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 76000000,
+            "Timber": 76000000,
+            "Herb": 224000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 100220
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 96800000,
+            "Timber": 96800000,
+            "Herb": 291000000
+          },
+          "Time": "19d 10:40:00",
+          "TimeSeconds": 1680000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 126520
+        },
+        {
+          "Lv": 7,
+          "Bonus": 2.23,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 96800000,
+            "Timber": 96800000,
+            "Herb": 291000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 152810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 2.54,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 137000000,
+            "Timber": 137000000,
+            "Herb": 414000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 184010
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.86,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 137000000,
+            "Timber": 137000000,
+            "Herb": 414000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 215220
+        },
+        {
+          "Lv": 10,
+          "Bonus": 3.18,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 192000000,
+            "Timber": 192000000,
+            "Herb": 573000000
+          },
+          "Time": "28d 08:33:20",
+          "TimeSeconds": 2450000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "Survival Skills"
+            }
+          ],
+          "Power": 252010
+        }
+      ]
+    },
+    {
+      "Id": "n11022",
+      "Name": "DEF Boost III",
+      "Description": "Soldier DEF · at max level: +3.18",
+      "After": [
+        "HP Boost III",
+        "ATK Boost III"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0.32,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 31700000,
+            "Timber": 31700000,
+            "Herb": 97300000
+          },
+          "Time": "11d 03:46:40",
+          "TimeSeconds": 964000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "1",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 15020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 0.64,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 54600000,
+            "Timber": 54600000,
+            "Herb": 164000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "2",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 34510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 0.96,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 54600000,
+            "Timber": 54600000,
+            "Herb": 164000000
+          },
+          "Time": "13d 10:13:20",
+          "TimeSeconds": 1160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "3",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 54010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 1.27,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 77100000,
+            "Timber": 77100000,
+            "Herb": 226000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "4",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 77110
+        },
+        {
+          "Lv": 5,
+          "Bonus": 1.59,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 77100000,
+            "Timber": 77100000,
+            "Herb": 226000000
+          },
+          "Time": "16d 04:53:20",
+          "TimeSeconds": 1400000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "5",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 100210
+        },
+        {
+          "Lv": 6,
+          "Bonus": 1.91,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 96800000,
+            "Timber": 96800000,
+            "Herb": 298000000
+          },
+          "Time": "19d 10:40:00",
+          "TimeSeconds": 1680000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "6",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "6",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 126520
+        },
+        {
+          "Lv": 7,
+          "Bonus": 2.23,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 96800000,
+            "Timber": 96800000,
+            "Herb": 298000000
+          },
+          "Time": "19d 16:13:20",
+          "TimeSeconds": 1700000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "7",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "7",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 152810
+        },
+        {
+          "Lv": 8,
+          "Bonus": 2.54,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 136000000,
+            "Timber": 136000000,
+            "Herb": 416000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "8",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "8",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 184010
+        },
+        {
+          "Lv": 9,
+          "Bonus": 2.86,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 136000000,
+            "Timber": 136000000,
+            "Herb": 416000000
+          },
+          "Time": "23d 14:40:00",
+          "TimeSeconds": 2040000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "9",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "9",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 215220
+        },
+        {
+          "Lv": 10,
+          "Bonus": 3.18,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 195000000,
+            "Timber": 195000000,
+            "Herb": 584000000
+          },
+          "Time": "28d 08:33:20",
+          "TimeSeconds": 2450000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "HP Boost III"
+            },
+            {
+              "Lv": "10",
+              "Tech": "ATK Boost III"
+            }
+          ],
+          "Power": 252020
+        }
+      ]
+    },
+    {
+      "Id": "n11023",
+      "Name": "Lv.10 Soldier",
+      "Description": "Unlocks Lv.10 Soldier Training",
+      "After": [
+        "DEF Boost III"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 0,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 195000000,
+            "Timber": 195000000,
+            "Herb": 584000000
+          },
+          "Time": "27d 18:40:00",
+          "TimeSeconds": 2400000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "10",
+              "Tech": "DEF Boost III"
+            }
+          ],
+          "Power": 36810
+        }
+      ]
+    }
+  ]
+}

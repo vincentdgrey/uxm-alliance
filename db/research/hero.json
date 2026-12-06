@@ -1,0 +1,3386 @@
+﻿{
+  "category": "Research",
+  "group": "Hero",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 28,
+    "levels": 140,
+    "totalCost": {
+      "Grain": 6857384200,
+      "Timber": 6857384200,
+      "Herb": 20552082100
+    },
+    "totalTime": "80794:58:40",
+    "totalTimeSeconds": 290861920,
+    "totalTimeDays": 3366.46
+  },
+  "technologies": [
+    {
+      "Id": "n3002",
+      "Name": "Warrior ATK I",
+      "Description": "Warrior Hero ATK↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 9300,
+            "Timber": 9300,
+            "Herb": 26900
+          },
+          "Time": "00:24:00",
+          "TimeSeconds": 1440,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 310
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 87300,
+            "Timber": 87300,
+            "Herb": 258000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1120
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 421000,
+            "Timber": 421000,
+            "Herb": 1200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3300000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10500000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10710
+        }
+      ]
+    },
+    {
+      "Id": "n3006",
+      "Name": "Ranger ATK I",
+      "Description": "Ranger Hero ATK↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 9300,
+            "Timber": 9300,
+            "Herb": 26900
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 87300,
+            "Timber": 87300,
+            "Herb": 258000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 421000,
+            "Timber": 421000,
+            "Herb": 1200000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3300000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10500000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20210
+        }
+      ]
+    },
+    {
+      "Id": "n3010",
+      "Name": "Warlock ATK I",
+      "Description": "Warlock Hero ATK↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 9300,
+            "Timber": 9300,
+            "Herb": 26900
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 87300,
+            "Timber": 87300,
+            "Herb": 258000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 421000,
+            "Timber": 421000,
+            "Herb": 1200000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3300000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10500000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34120
+        }
+      ]
+    },
+    {
+      "Id": "n3004",
+      "Name": "Warrior DEF I",
+      "Description": "Warrior Hero DEF↑ · at max level: +5%",
+      "After": [
+        "Warrior ATK I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 27400,
+            "Timber": 27400,
+            "Herb": 82800
+          },
+          "Time": "00:31:00",
+          "TimeSeconds": 1860,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior ATK I"
+            }
+          ],
+          "Power": 520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 419000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 710000,
+            "Timber": 710000,
+            "Herb": 2100000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior ATK I"
+            }
+          ],
+          "Power": 3820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4500000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7110
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18700000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13820
+        }
+      ]
+    },
+    {
+      "Id": "n3007",
+      "Name": "Ranger DEF I",
+      "Description": "Ranger Hero DEF↑ · at max level: +5%",
+      "After": [
+        "Ranger ATK I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 27400,
+            "Timber": 27400,
+            "Herb": 82800
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger ATK I"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 419000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 710000,
+            "Timber": 710000,
+            "Herb": 2100000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger ATK I"
+            }
+          ],
+          "Power": 5420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4500000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18700000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20220
+        }
+      ]
+    },
+    {
+      "Id": "n3011",
+      "Name": "Warlock DEF I",
+      "Description": "Warlock Hero DEF↑ · at max level: +5%",
+      "After": [
+        "Warlock ATK I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 27400,
+            "Timber": 27400,
+            "Herb": 82800
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock ATK I"
+            }
+          ],
+          "Power": 1810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 419000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 710000,
+            "Timber": 710000,
+            "Herb": 2100000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock ATK I"
+            }
+          ],
+          "Power": 9620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4500000
+          },
+          "Time": "11d 22:06:40",
+          "TimeSeconds": 1030000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18700000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 34120
+        }
+      ]
+    },
+    {
+      "Id": "n3003",
+      "Name": "Warrior HP I",
+      "Description": "Warrior Hero HP↑ · at max level: +5%",
+      "After": [
+        "Warrior DEF I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 88400,
+            "Timber": 88400,
+            "Herb": 266000
+          },
+          "Time": "00:24:00",
+          "TimeSeconds": 1440,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior DEF I"
+            }
+          ],
+          "Power": 310
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 418000,
+            "Timber": 418000,
+            "Herb": 1200000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1120
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior DEF I"
+            }
+          ],
+          "Power": 2910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3500000,
+            "Timber": 3500000,
+            "Herb": 10800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13700000,
+            "Timber": 13700000,
+            "Herb": 39600000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10710
+        }
+      ]
+    },
+    {
+      "Id": "n3008",
+      "Name": "Ranger HP I",
+      "Description": "Ranger Hero HP↑ · at max level: +5%",
+      "After": [
+        "Ranger DEF I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 88400,
+            "Timber": 88400,
+            "Herb": 266000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger DEF I"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 418000,
+            "Timber": 418000,
+            "Herb": 1200000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger DEF I"
+            }
+          ],
+          "Power": 6610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3500000,
+            "Timber": 3500000,
+            "Herb": 10800000
+          },
+          "Time": "5d 16:06:40",
+          "TimeSeconds": 490000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13310
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13700000,
+            "Timber": 13700000,
+            "Herb": 39600000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24820
+        }
+      ]
+    },
+    {
+      "Id": "n3012",
+      "Name": "Warlock HP I",
+      "Description": "Warlock Hero HP↑ · at max level: +5%",
+      "After": [
+        "Warlock DEF I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 88400,
+            "Timber": 88400,
+            "Herb": 266000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock DEF I"
+            }
+          ],
+          "Power": 2320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 418000,
+            "Timber": 418000,
+            "Herb": 1200000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock DEF I"
+            }
+          ],
+          "Power": 12310
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3500000,
+            "Timber": 3500000,
+            "Herb": 10800000
+          },
+          "Time": "16d 16:00:00",
+          "TimeSeconds": 1440000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 23810
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13700000,
+            "Timber": 13700000,
+            "Herb": 39600000
+          },
+          "Time": "33d 19:06:40",
+          "TimeSeconds": 2920000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 40220
+        }
+      ]
+    },
+    {
+      "Id": "n3001",
+      "Name": "Warrior Mastery I",
+      "Description": "Warrior Hero DMG↑ · at max level: +5%",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 169000,
+            "Timber": 169000,
+            "Herb": 508000
+          },
+          "Time": "00:19:00",
+          "TimeSeconds": 1140,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 230
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 792000,
+            "Timber": 792000,
+            "Herb": 2400000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 910
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2700000,
+            "Timber": 2700000,
+            "Herb": 8300000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 2030
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7300000,
+            "Timber": 7300000,
+            "Herb": 22000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 24300000,
+            "Timber": 24300000,
+            "Herb": 74800000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8820
+        }
+      ]
+    },
+    {
+      "Id": "n3005",
+      "Name": "Ranger Mastery I",
+      "Description": "Ranger Hero DMG↑ · at max level: +5%",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 169000,
+            "Timber": 169000,
+            "Herb": 508000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 792000,
+            "Timber": 792000,
+            "Herb": 2400000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2700000,
+            "Timber": 2700000,
+            "Herb": 8300000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 4210
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7300000,
+            "Timber": 7300000,
+            "Herb": 22000000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 24300000,
+            "Timber": 24300000,
+            "Herb": 74800000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15920
+        }
+      ]
+    },
+    {
+      "Id": "n3009",
+      "Name": "Warlock Mastery I",
+      "Description": "Warlock Hero DMG↑ · at max level: +5%",
+      "After": [
+        "Warrior HP I",
+        "Ranger HP I",
+        "Warlock HP I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 169000,
+            "Timber": 169000,
+            "Herb": 508000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 1130
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 792000,
+            "Timber": 792000,
+            "Herb": 2400000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2700000,
+            "Timber": 2700000,
+            "Herb": 8300000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP I"
+            }
+          ],
+          "Power": 7910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 7300000,
+            "Timber": 7300000,
+            "Herb": 22000000
+          },
+          "Time": "8d 12:10:00",
+          "TimeSeconds": 735000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15210
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 24300000,
+            "Timber": 24300000,
+            "Herb": 74800000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 28320
+        }
+      ]
+    },
+    {
+      "Id": "n3014",
+      "Name": "Warrior ATK II",
+      "Description": "Warrior Hero ATK↑ · at max level: +10%",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 2810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13600000,
+            "Timber": 13600000,
+            "Herb": 39700000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 17610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92400000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 91600000,
+            "Timber": 91600000,
+            "Herb": 271000000
+          },
+          "Time": "48d 17:26:40",
+          "TimeSeconds": 4210000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57610
+        }
+      ]
+    },
+    {
+      "Id": "n3018",
+      "Name": "Ranger ATK II",
+      "Description": "Ranger Hero ATK↑ · at max level: +10%",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 5020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13600000,
+            "Timber": 13600000,
+            "Herb": 39700000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 29520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92400000
+          },
+          "Time": "48d 17:26:40",
+          "TimeSeconds": 4210000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 54820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 91600000,
+            "Timber": 91600000,
+            "Herb": 271000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 95220
+        }
+      ]
+    },
+    {
+      "Id": "n3022",
+      "Name": "Warlock ATK II",
+      "Description": "Warlock Hero ATK↑ · at max level: +10%",
+      "After": [
+        "Warrior Mastery I",
+        "Ranger Mastery I",
+        "Warlock Mastery I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100000,
+            "Timber": 1100000,
+            "Herb": 3200000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 9820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13600000,
+            "Timber": 13600000,
+            "Herb": 39700000
+          },
+          "Time": "48d 03:33:20",
+          "TimeSeconds": 4160000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Mastery I"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock Mastery I"
+            }
+          ],
+          "Power": 49810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92400000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 83910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 91600000,
+            "Timber": 91600000,
+            "Herb": 271000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 124320
+        }
+      ]
+    },
+    {
+      "Id": "n3015",
+      "Name": "Warrior DEF II",
+      "Description": "Warrior Hero DEF↑ · at max level: +10%",
+      "After": [
+        "Warrior ATK II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior ATK II"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13300000,
+            "Timber": 13300000,
+            "Herb": 39600000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7830
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92500000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior ATK II"
+            }
+          ],
+          "Power": 17610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 89400000,
+            "Timber": 89400000,
+            "Herb": 277000000
+          },
+          "Time": "28d 03:00:00",
+          "TimeSeconds": 2430000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 32330
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 230000000,
+            "Timber": 230000000,
+            "Herb": 694000000
+          },
+          "Time": "48d 17:26:40",
+          "TimeSeconds": 4210000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 57610
+        }
+      ]
+    },
+    {
+      "Id": "n3019",
+      "Name": "Ranger DEF II",
+      "Description": "Ranger Hero DEF↑ · at max level: +10%",
+      "After": [
+        "Ranger ATK II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "3d 12:10:00",
+          "TimeSeconds": 303000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger ATK II"
+            }
+          ],
+          "Power": 5010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13300000,
+            "Timber": 13300000,
+            "Herb": 39600000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14830
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92500000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger ATK II"
+            }
+          ],
+          "Power": 29520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 89400000,
+            "Timber": 89400000,
+            "Herb": 277000000
+          },
+          "Time": "48d 17:26:40",
+          "TimeSeconds": 4210000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 54820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 230000000,
+            "Timber": 230000000,
+            "Herb": 694000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 95220
+        }
+      ]
+    },
+    {
+      "Id": "n3023",
+      "Name": "Warlock DEF II",
+      "Description": "Warlock Hero DEF↑ · at max level: +10%",
+      "After": [
+        "Warlock ATK II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3600000,
+            "Timber": 3600000,
+            "Herb": 10700000
+          },
+          "Time": "11d 19:20:00",
+          "TimeSeconds": 1020000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock ATK II"
+            }
+          ],
+          "Power": 9820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 13300000,
+            "Timber": 13300000,
+            "Herb": 39600000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 24520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30100000,
+            "Timber": 30100000,
+            "Herb": 92500000
+          },
+          "Time": "48d 03:33:20",
+          "TimeSeconds": 4160000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock ATK II"
+            }
+          ],
+          "Power": 49810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 89400000,
+            "Timber": 89400000,
+            "Herb": 277000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 83910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 230000000,
+            "Timber": 230000000,
+            "Herb": 694000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 124320
+        }
+      ]
+    },
+    {
+      "Id": "n3016",
+      "Name": "Warrior HP II",
+      "Description": "Warrior Hero HP↑ · at max level: +10%",
+      "After": [
+        "Warrior DEF II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18600000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior DEF II"
+            }
+          ],
+          "Power": 3320
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18500000,
+            "Timber": 18500000,
+            "Herb": 56700000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39000000,
+            "Timber": 39000000,
+            "Herb": 114000000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior DEF II"
+            }
+          ],
+          "Power": 21510
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000000,
+            "Timber": 118000000,
+            "Herb": 350000000
+          },
+          "Time": "33d 19:06:40",
+          "TimeSeconds": 2920000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 37920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 233000000,
+            "Timber": 233000000,
+            "Herb": 684000000
+          },
+          "Time": "58d 10:46:40",
+          "TimeSeconds": 5050000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 66710
+        }
+      ]
+    },
+    {
+      "Id": "n3020",
+      "Name": "Ranger HP II",
+      "Description": "Ranger Hero HP↑ · at max level: +10%",
+      "After": [
+        "Ranger DEF II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18600000
+          },
+          "Time": "5d 14:43:20",
+          "TimeSeconds": 485000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger DEF II"
+            }
+          ],
+          "Power": 6720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18500000,
+            "Timber": 18500000,
+            "Herb": 56700000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 18210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39000000,
+            "Timber": 39000000,
+            "Herb": 114000000
+          },
+          "Time": "33d 10:46:40",
+          "TimeSeconds": 2890000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger DEF II"
+            }
+          ],
+          "Power": 34620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000000,
+            "Timber": 118000000,
+            "Herb": 350000000
+          },
+          "Time": "58d 10:46:40",
+          "TimeSeconds": 5050000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 63420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 233000000,
+            "Timber": 233000000,
+            "Herb": 684000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 103820
+        }
+      ]
+    },
+    {
+      "Id": "n3024",
+      "Name": "Warlock HP II",
+      "Description": "Warlock Hero HP↑ · at max level: +10%",
+      "After": [
+        "Warlock DEF II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6200000,
+            "Timber": 6200000,
+            "Herb": 18600000
+          },
+          "Time": "16d 13:13:20",
+          "TimeSeconds": 1430000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock DEF II"
+            }
+          ],
+          "Power": 11520
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18500000,
+            "Timber": 18500000,
+            "Herb": 56700000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "22",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 26210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 39000000,
+            "Timber": 39000000,
+            "Herb": 114000000
+          },
+          "Time": "40d 03:53:20",
+          "TimeSeconds": 3470000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock DEF II"
+            }
+          ],
+          "Power": 47620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000000,
+            "Timber": 118000000,
+            "Herb": 350000000
+          },
+          "Time": "58d 10:46:40",
+          "TimeSeconds": 5050000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 76420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 233000000,
+            "Timber": 233000000,
+            "Herb": 684000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 116820
+        }
+      ]
+    },
+    {
+      "Id": "n3013",
+      "Name": "Warrior Mastery II",
+      "Description": "Warrior Hero DMG↑ · at max level: +10%",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18700000,
+            "Timber": 18700000,
+            "Herb": 56100000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 2420
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 30400000,
+            "Herb": 93300000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64100000,
+            "Timber": 64100000,
+            "Herb": 196000000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 14110
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000000,
+            "Timber": 117000000,
+            "Herb": 360000000
+          },
+          "Time": "21d 15:26:40",
+          "TimeSeconds": 1870000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 707000000
+          },
+          "Time": "40d 15:00:00",
+          "TimeSeconds": 3510000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 48620
+        }
+      ]
+    },
+    {
+      "Id": "n3017",
+      "Name": "Ranger Mastery II",
+      "Description": "Ranger Hero DMG↑ · at max level: +10%",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18700000,
+            "Timber": 18700000,
+            "Herb": 56100000
+          },
+          "Time": "2d 01:26:40",
+          "TimeSeconds": 178000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 4410
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 30400000,
+            "Herb": 93300000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64100000,
+            "Timber": 64100000,
+            "Herb": 196000000
+          },
+          "Time": "21d 09:53:20",
+          "TimeSeconds": 1850000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 24820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000000,
+            "Timber": 117000000,
+            "Herb": 360000000
+          },
+          "Time": "40d 15:00:00",
+          "TimeSeconds": 3510000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 46220
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 707000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 80310
+        }
+      ]
+    },
+    {
+      "Id": "n3021",
+      "Name": "Warlock Mastery II",
+      "Description": "Warlock Hero DMG↑ · at max level: +10%",
+      "After": [
+        "Warrior HP II",
+        "Ranger HP II",
+        "Warlock HP II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 18700000,
+            "Timber": 18700000,
+            "Herb": 56100000
+          },
+          "Time": "8d 10:13:20",
+          "TimeSeconds": 728000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 7310
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30400000,
+            "Timber": 30400000,
+            "Herb": 93300000
+          },
+          "Time": "21d 09:53:20",
+          "TimeSeconds": 1850000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 20420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64100000,
+            "Timber": 64100000,
+            "Herb": 196000000
+          },
+          "Time": "40d 03:53:20",
+          "TimeSeconds": 3470000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger HP II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock HP II"
+            }
+          ],
+          "Power": 41820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000000,
+            "Timber": 117000000,
+            "Herb": 360000000
+          },
+          "Time": "58d 10:46:40",
+          "TimeSeconds": 5050000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 70610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 707000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 111020
+        }
+      ]
+    },
+    {
+      "Id": "n3026",
+      "Name": "Hero ATK",
+      "Description": "Hero ATK↑ · at max level: +10%",
+      "After": [
+        "Warrior Mastery II",
+        "Ranger Mastery II",
+        "Warlock Mastery II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30800000,
+            "Timber": 30800000,
+            "Herb": 93700000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warrior Mastery II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Ranger Mastery II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Warlock Mastery II"
+            }
+          ],
+          "Power": 14720
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64700000,
+            "Timber": 64700000,
+            "Herb": 195000000
+          },
+          "Time": "40d 03:53:20",
+          "TimeSeconds": 3470000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36110
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 120000000,
+            "Timber": 120000000,
+            "Herb": 352000000
+          },
+          "Time": "57d 20:53:20",
+          "TimeSeconds": 5000000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warrior Mastery II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Ranger Mastery II"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Warlock Mastery II"
+            }
+          ],
+          "Power": 64910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 164000000,
+            "Timber": 164000000,
+            "Herb": 497000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 99020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 697000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 139410
+        }
+      ]
+    },
+    {
+      "Id": "n3028",
+      "Name": "Hero HP",
+      "Description": "Hero HP↑ · at max level: +10%",
+      "After": [
+        "Hero ATK"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30800000,
+            "Timber": 30800000,
+            "Herb": 93700000
+          },
+          "Time": "33d 10:46:40",
+          "TimeSeconds": 2890000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Hero ATK"
+            }
+          ],
+          "Power": 16410
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64700000,
+            "Timber": 64700000,
+            "Herb": 195000000
+          },
+          "Time": "48d 03:33:20",
+          "TimeSeconds": 4160000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 41720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 120000000,
+            "Timber": 120000000,
+            "Herb": 352000000
+          },
+          "Time": "57d 20:53:20",
+          "TimeSeconds": 5000000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Hero ATK"
+            }
+          ],
+          "Power": 70520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 164000000,
+            "Timber": 164000000,
+            "Herb": 497000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 104620
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 697000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 145030
+        }
+      ]
+    },
+    {
+      "Id": "n3027",
+      "Name": "Hero DEF",
+      "Description": "Hero DEF↑ · at max level: +10%",
+      "After": [
+        "Hero ATK"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 30800000,
+            "Timber": 30800000,
+            "Herb": 93700000
+          },
+          "Time": "27d 21:26:40",
+          "TimeSeconds": 2410000,
+          "Requires": [
+            {
+              "Lv": "23",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Hero ATK"
+            }
+          ],
+          "Power": 14710
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 64700000,
+            "Timber": 64700000,
+            "Herb": 195000000
+          },
+          "Time": "40d 03:53:20",
+          "TimeSeconds": 3470000,
+          "Requires": [
+            {
+              "Lv": "25",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 36120
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 120000000,
+            "Timber": 120000000,
+            "Herb": 352000000
+          },
+          "Time": "57d 20:53:20",
+          "TimeSeconds": 5000000,
+          "Requires": [
+            {
+              "Lv": "27",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Hero ATK"
+            }
+          ],
+          "Power": 64910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 164000000,
+            "Timber": 164000000,
+            "Herb": 497000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 99020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000000,
+            "Timber": 236000000,
+            "Herb": 697000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 139410
+        }
+      ]
+    },
+    {
+      "Id": "n3025",
+      "Name": "Hero DMG",
+      "Description": "Hero DMG Dealt↑ · at max level: +10%",
+      "After": [
+        "Hero HP",
+        "Hero DEF"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 38300000,
+            "Timber": 38300000,
+            "Herb": 115000000
+          },
+          "Time": "21d 09:53:20",
+          "TimeSeconds": 1850000,
+          "Requires": [
+            {
+              "Lv": "24",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Hero DEF"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Hero HP"
+            }
+          ],
+          "Power": 13110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 91100000,
+            "Timber": 91100000,
+            "Herb": 273000000
+          },
+          "Time": "33d 10:46:40",
+          "TimeSeconds": 2890000,
+          "Requires": [
+            {
+              "Lv": "26",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 29520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000000,
+            "Timber": 118000000,
+            "Herb": 355000000
+          },
+          "Time": "48d 03:33:20",
+          "TimeSeconds": 4160000,
+          "Requires": [
+            {
+              "Lv": "28",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Hero DEF"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Hero HP"
+            }
+          ],
+          "Power": 54810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 166000000,
+            "Timber": 166000000,
+            "Herb": 497000000
+          },
+          "Time": "70d 03:20:00",
+          "TimeSeconds": 6060000,
+          "Requires": [
+            {
+              "Lv": "29",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Hero DEF"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Hero HP"
+            }
+          ],
+          "Power": 88910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 232000000,
+            "Timber": 232000000,
+            "Herb": 696000000
+          },
+          "Time": "84d 03:26:40",
+          "TimeSeconds": 7270000,
+          "Requires": [
+            {
+              "Lv": "30",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Hero DEF"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Hero HP"
+            }
+          ],
+          "Power": 129320
+        }
+      ]
+    }
+  ]
+}

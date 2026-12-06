@@ -1,0 +1,889 @@
+﻿{
+  "category": "Building",
+  "name": "Walls",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 1737003303,
+      "Timber": 5143509295,
+      "Herb": 1093469000
+    },
+    "totalTime": "9572:33:07",
+    "totalTimeSeconds": 34461187,
+    "totalTimeDays": 398.86,
+    "totalPower": 400
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 9,
+        "Timber": 29,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "400",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 400
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 21,
+        "Timber": 66,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "1.1",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 337,
+        "Timber": 1000,
+        "Herb": 0
+      },
+      "Time": "00:01:00",
+      "TimeSeconds": 60,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "1.8",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 836,
+        "Timber": 2500,
+        "Herb": 0
+      },
+      "Time": "00:01:28",
+      "TimeSeconds": 88,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "2.2",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 6800,
+        "Timber": 20100,
+        "Herb": 0
+      },
+      "Time": "00:10:53",
+      "TimeSeconds": 653,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "3",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 31200,
+        "Timber": 94600,
+        "Herb": 0
+      },
+      "Time": "00:33:19",
+      "TimeSeconds": 1999,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "3.5",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 78100,
+        "Timber": 232000,
+        "Herb": 0
+      },
+      "Time": "01:30:18",
+      "TimeSeconds": 5418,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "4.2",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 127000,
+        "Timber": 380000,
+        "Herb": 0
+      },
+      "Time": "03:02:30",
+      "TimeSeconds": 10950,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "4.8",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 210000,
+        "Timber": 619000,
+        "Herb": 135000
+      },
+      "Time": "04:11:18",
+      "TimeSeconds": 15078,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "6",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 253000,
+        "Timber": 760000,
+        "Herb": 163000
+      },
+      "Time": "05:35:38",
+      "TimeSeconds": 20138,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "7.3",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 596000,
+        "Timber": 1800000,
+        "Herb": 406000
+      },
+      "Time": "07:14:03",
+      "TimeSeconds": 26043,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "8.9",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 1100000,
+        "Timber": 3200000,
+        "Herb": 704000
+      },
+      "Time": "09:24:17",
+      "TimeSeconds": 33857,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "11.4",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 1300000,
+        "Timber": 3700000,
+        "Herb": 761000
+      },
+      "Time": "12:13:33",
+      "TimeSeconds": 44013,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "13.8",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 1700000,
+        "Timber": 5100000,
+        "Herb": 1000000
+      },
+      "Time": "15:53:38",
+      "TimeSeconds": 57218,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "16.8",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 2200000,
+        "Timber": 6500000,
+        "Herb": 1500000
+      },
+      "Time": "22:15:05",
+      "TimeSeconds": 80105,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "20.1",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 3900000,
+        "Timber": 11600000,
+        "Herb": 2700000
+      },
+      "Time": "1d 07:09:06",
+      "TimeSeconds": 112146,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "24.6",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 5400000,
+        "Timber": 16400000,
+        "Herb": 3500000
+      },
+      "Time": "1d 19:36:44",
+      "TimeSeconds": 157004,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "29.9",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 8900000,
+        "Timber": 27000000,
+        "Herb": 5700000
+      },
+      "Time": "2d 13:03:27",
+      "TimeSeconds": 219807,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "36.7",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 11600000,
+        "Timber": 34600000,
+        "Herb": 6900000
+      },
+      "Time": "3d 13:28:48",
+      "TimeSeconds": 307728,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "44.2",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 20000000,
+        "Timber": 60000000,
+        "Herb": 13000000
+      },
+      "Time": "4d 23:40:20",
+      "TimeSeconds": 430820,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "54",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 26800000,
+        "Timber": 80500000,
+        "Herb": 17100000
+      },
+      "Time": "6d 16:20:11",
+      "TimeSeconds": 577211,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "66.1",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 35600000,
+        "Timber": 109000000,
+        "Herb": 21900000
+      },
+      "Time": "8d 16:26:15",
+      "TimeSeconds": 750375,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "79.4",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 46100000,
+        "Timber": 144000000,
+        "Herb": 27600000
+      },
+      "Time": "11d 06:58:07",
+      "TimeSeconds": 975487,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "94.7",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 54800000,
+        "Timber": 163000000,
+        "Herb": 34900000
+      },
+      "Time": "15d 19:21:22",
+      "TimeSeconds": 1365682,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "111.3",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 96300000,
+        "Timber": 291000000,
+        "Herb": 64600000
+      },
+      "Time": "22d 03:05:55",
+      "TimeSeconds": 1911955,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "133.3",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 131000000,
+        "Timber": 402000000,
+        "Herb": 84900000
+      },
+      "Time": "30d 23:32:17",
+      "TimeSeconds": 2676737,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "159",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 173000000,
+        "Timber": 510000000,
+        "Herb": 108000000
+      },
+      "Time": "43d 08:57:12",
+      "TimeSeconds": 3747432,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "188.7",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 261000000,
+        "Timber": 772000000,
+        "Herb": 161000000
+      },
+      "Time": "60d 17:20:04",
+      "TimeSeconds": 5246404,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "224",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 355000000,
+        "Timber": 1000000000,
+        "Herb": 225000000
+      },
+      "Time": "78d 22:32:04",
+      "TimeSeconds": 6820324,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "264.9",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 500000000,
+        "Timber": 1500000000,
+        "Herb": 312000000
+      },
+      "Time": "102d 14:53:43",
+      "TimeSeconds": 8866423,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "City DEF"
+        },
+        {
+          "Value": "313.3",
+          "Percent": false,
+          "Name": "Wall DEF Decay Rate↓"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

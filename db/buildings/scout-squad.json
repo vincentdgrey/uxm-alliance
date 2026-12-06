@@ -1,0 +1,739 @@
+﻿{
+  "category": "Building",
+  "name": "Scout Squad",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 1274840075,
+      "Timber": 1274840075,
+      "Herb": 205254600
+    },
+    "totalTime": "7179:38:28",
+    "totalTimeSeconds": 25846708,
+    "totalTimeDays": 299.15,
+    "totalPower": 1700
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 29,
+        "Timber": 29,
+        "Herb": 0
+      },
+      "Time": "00:00:03",
+      "TimeSeconds": 3,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.01",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 300
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 73,
+        "Timber": 73,
+        "Herb": 0
+      },
+      "Time": "00:01:40",
+      "TimeSeconds": 100,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.02",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 600
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 337,
+        "Timber": 337,
+        "Herb": 0
+      },
+      "Time": "00:03:00",
+      "TimeSeconds": 180,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.03",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 800
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 836,
+        "Timber": 836,
+        "Herb": 0
+      },
+      "Time": "00:04:20",
+      "TimeSeconds": 260,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.04",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 7100,
+        "Timber": 7100,
+        "Herb": 0
+      },
+      "Time": "00:10:00",
+      "TimeSeconds": 600,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.05",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 29700,
+        "Timber": 29700,
+        "Herb": 0
+      },
+      "Time": "00:38:28",
+      "TimeSeconds": 2308,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.06",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 63000,
+        "Timber": 63000,
+        "Herb": 0
+      },
+      "Time": "01:06:28",
+      "TimeSeconds": 3988,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.07",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 100000,
+        "Timber": 100000,
+        "Herb": 0
+      },
+      "Time": "02:15:08",
+      "TimeSeconds": 8108,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.08",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 159000,
+        "Timber": 159000,
+        "Herb": 25500
+      },
+      "Time": "03:04:28",
+      "TimeSeconds": 11068,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.09",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 197000,
+        "Timber": 197000,
+        "Herb": 29800
+      },
+      "Time": "04:10:16",
+      "TimeSeconds": 15016,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.1",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 486000,
+        "Timber": 486000,
+        "Herb": 77300
+      },
+      "Time": "05:25:33",
+      "TimeSeconds": 19533,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.11",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 814000,
+        "Timber": 814000,
+        "Herb": 135000
+      },
+      "Time": "07:03:12",
+      "TimeSeconds": 25392,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.12",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 883000,
+        "Timber": 883000,
+        "Herb": 133000
+      },
+      "Time": "09:10:10",
+      "TimeSeconds": 33010,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.13",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 1300000,
+        "Timber": 1300000,
+        "Herb": 203000
+      },
+      "Time": "11:55:13",
+      "TimeSeconds": 42913,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.14",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 1700000,
+        "Timber": 1700000,
+        "Herb": 274000
+      },
+      "Time": "16:41:18",
+      "TimeSeconds": 60078,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.15",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 3100000,
+        "Timber": 3100000,
+        "Herb": 469000
+      },
+      "Time": "23:21:50",
+      "TimeSeconds": 84110,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.16",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 4200000,
+        "Timber": 4200000,
+        "Herb": 608000
+      },
+      "Time": "1d 08:42:33",
+      "TimeSeconds": 117753,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.17",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 6600000,
+        "Timber": 6600000,
+        "Herb": 1100000
+      },
+      "Time": "1d 21:47:35",
+      "TimeSeconds": 164855,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.18",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 8700000,
+        "Timber": 8700000,
+        "Herb": 1300000
+      },
+      "Time": "2d 16:06:36",
+      "TimeSeconds": 230796,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.19",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 15400000,
+        "Timber": 15400000,
+        "Herb": 2300000
+      },
+      "Time": "3d 17:45:15",
+      "TimeSeconds": 323115,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.2",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 21500000,
+        "Timber": 21500000,
+        "Herb": 3200000
+      },
+      "Time": "5d 00:15:09",
+      "TimeSeconds": 432909,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.21",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 27700000,
+        "Timber": 27700000,
+        "Herb": 4400000
+      },
+      "Time": "6d 12:19:41",
+      "TimeSeconds": 562781,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.22",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 33700000,
+        "Timber": 33700000,
+        "Herb": 5400000
+      },
+      "Time": "8d 11:13:35",
+      "TimeSeconds": 731615,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.23",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 41800000,
+        "Timber": 41800000,
+        "Herb": 6600000
+      },
+      "Time": "11d 20:31:02",
+      "TimeSeconds": 1024262,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.24",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 72800000,
+        "Timber": 72800000,
+        "Herb": 12400000
+      },
+      "Time": "16d 14:19:26",
+      "TimeSeconds": 1433966,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.25",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 98600000,
+        "Timber": 98600000,
+        "Herb": 16000000
+      },
+      "Time": "23d 05:39:12",
+      "TimeSeconds": 2007552,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.26",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 131000000,
+        "Timber": 131000000,
+        "Herb": 21600000
+      },
+      "Time": "32d 12:42:54",
+      "TimeSeconds": 2810574,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.27",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 185000000,
+        "Timber": 185000000,
+        "Herb": 28300000
+      },
+      "Time": "45d 13:00:03",
+      "TimeSeconds": 3934803,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.28",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 252000000,
+        "Timber": 252000000,
+        "Herb": 40400000
+      },
+      "Time": "59d 04:54:03",
+      "TimeSeconds": 5115243,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.29",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 367000000,
+        "Timber": 367000000,
+        "Herb": 60300000
+      },
+      "Time": "76d 23:10:17",
+      "TimeSeconds": 6649817,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.3",
+          "Percent": false,
+          "Name": "Scout Squad Movement Speed"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

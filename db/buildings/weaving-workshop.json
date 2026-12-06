@@ -1,0 +1,889 @@
+﻿{
+  "category": "Building",
+  "name": "Weaving Workshop",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 829005734,
+      "Timber": 829005734,
+      "Herb": 405524000
+    },
+    "totalTime": "2393:36:44",
+    "totalTimeSeconds": 8617004,
+    "totalTimeDays": 99.73,
+    "totalPower": 500
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 9,
+        "Timber": 9,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "500",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 500
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 148,
+        "Timber": 148,
+        "Herb": 0
+      },
+      "Time": "00:00:20",
+      "TimeSeconds": 20,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "1.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 677,
+        "Timber": 677,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 1700,
+        "Timber": 1700,
+        "Herb": 0
+      },
+      "Time": "00:03:50",
+      "TimeSeconds": 230,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "15",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "2.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 7100,
+        "Timber": 7100,
+        "Herb": 0
+      },
+      "Time": "00:07:50",
+      "TimeSeconds": 470,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "17",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "3.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 19100,
+        "Timber": 19100,
+        "Herb": 0
+      },
+      "Time": "00:10:30",
+      "TimeSeconds": 630,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "19",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "4.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 41500,
+        "Timber": 41500,
+        "Herb": 0
+      },
+      "Time": "00:26:05",
+      "TimeSeconds": 1565,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "23",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "4.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 66500,
+        "Timber": 66500,
+        "Herb": 0
+      },
+      "Time": "00:49:59",
+      "TimeSeconds": 2999,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "26",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "5.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 104000,
+        "Timber": 104000,
+        "Herb": 52200
+      },
+      "Time": "01:07:35",
+      "TimeSeconds": 4055,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "29",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "6.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 116000,
+        "Timber": 116000,
+        "Herb": 61800
+      },
+      "Time": "01:28:28",
+      "TimeSeconds": 5308,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "32",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "6.9",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 318000,
+        "Timber": 318000,
+        "Herb": 156000
+      },
+      "Time": "01:48:31",
+      "TimeSeconds": 6511,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "35",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 517000,
+        "Timber": 517000,
+        "Herb": 253000
+      },
+      "Time": "02:21:04",
+      "TimeSeconds": 8464,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "39",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "9.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 591000,
+        "Timber": 591000,
+        "Herb": 284000
+      },
+      "Time": "03:03:23",
+      "TimeSeconds": 11003,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "42",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "10.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 823000,
+        "Timber": 823000,
+        "Herb": 398000
+      },
+      "Time": "03:58:25",
+      "TimeSeconds": 14305,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "44",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "12.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 1100000,
+        "Timber": 1100000,
+        "Herb": 525000
+      },
+      "Time": "05:33:46",
+      "TimeSeconds": 20026,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "48",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "13.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 2000000,
+        "Timber": 2000000,
+        "Herb": 994000
+      },
+      "Time": "07:47:16",
+      "TimeSeconds": 28036,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "49",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "16.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 2600000,
+        "Timber": 2600000,
+        "Herb": 1300000
+      },
+      "Time": "10:54:11",
+      "TimeSeconds": 39251,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "53",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "19.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 4800000,
+        "Timber": 4800000,
+        "Herb": 2200000
+      },
+      "Time": "15:15:52",
+      "TimeSeconds": 54952,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "55",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "22.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 5400000,
+        "Timber": 5400000,
+        "Herb": 2600000
+      },
+      "Time": "21:22:12",
+      "TimeSeconds": 76932,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "60",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "26.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 9900000,
+        "Timber": 9900000,
+        "Herb": 4700000
+      },
+      "Time": "1d 05:55:05",
+      "TimeSeconds": 107705,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "63",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "31.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 13900000,
+        "Timber": 13900000,
+        "Herb": 6700000
+      },
+      "Time": "1d 16:05:03",
+      "TimeSeconds": 144303,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "65",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "38.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 18000000,
+        "Timber": 18000000,
+        "Herb": 8400000
+      },
+      "Time": "2d 04:06:34",
+      "TimeSeconds": 187594,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "68",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "45",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 22100000,
+        "Timber": 22100000,
+        "Herb": 11500000
+      },
+      "Time": "2d 19:44:32",
+      "TimeSeconds": 243872,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "71",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "53.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 27500000,
+        "Timber": 27500000,
+        "Herb": 13800000
+      },
+      "Time": "3d 22:50:21",
+      "TimeSeconds": 341421,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "74",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "62",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 47300000,
+        "Timber": 47300000,
+        "Herb": 22100000
+      },
+      "Time": "5d 12:46:29",
+      "TimeSeconds": 477989,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "77",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "73.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 67000000,
+        "Timber": 67000000,
+        "Herb": 30800000
+      },
+      "Time": "7d 17:53:04",
+      "TimeSeconds": 669184,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "79",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "87.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 89800000,
+        "Timber": 89800000,
+        "Herb": 41100000
+      },
+      "Time": "10d 20:14:18",
+      "TimeSeconds": 936858,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "85",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "102.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 119000000,
+        "Timber": 119000000,
+        "Herb": 56200000
+      },
+      "Time": "15d 04:20:01",
+      "TimeSeconds": 1311601,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "87",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "120.9",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 167000000,
+        "Timber": 167000000,
+        "Herb": 83400000
+      },
+      "Time": "19d 17:38:02",
+      "TimeSeconds": 1705082,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "89",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "142.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 229000000,
+        "Timber": 229000000,
+        "Herb": 118000000
+      },
+      "Time": "25d 15:43:26",
+      "TimeSeconds": 2216606,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "91",
+          "Percent": false,
+          "Name": "Cloth Output/Hour"
+        },
+        {
+          "Value": "168.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

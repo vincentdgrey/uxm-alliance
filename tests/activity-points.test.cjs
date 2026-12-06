@@ -1058,6 +1058,120 @@ test("las tablas de los dias futuros no muestran la hora de inicio", () => {
   }
 });
 
+/* ---------- Tarea que se repite varias veces el mismo dia ---------- */
+
+test("la tarea repetida del viernes se muestra como una sola fila", () => {
+  const result = render(fridayAt(8, 0, 0));
+
+  /* El viernes declara tres horarios de la Batalla del Elixir: 09:00,
+     18:00 y 22:00. La tabla muestra una unica fila que los resume. */
+  const rows = allRows(result.lists).filter((row) => {
+    const icon = findByClass(row, "ad-task-icon")[0];
+    return icon && icon.getAttribute("data-code") === "ELIXIR";
+  });
+  assert.equal(rows.length, 1, "debe existir una sola fila ELIXIR");
+});
+
+test("la tarea repetida cuenta hacia la proxima actividad del viernes", () => {
+  /* Antes de las 09:00 la fila esta en cuenta regresiva hacia la primera. */
+  const result = render(fridayAt(8, 0, 0));
+  const row = rowByTaskCode(result, "ELIXIR");
+
+  assert.ok(row, "debe existir la fila ELIXIR");
+  assert.deepEqual(stateClasses(row), ["ad-state-countdown"]);
+  assert.match(counterValueOf(row), /^T-/);
+
+  /* Bajo el contador aparece la hora de inicio de la primera actividad. */
+  const expected = new Date(dayAt(5, 9, 0, 0));
+  const hours = String(expected.getHours()).padStart(2, "0");
+  const minutes = String(expected.getMinutes()).padStart(2, "0");
+  assert.equal(counterStartOf(row), "⏱ " + hours + ":" + minutes);
+});
+
+test("la tarea repetida pasa a progreso mientras una actividad esta en curso", () => {
+  const result = render(fridayAt(9, 0, 0));
+  const row = rowByTaskCode(result, "ELIXIR");
+
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+  assert.match(counterValueOf(row), /^\+/);
+  assert.equal(counterStartOf(row), "");
+
+  /* A las 09:15 la primera tanda sigue en curso. */
+  result.update(fridayAt(9, 15, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+
+  /* A las 18:05 la segunda tanda esta en curso. */
+  result.update(fridayAt(18, 5, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+
+  /* A las 22:10 la tercera tanda esta en curso. */
+  result.update(fridayAt(22, 10, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+});
+
+test("la tarea repetida vuelve a contar hacia la siguiente al terminar cada tanda", () => {
+  const result = render(fridayAt(9, 0, 0));
+  const row = rowByTaskCode(result, "ELIXIR");
+
+  /* A las 09:30 la primera tanda termino: la fila cuenta hacia las 18:00. */
+  result.update(fridayAt(9, 30, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-countdown"]);
+  assert.match(counterValueOf(row), /^T-/);
+
+  const expected = new Date(dayAt(5, 18, 0, 0));
+  const hours = String(expected.getHours()).padStart(2, "0");
+  const minutes = String(expected.getMinutes()).padStart(2, "0");
+  assert.equal(counterStartOf(row), "⏱ " + hours + ":" + minutes);
+
+  /* A las 18:30 la segunda tanda termino: la fila cuenta hacia las 22:00. */
+  result.update(fridayAt(18, 30, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-countdown"]);
+
+  const last = new Date(dayAt(5, 22, 0, 0));
+  const lastHours = String(last.getHours()).padStart(2, "0");
+  const lastMinutes = String(last.getMinutes()).padStart(2, "0");
+  assert.equal(counterStartOf(row), "⏱ " + lastHours + ":" + lastMinutes);
+});
+
+test("la tarea repetida queda en estado normal cuando termina la ultima tanda", () => {
+  const result = render(fridayAt(22, 0, 0));
+  const row = rowByTaskCode(result, "ELIXIR");
+
+  assert.deepEqual(stateClasses(row), ["ad-state-progress"]);
+
+  /* A las 22:30 termina la ultima tanda de 30 minutos. */
+  result.update(fridayAt(22, 30, 0));
+  assert.deepEqual(stateClasses(row), ["ad-state-normal"]);
+  assert.equal(counterValueOf(row), "--:--:--");
+  assert.equal(counterStartOf(row), "");
+});
+
+test("las tablas de los dias futuros muestran una sola fila de la tarea repetida", () => {
+  /* El viernes se muestra como dia futuro cuando el dia actual es el lunes. */
+  const result = render(dayAt(1, 12, 0, 0));
+
+  const rows = allRows(result.lists).filter((row) => {
+    const icon = findByClass(row, "ad-task-icon")[0];
+    return icon && icon.getAttribute("data-code") === "ELIXIR";
+  });
+  assert.equal(rows.length, 1, "debe existir una sola fila ELIXIR");
+
+  /* La fila futura muestra la fecha MM/DD y queda en estado normal. */
+  assert.match(timeCellOf(rows[0]).textContent, /^\d{2}\/\d{2}$/);
+  assert.deepEqual(stateClasses(rows[0]), ["ad-state-normal"]);
+});
+
+test("las demas tareas repetidas no se consolidan", () => {
+  /* Los cumulos de cristal del domingo conservan sus cuatro filas. */
+  const result = render(dayAt(0, 1, 0, 0));
+
+  const rows = allRows(result.lists).filter((row) => {
+    const icon = findByClass(row, "ad-task-icon")[0];
+    return icon && icon.getAttribute("data-code") === "CUMULUS";
+  });
+  assert.equal(rows.length, 4, "CUMULUS debe conservar sus cuatro filas");
+});
+
 /* ---------- Evento Asedio de No Muertos ---------- */
 
 test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el lunes", () => {

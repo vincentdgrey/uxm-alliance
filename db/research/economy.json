@@ -1,0 +1,2408 @@
+﻿{
+  "category": "Research",
+  "group": "Economy",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 23,
+    "levels": 107,
+    "totalCost": {
+      "Grain": 123015810,
+      "Timber": 123015810,
+      "Herb": 371682100
+    },
+    "totalTime": "2897:10:42",
+    "totalTimeSeconds": 10429842,
+    "totalTimeDays": 120.72
+  },
+  "technologies": [
+    {
+      "Id": "n2001",
+      "Name": "Grain Output I",
+      "Description": "Grain Output↑ · at max level: +10%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 500,
+            "Timber": 500,
+            "Herb": 1500
+          },
+          "Time": "00:05:00",
+          "TimeSeconds": 300,
+          "Requires": [
+            {
+              "Lv": "1",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3400
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "3",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 220
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7600
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15100,
+            "Timber": 15100,
+            "Herb": 45100
+          },
+          "Time": "00:21:10",
+          "TimeSeconds": 1270,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48800,
+            "Timber": 48800,
+            "Herb": 148000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1410
+        }
+      ]
+    },
+    {
+      "Id": "n2002",
+      "Name": "Timber Output I",
+      "Description": "Timber Output↑ · at max level: +10%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 510,
+            "Timber": 510,
+            "Herb": 1500
+          },
+          "Time": "00:05:00",
+          "TimeSeconds": 300,
+          "Requires": [
+            {
+              "Lv": "1",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3500
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "3",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7500
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15200,
+            "Timber": 15200,
+            "Herb": 44900
+          },
+          "Time": "00:21:10",
+          "TimeSeconds": 1270,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48100,
+            "Timber": 48100,
+            "Herb": 147000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1420
+        }
+      ]
+    },
+    {
+      "Id": "n2003",
+      "Name": "Herb Output I",
+      "Description": "Herb Output↑ · at max level: +10%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1100,
+            "Timber": 1100,
+            "Herb": 3300
+          },
+          "Time": "00:08:00",
+          "TimeSeconds": 480,
+          "Requires": [
+            {
+              "Lv": "1",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 130
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "3",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15300,
+            "Timber": 15300,
+            "Herb": 46200
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 49500,
+            "Timber": 49500,
+            "Herb": 144000
+          },
+          "Time": "00:35:20",
+          "TimeSeconds": 2120,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1320
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93600,
+            "Timber": 93600,
+            "Herb": 285000
+          },
+          "Time": "01:08:40",
+          "TimeSeconds": 4120,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2220
+        }
+      ]
+    },
+    {
+      "Id": "n2004",
+      "Name": "Grain Gathering I",
+      "Description": "Grain Gathering Speed · at max level: +5%",
+      "After": [
+        "Grain Output I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Grain Output I"
+            }
+          ],
+          "Power": 210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15200,
+            "Timber": 15200,
+            "Herb": 44900
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48500,
+            "Timber": 48500,
+            "Herb": 148000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 95100,
+            "Timber": 95100,
+            "Herb": 280000
+          },
+          "Time": "01:08:40",
+          "TimeSeconds": 4120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2110
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 395000,
+            "Timber": 395000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3810
+        }
+      ]
+    },
+    {
+      "Id": "n2005",
+      "Name": "Timber Gathering I",
+      "Description": "Timber Gathering Speed · at max level: +5%",
+      "After": [
+        "Timber Output I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2500,
+            "Timber": 2500,
+            "Herb": 7700
+          },
+          "Time": "00:13:00",
+          "TimeSeconds": 780,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Timber Output I"
+            }
+          ],
+          "Power": 220
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15100,
+            "Timber": 15100,
+            "Herb": 44800
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48700,
+            "Timber": 48700,
+            "Herb": 145000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1210
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93600,
+            "Timber": 93600,
+            "Herb": 283000
+          },
+          "Time": "01:08:40",
+          "TimeSeconds": 4120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2120
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 398000,
+            "Timber": 398000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3820
+        }
+      ]
+    },
+    {
+      "Id": "n2006",
+      "Name": "Herb Gathering I",
+      "Description": "Herb Gathering Speed · at max level: +5%",
+      "After": [
+        "Herb Output I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 15000,
+            "Timber": 15000,
+            "Herb": 44800
+          },
+          "Time": "00:21:00",
+          "TimeSeconds": 1260,
+          "Requires": [
+            {
+              "Lv": "5",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Herb Output I"
+            }
+          ],
+          "Power": 410
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 49500,
+            "Timber": 49500,
+            "Herb": 148000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "7",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93300,
+            "Timber": 93300,
+            "Herb": 276000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 390000,
+            "Timber": 390000,
+            "Herb": 1200000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3610
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 606000,
+            "Timber": 606000,
+            "Herb": 1800000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5720
+        }
+      ]
+    },
+    {
+      "Id": "n2007",
+      "Name": "Additional Farmland",
+      "Description": "Farm Limit · at max level: +1",
+      "After": [
+        "Grain Gathering I",
+        "Timber Gathering I",
+        "Herb Gathering I"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 48600,
+            "Timber": 48600,
+            "Herb": 147000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Grain Gathering I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Timber Gathering I"
+            }
+          ],
+          "Power": 610
+        }
+      ]
+    },
+    {
+      "Id": "n2008",
+      "Name": "Grain Output II",
+      "Description": "Grain Output↑ · at max level: +10%",
+      "After": [
+        "Additional Farmland"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 48100,
+            "Timber": 48100,
+            "Herb": 145000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Additional Farmland"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 91800,
+            "Timber": 91800,
+            "Herb": 277000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1520
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 397000,
+            "Timber": 397000,
+            "Herb": 1200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3220
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 619000,
+            "Timber": 619000,
+            "Herb": 1800000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5310
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4500000
+          },
+          "Time": "1d 09:20:00",
+          "TimeSeconds": 120000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8620
+        }
+      ]
+    },
+    {
+      "Id": "n2009",
+      "Name": "Timber Output II",
+      "Description": "Timber Output↑ · at max level: +10%",
+      "After": [
+        "Additional Farmland"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 49300,
+            "Timber": 49300,
+            "Herb": 149000
+          },
+          "Time": "00:35:00",
+          "TimeSeconds": 2100,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Additional Farmland"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93300,
+            "Timber": 93300,
+            "Herb": 282000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1510
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 401000,
+            "Timber": 401000,
+            "Herb": 1200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3210
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 608000,
+            "Timber": 608000,
+            "Herb": 1800000
+          },
+          "Time": "09:45:00",
+          "TimeSeconds": 35100,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5310
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4500000
+          },
+          "Time": "1d 09:20:00",
+          "TimeSeconds": 120000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8620
+        }
+      ]
+    },
+    {
+      "Id": "n2010",
+      "Name": "Herb Output II",
+      "Description": "Herb Output↑ · at max level: +10%",
+      "After": [
+        "Additional Farmland"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 77300,
+            "Timber": 77300,
+            "Herb": 233000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Additional Farmland"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 237000,
+            "Timber": 237000,
+            "Herb": 705000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2120
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 441000,
+            "Timber": 441000,
+            "Herb": 1300000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 866000,
+            "Timber": 866000,
+            "Herb": 2500000
+          },
+          "Time": "18:31:40",
+          "TimeSeconds": 66700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2000000,
+            "Timber": 2000000,
+            "Herb": 5900000
+          },
+          "Time": "2d 08:40:00",
+          "TimeSeconds": 204000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10220
+        }
+      ]
+    },
+    {
+      "Id": "n2011",
+      "Name": "Grain Gathering II",
+      "Description": "Grain Gathering Speed · at max level: +5%",
+      "After": [
+        "Grain Output II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 78600,
+            "Timber": 78600,
+            "Herb": 229000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Output II"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 229000,
+            "Timber": 229000,
+            "Herb": 692000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2110
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 428000,
+            "Timber": 428000,
+            "Herb": 1300000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 872000,
+            "Timber": 872000,
+            "Herb": 2600000
+          },
+          "Time": "18:31:40",
+          "TimeSeconds": 66700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1900000,
+            "Timber": 1900000,
+            "Herb": 5900000
+          },
+          "Time": "2d 08:40:00",
+          "TimeSeconds": 204000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10210
+        }
+      ]
+    },
+    {
+      "Id": "n2012",
+      "Name": "Timber Gathering II",
+      "Description": "Timber Gathering Speed · at max level: +5%",
+      "After": [
+        "Timber Output II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 76500,
+            "Timber": 76500,
+            "Herb": 229000
+          },
+          "Time": "00:46:00",
+          "TimeSeconds": 2760,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Timber Output II"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 230000,
+            "Timber": 230000,
+            "Herb": 705000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2130
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 429000,
+            "Timber": 429000,
+            "Herb": 1300000
+          },
+          "Time": "04:50:00",
+          "TimeSeconds": 17400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 860000,
+            "Timber": 860000,
+            "Herb": 2500000
+          },
+          "Time": "18:31:40",
+          "TimeSeconds": 66700,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1900000,
+            "Timber": 1900000,
+            "Herb": 5900000
+          },
+          "Time": "2d 08:40:00",
+          "TimeSeconds": 204000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10210
+        }
+      ]
+    },
+    {
+      "Id": "n2013",
+      "Name": "Herb Gathering II",
+      "Description": "Herb Gathering Speed · at max level: +5%",
+      "After": [
+        "Herb Output II"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 93900,
+            "Timber": 93900,
+            "Herb": 282000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Herb Output II"
+            }
+          ],
+          "Power": 910
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 397000,
+            "Timber": 397000,
+            "Herb": 1200000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 608000,
+            "Timber": 608000,
+            "Herb": 1800000
+          },
+          "Time": "09:40:00",
+          "TimeSeconds": 34800,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1500000,
+            "Timber": 1500000,
+            "Herb": 4600000
+          },
+          "Time": "1d 09:20:00",
+          "TimeSeconds": 120000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3400000,
+            "Timber": 3400000,
+            "Herb": 10400000
+          },
+          "Time": "3d 18:50:00",
+          "TimeSeconds": 327000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13010
+        }
+      ]
+    },
+    {
+      "Id": "n2014",
+      "Name": "Extra Lumberyard",
+      "Description": "Lumberyard Limit · at max level: +1",
+      "After": [
+        "Grain Gathering II",
+        "Timber Gathering II",
+        "Herb Gathering II"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 236000,
+            "Timber": 236000,
+            "Herb": 706000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Gathering II"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Timber Gathering II"
+            }
+          ],
+          "Power": 1330
+        }
+      ]
+    },
+    {
+      "Id": "n2031",
+      "Name": "Grain Output III",
+      "Description": "Grain Output↑ · at max level: +10%",
+      "After": [
+        "Extra Lumberyard"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 143000,
+            "Timber": 143000,
+            "Herb": 424000
+          },
+          "Time": "01:08:30",
+          "TimeSeconds": 4110,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Extra Lumberyard"
+            }
+          ],
+          "Power": 965
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 263000,
+            "Timber": 263000,
+            "Herb": 789000
+          },
+          "Time": "02:59:00",
+          "TimeSeconds": 10740,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2325
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 623000,
+            "Timber": 623000,
+            "Herb": 1900000
+          },
+          "Time": "10:27:20",
+          "TimeSeconds": 37640,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 09:12:30",
+          "TimeSeconds": 119550,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7365
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2800000,
+            "Timber": 2800000,
+            "Herb": 8600000
+          },
+          "Time": "3d 12:43:20",
+          "TimeSeconds": 305000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11715
+        }
+      ]
+    },
+    {
+      "Id": "n2032",
+      "Name": "Timber Output III",
+      "Description": "Timber Output↑ · at max level: +10%",
+      "After": [
+        "Extra Lumberyard"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 141000,
+            "Timber": 141000,
+            "Herb": 418000
+          },
+          "Time": "01:08:30",
+          "TimeSeconds": 4110,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Extra Lumberyard"
+            }
+          ],
+          "Power": 975
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 262000,
+            "Timber": 262000,
+            "Herb": 789000
+          },
+          "Time": "02:59:00",
+          "TimeSeconds": 10740,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2315
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 636000,
+            "Timber": 636000,
+            "Herb": 1900000
+          },
+          "Time": "10:27:20",
+          "TimeSeconds": 37640,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 09:12:30",
+          "TimeSeconds": 119550,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7360
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2900000,
+            "Timber": 2900000,
+            "Herb": 8600000
+          },
+          "Time": "3d 12:43:20",
+          "TimeSeconds": 305000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11715
+        }
+      ]
+    },
+    {
+      "Id": "n2033",
+      "Name": "Herb Output III",
+      "Description": "Herb Output↑ · at max level: +10%",
+      "After": [
+        "Extra Lumberyard"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 234000,
+            "Timber": 234000,
+            "Herb": 701000
+          },
+          "Time": "01:39:30",
+          "TimeSeconds": 5970,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Extra Lumberyard"
+            }
+          ],
+          "Power": 1260
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 427000,
+            "Timber": 427000,
+            "Herb": 1300000
+          },
+          "Time": "05:41:00",
+          "TimeSeconds": 20460,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2970
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 967000,
+            "Timber": 967000,
+            "Herb": 3000000
+          },
+          "Time": "18:56:40",
+          "TimeSeconds": 68200,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5510
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2100000,
+            "Timber": 2100000,
+            "Herb": 6500000
+          },
+          "Time": "2d 06:40:50",
+          "TimeSeconds": 196850,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9270
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 4700000,
+            "Timber": 4700000,
+            "Herb": 14300000
+          },
+          "Time": "5d 03:36:40",
+          "TimeSeconds": 445000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14815
+        }
+      ]
+    },
+    {
+      "Id": "n2034",
+      "Name": "Grain Gathering III",
+      "Description": "Grain Gathering Speed · at max level: +5%",
+      "After": [
+        "Grain Output III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 234000,
+            "Timber": 234000,
+            "Herb": 716000
+          },
+          "Time": "01:39:30",
+          "TimeSeconds": 5970,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Output III"
+            }
+          ],
+          "Power": 1265
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 420000,
+            "Timber": 420000,
+            "Herb": 1300000
+          },
+          "Time": "05:41:00",
+          "TimeSeconds": 20460,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2965
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 973000,
+            "Timber": 973000,
+            "Herb": 3000000
+          },
+          "Time": "18:56:40",
+          "TimeSeconds": 68200,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2200000,
+            "Timber": 2200000,
+            "Herb": 6600000
+          },
+          "Time": "2d 06:40:50",
+          "TimeSeconds": 196850,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9270
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 4700000,
+            "Timber": 4700000,
+            "Herb": 14200000
+          },
+          "Time": "5d 03:36:40",
+          "TimeSeconds": 445000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14815
+        }
+      ]
+    },
+    {
+      "Id": "n2035",
+      "Name": "Timber Gathering III",
+      "Description": "Timber Gathering Speed · at max level: +5%",
+      "After": [
+        "Timber Output III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 236000,
+            "Timber": 236000,
+            "Herb": 698000
+          },
+          "Time": "01:39:30",
+          "TimeSeconds": 5970,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Timber Output III"
+            }
+          ],
+          "Power": 1265
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 417000,
+            "Timber": 417000,
+            "Herb": 1300000
+          },
+          "Time": "05:41:00",
+          "TimeSeconds": 20460,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2975
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 990000,
+            "Timber": 990000,
+            "Herb": 2900000
+          },
+          "Time": "18:56:40",
+          "TimeSeconds": 68200,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5520
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2200000,
+            "Timber": 2200000,
+            "Herb": 6400000
+          },
+          "Time": "2d 06:40:50",
+          "TimeSeconds": 196850,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9265
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 4700000,
+            "Timber": 4700000,
+            "Herb": 14400000
+          },
+          "Time": "5d 03:36:40",
+          "TimeSeconds": 445000,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 14810
+        }
+      ]
+    },
+    {
+      "Id": "n2036",
+      "Name": "Herb Gathering III",
+      "Description": "Herb Gathering Speed · at max level: +5%",
+      "After": [
+        "Herb Output III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 265000,
+            "Timber": 265000,
+            "Herb": 791000
+          },
+          "Time": "02:59:00",
+          "TimeSeconds": 10740,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Herb Output III"
+            }
+          ],
+          "Power": 1360
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 629000,
+            "Timber": 629000,
+            "Herb": 1900000
+          },
+          "Time": "10:27:20",
+          "TimeSeconds": 37640,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3465
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 08:53:20",
+          "TimeSeconds": 118400,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6415
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2800000,
+            "Timber": 2800000,
+            "Herb": 8500000
+          },
+          "Time": "3d 12:43:20",
+          "TimeSeconds": 305000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10770
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 6900000,
+            "Timber": 6900000,
+            "Herb": 21000000
+          },
+          "Time": "7d 10:45:00",
+          "TimeSeconds": 643500,
+          "Requires": [
+            {
+              "Lv": "20",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 17560
+        }
+      ]
+    },
+    {
+      "Id": "n2037",
+      "Name": "Grain Protection I",
+      "Description": "Grain Protection Limit↑ · at max level: +25%",
+      "After": [
+        "Grain Gathering III",
+        "Timber Gathering III",
+        "Herb Gathering III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 318000,
+            "Timber": 318000,
+            "Herb": 949000
+          },
+          "Time": "03:34:48",
+          "TimeSeconds": 12888,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Gathering III"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Timber Gathering III"
+            }
+          ],
+          "Power": 1632
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 754000,
+            "Timber": 754000,
+            "Herb": 2300000
+          },
+          "Time": "12:32:48",
+          "TimeSeconds": 45168,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4158
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1600000,
+            "Timber": 1600000,
+            "Herb": 4700000
+          },
+          "Time": "1d 15:28:00",
+          "TimeSeconds": 142080,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7698
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3400000,
+            "Timber": 3400000,
+            "Herb": 10200000
+          },
+          "Time": "4d 05:40:00",
+          "TimeSeconds": 366000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12924
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 8300000,
+            "Timber": 8300000,
+            "Herb": 25200000
+          },
+          "Time": "8d 22:30:00",
+          "TimeSeconds": 772200,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21072
+        }
+      ]
+    },
+    {
+      "Id": "n2038",
+      "Name": "Protected Timber I",
+      "Description": "Timber Protection Limit↑ · at max level: +25%",
+      "After": [
+        "Grain Gathering III",
+        "Timber Gathering III",
+        "Herb Gathering III"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 382000,
+            "Timber": 382000,
+            "Herb": 1100000
+          },
+          "Time": "03:34:48",
+          "TimeSeconds": 12888,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Gathering III"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Timber Gathering III"
+            }
+          ],
+          "Power": 1632
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 905000,
+            "Timber": 905000,
+            "Herb": 2700000
+          },
+          "Time": "12:32:48",
+          "TimeSeconds": 45168,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4158
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1900000,
+            "Timber": 1900000,
+            "Herb": 5600000
+          },
+          "Time": "1d 15:28:00",
+          "TimeSeconds": 142080,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7698
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 4100000,
+            "Timber": 4100000,
+            "Herb": 12200000
+          },
+          "Time": "4d 05:40:00",
+          "TimeSeconds": 366000,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 12924
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 9900000,
+            "Timber": 9900000,
+            "Herb": 30300000
+          },
+          "Time": "8d 22:30:00",
+          "TimeSeconds": 772200,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 21072
+        }
+      ]
+    },
+    {
+      "Id": "n2039",
+      "Name": "Herb Protection I",
+      "Description": "Herb Protection Limit↑ · at max level: +25%",
+      "After": [
+        "Grain Protection I",
+        "Protected Timber I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 420000,
+            "Timber": 420000,
+            "Herb": 1300000
+          },
+          "Time": "05:43:20",
+          "TimeSeconds": 20600,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Grain Protection I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Protected Timber I"
+            }
+          ],
+          "Power": 2100
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 996000,
+            "Timber": 996000,
+            "Herb": 3000000
+          },
+          "Time": "17:33:20",
+          "TimeSeconds": 63200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5600
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2100000,
+            "Timber": 2100000,
+            "Herb": 6200000
+          },
+          "Time": "2d 03:28:20",
+          "TimeSeconds": 185300,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9600
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 4500000,
+            "Timber": 4500000,
+            "Herb": 13400000
+          },
+          "Time": "5d 02:23:20",
+          "TimeSeconds": 440600,
+          "Requires": [
+            {
+              "Lv": "19",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 15400
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 10900000,
+            "Timber": 10900000,
+            "Herb": 33300000
+          },
+          "Time": "10d 16:40:00",
+          "TimeSeconds": 924000,
+          "Requires": [
+            {
+              "Lv": "21",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 25100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+﻿{
+  "category": "Building",
+  "name": "Alliance Hall",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 2569847869,
+      "Timber": 852396575,
+      "Herb": 822596000
+    },
+    "totalTime": "4786:50:36",
+    "totalTimeSeconds": 17232636,
+    "totalTimeDays": 199.45,
+    "totalPower": 500
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 89,
+        "Timber": 29,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        },
+        {
+          "Lv": "1",
+          "Tech": "Falcon Tower"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "30",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 500
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 228,
+        "Timber": 73,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "31",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 952,
+        "Timber": 337,
+        "Herb": 0
+      },
+      "Time": "00:01:45",
+      "TimeSeconds": 105,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "32",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 2500,
+        "Timber": 836,
+        "Herb": 0
+      },
+      "Time": "00:03:00",
+      "TimeSeconds": 180,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "33",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 20800,
+        "Timber": 7100,
+        "Herb": 0
+      },
+      "Time": "00:10:40",
+      "TimeSeconds": 640,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "34",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 63300,
+        "Timber": 20800,
+        "Herb": 0
+      },
+      "Time": "00:21:43",
+      "TimeSeconds": 1303,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "35",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 126000,
+        "Timber": 42900,
+        "Herb": 0
+      },
+      "Time": "00:48:50",
+      "TimeSeconds": 2930,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "36",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 183000,
+        "Timber": 62500,
+        "Herb": 0
+      },
+      "Time": "01:35:45",
+      "TimeSeconds": 5745,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "9",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "37",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 310000,
+        "Timber": 100000,
+        "Herb": 105000
+      },
+      "Time": "02:12:46",
+      "TimeSeconds": 7966,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "9",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "38",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 383000,
+        "Timber": 124000,
+        "Herb": 123000
+      },
+      "Time": "02:52:28",
+      "TimeSeconds": 10348,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "39",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 958000,
+        "Timber": 319000,
+        "Herb": 314000
+      },
+      "Time": "03:37:02",
+      "TimeSeconds": 13022,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "40",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 1500000,
+        "Timber": 513000,
+        "Herb": 528000
+      },
+      "Time": "04:42:08",
+      "TimeSeconds": 16928,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "41",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 1700000,
+        "Timber": 584000,
+        "Herb": 559000
+      },
+      "Time": "06:06:46",
+      "TimeSeconds": 22006,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "12",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "42",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 2400000,
+        "Timber": 822000,
+        "Herb": 767000
+      },
+      "Time": "07:56:49",
+      "TimeSeconds": 28609,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "12",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "43",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 3300000,
+        "Timber": 1100000,
+        "Herb": 1100000
+      },
+      "Time": "11:07:32",
+      "TimeSeconds": 40052,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "44",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 6400000,
+        "Timber": 2100000,
+        "Herb": 1800000
+      },
+      "Time": "15:34:33",
+      "TimeSeconds": 56073,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "45",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 8300000,
+        "Timber": 2700000,
+        "Herb": 2600000
+      },
+      "Time": "21:48:22",
+      "TimeSeconds": 78502,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "14",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "46",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 13600000,
+        "Timber": 4500000,
+        "Herb": 4500000
+      },
+      "Time": "1d 06:31:44",
+      "TimeSeconds": 109904,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "14",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "47",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 16500000,
+        "Timber": 5300000,
+        "Herb": 5500000
+      },
+      "Time": "1d 18:44:24",
+      "TimeSeconds": 153864,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "15",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "48",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 29500000,
+        "Timber": 9800000,
+        "Herb": 9600000
+      },
+      "Time": "2d 11:50:10",
+      "TimeSeconds": 215410,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "15",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "49",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 41800000,
+        "Timber": 13900000,
+        "Herb": 13200000
+      },
+      "Time": "3d 08:10:06",
+      "TimeSeconds": 288606,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "50",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 54700000,
+        "Timber": 18200000,
+        "Herb": 16600000
+      },
+      "Time": "4d 08:13:07",
+      "TimeSeconds": 375187,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "51",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 65800000,
+        "Timber": 22300000,
+        "Herb": 22700000
+      },
+      "Time": "5d 15:29:04",
+      "TimeSeconds": 487744,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "52",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 85300000,
+        "Timber": 28100000,
+        "Herb": 27200000
+      },
+      "Time": "7d 21:40:41",
+      "TimeSeconds": 682841,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "53",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 134000000,
+        "Timber": 45800000,
+        "Herb": 43900000
+      },
+      "Time": "11d 01:32:58",
+      "TimeSeconds": 955978,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "17",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "54",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 210000000,
+        "Timber": 70300000,
+        "Herb": 65300000
+      },
+      "Time": "15d 11:46:09",
+      "TimeSeconds": 1338369,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "17",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "55",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 259000000,
+        "Timber": 87700000,
+        "Herb": 87200000
+      },
+      "Time": "21d 16:28:36",
+      "TimeSeconds": 1873716,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "18",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "56",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 388000000,
+        "Timber": 126000000,
+        "Herb": 122000000
+      },
+      "Time": "30d 08:40:02",
+      "TimeSeconds": 2623202,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "18",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "57",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 523000000,
+        "Timber": 171000000,
+        "Herb": 175000000
+      },
+      "Time": "39d 11:16:02",
+      "TimeSeconds": 3410162,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "19",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "58",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 723000000,
+        "Timber": 241000000,
+        "Herb": 222000000
+      },
+      "Time": "51d 07:26:52",
+      "TimeSeconds": 4433212,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "20",
+          "Percent": false,
+          "Name": "Alliance Help Count"
+        },
+        {
+          "Value": "59",
+          "Percent": false,
+          "Name": "Alliance Help Duration"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

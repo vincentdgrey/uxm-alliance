@@ -1,0 +1,1050 @@
+﻿{
+  "category": "Research",
+  "group": "Caravan Transport",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 9,
+    "levels": 43,
+    "totalCost": {
+      "Grain": 0,
+      "Timber": 0,
+      "Herb": 0
+    },
+    "totalTime": "5458:36:40",
+    "totalTimeSeconds": 19651000,
+    "totalTimeDays": 227.44
+  },
+  "technologies": [
+    {
+      "Id": "n10001",
+      "Name": "Caravan Expansion",
+      "Description": "Increases basic goods carried by the player Caravan · at max level: +25%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 00:20:00",
+          "TimeSeconds": 174000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 00:20:00",
+          "TimeSeconds": 174000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5220
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 00:20:00",
+          "TimeSeconds": 174000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 00:53:20",
+          "TimeSeconds": 176000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 10420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "2d 00:53:20",
+          "TimeSeconds": 176000,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13020
+        }
+      ]
+    },
+    {
+      "Id": "n10004",
+      "Name": "Rapid Caravan",
+      "Description": "Increases Caravan Movement Speed · at max level: +25%",
+      "After": [
+        "Caravan Expansion"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Caravan Expansion"
+            }
+          ],
+          "Power": 3010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Caravan Expansion"
+            }
+          ],
+          "Power": 6010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Caravan Expansion"
+            }
+          ],
+          "Power": 9020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Caravan Expansion"
+            }
+          ],
+          "Power": 12010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 25,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Caravan Expansion"
+            }
+          ],
+          "Power": 15020
+        }
+      ]
+    },
+    {
+      "Id": "n10002",
+      "Name": "Plunder Mastery",
+      "Description": "Increases Hero\u0027s HP/ATK/DEF when plundering others\u0027 Caravans · at max level: +15%",
+      "After": [
+        "Rapid Caravan"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 3020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 6020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 9020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 12020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 15020
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19010
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 23030
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27010
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31020
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35020
+        }
+      ]
+    },
+    {
+      "Id": "n10003",
+      "Name": "Defense Mastery",
+      "Description": "Increases Hero\u0027s HP/ATK/DEF when guarding their own Caravan · at max level: +15%",
+      "After": [
+        "Rapid Caravan"
+      ],
+      "MaxLevel": 10,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 3010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 6010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 4.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 19:40:00",
+          "TimeSeconds": 330000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 9010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 12020
+        },
+        {
+          "Lv": 5,
+          "Bonus": 7.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "3d 20:46:40",
+          "TimeSeconds": 334000,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Rapid Caravan"
+            }
+          ],
+          "Power": 15020
+        },
+        {
+          "Lv": 6,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 19010
+        },
+        {
+          "Lv": 7,
+          "Bonus": 10.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 23020
+        },
+        {
+          "Lv": 8,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 27030
+        },
+        {
+          "Lv": 9,
+          "Bonus": 13.5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 31010
+        },
+        {
+          "Lv": 10,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "7d 00:20:00",
+          "TimeSeconds": 606000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 35020
+        }
+      ]
+    },
+    {
+      "Id": "n10005",
+      "Name": "Plunder",
+      "Description": "Chance to seize 1 extra cargo upon plunder victory · at max level: +50%",
+      "After": [
+        "Plunder Mastery"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Plunder Mastery"
+            }
+          ],
+          "Power": 4010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Plunder Mastery"
+            }
+          ],
+          "Power": 8020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Plunder Mastery"
+            }
+          ],
+          "Power": 12010
+        },
+        {
+          "Lv": 4,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Plunder Mastery"
+            }
+          ],
+          "Power": 16010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Plunder Mastery"
+            }
+          ],
+          "Power": 20020
+        }
+      ]
+    },
+    {
+      "Id": "n10006",
+      "Name": "Luck",
+      "Description": "Chance to reclaim 1 cargo upon a failed plunder defense · at max level: +50%",
+      "After": [
+        "Defense Mastery"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Defense Mastery"
+            }
+          ],
+          "Power": 4020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Defense Mastery"
+            }
+          ],
+          "Power": 8020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "3",
+              "Tech": "Defense Mastery"
+            }
+          ],
+          "Power": 12020
+        },
+        {
+          "Lv": 4,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "4",
+              "Tech": "Defense Mastery"
+            }
+          ],
+          "Power": 16010
+        },
+        {
+          "Lv": 5,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 22:40:00",
+          "TimeSeconds": 600000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Defense Mastery"
+            }
+          ],
+          "Power": 20010
+        }
+      ]
+    },
+    {
+      "Id": "n10007",
+      "Name": "Extra Caravan",
+      "Description": "Increases Daily Caravan Dispatch Attempts · at max level: +1",
+      "After": [
+        "Plunder",
+        "Luck"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Plunder"
+            },
+            {
+              "Lv": "5",
+              "Tech": "Luck"
+            }
+          ],
+          "Power": 20010
+        }
+      ]
+    },
+    {
+      "Id": "n10008",
+      "Name": "Defense Measures",
+      "Description": "When the same Doctor attacks your Caravan, the number of allowed failures is limited. · at max level: +3",
+      "After": [
+        "Extra Caravan"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 3,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Extra Caravan"
+            }
+          ],
+          "Power": 20010
+        }
+      ]
+    },
+    {
+      "Id": "n10009",
+      "Name": "Pumpkin Carriage",
+      "Description": "Unlock Special Caravans · at max level: +1",
+      "After": [
+        "Extra Caravan"
+      ],
+      "MaxLevel": 1,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": false,
+          "Cost": {
+            "Grain": 0,
+            "Timber": 0,
+            "Herb": 0
+          },
+          "Time": "6d 21:16:40",
+          "TimeSeconds": 595000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Extra Caravan"
+            }
+          ],
+          "Power": 20010
+        }
+      ]
+    }
+  ]
+}

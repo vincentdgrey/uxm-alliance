@@ -1,0 +1,2238 @@
+﻿{
+  "category": "Research",
+  "group": "Squad 1",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 20,
+    "levels": 100,
+    "totalCost": {
+      "Grain": 62157300,
+      "Timber": 62157300,
+      "Herb": 186050000
+    },
+    "totalTime": "925:00:30",
+    "totalTimeSeconds": 3330030,
+    "totalTimeDays": 38.54
+  },
+  "technologies": [
+    {
+      "Id": "n5001",
+      "Name": "Blight Slayer I",
+      "Description": "Squad 1 DMG to Monsters↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46100,
+            "Timber": 46100,
+            "Herb": 134000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73200,
+            "Timber": 73200,
+            "Herb": 223000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000,
+            "Timber": 117000,
+            "Herb": 349000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2430
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 412000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 347000,
+            "Timber": 347000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5010
+        }
+      ]
+    },
+    {
+      "Id": "n5002",
+      "Name": "Boost RES 1",
+      "Description": "Squad 1 Hero DMG Taken from Monsters↓ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 45300,
+            "Timber": 45300,
+            "Herb": 139000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 72200,
+            "Timber": 72200,
+            "Herb": 217000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000,
+            "Timber": 117000,
+            "Herb": 355000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2420
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 141000,
+            "Timber": 141000,
+            "Herb": 413000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3430
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 355000,
+            "Timber": 355000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5010
+        }
+      ]
+    },
+    {
+      "Id": "n5003",
+      "Name": "Assault Drill I",
+      "Description": "Increases Squad 1 Hero ATK · at max level: +5%",
+      "After": [
+        "Blight Slayer I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 72100,
+            "Timber": 72100,
+            "Herb": 223000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Blight Slayer I"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 119000,
+            "Timber": 119000,
+            "Herb": 350000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1830
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 140000,
+            "Timber": 140000,
+            "Herb": 426000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 356000,
+            "Timber": 356000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n5004",
+      "Name": "Load Training I",
+      "Description": "Increases Squad 1 Hero DEF · at max level: +5%",
+      "After": [
+        "Boost RES 1"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73200,
+            "Timber": 73200,
+            "Herb": 222000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Boost RES 1"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000,
+            "Timber": 118000,
+            "Herb": 344000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 140000,
+            "Timber": 140000,
+            "Herb": 428000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 351000,
+            "Timber": 351000,
+            "Herb": 1100000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 594000,
+            "Timber": 594000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n5005",
+      "Name": "Survival Drill I",
+      "Description": "Increases Squad 1 Hero HP · at max level: +5%",
+      "After": [
+        "Assault Drill I",
+        "Load Training I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 72200,
+            "Timber": 72200,
+            "Herb": 223000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Assault Drill I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Load Training I"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 116000,
+            "Timber": 116000,
+            "Herb": 356000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 422000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 355000,
+            "Timber": 355000,
+            "Herb": 1100000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 592000,
+            "Timber": 592000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6510
+        }
+      ]
+    },
+    {
+      "Id": "n5006",
+      "Name": "Resource Gathering I",
+      "Description": "Increases Squad 1 Gathering Speed · at max level: +20%",
+      "After": [
+        "Survival Drill I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 116000,
+            "Timber": 116000,
+            "Herb": 348000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill I"
+            }
+          ],
+          "Power": 1020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 141000,
+            "Timber": 141000,
+            "Herb": 423000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 352000,
+            "Timber": 352000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 16,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 593000,
+            "Timber": 593000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 659000,
+            "Timber": 659000,
+            "Herb": 1900000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7930
+        }
+      ]
+    },
+    {
+      "Id": "n5007",
+      "Name": "Heavy Duty 1",
+      "Description": "Squad 1 Load↑ · at max level: +15%",
+      "After": [
+        "Survival Drill I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000,
+            "Timber": 117000,
+            "Herb": 345000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill I"
+            }
+          ],
+          "Power": 1030
+        },
+        {
+          "Lv": 2,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 423000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 347000,
+            "Timber": 347000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 599000,
+            "Timber": 599000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 660000,
+            "Timber": 660000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7920
+        }
+      ]
+    },
+    {
+      "Id": "n5008",
+      "Name": "Bounty Hunter I",
+      "Description": "Squad 1 March Speed to Monsters↑ · at max level: +10%",
+      "After": [
+        "Resource Gathering I",
+        "Heavy Duty 1"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 416000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 1"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 343000,
+            "Timber": 343000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 659000,
+            "Timber": 659000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 925000,
+            "Timber": 925000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9510
+        }
+      ]
+    },
+    {
+      "Id": "n5009",
+      "Name": "Decapitation Tactics I",
+      "Description": "Squad 1 March Speed to Doctors Increased · at max level: +10%",
+      "After": [
+        "Resource Gathering I",
+        "Heavy Duty 1"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 140000,
+            "Timber": 140000,
+            "Herb": 420000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 1"
+            }
+          ],
+          "Power": 1030
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 351000,
+            "Timber": 351000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 593000,
+            "Timber": 593000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 643000,
+            "Timber": 643000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 903000,
+            "Timber": 903000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9520
+        }
+      ]
+    },
+    {
+      "Id": "n5010",
+      "Name": "Gathering March I",
+      "Description": "Squad 1 March Speed to Resource Spots↑ · at max level: +50%",
+      "After": [
+        "Resource Gathering I",
+        "Heavy Duty 1"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 414000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 1"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 349000,
+            "Timber": 349000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 591000,
+            "Timber": 591000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 662000,
+            "Timber": 662000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 899000,
+            "Timber": 899000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9520
+        }
+      ]
+    },
+    {
+      "Id": "n5011",
+      "Name": "Lightning March I",
+      "Description": "Squad 1 March Speed↑ · at max level: +5%",
+      "After": [
+        "Bounty Hunter I",
+        "Decapitation Tactics I",
+        "Gathering March I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 140000,
+            "Timber": 140000,
+            "Herb": 425000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Bounty Hunter I"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Decapitation Tactics I"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 356000,
+            "Timber": 356000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 585000,
+            "Timber": 585000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 656000,
+            "Timber": 656000,
+            "Herb": 1900000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 919000,
+            "Timber": 919000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9520
+        }
+      ]
+    },
+    {
+      "Id": "n5012",
+      "Name": "Rapid Assault I",
+      "Description": "Hero ATK↑ when Squad 1 attacks a city · at max level: +5%",
+      "After": [
+        "Lightning March I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 356000,
+            "Timber": 356000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March I"
+            }
+          ],
+          "Power": 1630
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 606000,
+            "Timber": 606000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 650000,
+            "Timber": 650000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 920000,
+            "Timber": 920000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11510
+        }
+      ]
+    },
+    {
+      "Id": "n5013",
+      "Name": "Counterattack I",
+      "Description": "Hero ATK↑ when Squad 1 defends a city · at max level: +5%",
+      "After": [
+        "Lightning March I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 350000,
+            "Timber": 350000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March I"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 605000,
+            "Timber": 605000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 648000,
+            "Timber": 648000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 922000,
+            "Timber": 922000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n5014",
+      "Name": "High Alert I",
+      "Description": "Hero DEF↑ when Squad 1 attacks a city · at max level: +5%",
+      "After": [
+        "Rapid Assault I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 356000,
+            "Timber": 356000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Rapid Assault I"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 588000,
+            "Timber": 588000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 663000,
+            "Timber": 663000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 926000,
+            "Timber": 926000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8530
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n5015",
+      "Name": "Defensive Stance I",
+      "Description": "Hero DEF↑ when Squad 1 defends a city · at max level: +5%",
+      "After": [
+        "Counterattack I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 346000,
+            "Timber": 346000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Counterattack I"
+            }
+          ],
+          "Power": 1620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 596000,
+            "Timber": 596000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 657000,
+            "Timber": 657000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 918000,
+            "Timber": 918000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8510
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n5016",
+      "Name": "Bloody Battle I",
+      "Description": "Hero HP↑ when Squad 1 attacks a city · at max level: +5%",
+      "After": [
+        "High Alert I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 348000,
+            "Timber": 348000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "High Alert I"
+            }
+          ],
+          "Power": 1620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 591000,
+            "Timber": 591000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 666000,
+            "Timber": 666000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 901000,
+            "Timber": 901000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11510
+        }
+      ]
+    },
+    {
+      "Id": "n5017",
+      "Name": "Burn the Boats I",
+      "Description": "Hero HP↑ when Squad 1 defends a city · at max level: +5%",
+      "After": [
+        "Defensive Stance I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 353000,
+            "Timber": 353000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Defensive Stance I"
+            }
+          ],
+          "Power": 1630
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 657000,
+            "Timber": 657000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 907000,
+            "Timber": 907000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n5018",
+      "Name": "Physical DMG Mastery I",
+      "Description": "Squad 1 Hero Physical DMG↑ · at max level: +5%",
+      "After": [
+        "Bloody Battle I",
+        "Burn the Boats I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 586000,
+            "Timber": 586000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Bloody Battle I"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Burn the Boats I"
+            }
+          ],
+          "Power": 2130
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 642000,
+            "Timber": 642000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 898000,
+            "Timber": 898000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13920
+        }
+      ]
+    },
+    {
+      "Id": "n5019",
+      "Name": "Energy DMG Mastery I",
+      "Description": "Squad 1 Hero Energy DMG↑ · at max level: +5%",
+      "After": [
+        "Physical DMG Mastery I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Physical DMG Mastery I"
+            }
+          ],
+          "Power": 2120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 646000,
+            "Timber": 646000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 918000,
+            "Timber": 918000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13910
+        }
+      ]
+    },
+    {
+      "Id": "n5020",
+      "Name": "Critical Strike I",
+      "Description": "Squad hero increases enemy troop Death Rate in PVP combat. · at max level: +5%",
+      "After": [
+        "Energy DMG Mastery I"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 665000,
+            "Timber": 665000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Energy DMG Mastery I"
+            }
+          ],
+          "Power": 2210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 911000,
+            "Timber": 911000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11820
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 9000000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16410
+        }
+      ]
+    }
+  ]
+}

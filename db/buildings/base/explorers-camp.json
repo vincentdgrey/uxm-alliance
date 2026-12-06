@@ -1,0 +1,43 @@
+﻿{
+  "category": "Building",
+  "name": "Explorer\u0027s Camp",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 1,
+    "totalCost": {
+      "Grain": 120,
+      "Timber": 120,
+      "Herb": 0
+    },
+    "totalTime": "00:00:02",
+    "totalTimeSeconds": 2,
+    "totalTimeDays": 0,
+    "totalPower": 100
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 120,
+        "Timber": 120,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "100",
+          "Percent": false,
+          "Name": "Accumulated Idle Time"
+        }
+      ],
+      "Power": 100
+    }
+  ]
+}

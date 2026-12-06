@@ -1,0 +1,889 @@
+﻿{
+  "category": "Building",
+  "name": "Infirmary",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 3869102926,
+      "Timber": 1283356450,
+      "Herb": 1043262000
+    },
+    "totalTime": "7180:02:46",
+    "totalTimeSeconds": 25848166,
+    "totalTimeDays": 299.17,
+    "totalPower": 500
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 14,
+        "Timber": 4,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "677",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "500",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 500
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 228,
+        "Timber": 73,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "726",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "1.3",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 984,
+        "Timber": 337,
+        "Herb": 0
+      },
+      "Time": "00:01:02",
+      "TimeSeconds": 62,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "789",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "2",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 2500,
+        "Timber": 836,
+        "Herb": 0
+      },
+      "Time": "00:01:28",
+      "TimeSeconds": 88,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "847",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "2.8",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 19300,
+        "Timber": 6600,
+        "Herb": 0
+      },
+      "Time": "00:10:38",
+      "TimeSeconds": 638,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "891",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "3.4",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 88900,
+        "Timber": 29300,
+        "Herb": 0
+      },
+      "Time": "00:38:20",
+      "TimeSeconds": 2300,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "922",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "4.1",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 188000,
+        "Timber": 63600,
+        "Herb": 0
+      },
+      "Time": "01:13:08",
+      "TimeSeconds": 4388,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "997",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "4.9",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 286000,
+        "Timber": 95700,
+        "Herb": 0
+      },
+      "Time": "02:22:36",
+      "TimeSeconds": 8556,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.018",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "5.6",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 462000,
+        "Timber": 157000,
+        "Herb": 116000
+      },
+      "Time": "03:20:00",
+      "TimeSeconds": 12000,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.08",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "6.5",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 555000,
+        "Timber": 188000,
+        "Herb": 152000
+      },
+      "Time": "04:10:25",
+      "TimeSeconds": 15025,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.131",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "7.4",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 1400000,
+        "Timber": 475000,
+        "Herb": 382000
+      },
+      "Time": "05:25:33",
+      "TimeSeconds": 19533,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.199",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "9",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 2400000,
+        "Timber": 799000,
+        "Herb": 649000
+      },
+      "Time": "07:03:12",
+      "TimeSeconds": 25392,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.219",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "11.1",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 2500000,
+        "Timber": 841000,
+        "Herb": 683000
+      },
+      "Time": "09:10:10",
+      "TimeSeconds": 33010,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.278",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "13.3",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 3800000,
+        "Timber": 1200000,
+        "Herb": 980000
+      },
+      "Time": "11:55:13",
+      "TimeSeconds": 42913,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.346",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "15.8",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 5100000,
+        "Timber": 1700000,
+        "Herb": 1400000
+      },
+      "Time": "16:41:18",
+      "TimeSeconds": 60078,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.374",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "18.9",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 8900000,
+        "Timber": 2900000,
+        "Herb": 2300000
+      },
+      "Time": "23:21:50",
+      "TimeSeconds": 84110,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.411",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "23.1",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 11700000,
+        "Timber": 3900000,
+        "Herb": 3200000
+      },
+      "Time": "1d 08:42:33",
+      "TimeSeconds": 117753,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.464",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "27.6",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 21300000,
+        "Timber": 7000000,
+        "Herb": 5500000
+      },
+      "Time": "1d 21:47:35",
+      "TimeSeconds": 164855,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.543",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "33.8",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 24800000,
+        "Timber": 8200000,
+        "Herb": 6300000
+      },
+      "Time": "2d 16:06:36",
+      "TimeSeconds": 230796,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.592",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "40.2",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 45300000,
+        "Timber": 15100000,
+        "Herb": 12300000
+      },
+      "Time": "3d 17:45:15",
+      "TimeSeconds": 323115,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.639",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "49.2",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 64600000,
+        "Timber": 21600000,
+        "Herb": 16600000
+      },
+      "Time": "5d 00:15:09",
+      "TimeSeconds": 432909,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.661",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "59.8",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 82700000,
+        "Timber": 27200000,
+        "Herb": 22800000
+      },
+      "Time": "6d 12:19:41",
+      "TimeSeconds": 562781,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.694",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "71.6",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 100000000,
+        "Timber": 34100000,
+        "Herb": 25800000
+      },
+      "Time": "8d 11:13:35",
+      "TimeSeconds": 731615,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.76",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "85.1",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 124000000,
+        "Timber": 40900000,
+        "Herb": 35200000
+      },
+      "Time": "11d 20:31:02",
+      "TimeSeconds": 1024262,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.793",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "100",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 217000000,
+        "Timber": 70900000,
+        "Herb": 57200000
+      },
+      "Time": "16d 14:19:26",
+      "TimeSeconds": 1433966,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.835",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "119.6",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 308000000,
+        "Timber": 103000000,
+        "Herb": 77700000
+      },
+      "Time": "23d 05:39:12",
+      "TimeSeconds": 2007552,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.871",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "142.5",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 403000000,
+        "Timber": 134000000,
+        "Herb": 110000000
+      },
+      "Time": "32d 12:42:54",
+      "TimeSeconds": 2810574,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.924",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "169",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 554000000,
+        "Timber": 181000000,
+        "Herb": 155000000
+      },
+      "Time": "45d 13:00:03",
+      "TimeSeconds": 3934803,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.954",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "199.9",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 787000000,
+        "Timber": 266000000,
+        "Herb": 212000000
+      },
+      "Time": "59d 04:54:03",
+      "TimeSeconds": 5115243,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.975",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "237",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 1100000000,
+        "Timber": 362000000,
+        "Herb": 297000000
+      },
+      "Time": "76d 23:10:17",
+      "TimeSeconds": 6649817,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.03",
+          "Percent": false,
+          "Name": "Infirmary Capacity"
+        },
+        {
+          "Value": "280.5",
+          "Percent": false,
+          "Name": "Infirmary Healing Speed"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

@@ -1,0 +1,889 @@
+﻿{
+  "category": "Building",
+  "name": "Antitoxin Workshop",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 431817234,
+      "Timber": 431817234,
+      "Herb": 141025500
+    },
+    "totalTime": "1196:55:18",
+    "totalTimeSeconds": 4308918,
+    "totalTimeDays": 49.87,
+    "totalPower": 400
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 9,
+        "Timber": 9,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.556",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "400",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 400
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 148,
+        "Timber": 148,
+        "Herb": 0
+      },
+      "Time": "00:00:05",
+      "TimeSeconds": 5,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.803",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "1.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 677,
+        "Timber": 677,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.212",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "1.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 1600,
+        "Timber": 1600,
+        "Herb": 0
+      },
+      "Time": "00:03:40",
+      "TimeSeconds": 220,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.64",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "2.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 3600,
+        "Timber": 3600,
+        "Herb": 0
+      },
+      "Time": "00:05:00",
+      "TimeSeconds": 300,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8.095",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 10500,
+        "Timber": 10500,
+        "Herb": 0
+      },
+      "Time": "00:08:00",
+      "TimeSeconds": 480,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10.28",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "3.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 20900,
+        "Timber": 20900,
+        "Herb": 0
+      },
+      "Time": "00:10:40",
+      "TimeSeconds": 640,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11.738",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 31900,
+        "Timber": 31900,
+        "Herb": 0
+      },
+      "Time": "00:25:50",
+      "TimeSeconds": 1550,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13.191",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "4.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 52100,
+        "Timber": 52100,
+        "Herb": 16600
+      },
+      "Time": "00:35:55",
+      "TimeSeconds": 2155,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "16.757",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "5.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 62800,
+        "Timber": 62800,
+        "Herb": 19100
+      },
+      "Time": "00:44:47",
+      "TimeSeconds": 2687,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "21.115",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "5.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 157000,
+        "Timber": 157000,
+        "Herb": 51300
+      },
+      "Time": "00:54:15",
+      "TimeSeconds": 3255,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "26.196",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "6.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 259000,
+        "Timber": 259000,
+        "Herb": 86700
+      },
+      "Time": "01:10:32",
+      "TimeSeconds": 4232,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "31.28",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "7.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 282000,
+        "Timber": 282000,
+        "Herb": 92800
+      },
+      "Time": "01:31:41",
+      "TimeSeconds": 5501,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "35.587",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "8.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 393000,
+        "Timber": 393000,
+        "Herb": 132000
+      },
+      "Time": "01:59:13",
+      "TimeSeconds": 7153,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "41.341",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "9.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 574000,
+        "Timber": 574000,
+        "Herb": 177000
+      },
+      "Time": "02:46:53",
+      "TimeSeconds": 10013,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "49.249",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "10.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 968000,
+        "Timber": 968000,
+        "Herb": 330000
+      },
+      "Time": "03:53:38",
+      "TimeSeconds": 14018,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "57.228",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "12.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 1200000,
+        "Timber": 1200000,
+        "Herb": 421000
+      },
+      "Time": "05:27:06",
+      "TimeSeconds": 19626,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "66.578",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "14",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 2300000,
+        "Timber": 2300000,
+        "Herb": 720000
+      },
+      "Time": "07:37:56",
+      "TimeSeconds": 27476,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "78.07",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "16.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 2700000,
+        "Timber": 2700000,
+        "Herb": 879000
+      },
+      "Time": "10:41:06",
+      "TimeSeconds": 38466,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "92.532",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "19.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 4900000,
+        "Timber": 4900000,
+        "Herb": 1600000
+      },
+      "Time": "14:57:32",
+      "TimeSeconds": 53852,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "108.372",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "22.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 7000000,
+        "Timber": 7000000,
+        "Herb": 2300000
+      },
+      "Time": "20:02:32",
+      "TimeSeconds": 72152,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "118.404",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "27.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 9100000,
+        "Timber": 9100000,
+        "Herb": 2800000
+      },
+      "Time": "1d 02:03:17",
+      "TimeSeconds": 93797,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "128.497",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "31.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 10800000,
+        "Timber": 10800000,
+        "Herb": 3400000
+      },
+      "Time": "1d 09:52:16",
+      "TimeSeconds": 121936,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "138.622",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "37.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 14200000,
+        "Timber": 14200000,
+        "Herb": 4700000
+      },
+      "Time": "1d 23:25:11",
+      "TimeSeconds": 170711,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "148.709",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "43.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 24500000,
+        "Timber": 24500000,
+        "Herb": 7500000
+      },
+      "Time": "2d 18:23:15",
+      "TimeSeconds": 238995,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "162.419",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "50.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 34900000,
+        "Timber": 34900000,
+        "Herb": 10800000
+      },
+      "Time": "3d 20:56:32",
+      "TimeSeconds": 334592,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "176.12",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "59.8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 43500000,
+        "Timber": 43500000,
+        "Herb": 14400000
+      },
+      "Time": "5d 10:07:09",
+      "TimeSeconds": 468429,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "189.764",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "70.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 61400000,
+        "Timber": 61400000,
+        "Herb": 21000000
+      },
+      "Time": "7d 14:10:01",
+      "TimeSeconds": 655801,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "212.155",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "82.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 86500000,
+        "Timber": 86500000,
+        "Herb": 29000000
+      },
+      "Time": "9d 20:49:01",
+      "TimeSeconds": 852541,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "235.121",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "97.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 126000000,
+        "Timber": 126000000,
+        "Herb": 40600000
+      },
+      "Time": "12d 19:51:43",
+      "TimeSeconds": 1108303,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "259.666",
+          "Percent": false,
+          "Name": "Antitoxin Output/Hour"
+        },
+        {
+          "Value": "114.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

@@ -259,6 +259,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
   const pages = [
     { file: "pages/actividades-diarias.html", theme: "subpage-daily", initial: "A" },
     { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
+    { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
     { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
     { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
     { file: "pages/estrategia.html", theme: "subpage-strategy", initial: "B" },
@@ -427,10 +428,10 @@ test("las traducciones del calendario viven en el archivo i18n de actividades", 
   assert.match(js, /T\.bsPast/);
   assert.match(js, /T\.bsCurrent/);
   assert.match(js, /T\.bsNext/);
-  const headers = i18n.match(/bsHeaders:\[/g) || [];
+  const headers = i18n.match(/bsHeaders:\s*\[/g) || [];
   assert.equal(headers.length, 11);
   for (const key of ["bsPast", "bsCurrent", "bsNext"]) {
-    const found = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
+    const found = i18n.match(new RegExp(`${key}:\\s*"[^"]+"`, "g")) || [];
     assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
   }
 });
@@ -442,11 +443,11 @@ test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos 
   assert.match(html, /id="survivalMessage" data-i18n-text="survivalMessage"/);
   assert.match(html, /id="allianceMessage" data-i18n-text="allianceMessage"/);
   for (const key of ["survivalMessage", "allianceMessage"]) {
-    const matches = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
+    const matches = i18n.match(new RegExp(`${key}:\\s*"[^"]+"`, "g")) || [];
     assert.equal(matches.length, 11, key + " debe existir en los 11 idiomas");
   }
-  assert.match(i18n, /survivalMessage:"Ciclo automático de actividades, calculado según el horario del navegador web, indicando el tiempo transcurrido del evento actual y cuanto falta para terminar\."/);
-  assert.match(i18n, /allianceMessage:"Listado de actividades basadas en el Duelo de Alianzas, te permitirá realizar las actividades del dia actual y futuro/);
+  assert.match(i18n, /survivalMessage:\s*"Ciclo automático de actividades, calculado según el horario del navegador web, indicando el tiempo transcurrido del evento actual y cuanto falta para terminar\."/);
+  assert.match(i18n, /allianceMessage:\s*"Listado de actividades basadas en el Duelo de Alianzas, te permitirá realizar las actividades del dia actual y futuro/);
 });
 
 test("los titulos del duelo de alianzas muestran el reset local en formato YYYY.MM.DD HH:mm", () => {
@@ -542,9 +543,9 @@ test("el encabezado del cronograma de batalla se traduce en todos los idiomas", 
   assert.match(js, /setSectionTitle\(heading, T\[key\]\)/);
   assert.match(js, /applySectionTitles\(\);/);
   assert.match(js, /initial\.className = "info-initial"/);
-  const matches = i18n.match(/scheduleBattleSurvival:"[^"]+"/g) || [];
+  const matches = i18n.match(/scheduleBattleSurvival:\s*"[^"]+"/g) || [];
   assert.equal(matches.length, 11);
-  assert.match(i18n, /scheduleBattleSurvival:"Cronograma Batalla Supervivencia"/);
+  assert.match(i18n, /scheduleBattleSurvival:\s*"Cronograma Batalla Supervivencia"/);
 });
 
 test("actividades diarias incluye el calendario de duelo de alianzas sin informacion de zona horaria", () => {
@@ -1026,10 +1027,30 @@ test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el c
 
   /* El tick actualiza el valor en su propio nodo, sin vaciar la celda. */
   assert.match(js, /counter\.valueEl\.textContent = result\.text/);
-  assert.match(js, /counter\.startEl\.textContent = result\.state === STATE_COUNTDOWN \? counter\.startText \|\| "" : ""/);
+  assert.match(js, /if \(result\.state === STATE_COUNTDOWN\) \{/);
+  assert.match(js, /counter\.startEl\.textContent = counter\.startText \|\| ""/);
+  assert.match(js, /counter\.startEl\.textContent = ""/);
 
   /* La mejora es exclusiva del dia en curso. */
   assert.match(js, /offset === 0 \? "⏱ " \+ fmtStartTime\(startDayMs, r\.startSec\) : ""/);
+});
+
+test("la tarea que se repite varias veces se muestra como una sola fila", () => {
+  const js = read("js/activities-daily.js");
+
+  /* La actividad repetida se declara en el codigo y sus filas se consolidan
+     al agrupar por evento. */
+  assert.match(js, /var MULTI_TIME_CODE = "ELIXIR"/);
+  assert.match(js, /if \(r\.code_task === MULTI_TIME_CODE\)/);
+  assert.match(js, /function multiTimeCounterState\(serverTimes, nowSec\)/);
+
+  /* La fila consolidada conserva su primer horario y la lista completa. */
+  assert.match(js, /serverTimes: \[\{/);
+  assert.match(js, /multiTimeCounterState\(r\.serverTimes, nowSec\)/);
+  assert.match(js, /multiTimeCounterState\(counter\.serverTimes, nowSec\)/);
+
+  /* El estado normal se aplica cuando ya termino la ultima tanda. */
+  assert.match(js, /return \{ state: STATE_FINISHED, text: FINISHED_LABEL, startSec: lastStartSec \};/);
 });
 
 test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
@@ -1146,9 +1167,9 @@ test("los estilos manuales del titulo del duelo de alianzas se conservan", () =>
 
 test("el texto introductorio de actividades diarias explica el contenido de la pagina", () => {
   const i18n = readI18n(pageI18n.daily);
-  const matches = i18n.match(/pageDailyLead:"[^"]+"/g) || [];
+  const matches = i18n.match(/pageDailyLead:\s*"[^"]+"/g) || [];
   assert.equal(matches.length, 11);
-  assert.match(i18n, /pageDailyLead:"Detalles de las actividades diarias que te ayudaran a mejorar diariamente\."/);
+  assert.match(i18n, /pageDailyLead:\s*"Detalles de las actividades diarias que te ayudaran a mejorar diariamente\."/);
 });
 
 test("el calendario no altera el titulo ni el idioma de la pagina", () => {

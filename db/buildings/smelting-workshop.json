@@ -1,0 +1,889 @@
+﻿{
+  "category": "Building",
+  "name": "Smelting Workshop",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 843668734,
+      "Timber": 843668734,
+      "Herb": 423410900
+    },
+    "totalTime": "2393:38:20",
+    "totalTimeSeconds": 8617100,
+    "totalTimeDays": 99.73,
+    "totalPower": 700
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 9,
+        "Timber": 9,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "700",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 700
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 148,
+        "Timber": 148,
+        "Herb": 0
+      },
+      "Time": "00:00:20",
+      "TimeSeconds": 20,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "1.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 677,
+        "Timber": 677,
+        "Herb": 0
+      },
+      "Time": "00:00:30",
+      "TimeSeconds": 30,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "2.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 1700,
+        "Timber": 1700,
+        "Herb": 0
+      },
+      "Time": "00:04:00",
+      "TimeSeconds": 240,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "2.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 6900,
+        "Timber": 6900,
+        "Herb": 0
+      },
+      "Time": "00:08:00",
+      "TimeSeconds": 480,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "3.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 20300,
+        "Timber": 20300,
+        "Herb": 0
+      },
+      "Time": "00:10:35",
+      "TimeSeconds": 635,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "14",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "4.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 42600,
+        "Timber": 42600,
+        "Herb": 0
+      },
+      "Time": "00:25:55",
+      "TimeSeconds": 1555,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "17",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "4.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 64400,
+        "Timber": 64400,
+        "Herb": 0
+      },
+      "Time": "00:49:59",
+      "TimeSeconds": 2999,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "19",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "5.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 100000,
+        "Timber": 100000,
+        "Herb": 49800
+      },
+      "Time": "01:08:31",
+      "TimeSeconds": 4111,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "20",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "6.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 119000,
+        "Timber": 119000,
+        "Herb": 57100
+      },
+      "Time": "01:28:53",
+      "TimeSeconds": 5333,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "23",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "6.9",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 314000,
+        "Timber": 314000,
+        "Herb": 157000
+      },
+      "Time": "01:48:31",
+      "TimeSeconds": 6511,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "25",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "8",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 525000,
+        "Timber": 525000,
+        "Herb": 248000
+      },
+      "Time": "02:21:04",
+      "TimeSeconds": 8464,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "26",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "9.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 570000,
+        "Timber": 570000,
+        "Herb": 280000
+      },
+      "Time": "03:03:23",
+      "TimeSeconds": 11003,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "29",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "10.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 804000,
+        "Timber": 804000,
+        "Herb": 406000
+      },
+      "Time": "03:58:25",
+      "TimeSeconds": 14305,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "30",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "12",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 1000000,
+        "Timber": 1000000,
+        "Herb": 575000
+      },
+      "Time": "05:33:46",
+      "TimeSeconds": 20026,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "31",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "13.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 2000000,
+        "Timber": 2000000,
+        "Herb": 938000
+      },
+      "Time": "07:47:16",
+      "TimeSeconds": 28036,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "35",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "16.2",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 2700000,
+        "Timber": 2700000,
+        "Herb": 1400000
+      },
+      "Time": "10:54:11",
+      "TimeSeconds": 39251,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "36",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "19.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 4400000,
+        "Timber": 4400000,
+        "Herb": 2200000
+      },
+      "Time": "15:15:52",
+      "TimeSeconds": 54952,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "38",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "22.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 5500000,
+        "Timber": 5500000,
+        "Herb": 2800000
+      },
+      "Time": "21:22:12",
+      "TimeSeconds": 76932,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "39",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "26.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 9800000,
+        "Timber": 9800000,
+        "Herb": 4700000
+      },
+      "Time": "1d 05:55:05",
+      "TimeSeconds": 107705,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "43",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "31.6",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 14500000,
+        "Timber": 14500000,
+        "Herb": 6500000
+      },
+      "Time": "1d 16:05:03",
+      "TimeSeconds": 144303,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "44",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "37.9",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 17500000,
+        "Timber": 17500000,
+        "Herb": 8400000
+      },
+      "Time": "2d 04:06:34",
+      "TimeSeconds": 187594,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "45",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "45",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 24100000,
+        "Timber": 24100000,
+        "Herb": 11500000
+      },
+      "Time": "2d 19:44:32",
+      "TimeSeconds": 243872,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "48",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "53.1",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 27900000,
+        "Timber": 27900000,
+        "Herb": 13900000
+      },
+      "Time": "3d 22:50:21",
+      "TimeSeconds": 341421,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "49",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "62",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 45700000,
+        "Timber": 45700000,
+        "Herb": 24000000
+      },
+      "Time": "5d 12:46:29",
+      "TimeSeconds": 477989,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "53",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "73.4",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 64500000,
+        "Timber": 64500000,
+        "Herb": 31500000
+      },
+      "Time": "7d 17:53:04",
+      "TimeSeconds": 669184,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "54",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "87",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 89500000,
+        "Timber": 89500000,
+        "Herb": 43400000
+      },
+      "Time": "10d 20:14:18",
+      "TimeSeconds": 936858,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "55",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "102.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 117000000,
+        "Timber": 117000000,
+        "Herb": 61100000
+      },
+      "Time": "15d 04:20:01",
+      "TimeSeconds": 1311601,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "59",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "120.7",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 172000000,
+        "Timber": 172000000,
+        "Herb": 84300000
+      },
+      "Time": "19d 17:38:02",
+      "TimeSeconds": 1705082,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "61",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "142.5",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 243000000,
+        "Timber": 243000000,
+        "Herb": 125000000
+      },
+      "Time": "25d 15:43:26",
+      "TimeSeconds": 2216606,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "62",
+          "Percent": false,
+          "Name": "Gearstone Output/Hour"
+        },
+        {
+          "Value": "168.3",
+          "Percent": false,
+          "Name": "Max Production Time"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

@@ -1,0 +1,2238 @@
+﻿{
+  "category": "Research",
+  "group": "Squad 4",
+  "updated": "2026-12-04",
+  "summary": {
+    "technologies": 20,
+    "levels": 100,
+    "totalCost": {
+      "Grain": 62201200,
+      "Timber": 62201200,
+      "Herb": 185939000
+    },
+    "totalTime": "925:00:30",
+    "totalTimeSeconds": 3330030,
+    "totalTimeDays": 38.54
+  },
+  "technologies": [
+    {
+      "Id": "n8001",
+      "Name": "Blight Slayer IV",
+      "Description": "Squad 4 DMG to Monsters↑ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46100,
+            "Timber": 46100,
+            "Herb": 135000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 71900,
+            "Timber": 71900,
+            "Herb": 217000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 115000,
+            "Timber": 115000,
+            "Herb": 346000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 418000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 345000,
+            "Timber": 345000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5020
+        }
+      ]
+    },
+    {
+      "Id": "n8002",
+      "Name": "Boost RES 4",
+      "Description": "Squad 4 Hero DMG Taken from Monsters↓ · at max level: +5%",
+      "After": [],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 46100,
+            "Timber": 46100,
+            "Herb": 139000
+          },
+          "Time": "00:41:00",
+          "TimeSeconds": 2460,
+          "Requires": [
+            {
+              "Lv": "8",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73500,
+            "Timber": 73500,
+            "Herb": 216000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1420
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 116000,
+            "Timber": 116000,
+            "Herb": 350000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2410
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 419000
+          },
+          "Time": "01:43:00",
+          "TimeSeconds": 6180,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3410
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 354000,
+            "Timber": 354000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5010
+        }
+      ]
+    },
+    {
+      "Id": "n8003",
+      "Name": "Assault Drill IV",
+      "Description": "Increases Squad 4 Hero ATK · at max level: +5%",
+      "After": [
+        "Blight Slayer IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73100,
+            "Timber": 73100,
+            "Herb": 222000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Blight Slayer IV"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000,
+            "Timber": 118000,
+            "Herb": 348000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 423000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 354000,
+            "Timber": 354000,
+            "Herb": 1100000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 593000,
+            "Timber": 593000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6510
+        }
+      ]
+    },
+    {
+      "Id": "n8004",
+      "Name": "Load Training IV",
+      "Description": "Increases Squad 4 Hero DEF · at max level: +5%",
+      "After": [
+        "Boost RES 4"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 73200,
+            "Timber": 73200,
+            "Herb": 220000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Boost RES 4"
+            }
+          ],
+          "Power": 810
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 118000,
+            "Timber": 118000,
+            "Herb": 349000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 426000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 346000,
+            "Timber": 346000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 588000,
+            "Timber": 588000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6510
+        }
+      ]
+    },
+    {
+      "Id": "n8005",
+      "Name": "Survival Drill IV",
+      "Description": "Increases Squad 4 Hero HP · at max level: +5%",
+      "After": [
+        "Assault Drill IV",
+        "Load Training IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 72300,
+            "Timber": 72300,
+            "Herb": 219000
+          },
+          "Time": "00:53:00",
+          "TimeSeconds": 3180,
+          "Requires": [
+            {
+              "Lv": "9",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Assault Drill IV"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Load Training IV"
+            }
+          ],
+          "Power": 820
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 116000,
+            "Timber": 116000,
+            "Herb": 356000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 1820
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 141000,
+            "Timber": 141000,
+            "Herb": 417000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2820
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 352000,
+            "Timber": 352000,
+            "Herb": 1000000
+          },
+          "Time": "02:34:30",
+          "TimeSeconds": 9270,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4420
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6520
+        }
+      ]
+    },
+    {
+      "Id": "n8006",
+      "Name": "Resource Gathering IV",
+      "Description": "Increases Squad 4 Gathering Speed · at max level: +20%",
+      "After": [
+        "Survival Drill IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 117000,
+            "Timber": 117000,
+            "Herb": 345000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill IV"
+            }
+          ],
+          "Power": 1020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 139000,
+            "Timber": 139000,
+            "Herb": 428000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2020
+        },
+        {
+          "Lv": 3,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 347000,
+            "Timber": 347000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3610
+        },
+        {
+          "Lv": 4,
+          "Bonus": 16,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 596000,
+            "Timber": 596000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5710
+        },
+        {
+          "Lv": 5,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 654000,
+            "Timber": 654000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7920
+        }
+      ]
+    },
+    {
+      "Id": "n8007",
+      "Name": "Heavy Duty 4",
+      "Description": "Squad 4 Load↑ · at max level: +15%",
+      "After": [
+        "Survival Drill IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 115000,
+            "Timber": 115000,
+            "Herb": 347000
+          },
+          "Time": "01:08:00",
+          "TimeSeconds": 4080,
+          "Requires": [
+            {
+              "Lv": "10",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Survival Drill IV"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 417000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2010
+        },
+        {
+          "Lv": 3,
+          "Bonus": 9,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 346000,
+            "Timber": 346000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3620
+        },
+        {
+          "Lv": 4,
+          "Bonus": 12,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 583000,
+            "Timber": 583000,
+            "Herb": 1800000
+          },
+          "Time": "03:51:40",
+          "TimeSeconds": 13900,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5720
+        },
+        {
+          "Lv": 5,
+          "Bonus": 15,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 648000,
+            "Timber": 648000,
+            "Herb": 1900000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7920
+        }
+      ]
+    },
+    {
+      "Id": "n8008",
+      "Name": "Bounty Hunter IV",
+      "Description": "Squad 4 March Speed to Monsters↑ · at max level: +10%",
+      "After": [
+        "Resource Gathering IV",
+        "Heavy Duty 4"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 422000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering IV"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 4"
+            }
+          ],
+          "Power": 1020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 349000,
+            "Timber": 349000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 587000,
+            "Timber": 587000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 662000,
+            "Timber": 662000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 922000,
+            "Timber": 922000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9520
+        }
+      ]
+    },
+    {
+      "Id": "n8009",
+      "Name": "Decapitation Tactics IV",
+      "Description": "Squad 4 March Speed to Doctors↑ · at max level: +10%",
+      "After": [
+        "Resource Gathering IV",
+        "Heavy Duty 4"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 428000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering IV"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 4"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 347000,
+            "Timber": 347000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2620
+        },
+        {
+          "Lv": 3,
+          "Bonus": 6,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 595000,
+            "Timber": 595000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4710
+        },
+        {
+          "Lv": 4,
+          "Bonus": 8,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 657000,
+            "Timber": 657000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 5,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 919000,
+            "Timber": 919000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9510
+        }
+      ]
+    },
+    {
+      "Id": "n8010",
+      "Name": "Gathering March IV",
+      "Description": "Squad 4 March Speed to Resource Spots↑ · at max level: +50%",
+      "After": [
+        "Resource Gathering IV",
+        "Heavy Duty 4"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 10,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 138000,
+            "Timber": 138000,
+            "Herb": 413000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Resource Gathering IV"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Heavy Duty 4"
+            }
+          ],
+          "Power": 1020
+        },
+        {
+          "Lv": 2,
+          "Bonus": 20,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 350000,
+            "Timber": 350000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 30,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 604000,
+            "Timber": 604000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 40,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 666000,
+            "Timber": 666000,
+            "Herb": 1900000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 50,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 932000,
+            "Timber": 932000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9520
+        }
+      ]
+    },
+    {
+      "Id": "n8011",
+      "Name": "Lightning March IV",
+      "Description": "Squad 4 March Speed↑ · at max level: +5%",
+      "After": [
+        "Bounty Hunter IV",
+        "Decapitation Tactics IV",
+        "Gathering March IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 142000,
+            "Timber": 142000,
+            "Herb": 419000
+          },
+          "Time": "01:42:00",
+          "TimeSeconds": 6120,
+          "Requires": [
+            {
+              "Lv": "11",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Bounty Hunter IV"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Decapitation Tactics IV"
+            }
+          ],
+          "Power": 1010
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 353000,
+            "Timber": 353000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 2610
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 601000,
+            "Timber": 601000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4720
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 645000,
+            "Timber": 645000,
+            "Herb": 2000000
+          },
+          "Time": "07:20:00",
+          "TimeSeconds": 26400,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 899000,
+            "Timber": 899000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9510
+        }
+      ]
+    },
+    {
+      "Id": "n8012",
+      "Name": "Rapid Assault IV",
+      "Description": "Hero ATK↑ when Squad 4 attacks a city · at max level: +5%",
+      "After": [
+        "Lightning March IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 345000,
+            "Timber": 345000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March IV"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 586000,
+            "Timber": 586000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 655000,
+            "Timber": 655000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 923000,
+            "Timber": 923000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11510
+        }
+      ]
+    },
+    {
+      "Id": "n8013",
+      "Name": "Counterattack IV",
+      "Description": "Hero ATK↑ when Squad 4 defends a city · at max level: +5%",
+      "After": [
+        "Lightning March IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 350000,
+            "Timber": 350000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Lightning March IV"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 584000,
+            "Timber": 584000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 665000,
+            "Timber": 665000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 918000,
+            "Timber": 918000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n8014",
+      "Name": "High Alert IV",
+      "Description": "Hero DEF↑ when Squad 4 attacks a city · at max level: +5%",
+      "After": [
+        "Rapid Assault IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 343000,
+            "Timber": 343000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Rapid Assault IV"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 602000,
+            "Timber": 602000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 651000,
+            "Timber": 651000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 932000,
+            "Timber": 932000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11510
+        }
+      ]
+    },
+    {
+      "Id": "n8015",
+      "Name": "Defensive Stance IV",
+      "Description": "Hero DEF↑ when Squad 4 defends a city · at max level: +5%",
+      "After": [
+        "Counterattack IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 344000,
+            "Timber": 344000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Counterattack IV"
+            }
+          ],
+          "Power": 1610
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 588000,
+            "Timber": 588000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 655000,
+            "Timber": 655000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 917000,
+            "Timber": 917000,
+            "Herb": 2700000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n8016",
+      "Name": "Bloody Battle IV",
+      "Description": "Hero HP↑ when Squad 4 attacks a city · at max level: +5%",
+      "After": [
+        "High Alert IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 350000,
+            "Timber": 350000,
+            "Herb": 1100000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "High Alert IV"
+            }
+          ],
+          "Power": 1620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 605000,
+            "Timber": 605000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3720
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 663000,
+            "Timber": 663000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 909000,
+            "Timber": 909000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8520
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11520
+        }
+      ]
+    },
+    {
+      "Id": "n8017",
+      "Name": "Burn the Boats IV",
+      "Description": "Hero HP↑ when Squad 4 defends a city · at max level: +5%",
+      "After": [
+        "Defensive Stance IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 357000,
+            "Timber": 357000,
+            "Herb": 1000000
+          },
+          "Time": "02:33:00",
+          "TimeSeconds": 9180,
+          "Requires": [
+            {
+              "Lv": "12",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "1",
+              "Tech": "Defensive Stance IV"
+            }
+          ],
+          "Power": 1620
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 598000,
+            "Timber": 598000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 3710
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 648000,
+            "Timber": 648000,
+            "Herb": 2000000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 5910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 899000,
+            "Timber": 899000,
+            "Herb": 2800000
+          },
+          "Time": "14:38:20",
+          "TimeSeconds": 52700,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 8530
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11510
+        }
+      ]
+    },
+    {
+      "Id": "n8018",
+      "Name": "Physical DMG Mastery IV",
+      "Description": "Squad 4 Hero Physical DMG↑ · at max level: +5%",
+      "After": [
+        "Bloody Battle IV",
+        "Burn the Boats IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 603000,
+            "Timber": 603000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Bloody Battle IV"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Burn the Boats IV"
+            }
+          ],
+          "Power": 2110
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 664000,
+            "Timber": 664000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4320
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 922000,
+            "Timber": 922000,
+            "Herb": 2700000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6910
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6900000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13910
+        }
+      ]
+    },
+    {
+      "Id": "n8019",
+      "Name": "Energy DMG Mastery IV",
+      "Description": "Squad 4 Hero Energy DMG↑ · at max level: +5%",
+      "After": [
+        "Physical DMG Mastery IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 591000,
+            "Timber": 591000,
+            "Herb": 1800000
+          },
+          "Time": "03:48:20",
+          "TimeSeconds": 13700,
+          "Requires": [
+            {
+              "Lv": "13",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Physical DMG Mastery IV"
+            }
+          ],
+          "Power": 2120
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 662000,
+            "Timber": 662000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4310
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 927000,
+            "Timber": 927000,
+            "Herb": 2800000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 6920
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3900000
+          },
+          "Time": "1d 03:48:20",
+          "TimeSeconds": 100100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 9910
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 13910
+        }
+      ]
+    },
+    {
+      "Id": "n8020",
+      "Name": "Critical Strike IV",
+      "Description": "Squad hero increases enemy troop Death Rate in PVP combat. · at max level: +5%",
+      "After": [
+        "Energy DMG Mastery IV"
+      ],
+      "MaxLevel": 5,
+      "Levels": [
+        {
+          "Lv": 1,
+          "Bonus": 1,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 644000,
+            "Timber": 644000,
+            "Herb": 1900000
+          },
+          "Time": "07:15:00",
+          "TimeSeconds": 26100,
+          "Requires": [
+            {
+              "Lv": "14",
+              "Tech": "Research Lab"
+            },
+            {
+              "Lv": "2",
+              "Tech": "Energy DMG Mastery IV"
+            }
+          ],
+          "Power": 2210
+        },
+        {
+          "Lv": 2,
+          "Bonus": 2,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 914000,
+            "Timber": 914000,
+            "Herb": 2800000
+          },
+          "Time": "14:30:00",
+          "TimeSeconds": 52200,
+          "Requires": [
+            {
+              "Lv": "15",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 4810
+        },
+        {
+          "Lv": 3,
+          "Bonus": 3,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 1300000,
+            "Timber": 1300000,
+            "Herb": 3800000
+          },
+          "Time": "1d 03:31:40",
+          "TimeSeconds": 99100,
+          "Requires": [
+            {
+              "Lv": "16",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 7810
+        },
+        {
+          "Lv": 4,
+          "Bonus": 4,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 2300000,
+            "Timber": 2300000,
+            "Herb": 6800000
+          },
+          "Time": "2d 02:00:00",
+          "TimeSeconds": 180000,
+          "Requires": [
+            {
+              "Lv": "17",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 11810
+        },
+        {
+          "Lv": 5,
+          "Bonus": 5,
+          "BonusPercent": true,
+          "Cost": {
+            "Grain": 3000000,
+            "Timber": 3000000,
+            "Herb": 8900000
+          },
+          "Time": "3d 13:00:00",
+          "TimeSeconds": 306000,
+          "Requires": [
+            {
+              "Lv": "18",
+              "Tech": "Research Lab"
+            }
+          ],
+          "Power": 16420
+        }
+      ]
+    }
+  ]
+}

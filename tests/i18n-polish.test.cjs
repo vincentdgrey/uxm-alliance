@@ -56,6 +56,7 @@ const pages = [
   "estrategia",
   "contacto",
   "reino",
+  "hero-upgrade",
   "index"
 ];
 

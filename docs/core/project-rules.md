@@ -23,6 +23,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `index.html` | Página principal (Home), en la raíz del repositorio |
 | `pages/actividades-diarias.html` | Actividades Diarias |
 | `pages/reino.html` | Reino |
+| `pages/hero-upgrade.html` | HERO UPGRADE (Mejora de Héroe) |
 | `pages/normas-uxm.html` | Normas UXM |
 | `pages/video-tutoriales.html` | Video Tutoriales |
 | `pages/estrategia.html` | Estrategia |
@@ -30,11 +31,13 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `css/style.css` | Estilos del sitio (se carga después de Bootstrap) |
 | `css/activities-daily.css` | Estilos propios de los cronogramas (solo en actividades diarias) |
 | `css/reino.css` | Estilos propios de la subpágina Reino (solo en Reino) |
+| `css/hero-upgrade.css` | Estilos propios de la subpágina HERO UPGRADE (solo en HERO UPGRADE) |
 | `css/estrategia.css` | Estilos propios de la Biblioteca Estratégica (solo en Estrategia) |
 | `js/i18n.js` | Núcleo común de textos por idioma (11 idiomas) |
 | `js/i18n/index/i18n.js` | Textos i18n propios de la portada |
 | `js/i18n/actividades-diarias/i18n.js` | Textos i18n propios de Actividades Diarias |
 | `js/i18n/reino/i18n.js` | Textos i18n propios de Reino |
+| `js/i18n/hero-upgrade/i18n.js` | Textos i18n propios de HERO UPGRADE |
 | `js/i18n/normas-uxm/i18n.js` | Textos i18n propios de Normas UXM |
 | `js/i18n/video-tutoriales/i18n.js` | Textos i18n propios de Video Tutoriales |
 | `js/i18n/estrategia/i18n.js` | Textos i18n propios de Estrategia |
@@ -44,11 +47,15 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `js/activities-daily.js` | Script único de la subpágina de actividades diarias: datos, cronogramas y utilidades |
 | `js/reino.js` | Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto `KINGDOM`) |
 | `js/reino-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
+| `js/hero-upgrade.js` | Ruta Investigación de HERO UPGRADE: menú de niveles, tabla de tecnologías a actualizar y persistencia local |
 | `js/strategy-library.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
 | `js/video-cards.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
 | `media/subpages/*.svg` | Fondos temáticos de las portadas de subpágina |
 | `db/library/*.json` | Temas de la Biblioteca Estratégica e índice manual |
 | `db/kvk/*.json` | Eventos de Guerra de Reinos e índice manual |
+| `db/research/*.json` | Grupos de tecnologías de investigación e índice manual (HERO UPGRADE) |
+| `db/buildings/*.json` | Niveles de edificios e índice manual (HERO UPGRADE) |
+| `db/player/research.json` | Niveles del jugador base para la Ruta Investigación (HERO UPGRADE) |
 | `tests/ui-contract.test.cjs` | Contrato funcional y visual del sitio |
 
 **Todas las subpáginas viven en `./pages/`.** Solo `index.html` permanece en la raíz.
@@ -95,7 +102,7 @@ Reglas:
 - `allianceMessage` de la portada usa el texto manual vigente de `index.html` como fuente y se traduce a los 11 idiomas. La subpágina de Actividades Diarias define una clave `allianceMessage` propia en su archivo i18n.
 - Las etiquetas de la tabla de bonos tienen su propia clave por fila, de modo que los porcentajes y las estrellas quedan fuera del ámbito de la traducción.
 - La clave `visitTitle` replica el encabezado de la sección de alianza y debe existir en los 11 idiomas, aunque hoy solo la consume la navegación.
-- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead` y `pageContactLead`, presentes en los 11 idiomas.
+- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead` y `pageContactLead`, presentes en los 11 idiomas.
 - Las introducciones describen el contenido real de la página: ninguna vuelve a usar el marcador «Próximamente».
 - Solo los bloques `ja` y `zh` contienen caracteres CJK. Los otros nueve idiomas no deben incluir caracteres chinos ni japoneses: el contrato de pruebas lo verifica.
 - Las traducciones japonesas se corrigen sin alterar los valores del juego (`277`, `25%`, `60%`, `30M`, `150K`, `1.5M`, `225M`, `990M`, `Lv.6`, `MVP 1`, `SSR`, `UR`, `R1`, `R2`, `35`, `8H`, `24H`). Los nombres de eventos de `bsEvents` y los objetivos de `adActivities` se traducen con terminología japonesa propia, sin汉字 simplificados ni mezclas con otros idiomas.
@@ -197,6 +204,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 | `.subpage-rules` | Normas UXM | `media/subpages/normas-uxm.svg` |
 | `.subpage-daily` | Actividades Diarias | `media/subpages/actividades-diarias.svg` |
 | `.subpage-kingdom` | Reino | `media/subpages/reino.svg` |
+| `.subpage-hero-upgrade` | HERO UPGRADE | `media/subpages/reino.svg` |
 | `.subpage-tutorials` | Video Tutoriales | `media/subpages/video-tutoriales.svg` |
 | `.subpage-strategy` | Estrategia | `media/subpages/estrategia.svg` |
 | `.subpage-contact` | Contacto | `media/subpages/contacto.svg` |
@@ -233,8 +241,9 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - El primer enlace es la portada y usa la clave `navHome`; la ruta relativa se calcula con `basePath()` y conserva `?lang=`. En `index.html` se marca como página activa.
 - Los `.nav-item` y sus enlaces ocupan todo el ancho disponible, sin borde ni aspecto de botón. En `hover` y `focus-visible` se rellenan progresivamente de rojo escarlata desde la izquierda, con texto blanco.
 - La página activa se marca con `.active`, `aria-current="page"` y un punto azul. Los enlaces del menú lateral usan `border-radius: 1px` (ajuste manual del usuario) y no redefinen el radio en el estado activo.
-- Los enlaces se generan con `?lang=` para conservar el idioma y apuntan a `index.html`, `actividades-diarias.html`, `reino.html`, `normas-uxm.html`, `video-tutoriales.html`, `estrategia.html` y `contacto.html`.
+- Los enlaces se generan con `?lang=` para conservar el idioma y apuntan a `index.html`, `actividades-diarias.html`, `estrategia.html`, `hero-upgrade.html`, `reino.html`, `normas-uxm.html`, `video-tutoriales.html` y `contacto.html`.
 - La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los once idiomas. El archivo `estrategia.html` y la clave `pageStrategyTitle` no cambian.
+- La entrada HERO UPGRADE se muestra con el rótulo traducido de la clave `navHeroUpgrade` («Mejora de Héroe» en español) y apunta a `hero-upgrade.html`.
 
 ## Secciones generales
 
@@ -391,7 +400,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 | `DAILY` | 92 | Actividades diarias del Duelo de Alianzas por día (noday, server_time, server_duration) |
 
 - Los archivos `db/*.json` son **obsoletos**: se conservan como histórico, no los carga el sitio y no deben editarse ni usarse como referencia.
-- Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos.
+- Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos; `db/research/`, `db/buildings/` y `db/player/research.json` sí los carga `js/hero-upgrade.js` y son la fuente de verdad de la Ruta Investigación de HERO UPGRADE.
 - La estructura `src/` también es obsoleta y no se enlaza.
 - Al modificar datos deben respetarse las referencias: todo `CALENDAR.codebs` existe en `ACTIVITIES`, todo `ACTIVITY_CODE.codebs` vacío o existente en `ACTIVITIES`, todo `DAILY.code_task` en `ACTIVITY_CODE`, todo `DAILY.event` en `EVENT_CODE` y toda fase usada en `PHASES`.
 - Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 11 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
@@ -521,6 +530,14 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - La línea se muestra únicamente mientras la fila está en estado `[COUNTDOWN]`; al pasar a `[PROGRESS]` o `[FINISHED]` se vacía.
   - El estilo vigente es `display: block; font-size: 10px; color: #444; white-space: nowrap; text-align: right;`. La hora de **inicio** conserva esta clase `ad-countdown-start`; la hora de **término** usa la clase propia `ad-countdown-end`, en rojo oscuro `#8a0000`.
 - Cuando la fila del día actual **no** declara `server_time`, el contador usa la vinculación `ACTIVITY_CODE.codebs → ACTIVITIES.codebs → CALENDAR.codebs`: `+ HH:MM:SS` mientras el horario está en curso, `T-HH:MM:SS` para el próximo horario y `--:--:--` cuando ya no queda ninguno. La duración predeterminada de una tarea vinculada es de **4 horas** (`LINKED_DEFAULT_DURATION`). Cada horario de Battle Survival permanece en curso hasta que empieza el siguiente horario del día, aunque este tenga otro código; si un código tiene dos horarios en el mismo día, el contador pasa al segundo cuando termina el primero.
+- **La tarea que se repite varias veces dentro del mismo día se muestra como una sola fila.** La actividad `ELIXIR` (Batalla del Elixir) declara tres horarios el viernes: `09:00`, `18:00` y `22:00`, todos con `server_duration` de 30 minutos.
+  - La consolidación la realiza `groupRowsByEvent()`: cuando encuentra la actividad con el código `MULTI_TIME_CODE` (`ELIXIR`), conserva la primera aparición con su horario propio en `server_time` y guarda la lista completa de horarios en `serverTimes`. Las apariciones siguientes se agregan a esa lista y no generan fila propia.
+  - La fila consolidada es una **copia** del dato de `DAILY`: la fuente de verdad no se modifica y las tres entradas permanecen declaradas.
+  - El contador lo calcula `multiTimeCounterState()`, que evalúa cada horario con `serverCounterState()` y elige el estado con estas reglas: **progreso** si alguna actividad está en curso, **cuenta regresiva** hacia la actividad pendiente más próxima si no hay ninguna en curso, y **finalizado** (`--:--:--`, clase `ad-state-normal`) cuando ya terminó la última.
+  - Con los horarios vigentes del viernes: cuenta regresiva hasta las 09:00, progreso de 09:00 a 09:30, cuenta regresiva hasta las 18:00, progreso de 18:00 a 18:30, cuenta regresiva hasta las 22:00, progreso de 22:00 a 22:30 y estado normal desde las 22:30.
+  - La hora de inicio `⏱ HH:MM` bajo el contador **sigue a la actividad objetivo**: muestra las 09:00, las 18:00 o las 22:00 según el momento, recalculada en cada tick a partir del `startSec` que devuelve `multiTimeCounterState()`.
+  - En los días futuros la fila consolidada se muestra con la fecha `MM/DD` y en estado normal, igual que cualquier tarea con horario.
+  - La consolidación **no se extiende a otras actividades**: `CUMULUS`, que declara cuatro horarios el domingo, conserva sus cuatro filas.
 - Las tablas de días futuros muestran la fecha `MM/DD` de la tabla para toda tarea con horario, ya sea `server_time` o vínculo `codebs`. Las tareas sin horario ni vínculo (OFF) muestran la celda vacía. `server_time` y `server_duration` no se utilizan para calcular contadores en los días futuros. El valor `DAILY.time_init` ya no se utiliza para este renderizado.
 - El Duelo de Alianzas no muestra un reloj de zona horaria: se eliminaron `#ad-tzinfo`, su regla CSS y sus referencias en JavaScript.
 - Las celdas de imagen usan las clases `.ad-icon` y `.ad-task-icon`; la columna conserva `35 px` de ancho y la imagen admite hasta `64 px`. La segunda columna muestra el PNG indicado por `ACTIVITY_CODE.icon`; si el archivo no existe, la imagen se oculta y la celda queda vacía. El atributo `data-code` guarda el código de la tarea.
@@ -571,9 +588,17 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 
 - La clave `FAQS` se renombró a `FALCON` en `ACTIVITY_CODE` y en los once idiomas de `js/i18n/actividades-diarias/i18n.js`.
 - Las redacciones manuales del español en `texts.es.adActivities` son la fuente de verdad y prevalecen sobre cualquier traducción previa:
-  - `FALCON` → objetivo «Completa Misiones del Halcón, 10 ó 11 cada 6 Horas», recurso «Torre del Halcón».
-  - `DYFALCON` → objetivo «Inicia Misiones Halcón, pero no las completes, mantiene en espera 35 ó 40», recurso «Torre del Halcón».
-- Estos dos textos se propagan a los otros nueve idiomas con el español como fuente, sin sobrescribir el texto español. Las cifras `10`, `11`, `6`, `35` y `40` deben conservarse en las traducciones.
+  - `FALCON` → objetivo «Completa TODAS las Misiones del Halcón, 10 ó 11 cada 6 Horas», recurso «Torre del Halcón».
+  - `DYFALCON` → objetivo «Inicia Misiones Halcón, mantiene en espera 35 ó 40, guardar para completar siguiente reinicio», recurso «Torre del Halcón».
+- Estos dos textos se propagan a los diez idiomas con el español como fuente, sin sobrescribir el texto español. Las cifras `10`, `11`, `6`, `35` y `40` deben conservarse en las traducciones.
+- La redacción anterior de `FALCON` («Completa Misiones del Halcón…») y de `DYFALCON` («…pero no las completes…») queda obsoleta: no debe reintroducirse.
+
+### Redacción manual de `ELIXIR`
+
+- La redacción manual del español en `texts.es.adActivities` es la fuente de verdad y prevalece sobre cualquier traducción previa:
+  - `ELIXIR` → objetivo «Capturar Taller de Alquimia → (+10%) Puesto de Observación → (minuto 10) Castillo del Elixir + Reliquia de Guerra / Altar Maldito», recurso «Castillo del Elixir».
+- Este texto se propaga a los diez idiomas con el español como fuente, sin sobrescribir el texto español. Los valores `+10%` y `10` deben conservarse en las traducciones, así como el orden de la secuencia de captura y la separación `+` entre el castillo y los edificios opcionales.
+- La redacción anterior («Generar Puntos por Capturar Edificios») queda obsoleta: no debe reintroducirse.
 
 ### Redacción manual de `SHIELD`
 
@@ -594,7 +619,8 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - `CHEESE7` y `adEvents.CHE` («Trampa del Queso») están traducidos en los once idiomas, pero **aún no existen en `ACTIVITY_CODE`, `EVENT_CODE` ni `DAILY`**: no aparecen en los cronogramas hasta que se integren en los datos. La **única** clave i18n pendiente de integración es `CHEESE7`.
 - `UNDEAD` → objetivo `Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado` y recurso `Murallas`, añadida manualmente en `texts.es.adActivities` y propagada a los once idiomas. Está registrada en `ACTIVITY_CODE` (`group: "US"`, `icon: "undead-siege"`) y en `DAILY` (día 1, lunes, fase `PH01`). La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 8`, y `BS` con `view: 10`).
 - `DYELITE` → objetivo `Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera` y recurso `Monstruos`, propagado a los once idiomas.
-- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte`: `DEMONW` → `Rey Demonio Guerrero, Daño Héroe Montaraz +50%`; `DEMONR` → `Rey Demonio Montaraz, Daño Héroe Brujo +50%`; `DEMONZ` → `Rey Demonio Brujo, Daño Héroe Guerrero +50%`. Las tres comparten el recurso `Rey Demonio`.
+- `SOLDT10` → objetivo `Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover` y recurso `Soldado T10`, edición manual de `texts.es.adActivities` propagada a los once idiomas. El texto anterior (`Prioridad Promover T7 a T8` con recurso `Soldiers T6 > T7 > T8`) queda obsoleto: las traducciones expresan la promoción al nivel máximo y el recurso identifica al soldado `T10`.
+- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte` y el marcador `[x10 Golpes]` en el objetivo: `DEMONW` → `Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz`; `DEMONR` → `Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo`; `DEMONZ` → `Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero`. Las tres comparten el recurso `Rey Demonio`. La marca `x10` se conserva en los once idiomas con la convención local (`[x10 Hits]`, `[x10 Golpes]`, `[x10 Colpi]`, `[x10 Schläge]`, `[x10 Coups]`, `[x10 攻撃]`, `[x10 ударов]`, `[x10 次攻击]`, `[x10 Vuruş]`, `[x10 Ciosów]`).
 - **La clase Montaraz se nombra con la misma denominación en cada idioma que la usada por `DEMONR`**, para no presentar dos nombres distintos de la misma clase: `pt` e `it` y `de` y `fr` y `tr` y `pl` emplean «Montaraz», `ja` «モンタラーズ», `ru` «Монтараз» y `zh` «山地人». En inglés se conserva «Ranger», que es la denominación ya usada por `DEMONR` en ese idioma.
 - El valor `30min` no se protege como token literal en las pruebas: cada idioma expresa la duración con su convención local (`30min`, `30分間`, `30мин`, `30分钟`, `30 dakika`) conservando siempre la cifra `30`.
 
@@ -850,6 +876,85 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 
 - Las claves i18n propias viven en `js/i18n/estrategia/i18n.js` y existen en los once idiomas: `searchEngineTitle`, `searchEngineTopicsLabel`, `searchEngineSearchLabel`, `searchEngineSearchPlaceholder`, `searchEngineClear`, `searchEngineTreeTitle`, `searchEngineInitial`, `searchEngineLoading`, `searchEngineLoadError`, `searchEngineNoResults`, `searchEngineResults`, `searchEngineTopicEmpty`, `searchEngineTopicAll` y `searchEngineUpdated`.
 - `searchEngineResults` usa el marcador `{count}`, que la página sustituye por el número de coincidencias.
+
+## Subpágina HERO UPGRADE (Mejora de Héroe)
+
+### Estructura de la página
+
+- La subpágina `pages/hero-upgrade.html` es una **copia del diseño de la subpágina Reino**: misma cabecera, menú lateral, portada de subpágina con inicial escarlata, footer, selector de idiomas y Bootstrap por CDN. No carga Three.js ni el plano de la Ciudad Real.
+- Carga `../css/style.css` y después `../css/hero-upgrade.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/hero-upgrade/i18n.js`, `../js/app.js` y `../js/hero-upgrade.js`.
+- Usa el tema `subpage-hero-upgrade`, asociado al fondo `media/subpages/reino.svg` declarado en `css/style.css`. Reutiliza la ilustración de Reino en lugar de crear un recurso nuevo.
+- El menú la registra en `js/app.js` como `{ file: "hero-upgrade.html", key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" }`, detrás de Biblioteca Estratégica. La clave `navHeroUpgrade` existe en los once idiomas de `js/i18n.js`.
+- El título y la introducción viven en `js/i18n/hero-upgrade/i18n.js` con las claves `pageHeroUpgradeTitle` y `pageHeroUpgradeLead`, presentes en los once idiomas.
+
+### Secciones
+
+- La página declara tres secciones, cada una con su encabezado traducido mediante `data-i18n`:
+  1. **Construcción del Heroe** (`heroUpgradeBuildTitle`): informativa, con tres tarjetas de datos prácticos.
+  2. **Ruta Investigación** (`heroUpgradeResearchTitle`): sección funcional con menú lateral de tecnologías y tabla de tecnologías a actualizar.
+  3. **Ruta Construcción** (`heroUpgradeConstructionTitle`): informativa, con tres tarjetas sobre los edificios que sostienen la mejora de los héroes.
+- Solo **Ruta Investigación** calcula datos. Las otras dos secciones son informativas: no inventan cálculos, tablas ni rutas que el usuario no haya definido.
+
+### Datos de investigación
+
+- Las tecnologías de investigación viven en `db/research/`, una excepción activa al carácter histórico del resto de `db/`.
+- **Índice**: `db/research/index.json` enumera los **18** grupos de investigación con la forma `{ "files": [...] }`. El sitio es estático y no puede enumerar una carpeta en tiempo de ejecución, así que cada grupo nuevo se registra en el índice.
+- **Índice de edificios**: `db/buildings/index.json` enumera los **42** edificios con la misma forma. Los índices enumeran todos los archivos de su carpeta salvo el propio índice, en orden alfabético.
+- **Estructura de un grupo**: cada archivo declara `category`, `group`, `updated`, `summary` y `technologies`. Cada tecnología declara `Id`, `Name`, `Description`, `After`, `MaxLevel` y `Levels`; cada nivel declara `Lv`, `Bonus`, `BonusPercent`, `Cost`, `Time`, `TimeSeconds`, `Requires` y `Power`.
+- **Identidad de una tecnología**: se identifica por su `Id`, nunca por su `Name`, porque existen nombres repetidos entre grupos (por ejemplo, `Training Grounds Expansion I` aparece en varios).
+- **BOM**: los archivos de `db/` se guardan con BOM. `response.json()` los rechaza, por eso `js/hero-upgrade.js` los **lee como texto** y elimina el BOM antes de `JSON.parse`.
+- La carga la realiza `js/hero-upgrade.js`: descarga el índice y luego los 18 archivos en paralelo. Un grupo que falle no impide el resto de la tabla.
+
+### Niveles del jugador
+
+- `db/player/research.json` es la fuente de verdad de los niveles del jugador base y admite esta forma:
+
+  ```json
+  {
+    "levels": {
+      "n10001": 3
+    }
+  }
+  ```
+
+- Cada clave es el `Id` de una tecnología y su valor es el nivel actual. Un archivo **vacío** significa jugador sin niveles registrados: todas las tecnologías parten de Lv.0. No se inventa progreso del jugador.
+- Si el archivo no existe, no se puede leer o contiene JSON inválido, la página sigue funcionando con todos los niveles en Lv.0.
+
+### Cálculo de «Tecnologías a Actualizar»
+
+- La tabla muestra **una única fila por tecnología**: su siguiente nivel a aprender.
+- El algoritmo es:
+  1. Se toma el nivel actual de la tecnología, acotado entre `0` y su `MaxLevel`.
+  2. Se calcula `nextLevel = currentLevel + 1`.
+  3. Si la tecnología ya alcanzó su `MaxLevel`, **no genera fila**.
+  4. Se busca ese nivel dentro de `Levels`; si el nivel no existe en los datos, la tecnología se omite.
+  5. La fila muestra `group`, `Time`, `technologies`, `Lv` y `Requires`.
+- **Las columnas son exactamente cinco**: `group`, `Time`, `technologies`, `Lv` y `Requires`. `TimeSeconds` es interno y **no tiene columna visible**.
+- **`Requires` no filtra filas**: los requisitos de una tecnología se muestran en su columna, aunque no estén cumplidos. Se formatean como `Research Lab Lv.15` y se separan por comas; si no hay requisitos se muestra `—`.
+- **Ordenación**: las filas se ordenan por el valor **numérico `TimeSeconds` ascendente**, de menor a mayor tiempo. Nunca se ordenan alfabéticamente por el texto de `Time`, porque `00:05:00` es anterior a `10:00:00` en tiempo real y mayor en orden de texto. Los empates se resuelven de forma determinista por `group`, `technologies` e `Id`.
+- Ejemplo de referencia: `Caravan Expansion` (`n10001`) en Lv.3 genera **una sola fila**, la de Lv.4, con `Time` `2d 00:53:20` y `Requires` `Research Lab Lv.15`. No aparecen sus niveles 1, 2, 3 ni 5.
+
+### Menú lateral de tecnologías
+
+- El menú izquierdo muestra **únicamente** el nombre del grupo, el nombre de la tecnología y el campo de nivel actual. No muestra descripciones, bonos, requisitos ni identificadores.
+- Cada grupo es un elemento `<details>` con su `<summary>`: el primer grupo aparece abierto y el resto plegados, para acomodar las 348 tecnologías.
+- El campo de nivel es un `input type="number"` con `min="0"`, `max` igual al `MaxLevel` y `step="1"`.
+- El nivel se modifica con las flechas nativas del control, con las teclas del teclado o con la **rueda del mouse**: la rueda hacia arriba suma un nivel y hacia abajo lo resta. La rueda llama a `preventDefault()` para no desplazar la página.
+- El valor siempre queda acotado al rango de la tecnología: un valor escrito fuera de rango se corrige en el propio campo.
+
+### Persistencia de los niveles
+
+- Los niveles modificados por el visitante se guardan en `localStorage` con la clave `uxm.heroUpgrade.researchLevels`.
+- La precedencia es: **1)** nivel guardado en este navegador, **2)** nivel del archivo `db/player/research.json`, **3)** Lv.0.
+- El sitio **nunca escribe en los JSON**: es un sitio estático en GitHub Pages sin backend.
+- Si `localStorage` no está disponible, la página sigue funcionando con los cambios solo en memoria.
+
+### Textos de la interfaz
+
+- Las claves i18n propias viven en `js/i18n/hero-upgrade/i18n.js` y existen en los once idiomas: `pageHeroUpgradeTitle`, `pageHeroUpgradeLead`, `heroUpgradeBuildTitle`, `heroUpgradeBuildMessage`, `heroUpgradeBuildCard1Label`, `heroUpgradeBuildCard1Value`, `heroUpgradeBuildCard2Label`, `heroUpgradeBuildCard2Value`, `heroUpgradeBuildCard3Label`, `heroUpgradeBuildCard3Value`, `heroUpgradeResearchTitle`, `heroUpgradeResearchMessage`, `heroUpgradeCurrentLevelLabel`, `heroUpgradeColumnGroup`, `heroUpgradeColumnTime`, `heroUpgradeColumnTechnology`, `heroUpgradeColumnLevel`, `heroUpgradeColumnRequires`, `heroUpgradeSummary`, `heroUpgradeLoading`, `heroUpgradeEmpty`, `heroUpgradeError`, `heroUpgradeConstructionTitle`, `heroUpgradeConstructionMessage`, `heroUpgradeConstructionCard1Label`, `heroUpgradeConstructionCard1Value`, `heroUpgradeConstructionCard2Label`, `heroUpgradeConstructionCard2Value`, `heroUpgradeConstructionCard3Label` y `heroUpgradeConstructionCard3Value`.
+- Los encabezados de tabla se traducen, pero conservan los nombres de campo canónicos del juego: `group`, `Time`, `technologies`, `Lv` y `Requires`.
+- `heroUpgradeSummary` usa los marcadores `{count}` (tecnologías a actualizar) y `{technologies}` (tecnologías registradas).
+- Los nombres de tecnología, de grupo y los requisitos provienen del juego y solo existen en inglés: se muestran sin traducir.
 
 ## Footer
 

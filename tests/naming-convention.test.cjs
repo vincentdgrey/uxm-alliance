@@ -10,6 +10,7 @@ const htmlFiles = [
   "index.html",
   "pages/actividades-diarias.html",
   "pages/reino.html",
+  "pages/hero-upgrade.html",
   "pages/normas-uxm.html",
   "pages/video-tutoriales.html",
   "pages/estrategia.html",
@@ -19,6 +20,7 @@ const cssFiles = [
   "css/style.css",
   "css/activities-daily.css",
   "css/reino.css",
+  "css/hero-upgrade.css",
   "css/estrategia.css"
 ];
 const jsFiles = [
@@ -27,6 +29,7 @@ const jsFiles = [
   "js/activities-daily.js",
   "js/reino.js",
   "js/reino-castle.js",
+  "js/hero-upgrade.js",
   "js/alliance-bonuses.js",
   "js/strategy-library.js",
   "js/video-cards.js"

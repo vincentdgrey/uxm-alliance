@@ -1,0 +1,1039 @@
+﻿{
+  "category": "Building",
+  "name": "Watchtower",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 3765152512,
+      "Timber": 3765152512,
+      "Herb": 476251000
+    },
+    "totalTime": "8406:20:34",
+    "totalTimeSeconds": 30262834,
+    "totalTimeDays": 350.26,
+    "totalPower": 400
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 12,
+        "Timber": 12,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.2",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "0",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "400",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 400
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 47700,
+        "Timber": 47700,
+        "Herb": 0
+      },
+      "Time": "00:48:08",
+      "TimeSeconds": 2888,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.4",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 63600,
+        "Timber": 63600,
+        "Herb": 0
+      },
+      "Time": "00:52:35",
+      "TimeSeconds": 3155,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.6",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "1.7",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 89200,
+        "Timber": 89200,
+        "Herb": 0
+      },
+      "Time": "01:17:48",
+      "TimeSeconds": 4668,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.8",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "2.3",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 155000,
+        "Timber": 155000,
+        "Herb": 0
+      },
+      "Time": "01:42:49",
+      "TimeSeconds": 6169,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "2.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 429000,
+        "Timber": 429000,
+        "Herb": 0
+      },
+      "Time": "02:57:50",
+      "TimeSeconds": 10670,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "2",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "3.9",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 631000,
+        "Timber": 631000,
+        "Herb": 0
+      },
+      "Time": "04:58:06",
+      "TimeSeconds": 17886,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "3",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 743000,
+        "Timber": 743000,
+        "Herb": 0
+      },
+      "Time": "06:44:21",
+      "TimeSeconds": 24261,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "4",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "6.5",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 894000,
+        "Timber": 894000,
+        "Herb": 126000
+      },
+      "Time": "07:15:33",
+      "TimeSeconds": 26133,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "7.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 1000000,
+        "Timber": 1000000,
+        "Herb": 126000
+      },
+      "Time": "08:51:30",
+      "TimeSeconds": 31890,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "9.5",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 2200000,
+        "Timber": 2200000,
+        "Herb": 265000
+      },
+      "Time": "09:56:50",
+      "TimeSeconds": 35810,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "11.4",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 2900000,
+        "Timber": 2900000,
+        "Herb": 363000
+      },
+      "Time": "10:34:48",
+      "TimeSeconds": 38088,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "14",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 3100000,
+        "Timber": 3100000,
+        "Herb": 381000
+      },
+      "Time": "12:50:14",
+      "TimeSeconds": 46214,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "16.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 3600000,
+        "Timber": 3600000,
+        "Herb": 447000
+      },
+      "Time": "13:54:25",
+      "TimeSeconds": 50065,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "19.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 5100000,
+        "Timber": 5100000,
+        "Herb": 643000
+      },
+      "Time": "19:28:11",
+      "TimeSeconds": 70091,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "22.9",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 9100000,
+        "Timber": 9100000,
+        "Herb": 1100000
+      },
+      "Time": "1d 03:15:28",
+      "TimeSeconds": 98128,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "27.6",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 11900000,
+        "Timber": 11900000,
+        "Herb": 1500000
+      },
+      "Time": "1d 14:09:39",
+      "TimeSeconds": 137379,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "32.5",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 19900000,
+        "Timber": 19900000,
+        "Herb": 2700000
+      },
+      "Time": "2d 05:25:30",
+      "TimeSeconds": 192330,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "39.2",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 24900000,
+        "Timber": 24900000,
+        "Herb": 3100000
+      },
+      "Time": "3d 02:47:42",
+      "TimeSeconds": 269262,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "46.5",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 42200000,
+        "Timber": 42200000,
+        "Herb": 5700000
+      },
+      "Time": "4d 08:42:48",
+      "TimeSeconds": 376968,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "56.3",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 62800000,
+        "Timber": 62800000,
+        "Herb": 7500000
+      },
+      "Time": "5d 20:17:40",
+      "TimeSeconds": 505060,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "67.9",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 76200000,
+        "Timber": 76200000,
+        "Herb": 9600000
+      },
+      "Time": "7d 14:22:58",
+      "TimeSeconds": 656578,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "81.1",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 96200000,
+        "Timber": 96200000,
+        "Herb": 12700000
+      },
+      "Time": "9d 21:05:52",
+      "TimeSeconds": 853552,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "95.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 120000000,
+        "Timber": 120000000,
+        "Herb": 16100000
+      },
+      "Time": "13d 19:56:12",
+      "TimeSeconds": 1194972,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "111.9",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 205000000,
+        "Timber": 205000000,
+        "Herb": 26400000
+      },
+      "Time": "19d 08:42:40",
+      "TimeSeconds": 1672960,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "133.4",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 302000000,
+        "Timber": 302000000,
+        "Herb": 39500000
+      },
+      "Time": "27d 02:35:45",
+      "TimeSeconds": 2342145,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "158.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 362000000,
+        "Timber": 362000000,
+        "Herb": 49100000
+      },
+      "Time": "37d 22:50:03",
+      "TimeSeconds": 3279003,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "187.8",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 555000000,
+        "Timber": 555000000,
+        "Herb": 69700000
+      },
+      "Time": "53d 03:10:03",
+      "TimeSeconds": 4590603,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "222",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 757000000,
+        "Timber": 757000000,
+        "Herb": 99200000
+      },
+      "Time": "69d 01:43:04",
+      "TimeSeconds": 5967784,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "262.4",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 1100000000,
+        "Timber": 1100000000,
+        "Herb": 130000000
+      },
+      "Time": "89d 19:02:00",
+      "TimeSeconds": 7758120,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1",
+          "Percent": false,
+          "Name": "Anti-Scout Chance"
+        },
+        {
+          "Value": "5",
+          "Percent": false,
+          "Name": "Anti-Scout Hidden Intel"
+        },
+        {
+          "Value": "311.1",
+          "Percent": false,
+          "Name": "Scout Level"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}

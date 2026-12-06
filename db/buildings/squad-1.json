@@ -1,0 +1,739 @@
+﻿{
+  "category": "Building",
+  "name": "Squad 1",
+  "updated": "2026-12-04",
+  "summary": {
+    "levels": 30,
+    "totalCost": {
+      "Grain": 2527272434,
+      "Timber": 2527272434,
+      "Herb": 406179600
+    },
+    "totalTime": "7180:13:20",
+    "totalTimeSeconds": 25848800,
+    "totalTimeDays": 299.18,
+    "totalPower": 1300
+  },
+  "levels": [
+    {
+      "Lv": 1,
+      "Cost": {
+        "Grain": 9,
+        "Timber": 9,
+        "Herb": 0
+      },
+      "Time": "00:00:02",
+      "TimeSeconds": 2,
+      "Requires": [
+        {
+          "Lv": "1",
+          "Tech": "Explorer\u0027s Camp"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "0.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 400
+    },
+    {
+      "Lv": 2,
+      "Cost": {
+        "Grain": 148,
+        "Timber": 148,
+        "Herb": 0
+      },
+      "Time": "00:01:12",
+      "TimeSeconds": 72,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 900
+    },
+    {
+      "Lv": 3,
+      "Cost": {
+        "Grain": 677,
+        "Timber": 677,
+        "Herb": 0
+      },
+      "Time": "00:01:46",
+      "TimeSeconds": 106,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "1.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 4,
+      "Cost": {
+        "Grain": 1700,
+        "Timber": 1700,
+        "Herb": 0
+      },
+      "Time": "00:04:00",
+      "TimeSeconds": 240,
+      "Requires": [
+        {
+          "Lv": "4",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 5,
+      "Cost": {
+        "Grain": 14400,
+        "Timber": 14400,
+        "Herb": 0
+      },
+      "Time": "00:10:48",
+      "TimeSeconds": 648,
+      "Requires": [
+        {
+          "Lv": "5",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "2.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 6,
+      "Cost": {
+        "Grain": 61500,
+        "Timber": 61500,
+        "Herb": 0
+      },
+      "Time": "00:37:15",
+      "TimeSeconds": 2235,
+      "Requires": [
+        {
+          "Lv": "6",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 7,
+      "Cost": {
+        "Grain": 116000,
+        "Timber": 116000,
+        "Herb": 0
+      },
+      "Time": "01:11:48",
+      "TimeSeconds": 4308,
+      "Requires": [
+        {
+          "Lv": "7",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "3.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 8,
+      "Cost": {
+        "Grain": 193000,
+        "Timber": 193000,
+        "Herb": 0
+      },
+      "Time": "02:22:46",
+      "TimeSeconds": 8566,
+      "Requires": [
+        {
+          "Lv": "8",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 9,
+      "Cost": {
+        "Grain": 309000,
+        "Timber": 309000,
+        "Herb": 52200
+      },
+      "Time": "03:19:48",
+      "TimeSeconds": 11988,
+      "Requires": [
+        {
+          "Lv": "9",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "4.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 10,
+      "Cost": {
+        "Grain": 359000,
+        "Timber": 359000,
+        "Herb": 61400
+      },
+      "Time": "04:19:18",
+      "TimeSeconds": 15558,
+      "Requires": [
+        {
+          "Lv": "10",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 11,
+      "Cost": {
+        "Grain": 917000,
+        "Timber": 917000,
+        "Herb": 146000
+      },
+      "Time": "05:25:33",
+      "TimeSeconds": 19533,
+      "Requires": [
+        {
+          "Lv": "11",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "5.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 12,
+      "Cost": {
+        "Grain": 1600000,
+        "Timber": 1600000,
+        "Herb": 253000
+      },
+      "Time": "07:03:12",
+      "TimeSeconds": 25392,
+      "Requires": [
+        {
+          "Lv": "12",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 13,
+      "Cost": {
+        "Grain": 1800000,
+        "Timber": 1800000,
+        "Herb": 267000
+      },
+      "Time": "09:10:10",
+      "TimeSeconds": 33010,
+      "Requires": [
+        {
+          "Lv": "13",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "6.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 14,
+      "Cost": {
+        "Grain": 2400000,
+        "Timber": 2400000,
+        "Herb": 385000
+      },
+      "Time": "11:55:13",
+      "TimeSeconds": 42913,
+      "Requires": [
+        {
+          "Lv": "14",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 15,
+      "Cost": {
+        "Grain": 3500000,
+        "Timber": 3500000,
+        "Herb": 567000
+      },
+      "Time": "16:41:18",
+      "TimeSeconds": 60078,
+      "Requires": [
+        {
+          "Lv": "15",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "7.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 16,
+      "Cost": {
+        "Grain": 6300000,
+        "Timber": 6300000,
+        "Herb": 948000
+      },
+      "Time": "23:21:50",
+      "TimeSeconds": 84110,
+      "Requires": [
+        {
+          "Lv": "16",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 17,
+      "Cost": {
+        "Grain": 7800000,
+        "Timber": 7800000,
+        "Herb": 1300000
+      },
+      "Time": "1d 08:42:33",
+      "TimeSeconds": 117753,
+      "Requires": [
+        {
+          "Lv": "17",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "8.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 18,
+      "Cost": {
+        "Grain": 14600000,
+        "Timber": 14600000,
+        "Herb": 2200000
+      },
+      "Time": "1d 21:47:35",
+      "TimeSeconds": 164855,
+      "Requires": [
+        {
+          "Lv": "18",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "9.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 19,
+      "Cost": {
+        "Grain": 17800000,
+        "Timber": 17800000,
+        "Herb": 2600000
+      },
+      "Time": "2d 16:06:36",
+      "TimeSeconds": 230796,
+      "Requires": [
+        {
+          "Lv": "19",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "9.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 20,
+      "Cost": {
+        "Grain": 29200000,
+        "Timber": 29200000,
+        "Herb": 5000000
+      },
+      "Time": "3d 17:45:15",
+      "TimeSeconds": 323115,
+      "Requires": [
+        {
+          "Lv": "20",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 21,
+      "Cost": {
+        "Grain": 42100000,
+        "Timber": 42100000,
+        "Herb": 6700000
+      },
+      "Time": "5d 00:15:09",
+      "TimeSeconds": 432909,
+      "Requires": [
+        {
+          "Lv": "21",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "10.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 22,
+      "Cost": {
+        "Grain": 56200000,
+        "Timber": 56200000,
+        "Herb": 9000000
+      },
+      "Time": "6d 12:19:41",
+      "TimeSeconds": 562781,
+      "Requires": [
+        {
+          "Lv": "22",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 23,
+      "Cost": {
+        "Grain": 67000000,
+        "Timber": 67000000,
+        "Herb": 10800000
+      },
+      "Time": "8d 11:13:35",
+      "TimeSeconds": 731615,
+      "Requires": [
+        {
+          "Lv": "23",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "11.6",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 24,
+      "Cost": {
+        "Grain": 88000000,
+        "Timber": 88000000,
+        "Herb": 13900000
+      },
+      "Time": "11d 20:31:02",
+      "TimeSeconds": 1024262,
+      "Requires": [
+        {
+          "Lv": "24",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "12.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 25,
+      "Cost": {
+        "Grain": 136000000,
+        "Timber": 136000000,
+        "Herb": 22300000
+      },
+      "Time": "16d 14:19:26",
+      "TimeSeconds": 1433966,
+      "Requires": [
+        {
+          "Lv": "25",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "12.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 26,
+      "Cost": {
+        "Grain": 190000000,
+        "Timber": 190000000,
+        "Herb": 32300000
+      },
+      "Time": "23d 05:39:12",
+      "TimeSeconds": 2007552,
+      "Requires": [
+        {
+          "Lv": "26",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 27,
+      "Cost": {
+        "Grain": 249000000,
+        "Timber": 249000000,
+        "Herb": 42200000
+      },
+      "Time": "32d 12:42:54",
+      "TimeSeconds": 2810574,
+      "Requires": [
+        {
+          "Lv": "27",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "13.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 28,
+      "Cost": {
+        "Grain": 383000000,
+        "Timber": 383000000,
+        "Herb": 58900000
+      },
+      "Time": "45d 13:00:03",
+      "TimeSeconds": 3934803,
+      "Requires": [
+        {
+          "Lv": "28",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "14.2",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 29,
+      "Cost": {
+        "Grain": 533000000,
+        "Timber": 533000000,
+        "Herb": 80300000
+      },
+      "Time": "59d 04:54:03",
+      "TimeSeconds": 5115243,
+      "Requires": [
+        {
+          "Lv": "29",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "14.7",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    },
+    {
+      "Lv": 30,
+      "Cost": {
+        "Grain": 696000000,
+        "Timber": 696000000,
+        "Herb": 116000000
+      },
+      "Time": "76d 23:10:17",
+      "TimeSeconds": 6649817,
+      "Requires": [
+        {
+          "Lv": "30",
+          "Tech": "Sanctuary"
+        }
+      ],
+      "Bonus": [
+        {
+          "Value": "15.1",
+          "Percent": true,
+          "Name": "Squad March Speed↑"
+        }
+      ],
+      "Power": 0
+    }
+  ]
+}
