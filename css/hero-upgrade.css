@@ -1,0 +1,204 @@
+/* Estilos propios de la subpagina HERO UPGRADE. Se carga despues de css/style.css. */
+
+/* ---------- Tarjetas informativas ---------- */
+.hero-upgrade-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.hero-upgrade-card {
+  padding: 16px 18px;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+  text-align: left;
+}
+.hero-upgrade-card-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero-upgrade-card-value {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Distribucion de la Ruta Investigacion ---------- */
+.hero-upgrade-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* ---------- Menu lateral de tecnologias ---------- */
+.hero-upgrade-menu {
+  max-height: 70vh;
+  padding: 14px;
+  overflow-y: auto;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+}
+.hero-upgrade-menu-loading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.hero-upgrade-menu-group {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero-upgrade-menu-group:last-child {
+  border-bottom: 0;
+}
+.hero-upgrade-menu-group > summary {
+  padding: 9px 4px;
+  color: var(--text);
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.hero-upgrade-menu-group > summary:hover,
+.hero-upgrade-menu-group > summary:focus-visible {
+  color: var(--primary-btn);
+}
+.hero-upgrade-menu-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.hero-upgrade-menu-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 4px;
+}
+.hero-upgrade-menu-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hero-upgrade-menu-level {
+  flex: 0 0 auto;
+  width: 72px;
+  padding: 3px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.hero-upgrade-menu-level::-webkit-outer-spin-button,
+.hero-upgrade-menu-level::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+/* ---------- Tabla de tecnologias a actualizar ---------- */
+.hero-upgrade-panel {
+  min-width: 0;
+}
+.hero-upgrade-summary {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.hero-upgrade-table-wrap {
+  width: 100%;
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+}
+.hero-upgrade-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background-color: var(--panel);
+}
+.hero-upgrade-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  background-color: #d3d3d3;
+  color: #3d3d3d;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.hero-upgrade-table tbody td {
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.hero-upgrade-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, .03);
+}
+.hero-upgrade-cell-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hero-upgrade-cell-level {
+  width: 80px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Estado vacio ---------- */
+.hero-upgrade-empty {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  background-color: #d3d3d3;
+  color: #4a4a4a;
+  border-radius: var(--button-radius);
+  font-size: 14px;
+  text-align: left;
+}
+.hero-upgrade-empty[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hero-upgrade-layout {
+    grid-template-columns: 1fr;
+  }
+  .hero-upgrade-menu {
+    max-height: 45vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-upgrade-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-upgrade-menu-level {
+    width: 62px;
+  }
+  .hero-upgrade-table-wrap {
+    max-height: none;
+  }
+}

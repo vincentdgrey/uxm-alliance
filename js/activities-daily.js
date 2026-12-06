@@ -167,7 +167,7 @@
     { "event": "AD",  "es": "Duelo de Alianza",      "en": "Alliance Duel",       "view":4 },
 
     { "event": "EQ",  "es": "Mejora de Equipo",      "en": "Gear Upgrade",        "view":5 },
-    { "event": "BEX", "es": "Batalla del Elixir",    "en": "Elixir Scramble",     "view":6 },
+    { "event": "BEX", "es": "Disputa de Elixir",     "en": "Elixir Scramble",     "view":6 },
     { "event": "CUM", "es": "Valle Cúmulos de Cristal", "en": "Cristal Cruster Valley" , "view":7 },
     { "event": "US",  "es": "Asedio de No Muertos", "en": "Undead Siege",         "view":8 },
 
@@ -648,12 +648,43 @@
     });
 
     /* Agrupa las actividades de un dia por evento, conservando el orden
-       original de las actividades dentro de cada grupo. */
+       original de las actividades dentro de cada grupo.
+
+       La tarea ELIXIR se declara tres veces el viernes, una por cada hora
+       de la Batalla del Elixir. Se muestra como una sola fila que resume
+       las tres: la fila conserva el primer horario en server_time y guarda
+       la lista completa en serverTimes. */
     function groupRowsByEvent(rows) {
       var groups = {};
       rows.forEach(function (r) {
         if (!groups[r.event]) groups[r.event] = [];
-        groups[r.event].push(r);
+        var group = groups[r.event];
+        if (r.code_task === MULTI_TIME_CODE) {
+          var existing = null;
+          for (var e = 0; e < group.length; e++) {
+            if (group[e].code_task === MULTI_TIME_CODE) {
+              existing = group[e];
+              break;
+            }
+          }
+          if (existing) {
+            existing.serverTimes.push({
+              server_time: r.server_time,
+              server_duration: r.server_duration
+            });
+            return;
+          }
+          /* La primera aparicion conserva su horario propio y recibe la
+             lista completa de horarios. La fila es una copia, para no
+             modificar la fuente de verdad DAILY. */
+          r = Object.assign({}, r, {
+            serverTimes: [{
+              server_time: r.server_time,
+              server_duration: r.server_duration
+            }]
+          });
+        }
+        group.push(r);
       });
       return groups;
     }
@@ -714,6 +745,42 @@
         return { state: STATE_PROGRESS, text: "+ " + fmtCounter(nowSec - startSec), startSec: startSec };
       }
       return { state: STATE_FINISHED, text: FINISHED_LABEL, startSec: startSec };
+    }
+
+    /* Estado del contador para una tarea que se repite varias veces dentro
+       del mismo dia. El estado sigue la actividad en curso, que tiene
+       prioridad; si no hay ninguna en curso, cuenta hacia la proxima; y
+       cuando ya termino la ultima, queda finalizada.
+
+       Cada horario se evalua con serverCounterState(), de modo que la
+       duracion y los limites de inicio y fin son los mismos que en una
+       tarea de un solo horario. */
+    function multiTimeCounterState(serverTimes, nowSec) {
+      var next = null;
+      var lastStartSec = null;
+
+      for (var i = 0; i < serverTimes.length; i++) {
+        var entry = serverTimes[i];
+        var own = serverCounterState(entry.server_time, entry.server_duration, nowSec);
+
+        /* Una actividad en curso domina el estado de la fila. */
+        if (own.state === STATE_PROGRESS) {
+          return { state: STATE_PROGRESS, text: own.text, startSec: own.startSec };
+        }
+        /* Entre dos actividades se cuenta hacia la siguiente. */
+        if (own.state === STATE_COUNTDOWN) {
+          if (!next || own.startSec < next.startSec) next = own;
+        }
+        /* La ultima actividad define el inicio mas tardio del dia. */
+        if (own.startSec !== undefined && (lastStartSec === null || own.startSec > lastStartSec)) {
+          lastStartSec = own.startSec;
+        }
+      }
+
+      if (next) {
+        return { state: STATE_COUNTDOWN, text: next.text, startSec: next.startSec };
+      }
+      return { state: STATE_FINISHED, text: FINISHED_LABEL, startSec: lastStartSec };
     }
 
     /* Estado del contador para una tarea vinculada a un horario de Battle
@@ -819,6 +886,11 @@
        optimo de entrenamiento y la hora de termino de la proxima Batalla
        de Supervivencia de tema Soldados. */
     var TRAINING_CODE = "DYSOLDIER";
+    /* Codigo de la actividad que se repite varias veces dentro del mismo
+       dia. Se muestra como una sola fila y su contador resume todos sus
+       horarios: cuenta regresiva hasta la proxima, progreso mientras una
+       este en curso y estado normal cuando termine la ultima. */
+    var MULTI_TIME_CODE = "ELIXIR";
     /* Codigo de horario que corresponde a Entrenar Soldados. */
     var TRAIN_CODEBS = "SOLDIER";
     /* Duracion del entrenamiento optimo: el consejo cuenta hasta tres horas
@@ -1129,8 +1201,12 @@
           valueEl: counterValueEl, startEl: counterStartEl, startText: offStartText
         });
       } else if (offset === 0 && r.server_time) {
-        /* El dia actual usa la hora propia del servidor y su duracion. */
-        var own = serverCounterState(r.server_time, r.server_duration, nowSec);
+        /* El dia actual usa la hora propia del servidor y su duracion. La
+           actividad que se repite varias veces resume todos sus horarios
+           en un unico contador. */
+        var own = r.serverTimes
+          ? multiTimeCounterState(r.serverTimes, nowSec)
+          : serverCounterState(r.server_time, r.server_duration, nowSec);
         state = own.state;
         timeTxt = own.text;
         /* Bajo la cuenta regresiva se muestra la hora de inicio. */
@@ -1141,6 +1217,7 @@
         counterStartEl = ownCell.startEl;
         counters.push({
           td: timeCell, tr: tr, serverTime: r.server_time, serverDuration: r.server_duration,
+          serverTimes: r.serverTimes, startDayMs: startDayMs,
           valueEl: counterValueEl, startEl: counterStartEl, startText: ownStartText
         });
       } else if (offset === 0 && codebs) {
@@ -1559,6 +1636,10 @@
           var left = counter.offStartSec - nowSec;
           if (left < 0) left = 0;
           result = { state: STATE_COUNTDOWN, text: "T-" + fmtCounter(left) };
+        } else if (counter.serverTimes) {
+          /* La actividad que se repite varias veces resume todos sus
+             horarios en un unico contador. */
+          result = multiTimeCounterState(counter.serverTimes, nowSec);
         } else if (counter.serverTime) {
           result = serverCounterState(counter.serverTime, counter.serverDuration, nowSec);
         } else {
@@ -1582,7 +1663,19 @@
              esta en cuenta regresiva. */
           counter.valueEl.textContent = result.text;
           if (counter.startEl) {
-            counter.startEl.textContent = result.state === STATE_COUNTDOWN ? counter.startText || "" : "";
+            /* La hora de inicio se muestra solo en cuenta regresiva. En la
+               actividad que se repite varias veces, la linea sigue a la
+               proxima actividad: al terminar una tanda, pasa a mostrar la
+               hora de inicio de la siguiente. */
+            if (result.state === STATE_COUNTDOWN) {
+              if (counter.serverTimes && counter.startDayMs !== undefined && result.startSec !== undefined) {
+                counter.startEl.textContent = "⏱ " + fmtStartTime(counter.startDayMs, result.startSec);
+              } else {
+                counter.startEl.textContent = counter.startText || "";
+              }
+            } else {
+              counter.startEl.textContent = "";
+            }
           }
         } else {
           counter.td.textContent = result.text;

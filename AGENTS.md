@@ -31,12 +31,14 @@ uxm-alliance/
 |   ├── activities-daily.js  # Cronogramas y datos de Actividades Diarias
 |   ├── reino.js   # Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto KINGDOM)
 |   ├── reino-castle.js  # Plano 3D de la Ciudad Real (módulo ES con Three.js)
+|   ├── hero-upgrade.js  # Ruta Investigación de HERO UPGRADE: menú de niveles y tabla de tecnologías a actualizar
 |   └── strategy-library.js  # Buscador y árbol de la Biblioteca Estratégica
 ├── media          # archivos multimedia
 |   └── video-particles-cyan.mp4  # video cover pagina de inicio
 ├── pages/         # Subpáginas del sitio web
 |   ├── actividades-diarias.html  # Actividades Diarias
 |   ├── reino.html                # Reino
+|   ├── hero-upgrade.html         # HERO UPGRADE (Mejora de Héroe)
 |   ├── normas-uxm.html           # Normas UXM
 |   ├── video-tutoriales.html     # Video Tutoriales
 |   ├── estrategia.html           # Estrategia
@@ -48,7 +50,10 @@ uxm-alliance/
 ├── README.md          # Descripción breve del proyecto
 ├── db/                # Datos históricos en JSON (OBSOLETOS, no los carga el sitio)
 |   ├── library/       # ACTIVO: biblioteca estratégica (temas en JSON + índice manual)
-|   └── kvk/           # ACTIVO: clasificación personal de Guerra de Reinos (eventos en JSON + índice manual)
+|   ├── kvk/           # ACTIVO: clasificación personal de Guerra de Reinos (eventos en JSON + índice manual)
+|   ├── research/      # ACTIVO: tecnologías de investigación por grupo (JSON + índice manual)
+|   ├── buildings/     # ACTIVO: niveles de edificios (JSON + índice manual)
+|   └── player/        # ACTIVO: niveles del jugador base (research.json, curio.json)
 ├── prompt/            # Instrucciones de sesión
 └── docs/              # Documentación del proyecto
     ├── architecture/  # Decisiones de diseño y patrones
@@ -67,13 +72,16 @@ uxm-alliance/
 - Para el sitio web, el código manual vigente en `index.html`, `pages/*.html`, `css/style.css`, `js/app.js`, `js/i18n.js` y `js/i18n/<página>/i18n.js` es la fuente de verdad.
 - Cuando el usuario informe que realizó cambios manuales en HTML, CSS, JavaScript o traducciones, revisar el diff, respetarlos sin revertirlos ni sobrescribirlos y actualizar `docs/core/project-rules.md` con el comportamiento resultante.
 - Si una regla anterior contradice al código manual, prevalece el código manual y la regla obsoleta debe corregirse.
-- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica y `db/kvk/` alimenta la clasificación de Guerra de Reinos (ver `docs/core/project-rules.md`).
+- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica, `db/kvk/` alimenta la clasificación de Guerra de Reinos, `db/research/` y `db/buildings/` alimentan la subpágina HERO UPGRADE y `db/player/research.json` aporta los niveles del jugador base (ver `docs/core/project-rules.md`).
 - La fuente de verdad de los datos de actividades son las variables de `js/activities-daily.js`.
 - La fuente de verdad del plano 3D de la Ciudad Real son las constantes `TOWERS` y `SANCTUARIES` de `js/reino-castle.js`.
 - La fuente de verdad de los datos de los bonos de la Alianza es `window.ALLIANCE_BONUSES` en `js/alliance-bonuses.js`; sus textos traducibles siguen en `js/i18n/index/i18n.js`.
 - La fuente de verdad de los textos i18n es el conjunto `js/i18n.js` (núcleo común) más `js/i18n/<página>/i18n.js`. Las ediciones manuales de `texts.es` se conservan y son la base para propagar cambios a los demás idiomas.
 - La fuente de verdad de los temas de la Biblioteca Estratégica son los archivos `db/library/<tema>.json`; el índice manual `db/library/index.json` los enumera.
 - La fuente de verdad de los eventos de Guerra de Reinos son los archivos `db/kvk/kvk-<reino>-<yymmdd>.json`; el índice manual `db/kvk/index.json` los enumera. Cada archivo declara `opponents`, `event_date` y `ranking`, y cada registro usa `Clasificación`, `Player`, `Puntos`, `Alianza` y `Reino`. El nombre del jugador llega limpio, sin el prefijo `[ALIANZA]` ni el sufijo `#REINO`.
+- La fuente de verdad de las tecnologías de investigación son los archivos `db/research/<grupo>.json`; el índice manual `db/research/index.json` los enumera. Cada archivo declara `category`, `group`, `summary` y `technologies`, y cada tecnología declara `Id`, `Name`, `After`, `MaxLevel` y `Levels`, con cada nivel declarando `Lv`, `Cost`, `Time`, `TimeSeconds`, `Requires` y `Power`.
+- La fuente de verdad de los niveles de edificios son los archivos `db/buildings/<edificio>.json`; el índice manual `db/buildings/index.json` los enumera. Cada archivo declara `category`, `name`, `summary` y `levels`.
+- La fuente de verdad de los niveles del jugador base es `db/player/research.json`, con la forma `{ "levels": { "<Id de tecnología>": <nivel actual> } }`. Un archivo vacío significa jugador sin niveles registrados: todas las tecnologías parten de Lv.0.
 
 ---
 
@@ -217,3 +225,24 @@ Los archivos `db/*.json` se conservan como histórico y **no los carga el sitio*
 - Para añadir un tema: crear el JSON en `db/library/` y registrar su nombre en `db/library/index.json`.
 - Cada tema declara `id`, `order`, `title`, `summary`, `keywords` y `sections`, con los textos por idioma.
 - La carga la realiza `js/strategy-library.js` con `fetch` de archivos locales del mismo sitio (sin API externa ni CORS de terceros).
+
+### Excepción activa: db/research/, db/buildings/ y db/player/
+
+Estas carpetas **sí** las carga el sitio y alimentan la subpágina HERO UPGRADE (`pages/hero-upgrade.html`):
+
+| Archivo | Estado |
+|---|---|
+| `db/research/index.json` | Índice manual: enumera los 18 grupos de investigación que se cargan |
+| `db/research/<grupo>.json` | Tecnologías de investigación del grupo: `technologies[]` con `Levels[]` |
+| `db/buildings/index.json` | Índice manual: enumera los 42 edificios que se cargan |
+| `db/buildings/<edificio>.json` | Niveles del edificio: `levels[]` |
+| `db/player/research.json` | Niveles del jugador base: `{ "levels": { "<Id>": <nivel> } }` |
+
+- Los índices enumeran **todos** los archivos de su carpeta salvo el propio índice, en orden alfabético. `tests/hero-upgrade.test.cjs` verifica esa correspondencia exacta.
+- Para añadir un grupo de investigación o un edificio: crear el JSON en su carpeta y registrar su nombre en el índice correspondiente.
+- Los archivos de `db/` se guardan **con BOM**. `response.json()` los rechaza, por eso `js/hero-upgrade.js` los lee como texto y elimina el BOM antes de `JSON.parse`.
+- `db/player/research.json` puede estar vacío: en ese caso no hay niveles registrados y todas las tecnologías parten de Lv.0. No se inventa progreso del jugador.
+- Los niveles modificados por el visitante se guardan en `localStorage` con la clave `uxm.heroUpgrade.researchLevels` y tienen prioridad sobre el archivo base. El sitio nunca escribe en los JSON.
+- `db/player/bulding.json` y `db/player/curio.json` no los carga ninguna página todavía.
+
+### Excepción activa: db/kvk/

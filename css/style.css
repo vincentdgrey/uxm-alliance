@@ -575,6 +575,7 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
 .subpage-tutorials { background-image: url("../media/subpages/video-tutoriales.svg"); }
 .subpage-strategy { background-image: url("../media/subpages/estrategia.svg"); }
 .subpage-kingdom { background-image: url("../media/subpages/reino.svg"); }
+.subpage-hero-upgrade { background-image: url("../media/subpages/reino.svg"); }
 .subpage-contact { background-image: url("../media/subpages/contacto.svg"); }
 
 .subpage-title {

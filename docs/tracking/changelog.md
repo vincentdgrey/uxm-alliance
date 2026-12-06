@@ -1,5 +1,70 @@
 # Changelog
 
+## [261204b] - 2026-12-04
+
+### Added (hero upgrade)
+- **Nueva subpágina `pages/hero-upgrade.html` (HERO UPGRADE / Mejora de Héroe)**, con el diseño copiado de la subpágina Reino: misma cabecera, menú lateral, portada con inicial escarlata, footer y Bootstrap por CDN. Reutiliza el fondo `media/subpages/reino.svg` mediante el tema `subpage-hero-upgrade`.
+  - Declara tres secciones con encabezado traducido: **Construcción del Heroe**, **Ruta Investigación** y **Ruta Construcción**. Las secciones primera y tercera son informativas; solo **Ruta Investigación** calcula datos.
+  - Archivos nuevos: `pages/hero-upgrade.html`, `css/hero-upgrade.css`, `js/hero-upgrade.js`, `js/i18n/hero-upgrade/i18n.js` y `tests/hero-upgrade.test.cjs`.
+  - El menú la registra en `js/app.js` como `{ file: "hero-upgrade.html", key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" }`, detrás de Biblioteca Estratégica.
+
+### Added (ruta investigación)
+- **Menú lateral de tecnologías agrupadas por grupo**: cada grupo es un `<details>` con su `<summary>` y muestra únicamente el nombre de la tecnología y un `input type="number"` con el nivel actual (`min="0"`, `max` igual al `MaxLevel`, `step="1"`).
+  - El nivel se modifica con las flechas nativas del control, con el teclado o con la **rueda del mouse** (hacia arriba suma un nivel, hacia abajo lo resta). La rueda invoca `preventDefault()` para no desplazar la página.
+  - El valor siempre queda acotado al rango de la tecnología: un valor escrito fuera de rango se corrige en el propio campo.
+- **Tabla «Tecnologías a Actualizar»** con las cinco columnas `group`, `Time`, `technologies`, `Lv` y `Requires`. `TimeSeconds` es interno y **no tiene columna visible**.
+  - Muestra **una sola fila por tecnología**: su siguiente nivel a aprender. Una tecnología que ya alcanzó su `MaxLevel` no genera fila.
+  - **Ordenación por `TimeSeconds` numérico ascendente**, de menor a mayor tiempo; nunca alfabética por el texto de `Time`. Los empates se resuelven por `group`, `technologies` e `Id`.
+  - `Requires` se formatea como `Research Lab Lv.15` y no filtra filas; si no hay requisitos se muestra `—`.
+  - Ejemplo de referencia: `Caravan Expansion` (`n10001`) en Lv.3 genera únicamente la fila de Lv.4 (`2d 00:53:20`).
+- **Niveles del jugador base**: `db/player/research.json` es la fuente de verdad y admite la forma `{ "levels": { "<Id>": <nivel> } }`. El archivo puede estar vacío: en ese caso no hay niveles registrados y todas las tecnologías parten de Lv.0, sin inventar progreso.
+- **Persistencia local**: los niveles modificados se guardan en `localStorage` con la clave `uxm.heroUpgrade.researchLevels`. La precedencia es nivel guardado → archivo del jugador base → Lv.0. El sitio nunca escribe en los JSON y sigue funcionando si el almacenamiento no está disponible.
+
+### Changed (datos)
+- `db/buildings/index.json` se reescribe con los **42** archivos de edificios de su carpeta, ordenados alfabéticamente y excluyendo el propio índice.
+- `db/research/index.json` se reescribe con los **18** grupos de investigación de su carpeta. `caravan-transport.json`, que contenía `Caravan Expansion`, queda ahora indexado y por tanto disponible en la Ruta Investigación.
+
+### Changed (i18n)
+- `js/i18n/hero-upgrade/i18n.js` declara los textos propios de la página en los once idiomas: título, introducción, los tres subtítulos, tarjetas informativas, encabezados de tabla, resumen, estados de carga, vacío y error.
+- `js/i18n.js` incorpora la clave `navHeroUpgrade` en los once idiomas.
+- Los nombres de tecnología, de grupo y los requisitos provienen del juego y solo existen en inglés: se muestran sin traducir. Los encabezados de tabla se traducen conservando los nombres de campo canónicos.
+
+### Changed (tests)
+- `tests/hero-upgrade.test.cjs` añade 25 pruebas: correspondencia exacta de los índices con los archivos presentes, ejemplo `Caravan Expansion` Lv.3 → Lv.4, exclusión al nivel máximo, ordenación numérica por `TimeSeconds` frente a alfabética, desempate estable, una fila por tecnología, requisitos vacíos, agrupamiento del menú, lectura del jugador base, archivo vacío, recálculo al cambiar el nivel, persistencia en `localStorage`, prioridad del nivel guardado, rueda del mouse y almacenamiento bloqueado.
+- `tests/helpers/hero-upgrade-dom-harness.cjs` añade el arnés de DOM mínimo para ejercitar `js/hero-upgrade.js` sin navegador.
+- `tests/i18n-structure.test.cjs`, `tests/naming-convention.test.cjs`, `tests/i18n-polish.test.cjs` y `tests/ui-contract.test.cjs` incorporan la nueva página a sus listas.
+- `tests/ui-contract.test.cjs` tolera el espacio opcional tras los dos puntos en las aserciones de `js/i18n/actividades-diarias/i18n.js`, para que el reformateo manual de ese archivo no rompa el contrato.
+
+### Changed (docs)
+- `docs/core/project-rules.md` documenta la subpágina HERO UPGRADE: estructura, secciones, formato de los datos de investigación, esquema del jugador base, algoritmo del siguiente nivel, criterio de ordenación, menú lateral, persistencia y claves i18n. Registra además `db/research/`, `db/buildings/` y `db/player/research.json` como fuentes de verdad activas.
+- `AGENTS.md` registra la nueva página, sus archivos y las nuevas carpetas activas de `db/`.
+
+## [261204a] - 2026-12-04
+
+### Changed (actividades)
+- **La tarea `ELIXIR` (Batalla del Elixir) se muestra como una sola fila**, en lugar de una por cada horario. La actividad declara tres horarios el viernes (`09:00`, `18:00` y `22:00`, todos de 30 minutos) y ahora se resume en una sola fila.
+  - En `js/activities-daily.js`, la consolidación la realiza `groupRowsByEvent()`: la primera aparición conserva su horario propio en `server_time` y recibe la lista completa en `serverTimes`; las siguientes se agregan a esa lista sin generar fila propia. La fila consolidada es una **copia**, de modo que la fuente de verdad `DAILY` no se modifica.
+  - El nuevo cálculo `multiTimeCounterState()` evalúa cada horario con `serverCounterState()` y elige el estado: **progreso** (`ad-state-progress`) si alguna actividad está en curso, **cuenta regresiva** (`ad-state-countdown`) hacia la actividad pendiente más próxima si no hay ninguna en curso, y **finalizado** (`--:--:--`, clase `ad-state-normal`) cuando ya terminó la última.
+  - Con los horarios vigentes del viernes: cuenta regresiva hasta las 09:00, progreso de 09:00 a 09:30, cuenta regresiva hasta las 18:00, progreso de 18:00 a 18:30, cuenta regresiva hasta las 22:00, progreso de 22:00 a 22:30 y estado normal desde las 22:30.
+  - La hora de inicio `⏱ HH:MM` bajo el contador **sigue a la actividad objetivo**: muestra las 09:00, las 18:00 o las 22:00 según el momento, recalculada en cada tick a partir del `startSec` que devuelve `multiTimeCounterState()`.
+  - En los días futuros la fila consolidada se muestra con la fecha `MM/DD` y en estado normal.
+  - La consolidación **no se extiende a otras actividades**: `CUMULUS`, con cuatro horarios el domingo, conserva sus cuatro filas.
+- La constante `MULTI_TIME_CODE` identifica la actividad susceptible de consolidación; hoy vale `"ELIXIR"`.
+
+### Changed (i18n)
+- Se propaga a los diez idiomas restantes, con el español como fuente, la redacción manual de `texts.es.adActivities.FALCON.objective`: «Completa TODAS las Misiones del Halcón, 10 ó 11 cada 6 Horas». La redacción anterior («Completa Misiones del Halcón…») queda obsoleta.
+- Se propaga a los diez idiomas restantes la redacción manual de `texts.es.adActivities.DYFALCON.objective`: «Inicia Misiones Halcón, mantiene en espera 35 ó 40, guardar para completar siguiente reinicio». La redacción anterior («…pero no las completes…») queda obsoleta.
+- Se propaga a los diez idiomas restantes la redacción manual de `texts.es.adActivities.ELIXIR.objective`: «Capturar Taller de Alquimia → (+10%) Puesto de Observación → (minuto 10) Castillo del Elixir + Reliquia de Guerra / Altar Maldito». La redacción anterior («Generar Puntos por Capturar Edificios») queda obsoleta.
+- Las cifras `10`, `11`, `6`, `35`, `40` y el valor `+10%` se conservan en los once idiomas.
+
+### Changed (tests)
+- `tests/activity-points.test.cjs` añade siete pruebas para la tarea repetida: una sola fila el viernes, la cuenta regresiva hacia la primera actividad, el estado de progreso en cada una de las tres tandas, el regreso a la cuenta regresiva con la hora de inicio actualizada al terminar cada tanda, el estado normal tras la última, la fila única con fecha `MM/DD` en los días futuros y la no consolidación de `CUMULUS`.
+- `tests/ui-contract.test.cjs` verifica el contrato de la consolidación (`MULTI_TIME_CODE`, `groupRowsByEvent()`, `multiTimeCounterState()` y su uso en el render y en el tick) y ajusta la aserción del tick, que ahora recalcula la hora de inicio cuando cambia la actividad objetivo.
+- `tests/i18n-structure.test.cjs` actualiza el texto español esperado de `ELIXIR` y protege las redacciones manuales de `FALCON` y `DYFALCON`.
+
+### Changed (docs)
+- `docs/core/project-rules.md` documenta la consolidación de `ELIXIR`, el cálculo `multiTimeCounterState()`, el seguimiento de la hora de inicio por actividad objetivo y las nuevas redacciones manuales de `FALCON`, `DYFALCON` y `ELIXIR`.
+
 ## [261202a] - 2026-12-02
 
 ### Added (actividades)

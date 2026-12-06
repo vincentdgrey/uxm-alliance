@@ -12,6 +12,7 @@
     { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
     { file: "actividades-diarias.html", key: "navDaily",  titleKey: "pageDailyTitle" },
     { file: "estrategia.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
+    { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
     { file: "reino.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
     { file: "contacto.html",            key: "navContact", titleKey: "pageContactTitle" }
   ];
