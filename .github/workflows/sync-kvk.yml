@@ -1,0 +1,377 @@
+name: Sync KvK Losses
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Domingos 00:30 UTC-2 == 02:30 UTC
+    - cron: '30 2 * * 0'
+
+concurrency:
+  group: sync-kvk-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  scrape-and-commit:
+    # Solo en la rama develop
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      SOURCE_URL: "https://lastasylum.gg/en/leaderboard/kings/kvk?s=277"
+      OUR_KINGDOM: "277"
+      BASE_DIR: "./db/kvk"
+      INDEX_PATH: "./db/kvk/index.json"
+
+    steps:
+      - name: Debug - Context info
+        run: |
+          echo "::group::DEBUG contexto"
+          echo "Repo    : ${{ github.repository }}"
+          echo "Ref     : ${{ github.ref }}"
+          echo "Evento  : ${{ github.event_name }}"
+          echo "UTC now : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "::endgroup::"
+
+      - name: Checkout develop branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install Python deps
+        run: |
+          echo "::group::DEBUG deps"
+          python3 --version
+          python3 -m pip install --quiet --disable-pip-version-check beautifulsoup4 lxml
+          python3 -c "import bs4, lxml; print('bs4', bs4.__version__, '| lxml', lxml.__version__)"
+          echo "::endgroup::"
+
+      - name: Fetch page HTML
+        id: fetch
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG fetch"
+          echo "URL    : $SOURCE_URL"
+          mkdir -p /tmp/kvk
+          HTTP_CODE=$(curl -L -sS -o /tmp/kvk/page.html \
+            -w "%{http_code}" \
+            --max-time 45 \
+            --retry 2 --retry-delay 3 --retry-connrefused \
+            -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+            -H "Accept: text/html,application/xhtml+xml" \
+            -H "Accept-Language: en-US,en;q=0.9" \
+            "$SOURCE_URL") || { echo "::error::curl falló"; exit 1; }
+
+          echo "HTTP code    : $HTTP_CODE"
+          echo "Tamaño bytes : $(wc -c < /tmp/kvk/page.html)"
+          echo "Primeros 200 : $(head -c 200 /tmp/kvk/page.html | tr '\n' ' ')"
+          echo "::endgroup::"
+
+          [ "$HTTP_CODE" = "200" ] || { echo "::error::HTTP $HTTP_CODE"; exit 1; }
+          [ -s /tmp/kvk/page.html ] || { echo "::error::HTML vacío"; exit 1; }
+
+          if ! grep -qi 'id="losses"' /tmp/kvk/page.html; then
+            echo "::error::No se encontró <section id=\"losses\"> en el HTML descargado."
+            echo "::error::Probablemente la página se renderiza con JS. Ver nota en el workflow."
+            exit 1
+          fi
+          echo "OK: contiene section#losses."
+
+      - name: Parse HTML and build JSON
+        id: parse
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG parse"
+
+          IMPORT_ISO=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          IMPORT_EPOCH=$(date -u +'%s')
+          echo "Import ISO   : $IMPORT_ISO"
+          echo "Import epoch : $IMPORT_EPOCH"
+
+          python3 - /tmp/kvk/page.html "$OUR_KINGDOM" "$IMPORT_ISO" "$IMPORT_EPOCH" "$BASE_DIR" <<'PY'
+          import sys, os, re, json
+          from datetime import datetime
+          from bs4 import BeautifulSoup
+
+          page_path, our_k, iso, epoch_str, base_dir = sys.argv[1:6]
+          epoch = int(epoch_str)
+
+          with open(page_path, "r", encoding="utf-8") as f:
+              soup = BeautifulSoup(f.read(), "lxml")
+
+          section = soup.find("section", id="losses")
+          if not section:
+              print("::error::<section id='losses'> no encontrada."); sys.exit(1)
+
+          h2 = section.find("h2")
+          if not h2:
+              print("::error::<h2> no encontrado dentro de section#losses."); sys.exit(1)
+          header = h2.get_text(" ", strip=True)
+          print(f"Header      : {header}")
+
+          m = re.search(r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s*:\s*#(\d+)\s+vs\s+#(\d+)", header)
+          if not m:
+              print("::error::No se pudo parsear fecha/reinos del encabezado."); sys.exit(1)
+          date_str, k_a, k_b = m.group(1), m.group(2), m.group(3)
+          print(f"Fecha       : {date_str}")
+          print(f"Reinos      : #{k_a} vs #{k_b} (nosotros=#{our_k})")
+
+          if k_a == our_k:
+              opponent = k_b
+          elif k_b == our_k:
+              opponent = k_a
+          else:
+              print(f"::error::Ni #{k_a} ni #{k_b} coincide con nuestro reino #{our_k}.")
+              sys.exit(1)
+          print(f"Opponent    : {opponent}")
+
+          dt = datetime.strptime(date_str, "%b %d, %Y")
+          event_date = dt.strftime("%Y-%m-%d")
+          yymmdd     = dt.strftime("%y%m%d")
+          print(f"event_date  : {event_date}  (YYMMDD={yymmdd})")
+
+          table = section.find("table", class_="board")
+          if not table:
+              print("::error::<table class='board'> no encontrada."); sys.exit(1)
+
+          headers = []
+          thead = table.find("thead")
+          if thead:
+              for th in thead.find_all("th"):
+                  headers.append(th.get_text(" ", strip=True))
+          else:
+              first_tr = table.find("tr")
+              headers = [th.get_text(" ", strip=True) for th in first_tr.find_all(["th","td"])]
+          print(f"Columnas    : {headers}")
+
+          def idx_of(name_substr):
+              for i, h in enumerate(headers):
+                  if name_substr.lower() in h.lower():
+                      return i
+              return None
+
+          idx_rank   = idx_of("#")
+          idx_alli   = idx_of("alliance")
+          idx_lost   = idx_of("power lost")
+          idx_pct    = idx_of("%")
+          idx_server = idx_of("server")
+          idx_before = idx_of("power before")
+          idx_after  = idx_of("power after")
+
+          required = {
+              "rank": idx_rank, "alliance": idx_alli, "lost": idx_lost,
+              "%": idx_pct, "server": idx_server,
+              "before": idx_before, "after": idx_after,
+          }
+          missing = [k for k, v in required.items() if v is None]
+          if missing:
+              print(f"::error::Columnas faltantes: {missing}"); sys.exit(1)
+
+          def to_int(txt):
+              txt = re.sub(r"[^\d\-]", "", txt or "")
+              return int(txt) if txt not in ("", "-") else 0
+
+          def to_float(txt):
+              txt = (txt or "").replace(",", "").replace("%", "").strip()
+              m = re.match(r"^(-?\d+(?:\.\d+)?)", txt)
+              return float(m.group(1)) if m else 0.0
+
+          def parse_losses(txt):
+              txt = (txt or "").replace(",", "").strip()
+              m = re.match(r"^(-?\d+(?:\.\d+)?)\s*([KMB]?)", txt, re.I)
+              if not m:
+                  return 0
+              num = float(m.group(1))
+              suf = m.group(2).upper()
+              mult = {"": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}[suf]
+              return int(round(num * mult))
+
+          def split_alliance(txt):
+              txt = (txt or "").strip()
+              m = re.match(r"^\[([^\]]+)\]\s*(.*)$", txt)
+              if m:
+                  return m.group(1).strip(), m.group(2).strip()
+              return "", txt
+
+          might = []
+          tbody = table.find("tbody") or table
+          for tr in tbody.find_all("tr"):
+              cells = tr.find_all("td")
+              if not cells or len(cells) <= max(required.values()):
+                  continue
+              try:
+                  rank    = to_int(cells[idx_rank].get_text(" ", strip=True))
+                  initials, alliance = split_alliance(cells[idx_alli].get_text(" ", strip=True))
+                  losses  = parse_losses(cells[idx_lost].get_text(" ", strip=True))
+                  percent = to_float(cells[idx_pct].get_text(" ", strip=True))
+                  kingdom = to_int(cells[idx_server].get_text(" ", strip=True).replace("#", ""))
+                  before  = cells[idx_before].get_text(" ", strip=True)
+                  after   = cells[idx_after].get_text(" ", strip=True)
+              except Exception as e:
+                  print(f"::warning::Fila omitida por error: {e}")
+                  continue
+
+              might.append({
+                  "rank": rank,
+                  "initials": initials,
+                  "alliance": alliance,
+                  "losses": losses,
+                  "percent": percent,
+                  "kingdom": kingdom,
+                  "before": before,
+                  "after": after,
+              })
+
+          print(f"Filas parseadas : {len(might)}")
+          if not might:
+              print("::error::No se parseó ninguna fila."); sys.exit(1)
+
+          os.makedirs(base_dir, exist_ok=True)
+          out_name = f"kvk-{opponent}-might-{yymmdd}.json"
+          out_path = os.path.join(base_dir, out_name)
+
+          if os.path.exists(out_path):
+              print(f"::notice::Ya existe {out_path}. Se omite la importación.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  f.write("exists=true\n")
+                  f.write(f"path={out_path}\n")
+                  f.write(f"filename={out_name}\n")
+              sys.exit(0)
+
+          payload = [{
+              "opponent": opponent,
+              "event_date": event_date,
+              "importedAt": iso,
+              "importedAtEpoch": epoch,
+              "might": might,
+          }]
+
+          with open(out_path, "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(f"OK: escrito {out_path} ({len(might)} filas).")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("exists=false\n")
+              f.write(f"path={out_path}\n")
+              f.write(f"filename={out_name}\n")
+              f.write(f"opponent={opponent}\n")
+              f.write(f"event_date={event_date}\n")
+              f.write(f"rows={len(might)}\n")
+          PY
+
+          echo "::endgroup::"
+
+      - name: Update kvk index.json
+        id: index
+        if: steps.parse.outputs.exists == 'false'
+        env:
+          FILENAME: ${{ steps.parse.outputs.filename }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG index"
+
+          python3 - "$INDEX_PATH" "$FILENAME" <<'PY'
+          import json, os, sys
+
+          index_path, filename = sys.argv[1], sys.argv[2]
+
+          if os.path.exists(index_path):
+              try:
+                  with open(index_path, "r", encoding="utf-8") as f:
+                      data = json.load(f)
+              except Exception as e:
+                  print(f"::error::index.json corrupto: {e}")
+                  sys.exit(1)
+              if not isinstance(data, dict):
+                  print("::error::index.json no es un objeto.")
+                  sys.exit(1)
+              files = data.get("files")
+              if not isinstance(files, list):
+                  print("::warning::'files' no es lista; se reinicia.")
+                  files = []
+          else:
+              print("index.json no existe; se creará.")
+              data = {}
+              files = []
+
+          if filename in files:
+              print(f"::notice::'{filename}' ya está en index.json. No se duplica.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  f.write("added=false\n")
+              sys.exit(0)
+
+          files.append(filename)
+          data["files"] = files
+          # Aseguramos que 'files' sea la única/primera clave visible
+          # (reordenando por si había otras claves residuales)
+          ordered = {"files": files}
+          for k, v in data.items():
+              if k != "files":
+                  ordered[k] = v
+
+          with open(index_path, "w", encoding="utf-8") as f:
+              json.dump(ordered, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"OK: añadido '{filename}'. Total entradas: {len(files)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("added=true\n")
+          PY
+
+          echo "::group::DEBUG index final"
+          head -c 400 "$INDEX_PATH"; echo
+          echo "::endgroup::"
+          echo "::endgroup::"
+
+      - name: Notice - File already exists
+        if: steps.parse.outputs.exists == 'true'
+        run: |
+          echo "::notice::El archivo ${{ steps.parse.outputs.path }} ya existe. No se commitea."
+
+      - name: Debug - Diff preview
+        if: steps.parse.outputs.exists == 'false'
+        run: |
+          echo "::group::DEBUG diff"
+          git status --porcelain
+          echo "---"
+          git --no-pager diff --stat
+          echo "::endgroup::"
+
+      - name: Commit and push changes
+        if: steps.parse.outputs.exists == 'false'
+        env:
+          OUT_PATH: ${{ steps.parse.outputs.path }}
+          FILENAME: ${{ steps.parse.outputs.filename }}
+          OPPONENT: ${{ steps.parse.outputs.opponent }}
+          EVENT_DATE: ${{ steps.parse.outputs.event_date }}
+          ROWS: ${{ steps.parse.outputs.rows }}
+          INDEX_ADDED: ${{ steps.index.outputs.added }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add "$OUT_PATH"
+          if [ "$INDEX_ADDED" = "true" ]; then
+            git add "$INDEX_PATH"
+          fi
+
+          if git diff --staged --quiet; then
+            echo "::notice::Sin cambios staged. Se omite commit."; exit 0
+          fi
+
+          MSG="chore(kvk): add KvK losses vs #${OPPONENT} (${EVENT_DATE}, ${ROWS} rows)"
+          if [ "$INDEX_ADDED" = "true" ]; then
+            MSG="${MSG} + index"
+          fi
+          MSG="${MSG} [skip ci]"
+
+          git commit -m "$MSG"
+          echo "::group::DEBUG push"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:develop
+          echo "OK push."
+          echo "::endgroup::"
