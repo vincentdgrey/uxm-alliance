@@ -1,5 +1,127 @@
 # Changelog
 
+## [261208c] - 2026-12-08
+
+### Changed (estilos de las tablas de Alianza)
+- **Separacion de clases entre las dos tablas** de la subpagina Alianza:
+  - La tabla de Miembros declara `class="alliance-table alliance-members-table"` y sus celdas usan `alliance-member-cell-player`, `alliance-member-cell-rank`, `alliance-member-cell-numeric` y `alliance-member-cell-duel`.
+  - La mini tabla de Grandes Guerreros conserva `alliance-table alliance-warriors-table` y sus celdas usan el prefijo `alliance-warriors-cell-*`, incluida la nueva `alliance-warriors-cell-player`.
+  - Los totales, el destacado escarlata y la fila del lider quedan acotados a su propia tabla, de modo que ningun estilo de una alcanza a la otra.
+  - Se elimina el selector `.alliance-table:not(.alliance-warriors-table)` a favor de `.alliance-members-table`.
+- **Alineacion derecha** de las columnas `Class`, `Activity` y `Duel Points` de Grandes Guerreros, en encabezados y celdas. La columna `Class` deja de estar centrada.
+
+## [261208b] - 2026-12-08
+
+### Changed (destacado escarlata)
+- El número de jugadores destacados con Corazón Escarlata pasa de **7 a 6** en los once idiomas: `allianceWarriorsMessage` ya lo说的是 en español y ahora coincide con la constante `WARRIORS_HIGHLIGHT_COUNT = 6` de `js/alliance.js`.
+- Se actualizan las pruebas de la subpágina Alianza para comprobar que los seis primeros llevan el icono y el destacado escarlata en su nombre y sus puntos.
+
+## [261208a] - 2026-12-08
+
+### Added (roles de la Alianza)
+- **Nueva columna `Rol`** en la mini tabla de Grandes Guerreros, entre `Player` y `Class`, con la clave `allianceWarriorsColumnRole` en los once idiomas.
+- Se carga `db/alliance/alliance-leaders.json` y se vincula por `leaders.player`, con la misma normalizacion y las mismas equivalencias que el Duelo de Alianza: `-шшш-` se reconoce como `-ɯıɯı-`.
+  - Los lideres presentes en el cuerpo muestran su rol: `PlagueSurvivor1` (Diplomat), `Gadget1nz` (God of War) y `GabiAvan` (Recruiter). Los demas muestran la celda vacia.
+  - El archivo de lideres es **opcional**: si falla, el resto de la pagina sigue funcionando con la columna Rol y el pie vacios.
+- **Pie de la mini tabla** (`<tfoot id="allianceWarriorsFoot">`): los lideres que no son grandes guerreros aparecen tras una fila separadora, con su nombre, rol y clase. Con los datos vigentes son `VıиceитÐGяey` (Leader, R5) y `-ɯıɯı-` (Mini Boss, R4).
+
+### Changed (iconos y estilos)
+- El corazon escarlata de los grandes guerreros se muestra ahora con la **imagen SVG local** `media/icon/heart-scarlet.svg`, aplicada como fondo de `span.alliance-warrior-heart`, con `filter: drop-shadow`.
+- El icono del menu de la subpagina Alianza recupera su **tercera linea**.
+- Las celdas de las tablas de Actividades Diarias (`.bs-schedule td` y `.ad-schedule td`) declaran `line-height: 1.1`, frente al `1` global del resto de tablas.
+
+## [261207e] - 2026-12-07
+
+## [261207e] - 2026-12-07
+
+### Fixed (ordenación de la tabla de Miembros)
+- **Los registros sin datos quedan al final en ambos sentidos de ordenación.** El sentido ascendente o descendente se aplica ahora dentro del comparador `compareRows()` de `js/alliance.js`, en lugar de invertir la tabla completa con `rows.reverse()`.
+  - En orden descendente por **Duelo Alianza**, la tabla muestra los puntos de `95.63M` a `0.00M` y a continuación las 30 filas sin clasificación. Antes, la inversión global colocaba las filas vacías en la cabecera.
+  - El cambio afecta a todas las columnas ordenables: los valores válidos se invierten entre sí y los vacíos permanecen siempre al final.
+  - Los empates siguen resolviéndose con el orden original del listado.
+
+## [261207d] - 2026-12-07
+
+### Changed (listado de la Alianza)
+- La tabla de Miembros pasa a mostrar **el listado completo**: se procesan los arrays `roster` (30 activos) **e** `inactive` (48 inactivos) del archivo `db/alliance/alliance-50358851.json`, en ese orden. `retired` queda fuera.
+- El archivo declara `members: 77`, pero sus arrays suman **78 registros**. Prevalece el contenido de los arrays: la tabla muestra 78 filas y el pie lo declara así.
+- La vinculación de los puntos del Duelo de Alianza se aplica sobre los 78 registros: **48 con puntos** y 30 sin clasificación.
+- Los inactivos conservan su `activity: null`, que se muestra vacía.
+
+### Changed (pie de totales)
+- El `<tfoot>` de la tabla de Miembros pasa a tener **tres filas**: `78 jugadores` (con poder y bajas totales), `30 activos` (con su poder y su actividad) y `48 guerreros` (con el poder de quienes participan en el duelo y la suma de sus puntos).
+- Se añaden las claves `allianceMembersTotalActive` y `allianceMembersTotalWarriors` en los once idiomas.
+
+## [261207c] - 2026-12-07
+
+### Changed (estilos de tabla del sitio)
+- **Estilos compartidos de todas las tablas** en `css/style.css`: `--table-font` (`system-ui, -apple-system, "Segoe UI", sans-serif`), `--table-header-bg` (`#4d7799`), `--table-header-text` (`#fff`), `--table-cell-text` (`#333`) y `--table-line-height` (`1`).
+  - `table`, `th` y `td` usan la **misma fuente legible**. **Cinzel queda reservada** para títulos, subtítulos, banners y tarjetas.
+  - Todos los `thead` comparten fondo `#4d7799` con texto blanco; el verde de `.ad-item.ad-today` se conserva como excepción de estado.
+  - Todos los `td` declaran `line-height: 1`.
+  - Se eliminan las bandas grises de cebra (`tbody tr:nth-child(even)`) y el fondo gris `#d3d3d3` de los encabezados en Alianza, Reino y HERO UPGRADE.
+- Se actualizan `tests/ui-contract.test.cjs`, cuyo contrato exigía `JetBrainsMono` en las tablas de Actividades Diarias.
+
+### Added (tabla de Alianza)
+- **Fila de totales** al final de la tabla de Miembros (`<tfoot id="allianceMembersFoot">`): total de jugadores, suma de Poder, Bajas, Actividad y Duel Points. Clase y Santuario quedan vacías porque no son sumables. Los totales no cambian al reordenar la tabla.
+- **Fila del líder R5**: el rango R5 dirige la Alianza y su fila completa se marca en escarlata oscuro `#a31313` con texto blanco (`.alliance-member-leader`).
+- **La Diosa**: `-ɯıɯı-` recibe un corazón escarlata propio en la tabla de Miembros (`.alliance-goddess-heart`), con identificación accesible traducida (`allianceGoddessLabel`).
+- Las columnas numéricas de Miembros alinean celdas y encabezados a la derecha.
+
+### Changed (etiquetas y textos)
+- La columna `Rango` pasa a llamarse **Clase** y la columna `Castillo` pasa a llamarse **Santuario**, en los once idiomas.
+- `allianceWarriorsMessage` describe los diez mejores de la semana pasada y el corazón escarlata UXM para los siete destacados.
+- `allianceMembersMessage` describe el listado completo de miembros con poder, bajas semanales y actividad.
+- `allianceMembersTotalPlayers` declara el total de jugadores de la fila de totales.
+
+## [261207b] - 2026-12-07
+
+### Added (Grandes Guerreros)
+- **Nueva sección «Grandes Guerreros»** en `pages/alliance.html`, situada **antes** de la sección **Miembros**, con su encabezado traducido (`allianceWarriorsTitle`) y su descripción (`allianceWarriorsMessage`).
+  - **Mini tabla** de cinco columnas: `Rank`, `Player`, `Class`, `Activity` y `Duel Points`, con los diez mejores jugadores del Duelo de Alianza.
+  - La selección excluye el rango **R5**, los jugadores reservados (`VıиceитÐGяey`, `ShardExchangeBank`, `NathanianFlintt`, `HiCortana`) y los miembros sin clasificación. Los candidatos se ordenan por puntos descendentes y se toman los primeros diez.
+  - La columna **Rank** se recalcula desde 1 dentro de la sección: no es la posición original del evento.
+  - La columna **Class** muestra el rango del jugador y los puntos mantienen el formato de millones con dos decimales.
+  - La mini tabla es estática y no ofrece controles de ordenación.
+  - Los **siete primeros** (constante `WARRIORS_HIGHLIGHT_COUNT`) se destacan con el **corazón escarlata ♥** (`U+2665`) delante de su nombre. La celda recibe la clase `alliance-warrior-chosen`: icono y nombre usan `var(--scarlet)` y comparten `text-shadow`. El icono es decorativo (`aria-hidden="true"`).
+  - Los puestos 8 a 10 conservan el texto normal, sin icono ni sombra.
+  - Con los datos vigentes: `PlagueSurvivor1` (62.79M), `Gadget1nz` (33.39M), `GabiAvan` (33.23M), `DeadReckoningg` (25.18M), `QueenReckoningg` (18.63M), `Dani306` (17.14M), `ROCHA67` (13.53M), `-Atis-` (10.98M), `Queenie98` (10.21M) y `drminimouse` (9.81M).
+- La selección se calcula en `js/alliance.js` a partir de los mismos datos ya vinculados de la tabla de Miembros: no vuelve a leer los JSON ni duplica la vinculación de nombres.
+
+### Changed (tabla de miembros)
+- Las **banderas verdes** pasan de la mini tabla a la **tabla de Miembros**: los diez grandes guerreros se marcan delante de su nombre con la **bandera negra ⚑** (`U+2691`) en verde `#009922`.
+- La marca se guarda en el propio miembro (`member.isWarrior`), de modo que la bandera sigue a su jugador cuando la tabla se ordena por cualquier columna.
+
+### Changed (i18n)
+- `js/i18n/alliance/i18n.js` incorpora las claves `allianceWarriorsTitle`, `allianceWarriorsMessage`, `allianceWarriorsEmpty` y `allianceWarriorsColumn*` en los once idiomas. El mensaje de la sección pasa de «ocho» a «diez» y menciona el destacado escarlata de los siete primeros.
+
+## [261207a] - 2026-12-07
+
+### Added (subpágina Alianza)
+- **Nueva subpágina `pages/alliance.html` (Alianza)**, con el diseño copiado de la subpágina Reino: misma cabecera, menú lateral, portada con inicial escarlata, footer y Bootstrap por CDN.
+  - Declara dos secciones con encabezado traducido: **Miembros** e **Investigación**. La sección **Investigación** es informativa y muestra «Información pendiente».
+  - Archivos nuevos: `pages/alliance.html`, `css/alliance.css`, `js/alliance.js`, `js/i18n/alliance/i18n.js`, `media/subpages/allianza.svg`, `tests/alliance-members.test.cjs` y `tests/helpers/alliance-dom-harness.cjs`.
+  - El menú la registra en `js/app.js` como `{ file: "alliance.html", key: "navAlliance", titleKey: "pageAllianceTitle" }`, detrás de Reino.
+  - Fondo vectorial original `media/subpages/allianza.svg`, asociado al tema `subpage-alliance`.
+  - La introducción es el texto manual del usuario y se conserva literalmente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.».
+- **Tabla de miembros** construida desde `db/alliance/alliance-50358851.json` (`roster`), con las columnas Jugador, Rango, Poder, Bajas, Castillo, Actividad y Duelo Alianza.
+  - Todos los encabezados son botones ordenables: primera pulsación ascendente, segunda descendente. El orden usa el valor numérico original y `localeCompare` para el jugador; los vacíos quedan al final.
+  - `id` queda como identificador interno y `joined` no se muestra porque todos sus valores son `null`.
+- **Columna Duelo Alianza** con los puntos de `db/alliance/alliance-duel.json` (`clasification.points`), expresados en millones con dos decimales y sufijo `M` (por ejemplo `95.63M`). La ordenación usa los puntos brutos, no los millones redondeados.
+- **Vinculación de nombres determinista y en cascada**: coincidencia exacta, normalización conservadora (sin invisibles, sin diacríticos, `ı` → `i`) y equivalencias explícitas de nombre completo. La coincidencia normalizada solo se acepta con un único candidato por archivo.
+  - Equivalencias declaradas: `-ɯıɯı-` ↔ `-шшш-`, `Yersınıa` ↔ `Yersinia`, `ℋèàlěř` ↔ `ᴎèàlëř` y `Doctor4ZBBQYRh` ↔ `Doctor4ZBBQYRn`.
+  - **No se comparan prefijos ni se aplica distancia de edición automática**: existen varios jugadores «Doctor…» distintos y una aproximación asignaría los puntos al jugador equivocado.
+  - Los miembros sin clasificación dejan la celda vacía; nunca se rellenan con `0.00M`.
+  - Con los datos vigentes: 48 miembros, 44 con puntos y 4 sin clasificación.
+- **Dos líneas de fecha de actualización** al final de la tabla, con `importedAt` de cada archivo, en gris y 8 px, convertidas a la zona horaria del navegador con `Intl.DateTimeFormat`.
+
+### Changed (i18n)
+- `js/i18n/alliance/i18n.js` declara los textos propios de la página en los once idiomas: título, introducción, los dos subtítulos, encabezados de tabla, estados de vacío y error, y las etiquetas de fecha.
+- `js/i18n.js` incorpora la clave `navAlliance` en los once idiomas.
+
+### Changed (datos)
+- `db/alliance/` pasa a ser excepción activa: la subpágina Alianza carga `alliance-50358851.json` y `alliance-duel.json`. `donation.json`, `kills.json` y `uxm.json` siguen siendo históricos.
+
 ## [261204b] - 2026-12-04
 
 ### Added (hero upgrade)

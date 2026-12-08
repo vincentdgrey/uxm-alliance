@@ -35,7 +35,7 @@
   border-collapse: collapse;
   background: #fff;
   color: #444;
-  font-family: 'JetBrainsMono', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--table-font);
   font-size: 0.75rem;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -46,15 +46,16 @@
   padding: 2px 2px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #fff;
-  background: #26b;
+  color: var(--table-header-text);
+  background: var(--table-header-bg);
   text-transform: uppercase;
   letter-spacing: .05em;
-  border-bottom: 1px solid #26b;
+  border-bottom: 1px solid var(--table-header-bg);
   white-space: nowrap;
 }
 .bs-schedule td {
   border-bottom: 1px solid #ddd;
+  line-height: 1.1;
 }
 .bs-schedule tbody tr.bs-dayend td {
   border-bottom: 3px solid #26b;
@@ -222,7 +223,7 @@ tr.bs-current td.bs-event::after {
   border-collapse: collapse;
   background: #fff;
   color: #333;
-  font-family: 'JetBrainsMono', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--table-font);
   font-size: 0.75rem;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
@@ -250,11 +251,11 @@ tr.bs-current td.bs-event::after {
   text-align: left;
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
-  background: #4d7799;
+  color: var(--table-header-text);
+  background: var(--table-header-bg);
   text-transform: uppercase;
   letter-spacing: .05em;
-  border-bottom: 1px solid #4d7799;
+  border-bottom: 1px solid var(--table-header-bg);
   white-space: nowrap;
 }
 .ad-schedule td {
@@ -262,6 +263,7 @@ tr.bs-current td.bs-event::after {
   border-bottom: 1px solid #eee;
   vertical-align: top;
   overflow-wrap: anywhere;
+  line-height: 1.1;
 }
 .ad-schedule tbody tr.ad-event-separator td {
   border-bottom: 2px solid #4d7799;
@@ -427,7 +429,7 @@ tr.bs-current td.bs-event::after {
 .ad-task-point {
   position: relative;
   margin: 0;
-  padding: 0;
+  padding: 5px 0 0 0;
   width: 100%;
   text-align: right;
   color: #4d7799;

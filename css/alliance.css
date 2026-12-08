@@ -1,0 +1,322 @@
+/* Estilos propios de la subpagina Alianza. Se carga despues de css/style.css. */
+
+/* ---------- Tabla de miembros ---------- */
+.alliance-table-wrap {
+  width: 100%;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.alliance-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+  overflow: hidden;
+}
+
+.alliance-table thead th {
+  padding: 0;
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  font-family: var(--table-font);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--table-header-bg);
+}
+
+/* Las columnas numericas alinean su encabezado a la derecha. */
+.alliance-table thead th:nth-child(n+3) .alliance-sort {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.alliance-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.alliance-sort:hover {
+  background-color: rgba(0, 0, 0, .05);
+}
+
+.alliance-sort:focus-visible {
+  outline: 2px solid #ffbf47;
+  outline-offset: -2px;
+}
+
+/* El indicador de orden se dibuja con triangulos para no depender de fuentes. */
+.alliance-sort-mark {
+  position: relative;
+  width: 9px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.alliance-sort-mark::before,
+.alliance-sort-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.alliance-sort-mark::before {
+  top: 0;
+  border-bottom: 5px solid #8a949c;
+}
+
+.alliance-sort-mark::after {
+  bottom: 0;
+  border-top: 5px solid #8a949c;
+}
+
+.alliance-table th[aria-sort="ascending"] .alliance-sort-mark::before {
+  border-bottom-color: #df1b1b;
+}
+
+.alliance-table th[aria-sort="descending"] .alliance-sort-mark::after {
+  border-top-color: #df1b1b;
+}
+
+.alliance-table tbody td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--table-cell-text);
+  font-size: 14px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+/* Sin cebra: las filas alternas no llevan fondo. */
+.alliance-table tbody tr:nth-child(even) {
+  background-color: transparent;
+}
+
+.alliance-member-cell-player {
+  min-width: 160px;
+}
+
+.alliance-member-cell-rank {
+  width: 84px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.alliance-member-cell-numeric {
+  width: 116px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.alliance-member-cell-duel {
+  width: 116px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Tabla de Grandes Guerreros ---------- */
+/* Mini tabla compacta con los ocho mejores del Duelo de Alianza. */
+.alliance-warriors-table {
+  min-width: 520px;
+  max-width: 720px;
+}
+
+.alliance-warriors-table thead th {
+  padding: 8px 12px;
+}
+
+/* Las columnas desde Class hasta Duel Points se alinean a la derecha. */
+.alliance-warriors-table thead th:nth-child(n+4) {
+  text-align: right;
+}
+
+.alliance-warriors-table tbody td {
+  padding: 7px 12px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* ---------- Fila de totales ---------- */
+.alliance-members-table tfoot td {
+  padding: 8px 12px;
+  border-top: 2px solid var(--line);
+  color: var(--table-cell-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.alliance-members-table tfoot td.alliance-total-players {
+  text-align: left;
+}
+
+.alliance-members-table tfoot td.alliance-total-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.alliance-warriors-cell-rank {
+  width: 64px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.alliance-warriors-cell-player {
+  min-width: 150px;
+}
+
+.alliance-warriors-cell-role {
+  width: 120px;
+  white-space: nowrap;
+}
+
+/* La columna Class se alinea a la derecha, como Activity y Duel Points. */
+.alliance-warriors-cell-class {
+  width: 76px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.alliance-warriors-cell-activity {
+  width: 110px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.alliance-warriors-cell-points {
+  width: 120px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* La bandera verde marca a los grandes guerreros en la tabla de miembros. */
+.alliance-warrior-flag {
+  margin-right: 6px;
+  color: #009922;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* El corazon escarlata destaca a los siete primeros grandes guerreros.
+   El icono, el nombre y los puntos comparten el rojo escarlata y su sombra. */
+.alliance-warriors-table tbody td.alliance-warrior-chosen {
+  color: var(--hot);
+  text-shadow: 0 1px 2px rgba(33, 33, 33, .45), 0 0 6px rgba(223, 27, 27, .35);
+}
+
+/* El corazon escarlata se muestra como imagen SVG local. */
+.alliance-warrior-heart {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background: url("../media/icon/heart-scarlet.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(33, 33, 33, .35));
+}
+.alliance-warriors-separator{
+  background-color: var(--table-header-bg);
+}
+
+/* ---------- El lider R5 ---------- */
+/* El rango R5 dirige la alianza: la fila completa se marca en escarlata
+   oscuro con el texto en blanco. */
+.alliance-members-table tbody tr.alliance-member-leader,
+.alliance-members-table tbody tr.alliance-member-leader > td {
+  background-color: #a31313;
+  color: #fff;
+}
+
+/* ---------- La Diosa ---------- */
+/* -ɯıɯı- recibe un corazon escarlata propio, independiente de los
+   grandes guerreros. */
+.alliance-goddess-heart {
+  margin-right: 6px;
+  color: var(--hot);
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(33, 33, 33, .45);
+}
+
+/* ---------- Pie de los lideres adicionales ---------- */
+/* Los lideres que no son grandes guerreros se muestran al final de la
+   mini tabla, con una fila separadora vacia. */
+.alliance-warriors-table tfoot th {
+  height: 14px;
+  padding: 0;
+  border-top: 2px solid var(--line);
+}
+
+.alliance-warriors-table tfoot td {
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--table-cell-text);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.alliance-warriors-table tfoot tr.alliance-warriors-leader td.alliance-warriors-cell-player {
+  font-weight: 700;
+}
+
+.alliance-warriors-table tfoot tr.alliance-warriors-leader td.alliance-warriors-cell-role {
+  color: var(--hot);
+}
+
+/* ---------- Fechas de actualizacion ---------- */
+/* Lineas discretas al final de la tabla: gris y 8px. */
+.alliance-data-meta {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.alliance-data-meta[hidden] {
+  display: none;
+}
+
+/* ---------- Estado vacio ---------- */
+.alliance-empty {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  background-color: #d3d3d3;
+  color: #4a4a4a;
+  border-radius: var(--button-radius);
+  font-size: 14px;
+  text-align: left;
+}
+
+.alliance-empty[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .alliance-table {
+    min-width: 640px;
+  }
+}
