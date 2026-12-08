@@ -1,0 +1,287 @@
+/* Arnés mínimo de DOM para ejercitar js/alliance.js sin navegador.
+   No forma parte del sitio: solo sirve para verificar el render. */
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..", "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+function makeClassList(el) {
+  el.classList = {
+    _set: new Set(),
+    add(c) { this._set.add(c); },
+    remove(c) { this._set.delete(c); },
+    contains(c) { return this._set.has(c); },
+    toggle(c) { if (this._set.has(c)) this._set.delete(c); else this._set.add(c); }
+  };
+  return el.classList;
+}
+
+function makeElement(tag) {
+  const el = {
+    tagName: tag.toUpperCase(),
+    children: [],
+    attributes: {},
+    _text: "",
+    style: {},
+    disabled: false,
+    hidden: false,
+    value: "",
+    checked: false,
+    appendChild(child) { this.children.push(child); child.parentNode = this; return child; },
+    setAttribute(k, v) { this.attributes[k] = v; },
+    getAttribute(k) { return this.attributes[k] === undefined ? null : this.attributes[k]; },
+    addEventListener(type, handler) { (this._events[type] = this._events[type] || []).push(handler); },
+    dispatch(type, event) { (this._events[type] || []).forEach((h) => h(event || {})); },
+    _events: {}
+  };
+  makeClassList(el);
+  Object.defineProperty(el, "textContent", {
+    get() {
+      /* Con hijos, el navegador concatena el texto de todo el subarbol. */
+      if (this.children.length) {
+        return this.children.map((child) => {
+          if (child.nodeType === 3) return child.textContent;
+          return child.textContent;
+        }).join("");
+      }
+      return this._text;
+    },
+    set(v) { this._text = String(v); this.children = []; }
+  });
+  Object.defineProperty(el, "innerHTML", {
+    get() { return ""; },
+    set(v) { if (v === "") this.children = []; else throw new Error("innerHTML no permitido: " + v); }
+  });
+  Object.defineProperty(el, "className", {
+    get() { return this._class || ""; },
+    set(v) { this._class = v; }
+  });
+  el.classList._set = new Set();
+  return el;
+}
+
+/* Los encabezados contienen un boton con la etiqueta y el indicador de orden. */
+function makeHeader(id, column) {
+  const th = makeElement("th");
+  th.id = id;
+
+  const button = makeElement("button");
+  const label = makeElement("span");
+  const mark = makeElement("span");
+
+  button.setAttribute("data-column", column);
+  button.appendChild(label);
+  button.appendChild(mark);
+
+  th.appendChild(button);
+  th.querySelector = (selector) => {
+    if (selector === ".alliance-sort-label") return label;
+    if (selector === ".alliance-sort-mark") return mark;
+    if (selector === ".alliance-sort") return button;
+    return null;
+  };
+
+  return th;
+}
+
+function buildDom() {
+  const registry = {};
+  const doc = {
+    documentElement: { getAttribute: () => "es", setAttribute: () => {} },
+    readyState: "complete",
+    addEventListener: () => {},
+    getElementById: (id) => registry[id] || null,
+    querySelector: (sel) => registry["sel:" + sel] || null,
+    querySelectorAll: (sel) => registry["all:" + sel] || [],
+    createElement: (tag) => makeElement(tag),
+    createTextNode: (text) => ({ nodeType: 3, textContent: String(text) })
+  };
+
+  const headers = {
+    allianceThPlayer: "player",
+    allianceThRank: "rank",
+    allianceThPower: "power",
+    allianceThKills: "kills",
+    allianceThCastle: "castle",
+    allianceThActivity: "activity",
+    allianceThDuel: "duel"
+  };
+
+  for (const [id, column] of Object.entries(headers)) {
+    const th = makeHeader(id, column);
+    registry[id] = th;
+  }
+
+  for (const id of ["allianceMembersBody", "allianceMembersEmpty",
+                    "allianceMembersUpdated", "allianceDuelUpdated",
+                    "allianceWarriorsBody", "allianceWarriorsEmpty",
+                    "allianceMembersFoot", "allianceWarriorsFoot"]) {
+    registry[id] = makeElement("div");
+    registry[id].id = id;
+  }
+
+  /* Los encabezados de la mini tabla de Grandes Guerreros. */
+  for (const id of ["allianceWarriorsThRank", "allianceWarriorsThPlayer",
+                    "allianceWarriorsThRole", "allianceWarriorsThClass",
+                    "allianceWarriorsThActivity", "allianceWarriorsThPoints"]) {
+    registry[id] = makeElement("th");
+    registry[id].id = id;
+  }
+
+  const table = makeElement("table");
+  registry["sel:.alliance-members-table"] = table;
+
+  const warriorsTable = makeElement("table");
+  registry["sel:.alliance-warriors-table"] = warriorsTable;
+
+  /* Los botones de ordenacion se registran en el DOM. */
+  const buttons = [];
+  for (const id of Object.keys(headers)) {
+    buttons.push(registry[id].querySelector(".alliance-sort"));
+  }
+  registry["all:.alliance-sort"] = buttons;
+
+  return { doc, registry };
+}
+
+function runScenario({ lang = "es", fail = false, failLeaders = false } = {}) {
+  const { doc, registry } = buildDom();
+
+  const context = {
+    window: {},
+    document: doc,
+    navigator: { language: lang },
+    location: { search: "" },
+    Intl,
+    console,
+    fetch: (url) => {
+      if (fail) return Promise.reject(new Error("sin red"));
+
+      const name = url.split("/").pop();
+      if (failLeaders && name === "alliance-leaders.json") {
+        return Promise.reject(new Error("sin lideres"));
+      }
+
+      const payload = JSON.parse(read("db/alliance/" + name));
+      return Promise.resolve({ ok: true, text: () => Promise.resolve(JSON.stringify(payload)) });
+    }
+  };
+  context.window.I18N = {};
+  vm.createContext(context);
+
+  vm.runInContext(read("js/i18n.js"), context);
+  vm.runInContext(read("js/i18n/alliance/i18n.js"), context);
+  vm.runInContext(read("js/alliance.js"), context);
+
+  /* La carga de datos es asincrona: se resuelve el microtask y se espera un turno. */
+  return new Promise((resolve) => {
+    setTimeout(() => resolve({ doc, registry, context }), 20);
+  });
+}
+
+function readRows(registry) {
+  return registry.allianceMembersBody.children.map((tr) => tr.children.map((td) => td.textContent));
+}
+
+function readHeaders(registry) {
+  return Object.keys(registry)
+    .filter((id) => id.startsWith("allianceTh"))
+    .map((id) => ({
+      id,
+      label: registry[id].querySelector(".alliance-sort-label").textContent,
+      sort: registry[id].getAttribute("aria-sort")
+    }));
+}
+
+/* Filas de Grandes Guerreros: cada celda se lee por su texto. */
+function readWarriorRows(registry) {
+  return registry.allianceWarriorsBody.children.map((tr) => tr.children.map((td) => td.textContent));
+}
+
+/* Corazones escarlatas de los grandes guerreros, en el orden de las filas.
+   El icono es una imagen SVG: se comprueba su presencia, no su texto. */
+function readWarriorHearts(registry) {
+  return registry.allianceWarriorsBody.children.map((tr) => {
+    const cell = tr.children[1];
+    const heart = cell.children.find((child) => child.className === "alliance-warrior-heart");
+    return heart ? "♥" : "";
+  });
+}
+
+/* Filas del pie de la mini tabla: los lideres que no son grandes guerreros. */
+function readWarriorFootRows(registry) {
+  return registry.allianceWarriorsFoot.children.map((tr) => ({
+    className: tr.className,
+    cells: tr.children.map((cell) => cell.textContent)
+  }));
+}
+
+/* Clase de la celda del jugador: marca el destacado escarlata. */
+function readWarriorClasses(registry) {
+  return registry.allianceWarriorsBody.children.map((tr) => tr.children[1].className);
+}
+
+/* Banderas verdes de la tabla de miembros: nombre de cada jugador marcado. */
+function readMemberFlags(registry) {
+  return registry.allianceMembersBody.children
+    .map((tr) => tr.children[0])
+    .filter((cell) => cell.children.some((child) => child.className === "alliance-warrior-flag"))
+    .map((cell) => cell.textContent.replace("⚑", ""));
+}
+
+/* Encabezados de la mini tabla de Grandes Guerreros. */
+function readWarriorHeaders(registry) {
+  return [
+    "allianceWarriorsThRank", "allianceWarriorsThPlayer", "allianceWarriorsThRole",
+    "allianceWarriorsThClass", "allianceWarriorsThActivity", "allianceWarriorsThPoints"
+  ].map((id) => registry[id].textContent);
+}
+
+/* Filas de la tabla de Miembros marcadas como lider (R5). */
+function readLeaderRows(registry) {
+  return registry.allianceMembersBody.children
+    .filter((tr) => tr.className === "alliance-member-leader")
+    .map((tr) => tr.children.map((td) => td.textContent));
+}
+
+/* Corazon de la Diosa en la tabla de Miembros: nombre de la marcada. */
+function readGoddessRows(registry) {
+  return registry.allianceMembersBody.children
+    .filter((tr) => tr.children[0].children.some((child) => child.className === "alliance-goddess-heart"))
+    .map((tr) => tr.children[0].textContent.replace(/^[♥⊛]/, ""));
+}
+
+/* Filas de la tabla de totales de la tabla de Miembros. */
+function readTotals(registry) {
+  return registry.allianceMembersFoot.children.map((tr) => tr.children.map((td) => td.textContent));
+}
+
+/* Clases de las celdas de la mini tabla de Grandes Guerreros. */
+function readWarriorPointsClasses(registry) {
+  return registry.allianceWarriorsBody.children.map((tr) => tr.children[5].className);
+}
+
+module.exports = {
+  runScenario, readRows, readHeaders,
+  readWarriorRows, readWarriorHearts, readWarriorClasses, readMemberFlags, readWarriorHeaders,
+  readLeaderRows, readGoddessRows, readTotals, readWarriorPointsClasses, readWarriorFootRows
+};
+
+if (require.main === module) {
+  (async () => {
+    const r = await runScenario({});
+    const rows = readRows(r.registry);
+
+    console.log("filas:", rows.length);
+    console.log("primera:", rows[0]);
+    console.log("segunda:", rows[1]);
+    console.log("ultima:", rows[rows.length - 1]);
+    console.log("con puntos:", rows.filter((row) => row[6] !== "").length);
+    console.log("sin puntos:", rows.filter((row) => row[6] === "").length);
+    console.log("headers:", readHeaders(r.registry));
+    console.log("miembros:", r.registry.allianceMembersUpdated.textContent);
+    console.log("duelo:", r.registry.allianceDuelUpdated.textContent);
+  })();
+}

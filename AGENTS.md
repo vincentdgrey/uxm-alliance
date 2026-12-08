@@ -32,12 +32,14 @@ uxm-alliance/
 |   ├── reino.js   # Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto KINGDOM)
 |   ├── reino-castle.js  # Plano 3D de la Ciudad Real (módulo ES con Three.js)
 |   ├── hero-upgrade.js  # Ruta Investigación de HERO UPGRADE: menú de niveles y tabla de tecnologías a actualizar
+|   ├── alliance.js  # Subpágina Alianza: tabla de miembros ordenable y puntos del Duelo de Alianza
 |   └── strategy-library.js  # Buscador y árbol de la Biblioteca Estratégica
 ├── media          # archivos multimedia
 |   └── video-particles-cyan.mp4  # video cover pagina de inicio
 ├── pages/         # Subpáginas del sitio web
 |   ├── actividades-diarias.html  # Actividades Diarias
 |   ├── reino.html                # Reino
+|   ├── alliance.html             # Alianza
 |   ├── hero-upgrade.html         # HERO UPGRADE (Mejora de Héroe)
 |   ├── normas-uxm.html           # Normas UXM
 |   ├── video-tutoriales.html     # Video Tutoriales
@@ -53,6 +55,7 @@ uxm-alliance/
 |   ├── kvk/           # ACTIVO: clasificación personal de Guerra de Reinos (eventos en JSON + índice manual)
 |   ├── research/      # ACTIVO: tecnologías de investigación por grupo (JSON + índice manual)
 |   ├── buildings/     # ACTIVO: niveles de edificios (JSON + índice manual)
+|   ├── alliance/      # ACTIVO: datos de la Alianza (listado de miembros y clasificación del Duelo)
 |   └── player/        # ACTIVO: niveles del jugador base (research.json, curio.json)
 ├── prompt/            # Instrucciones de sesión
 └── docs/              # Documentación del proyecto
@@ -72,7 +75,7 @@ uxm-alliance/
 - Para el sitio web, el código manual vigente en `index.html`, `pages/*.html`, `css/style.css`, `js/app.js`, `js/i18n.js` y `js/i18n/<página>/i18n.js` es la fuente de verdad.
 - Cuando el usuario informe que realizó cambios manuales en HTML, CSS, JavaScript o traducciones, revisar el diff, respetarlos sin revertirlos ni sobrescribirlos y actualizar `docs/core/project-rules.md` con el comportamiento resultante.
 - Si una regla anterior contradice al código manual, prevalece el código manual y la regla obsoleta debe corregirse.
-- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica, `db/kvk/` alimenta la clasificación de Guerra de Reinos, `db/research/` y `db/buildings/` alimentan la subpágina HERO UPGRADE y `db/player/research.json` aporta los niveles del jugador base (ver `docs/core/project-rules.md`).
+- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica, `db/kvk/` alimenta la clasificación de Guerra de Reinos, `db/research/` y `db/buildings/` alimentan la subpágina HERO UPGRADE, `db/player/research.json` aporta los niveles del jugador base y `db/alliance/` alimenta la subpágina Alianza (ver `docs/core/project-rules.md`).
 - La fuente de verdad de los datos de actividades son las variables de `js/activities-daily.js`.
 - La fuente de verdad del plano 3D de la Ciudad Real son las constantes `TOWERS` y `SANCTUARIES` de `js/reino-castle.js`.
 - La fuente de verdad de los datos de los bonos de la Alianza es `window.ALLIANCE_BONUSES` en `js/alliance-bonuses.js`; sus textos traducibles siguen en `js/i18n/index/i18n.js`.
@@ -82,6 +85,10 @@ uxm-alliance/
 - La fuente de verdad de las tecnologías de investigación son los archivos `db/research/<grupo>.json`; el índice manual `db/research/index.json` los enumera. Cada archivo declara `category`, `group`, `summary` y `technologies`, y cada tecnología declara `Id`, `Name`, `After`, `MaxLevel` y `Levels`, con cada nivel declarando `Lv`, `Cost`, `Time`, `TimeSeconds`, `Requires` y `Power`.
 - La fuente de verdad de los niveles de edificios son los archivos `db/buildings/<edificio>.json`; el índice manual `db/buildings/index.json` los enumera. Cada archivo declara `category`, `name`, `summary` y `levels`.
 - La fuente de verdad de los niveles del jugador base es `db/player/research.json`, con la forma `{ "levels": { "<Id de tecnología>": <nivel actual> } }`. Un archivo vacío significa jugador sin niveles registrados: todas las tecnologías parten de Lv.0.
+- La fuente de verdad del listado de miembros de la Alianza es `db/alliance/alliance-50358851.json`, la de sus puntos del Duelo de Alianza es `db/alliance/alliance-duel.json` y la de los roles es `db/alliance/alliance-leaders.json`. Los tres declaran `importedAt` con la fecha de actualización. El resto de `db/alliance/` (`donation.json`, `kills.json`, `uxm.json`) es histórico y no lo carga el sitio.
+- `db/alliance/alliance-leaders.json` declara el array `leaders` con `role` y `player`. El `player` es la clave de vinculación: se une con el listado de miembros por el mismo criterio de nombres que el Duelo de Alianza.
+- El listado de la Alianza se reparte en dos arrays: `roster` (miembros activos) e `inactive` (miembros inactivos). **Ambos forman la tabla de Miembros**, en ese orden; `retired` queda fuera. Cada registro declara `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity` y `joined`.
+- El campo `members` del archivo declara 77, pero los arrays suman 78 registros (30 activos y 48 inactivos). **Prevalece el contenido de los arrays**: la tabla muestra los 78 registros reales y el pie de totales declara ese recuento.
 
 ---
 

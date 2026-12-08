@@ -51,6 +51,36 @@ body {
   /* Sombra compartida por el texto UXM y las barras del menu.
      La portada la intensifica para el video. */
   --nav-uxm-shadow: 0 1px 3px rgba(8, 47, 58, .65);
+  /* ---------- Estilos compartidos de todas las tablas ---------- */
+  /* Una sola fuente legible para th y td. Cinzel queda reservada para
+     titulos, subtitulos y demas elementos decorativos. */
+  --table-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --table-header-bg: #4d7799;
+  --table-header-text: #fff;
+  --table-cell-text: #333;
+  --table-line-height: 1;
+}
+
+/* ---------- Tablas del sitio ---------- */
+/* Los encabezados comparten fondo y texto; las celdas usan el color base.
+   Las paginas pueden sobreescribir estos valores para marcar estados. */
+table {
+  font-family: var(--table-font);
+}
+
+table th,
+table td {
+  font-family: inherit;
+}
+
+table thead th {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+}
+
+table td {
+  color: var(--table-cell-text);
+  line-height: var(--table-line-height);
 }
 
 p.message-info {
@@ -575,6 +605,7 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
 .subpage-tutorials { background-image: url("../media/subpages/video-tutoriales.svg"); }
 .subpage-strategy { background-image: url("../media/subpages/estrategia.svg"); }
 .subpage-kingdom { background-image: url("../media/subpages/reino.svg"); }
+.subpage-alliance { background-image: url("../media/subpages/allianza.svg"); }
 .subpage-hero-upgrade { background-image: url("../media/subpages/reino.svg"); }
 .subpage-contact { background-image: url("../media/subpages/contacto.svg"); }
 

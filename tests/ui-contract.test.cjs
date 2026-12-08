@@ -259,6 +259,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
   const pages = [
     { file: "pages/actividades-diarias.html", theme: "subpage-daily", initial: "A" },
     { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
+    { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
     { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
     { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
@@ -292,6 +293,7 @@ test("cada subpágina asocia su fondo SVG temático", () => {
     "subpage-rules": "normas-uxm.svg",
     "subpage-daily": "actividades-diarias.svg",
     "subpage-kingdom": "reino.svg",
+    "subpage-alliance": "allianza.svg",
     "subpage-tutorials": "video-tutoriales.svg",
     "subpage-strategy": "estrategia.svg",
     "subpage-contact": "contacto.svg"
@@ -497,16 +499,19 @@ test("solo el contador de fase usa color propio y el titulo mantiene el gris cla
   assert.doesNotMatch(js, /currentPhaseEl\.textContent = phaseTitle\(lastDay\)/);
 });
 
-test("las dos tablas usan JetBrainsMono Thin local y conservan las negritas", () => {
+test("las dos tablas usan la fuente compartida del sitio y conservan las negritas", () => {
   const css = read("css/activities-daily.css");
+  const styleCss = read("css/style.css");
 
   /* La fuente se sirve de forma local, sin depender de la red. */
   assert.match(css, /@font-face \{[^}]*font-family:\s*"JetBrainsMono"/s);
   assert.match(css, /@font-face \{[^}]*font-style:\s*thin[^}]*font-weight:\s*100/s);
   assert.match(css, /@font-face \{[^}]*src:\s*url\("\.\.\/media\/fonts\/JetBrainsMono-Thin\.woff2"\) format\("woff2"\)/s);
 
-  assert.match(css, /\.bs-schedule \{[^}]*font-family:\s*'JetBrainsMono', system-ui, -apple-system, 'Segoe UI', sans-serif/s);
-  assert.match(css, /\.ad-schedule \{[^}]*font-family:\s*'JetBrainsMono', system-ui, -apple-system, 'Segoe UI', sans-serif/s);
+  /* Las tablas comparten la fuente legible definida en la hoja comun. */
+  assert.match(styleCss, /--table-font:\s*system-ui, -apple-system, "Segoe UI", sans-serif/);
+  assert.match(css, /\.bs-schedule \{[^}]*font-family:\s*var\(--table-font\)/s);
+  assert.match(css, /\.ad-schedule \{[^}]*font-family:\s*var\(--table-font\)/s);
   assert.match(css, /\.bs-schedule \{[^}]*font-variant-numeric:\s*tabular-nums/s);
   assert.match(css, /\.ad-schedule \{[^}]*font-variant-numeric:\s*tabular-nums/s);
   assert.doesNotMatch(css, /\.bs-schedule \{[^}]*Roboto/s);
@@ -946,8 +951,12 @@ test("el encabezado y el separador del dia actual usan el verde de batalla", () 
   assert.match(css, /\.ad-item\.ad-today \.ad-schedule tr\.ad-event-separator > td \{[^}]*border-bottom-color:\s*#1d6e12/s);
 
   /* Las reglas generales conservan el color #4d7799. */
-  assert.match(css, /\.ad-schedule th \{[^}]*background:\s*#4d7799/s);
+  assert.match(css, /\.ad-schedule th \{[^}]*background:\s*var\(--table-header-bg\)/s);
   assert.match(css, /\.ad-schedule tbody tr\.ad-event-separator td \{[^}]*border-bottom:\s*2px solid #4d7799/s);
+
+  /* El color de fondo del encabezado es el compartido por todas las tablas. */
+  const styleCss = read("css/style.css");
+  assert.match(styleCss, /--table-header-bg:\s*#4d7799/);
 });
 
 test("el grupo Battle Survival se separa con la clase de separador de eventos", () => {
