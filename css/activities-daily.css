@@ -483,7 +483,7 @@ tr.bs-current td.bs-event::after {
    recurso. Solo se muestra durante la ultima hora de la franja y anima su
    color del rojo oscuro al rojo escarlata. */
 .ad-bs-remaining {
-  padding: 1px;
+  padding: 1px 2px;
   display: block;
   font-size: 10px;
   color: #8a0000;
@@ -501,11 +501,10 @@ tr.bs-current td.bs-event::after {
 }
 @keyframes uxm-ad-bs-remaining {
   0%, 100% {
-    color: #8a0000;
+    background-color: #fff;
   }
   50% {
-    color: #fff;
-    background-color: #ff2200;
+    background-color: #ff220030;
   }
 }
 /* Nota sobre el caracter referencial de los puntos. */
