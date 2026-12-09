@@ -235,6 +235,15 @@
   background: url("../media/icon/heart-scarlet.svg") center / contain no-repeat;
   filter: drop-shadow(0 1px 2px rgba(33, 33, 33, .35));
 }
+.alliance-warrior-badge {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background: url("../media/icon/badge.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(33, 33, 33, .35));
+}
 .alliance-warriors-separator{
   background-color: var(--table-header-bg);
 }
@@ -265,7 +274,6 @@
 .alliance-warriors-table tfoot th {
   height: 14px;
   padding: 0;
-  border-top: 2px solid var(--line);
 }
 
 .alliance-warriors-table tfoot td {
@@ -275,14 +283,6 @@
   font-size: 13px;
   line-height: 1;
   white-space: nowrap;
-}
-
-.alliance-warriors-table tfoot tr.alliance-warriors-leader td.alliance-warriors-cell-player {
-  font-weight: 700;
-}
-
-.alliance-warriors-table tfoot tr.alliance-warriors-leader td.alliance-warriors-cell-role {
-  color: var(--hot);
 }
 
 /* ---------- Fechas de actualizacion ---------- */
