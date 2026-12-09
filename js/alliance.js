@@ -86,6 +86,8 @@
     rows: [],
     warriors: [],
     additionalLeaders: [],
+    /* Jugadores del Duelo de Alianza con puntos: son los guerreros de duelo. */
+    duelWarriorCount: 0,
     sortColumn: null,
     sortAscending: true,
     requestId: 0
@@ -542,8 +544,8 @@
 
   /* Los totales se calculan sobre todos los miembros, no sobre el orden
      visible, por lo que no cambian al reordenar la tabla.
-     El pie tiene tres filas: el total de la Alianza, el de los miembros
-     activos y el de los que participan en el Duelo de Alianza. */
+     El pie tiene tres filas: la fuerza total de la Alianza, los guerreros
+     del Duelo de Alianza y los centinelas activos. */
   function renderTotals() {
     var foot = byId("allianceMembersFoot");
     if (!foot) return;
@@ -557,7 +559,6 @@
     var warriorPower = 0;
     var warriorPoints = 0;
     var activeCount = 0;
-    var warriorCount = 0;
 
     state.rows.forEach(function (member) {
       power += member.power;
@@ -572,15 +573,14 @@
         }
       }
 
-      /* Los guerreros son quienes tienen puntos del Duelo de Alianza. */
+      /* Los guerreros de duelo acumulan poder y puntos del evento. */
       if (member.duelPoints !== null && member.duelPoints !== undefined) {
-        warriorCount += 1;
         warriorPower += member.power;
         warriorPoints += member.duelPoints;
       }
     });
 
-    /* Fila 1: el total de la Alianza. */
+    /* Fila 1: la fuerza total de la Alianza. */
     var total = document.createElement("tr");
     appendCell(total, text("allianceMembersTotalPlayers").replace("{count}", String(state.rows.length)),
       "alliance-total-players");
@@ -592,7 +592,19 @@
     appendCell(total, "", "alliance-total-blank");
     foot.appendChild(total);
 
-    /* Fila 2: los miembros activos del roster. */
+    /* Fila 2: los guerreros del Duelo de Alianza. */
+    var warriors = document.createElement("tr");
+    appendCell(warriors, text("allianceMembersTotalWarriors").replace("{count}", String(state.duelWarriorCount)),
+      "alliance-total-players");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, formatNumber(warriorPower), "alliance-total-numeric");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, formatDuelPoints(warriorPoints), "alliance-total-numeric");
+    foot.appendChild(warriors);
+
+    /* Fila 3: los centinelas activos del roster. */
     var actives = document.createElement("tr");
     appendCell(actives, text("allianceMembersTotalActive").replace("{count}", String(activeCount)),
       "alliance-total-players");
@@ -603,40 +615,66 @@
     appendCell(actives, formatNumber(activeActivity), "alliance-total-numeric");
     appendCell(actives, "", "alliance-total-blank");
     foot.appendChild(actives);
-
-    /* Fila 3: los que participan en el Duelo de Alianza. */
-    var warriors = document.createElement("tr");
-    appendCell(warriors, text("allianceMembersTotalWarriors").replace("{count}", String(warriorCount)),
-      "alliance-total-players");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, formatNumber(warriorPower), "alliance-total-numeric");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, formatDuelPoints(warriorPoints), "alliance-total-numeric");
-    foot.appendChild(warriors);
   }
 
   /* ---------- Renderizado de los Grandes Guerreros ---------- */
 
-  var WARRIORS_HEADERS = [
-    { header: "allianceWarriorsThRank", label: "allianceWarriorsColumnRank" },
-    { header: "allianceWarriorsThPlayer", label: "allianceWarriorsColumnPlayer" },
-    { header: "allianceWarriorsThRole", label: "allianceWarriorsColumnRole" },
-    { header: "allianceWarriorsThClass", label: "allianceWarriorsColumnClass" },
-    { header: "allianceWarriorsThActivity", label: "allianceWarriorsColumnActivity" },
-    { header: "allianceWarriorsThPoints", label: "allianceWarriorsColumnPoints" }
+  /* El orden de las columnas vive aqui y es la unica fuente de verdad:
+     los encabezados y las celdas se generan a partir de esta lista, de modo
+     que no puedan quedar desalineados. */
+  var WARRIORS_COLUMNS = [
+    { key: "rank", header: "allianceWarriorsThRank", label: "allianceWarriorsColumnRank",
+      cell: "alliance-warriors-cell-rank" },
+    { key: "player", header: "allianceWarriorsThPlayer", label: "allianceWarriorsColumnPlayer",
+      cell: "alliance-warriors-cell-player" },
+    { key: "role", header: "allianceWarriorsThRole", label: "allianceWarriorsColumnRole",
+      cell: "alliance-warriors-cell-role" },
+    { key: "points", header: "allianceWarriorsThPoints", label: "allianceWarriorsColumnPoints",
+      cell: "alliance-warriors-cell-points" },
+    { key: "activity", header: "allianceWarriorsThActivity", label: "allianceWarriorsColumnActivity",
+      cell: "alliance-warriors-cell-activity" },
+    { key: "class", header: "allianceWarriorsThClass", label: "allianceWarriorsColumnClass",
+      cell: "alliance-warriors-cell-class" }
   ];
 
+  /* Escribe el texto y la clase de cada encabezado segun el orden definido. */
   function renderWarriorsHeaders() {
-    WARRIORS_HEADERS.forEach(function (item) {
-      var th = byId(item.header);
-      if (th) th.textContent = text(item.label);
+    var head = document.querySelector(".alliance-warriors-table thead tr");
+
+    WARRIORS_COLUMNS.forEach(function (column, index) {
+      var th = byId(column.header);
+
+      /* Sin encabezado declarado se crea uno en su posicion. */
+      if (!th) {
+        if (!head) return;
+
+        th = document.createElement("th");
+        th.setAttribute("scope", "col");
+        th.id = column.header;
+        head.appendChild(th);
+      }
+
+      th.textContent = text(column.label);
+
+      /* La posicion se fija por indice, no por el orden previo del HTML. */
+      if (head && head.children[index] !== th) {
+        head.insertBefore(th, head.children[index] || null);
+      }
     });
   }
 
+  /* Devuelve el valor de una columna para un guerrero. */
+  function warriorValue(warrior, key) {
+    if (key === "rank") return String(warrior.rank);
+    if (key === "role") return warrior.role || "";
+    if (key === "points") return formatDuelPoints(warrior.points);
+    if (key === "activity") return warrior.activity === null ? "" : formatNumber(warrior.activity);
+    if (key === "class") return formatRank(warrior.class);
+    return "";
+  }
+
   /* La celda del jugador lleva el corazon escarlata cuando el jugador esta
-     entre los siete primeros. El icono es decorativo: no altera el nombre. */
+     entre los seis primeros. El icono es decorativo: no altera el nombre. */
   function appendWarriorPlayerCell(row, warrior) {
     var td = document.createElement("td");
     td.className = "alliance-warriors-cell-player";
@@ -657,6 +695,24 @@
     row.appendChild(td);
   }
 
+  /* Construye una celda segun la columna, aplicando el destacado escarlata
+     a las columnas que lo admiten. */
+  function appendWarriorCell(row, warrior, column) {
+    if (column.key === "player") {
+      appendWarriorPlayerCell(row, warrior);
+      return;
+    }
+
+    var className = column.cell;
+
+    /* Los puntos comparten el destacado escarlata con el nombre. */
+    if (column.key === "points" && warrior.highlighted) {
+      className += " alliance-warrior-chosen";
+    }
+
+    appendCell(row, warriorValue(warrior, column.key), className);
+  }
+
   function renderWarriors() {
     var body = byId("allianceWarriorsBody");
     if (!body) return;
@@ -668,19 +724,32 @@
     state.warriors.forEach(function (warrior) {
       var tr = document.createElement("tr");
 
-      appendCell(tr, String(warrior.rank), "alliance-warriors-cell-rank");
-      appendWarriorPlayerCell(tr, warrior);
-      appendCell(tr, warrior.role || "", "alliance-warriors-cell-role");
-      appendCell(tr, formatRank(warrior.class), "alliance-warriors-cell-class");
-      appendCell(tr, warrior.activity === null ? "" : formatNumber(warrior.activity), "alliance-warriors-cell-activity");
-      appendCell(tr, formatDuelPoints(warrior.points),
-        "alliance-warriors-cell-points" + (warrior.highlighted ? " alliance-warrior-chosen" : ""));
+      /* Las celdas se recorren en el orden de las columnas. */
+      WARRIORS_COLUMNS.forEach(function (column) {
+        appendWarriorCell(tr, warrior, column);
+      });
 
       body.appendChild(tr);
     });
   }
 
   /* ---------- Pie de los lideres adicionales ---------- */
+
+  /* La celda del jugador del pie lleva el distintivo de Badge antes del
+     nombre. El icono es decorativo: no altera el nombre del lider. */
+  function appendLeaderPlayerCell(row, leader) {
+    var td = document.createElement("td");
+    td.className = "alliance-warriors-cell-player";
+
+    var badge = document.createElement("span");
+    badge.className = "alliance-warrior-badge";
+    badge.setAttribute("aria-hidden", "true");
+
+    td.appendChild(badge);
+    td.appendChild(document.createTextNode(leader.name));
+
+    row.appendChild(td);
+  }
 
   /* Los lideres que no aparecen entre los diez grandes guerreros se
      muestran al final de la mini tabla, tras una fila separadora. */
@@ -696,7 +765,7 @@
     var separator = document.createElement("tr");
     separator.className = "alliance-warriors-separator";
 
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < WARRIORS_COLUMNS.length; i++) {
       var th = document.createElement("th");
       separator.appendChild(th);
     }
@@ -707,16 +776,30 @@
       var tr = document.createElement("tr");
       tr.className = "alliance-warriors-leader";
 
-      appendCell(tr, "", "alliance-warriors-cell-rank");
-      appendCell(tr, leader.name, "alliance-warriors-cell-player");
-      appendCell(tr, leader.role || "", "alliance-warriors-cell-role");
-      appendCell(tr, formatRank(leader.class), "alliance-warriors-cell-class");
-      appendCell(tr, "", "alliance-warriors-cell-activity");
-      appendCell(tr, "", "alliance-warriors-cell-points");
+      /* El pie respeta el mismo orden de columnas que el cuerpo. */
+      WARRIORS_COLUMNS.forEach(function (column) {
+        if (column.key === "player") {
+          appendLeaderPlayerCell(tr, leader);
+          return;
+        }
+
+        if (column.key === "role") {
+          appendCell(tr, leader.role || "", column.cell);
+          return;
+        }
+
+        if (column.key === "class") {
+          appendCell(tr, formatRank(leader.class), column.cell);
+          return;
+        }
+
+        appendCell(tr, "", column.cell);
+      });
 
       foot.appendChild(tr);
     });
   }
+
   /* Muestra las dos marcas de actualizacion, convertidas a la hora local. */
   function renderUpdatedAt(alliancePayload, duelPayload) {
     var members = byId("allianceMembersUpdated");
@@ -850,6 +933,12 @@
 
       linkLeaderRoles(members, leaderRows);
 
+      /* Los guerreros de duelo son los jugadores del evento con puntos
+         estrictamente positivos: el total se toma del archivo del duelo. */
+      state.duelWarriorCount = duelRows.filter(function (row) {
+        return row.points > 0;
+      }).length;
+
       state.rows = linkDuelPoints(members, duelRows);
       state.warriors = selectWarriors(state.rows);
       state.additionalLeaders = selectAdditionalLeaders(state.rows, leaderRows);
@@ -863,6 +952,7 @@
       state.rows = [];
       state.warriors = [];
       state.additionalLeaders = [];
+      state.duelWarriorCount = 0;
       renderUpdatedAt(null, null);
       renderTable(true);
       renderWarriorsTable(true);

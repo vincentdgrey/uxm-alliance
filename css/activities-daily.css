@@ -483,24 +483,29 @@ tr.bs-current td.bs-event::after {
    recurso. Solo se muestra durante la ultima hora de la franja y anima su
    color del rojo oscuro al rojo escarlata. */
 .ad-bs-remaining {
+  padding: 1px;
   display: block;
   font-size: 10px;
   color: #8a0000;
   white-space: nowrap;
   text-align: right;
-  animation: uxm-ad-bs-remaining 1.8s ease-in-out infinite;
+  border-radius: 2px;
 }
 /* Aviso de alerta delante del tiempo restante. Solo aparece cuando el
    contador tiene valor, es decir durante la ultima hora de la franja. */
 .ad-bs-remaining:not(:empty)::before {
   content: "⚠ ";
 }
+.ad-bs-remaining:not(:empty) {
+  animation: uxm-ad-bs-remaining 1.8s ease-in-out infinite;
+}
 @keyframes uxm-ad-bs-remaining {
   0%, 100% {
-    color: #770000;
+    color: #8a0000;
   }
   50% {
-    color: #ff2200;
+    color: #fff;
+    background-color: #ff2200;
   }
 }
 /* Nota sobre el caracter referencial de los puntos. */

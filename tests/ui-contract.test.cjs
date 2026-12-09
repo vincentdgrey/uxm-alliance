@@ -911,6 +911,8 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
     assert.ok(activity, language + " debe declarar la actividad DYSOLDIER");
     assert.ok(activity.objective.includes("{train-time}"), language + " debe declarar el marcador {train-time}");
     assert.ok(activity.objective.includes("{countdown-end}"), language + " debe declarar el marcador {countdown-end}");
+    /* La redaccion propagada empieza por el marcador del tiempo de entrenamiento. */
+    assert.ok(activity.objective.startsWith("{train-time}"), language + " debe empezar por {train-time}");
     assert.ok(activity.resource.length > 0, language + " debe declarar el recurso");
     /* Los dias futuros usan la redaccion estatica, sin marcadores. */
     assert.ok(activity.staticObjective.length > 0, language + " debe declarar la redaccion estatica");
@@ -921,7 +923,7 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
   /* La redaccion canonica en español es la acordada. */
   assert.equal(
     i18n.es.adActivities.DYSOLDIER.objective,
-    "Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra"
+    "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra"
   );
   assert.equal(
     i18n.es.adActivities.DYSOLDIER.staticObjective,

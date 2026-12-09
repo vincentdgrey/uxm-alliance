@@ -130,6 +130,16 @@ function buildDom() {
     registry[id].id = id;
   }
 
+  /* La fila de encabezados de la mini tabla: los encabezados se colocan
+     por posicion, asi que el DOM necesita una fila real. */
+  const warriorsHeadRow = makeElement("tr");
+  for (const id of ["allianceWarriorsThRank", "allianceWarriorsThPlayer",
+                    "allianceWarriorsThRole", "allianceWarriorsThPoints",
+                    "allianceWarriorsThActivity", "allianceWarriorsThClass"]) {
+    warriorsHeadRow.appendChild(registry[id]);
+  }
+  registry["sel:.alliance-warriors-table thead tr"] = warriorsHeadRow;
+
   const table = makeElement("table");
   registry["sel:.alliance-members-table"] = table;
 
@@ -218,6 +228,22 @@ function readWarriorFootRows(registry) {
   }));
 }
 
+/* Distintivos de Badge del pie de la mini tabla: una marca por lider.
+   El icono es una imagen SVG: se comprueba su presencia, no su texto. */
+function readWarriorFootBadges(registry) {
+  return registry.allianceWarriorsFoot.children
+    .filter((tr) => tr.className === "alliance-warriors-leader")
+    .map((tr) => {
+      const cell = tr.children[1];
+      const badge = cell.children.find((child) => child.className === "alliance-warrior-badge");
+      return {
+        present: Boolean(badge),
+        hidden: badge ? badge.getAttribute("aria-hidden") : null,
+        name: cell.textContent
+      };
+    });
+}
+
 /* Clase de la celda del jugador: marca el destacado escarlata. */
 function readWarriorClasses(registry) {
   return registry.allianceWarriorsBody.children.map((tr) => tr.children[1].className);
@@ -235,7 +261,7 @@ function readMemberFlags(registry) {
 function readWarriorHeaders(registry) {
   return [
     "allianceWarriorsThRank", "allianceWarriorsThPlayer", "allianceWarriorsThRole",
-    "allianceWarriorsThClass", "allianceWarriorsThActivity", "allianceWarriorsThPoints"
+    "allianceWarriorsThPoints", "allianceWarriorsThActivity", "allianceWarriorsThClass"
   ].map((id) => registry[id].textContent);
 }
 
@@ -260,13 +286,14 @@ function readTotals(registry) {
 
 /* Clases de las celdas de la mini tabla de Grandes Guerreros. */
 function readWarriorPointsClasses(registry) {
-  return registry.allianceWarriorsBody.children.map((tr) => tr.children[5].className);
+  return registry.allianceWarriorsBody.children.map((tr) => tr.children[3].className);
 }
 
 module.exports = {
   runScenario, readRows, readHeaders,
   readWarriorRows, readWarriorHearts, readWarriorClasses, readMemberFlags, readWarriorHeaders,
-  readLeaderRows, readGoddessRows, readTotals, readWarriorPointsClasses, readWarriorFootRows
+  readLeaderRows, readGoddessRows, readTotals, readWarriorPointsClasses, readWarriorFootRows,
+  readWarriorFootBadges
 };
 
 if (require.main === module) {

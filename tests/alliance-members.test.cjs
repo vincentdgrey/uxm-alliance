@@ -8,7 +8,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const { runScenario, readRows, readHeaders, readWarriorRows, readWarriorHearts, readWarriorClasses,
         readMemberFlags, readWarriorHeaders, readLeaderRows, readGoddessRows, readTotals,
-        readWarriorPointsClasses, readWarriorFootRows } = require("./helpers/alliance-dom-harness.cjs");
+        readWarriorPointsClasses, readWarriorFootRows, readWarriorFootBadges } = require("./helpers/alliance-dom-harness.cjs");
 
 const HEADERS = [
   "allianceThPlayer", "allianceThRank", "allianceThPower",
@@ -369,27 +369,27 @@ test("la mini tabla muestra los diez grandes guerreros con sus datos", async () 
   assert.deepEqual(rows.map((row) => row[2]),
     ["Diplomat", "God of War", "Recruiter", "", "", "", "", "", "", ""]);
 
-  /* La columna Class muestra el rango del jugador. */
-  assert.deepEqual(rows.map((row) => row[3]),
-    ["R4", "R4", "R4", "R4", "R3", "R3", "R4", "R4", "R4", "R3"]);
+  /* Los puntos se expresan en millones con dos decimales. */
+  assert.deepEqual(rows.map((row) => row[3]), [
+    "62.79M", "33.39M", "33.23M", "25.18M", "18.63M",
+    "17.14M", "13.53M", "10.98M", "10.21M", "9.81M"
+  ]);
 
   /* La columna Activity muestra la actividad del listado de miembros. */
   /* Los dos ultimos son inactivos: su actividad es null en el archivo. */
   assert.deepEqual(rows.map((row) => row[4]),
     ["135", "165", "150", "145", "120", "80", "190", "170", "", ""]);
 
-  /* Los puntos se expresan en millones con dos decimales. */
-  assert.deepEqual(rows.map((row) => row[5]), [
-    "62.79M", "33.39M", "33.23M", "25.18M", "18.63M",
-    "17.14M", "13.53M", "10.98M", "10.21M", "9.81M"
-  ]);
+  /* La columna Class muestra el rango del jugador. */
+  assert.deepEqual(rows.map((row) => row[5]),
+    ["R4", "R4", "R4", "R4", "R3", "R3", "R4", "R4", "R4", "R3"]);
 });
 
 test("los encabezados de la mini tabla se traducen", async () => {
   const { registry } = await runScenario({});
 
   assert.deepEqual(readWarriorHeaders(registry),
-    ["Rank", "Player", "Rol", "Class", "Activity", "Duel Points"]);
+    ["Rank", "Player", "Rol", "Duel Points", "Activity", "Class"]);
 });
 
 test("los grandes guerreros excluyen el rango R5 y los jugadores reservados", async () => {
@@ -421,7 +421,7 @@ test("la clasificacion de los grandes guerreros se recalcula desde 1", async () 
   });
 
   /* Los puntos descienden de forma monotona. */
-  const points = rows.map((row) => Number(row[5].replace("M", "")));
+  const points = rows.map((row) => Number(row[3].replace("M", "")));
   for (let i = 1; i < points.length; i++) {
     assert.ok(points[i] <= points[i - 1], "los puntos de los grandes guerreros descienden");
   }
@@ -552,38 +552,38 @@ test("la tabla de Miembros cierra con tres filas de totales", async () => {
 
   assert.equal(foot.length, 3);
 
-  /* Fila 1: el total de la Alianza, con poder y bajas. */
+  /* Fila 1: la fuerza total de la Alianza, con poder y bajas. */
   const total = foot[0];
   assert.equal(total.length, 7);
-  assert.equal(total[0], "78 jugadores");
+  assert.equal(total[0], "Fuerza Total 78");
   assert.equal(total[1], "");
-  assert.equal(total[2], "1.626.163.442");
+  assert.equal(total[2], "1.629.239.546");
   assert.equal(total[3], "4.195.768");
   assert.equal(total[4], "");
   assert.equal(total[5], "");
   assert.equal(total[6], "");
 
-  /* Fila 2: los miembros activos, con su poder y su actividad. */
-  const active = foot[1];
-  assert.equal(active.length, 7);
-  assert.equal(active[0], "30 activos");
-  assert.equal(active[1], "");
-  assert.equal(active[2], "1.053.433.363");
-  assert.equal(active[3], "");
-  assert.equal(active[4], "");
-  assert.equal(active[5], "3995");
-  assert.equal(active[6], "");
-
-  /* Fila 3: los que participan en el Duelo de Alianza. */
-  const warriors = foot[2];
+  /* Fila 2: los guerreros del Duelo de Alianza, con su poder y sus puntos. */
+  const warriors = foot[1];
   assert.equal(warriors.length, 7);
-  assert.equal(warriors[0], "48 guerreros");
+  assert.equal(warriors[0], "48 Guerreros de Duelo");
   assert.equal(warriors[1], "");
-  assert.equal(warriors[2], "1.413.621.247");
+  assert.equal(warriors[2], "1.416.037.537");
   assert.equal(warriors[3], "");
   assert.equal(warriors[4], "");
   assert.equal(warriors[5], "");
   assert.equal(warriors[6], "543.41M");
+
+  /* Fila 3: los centinelas activos del roster, con su poder y su actividad. */
+  const active = foot[2];
+  assert.equal(active.length, 7);
+  assert.equal(active[0], "39 Centinelas Activos");
+  assert.equal(active[1], "");
+  assert.equal(active[2], "1.234.890.821");
+  assert.equal(active[3], "");
+  assert.equal(active[4], "");
+  assert.equal(active[5], "8485");
+  assert.equal(active[6], "");
 });
 
 test("los totales no cambian al ordenar la tabla", async () => {
@@ -599,6 +599,22 @@ test("los totales no cambian al ordenar la tabla", async () => {
 
   assert.deepEqual(byPlayer, before);
   assert.deepEqual(byDuel, before);
+});
+
+test("los guerreros de duelo son los jugadores del evento con puntos", async () => {
+  const { registry } = await runScenario({});
+  const foot = readTotals(registry);
+
+  /* El total sale del archivo del duel: solo los registros con puntos. */
+  const duel = JSON.parse(read("db/alliance/alliance-duel.json").replace(/^﻿/, ""));
+  const positive = duel.clasification.filter((row) => Number(row.points) > 0).length;
+
+  assert.ok(positive > 0, "el archivo del duel debe tener registros con puntos");
+  assert.equal(foot[1][0], positive + " Guerreros de Duelo");
+
+  /* Y coincide con los miembros que muestran puntos en la tabla. */
+  const withPoints = readRows(registry).filter((row) => row[6] !== "").length;
+  assert.equal(foot[1][0], withPoints + " Guerreros de Duelo");
 });
 
 test("el listado incluye a los miembros inactivos con sus puntos", async () => {
@@ -707,12 +723,36 @@ test("los lideres que no son grandes guerreros se muestran en el pie", async () 
 
   /* El lider de la Alianza, que esta excluido por ser R5. */
   assert.equal(foot[1].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "R5", "", ""]);
+  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "", "", "R5"]);
 
   /* El Mini Boss: el archivo lo escribe como «-шшш-» y se muestra con el
      nombre del listado de miembros. */
   assert.equal(foot[2].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[2].cells, ["", "-ɯıɯı-", "Mini Boss", "R4", "", ""]);
+  assert.deepEqual(foot[2].cells, ["", "-ɯıɯı-", "Mini Boss", "", "", "R4"]);
+});
+
+test("los lideres del pie llevan el distintivo de Badge antes del nombre", async () => {
+  const { registry } = await runScenario({});
+  const badges = readWarriorFootBadges(registry);
+
+  assert.equal(badges.length, 2, "cada lider del pie lleva su distintivo");
+
+  for (const badge of badges) {
+    assert.equal(badge.present, true, "el distintivo de Badge debe estar presente");
+    assert.equal(badge.hidden, "true", "el distintivo es decorativo: aria-hidden");
+  }
+
+  /* El nombre se conserva intacto junto al distintivo. */
+  assert.deepEqual(badges.map((badge) => badge.name),
+    ["VıиceитÐGяey", "-ɯıɯı-"]);
+});
+
+test("el distintivo de Badge usa la imagen SVG local", () => {
+  const css = read("css/alliance.css");
+
+  assert.match(css, /\.alliance-warrior-badge\s*\{[^}]*background:\s*url\("\.\.\/media\/icon\/badge\.svg"\)/s);
+  assert.ok(fs.existsSync(path.join(root, "media/icon/badge.svg")),
+    "debe existir el icono del distintivo de Badge");
 });
 
 test("sin el archivo de lideres la tabla sigue funcionando", async () => {
@@ -818,4 +858,64 @@ test("las columnas desde Class hasta Duel Points se alinean a la derecha", () =>
 
   /* La columna Class ya no queda centrada. */
   assert.doesNotMatch(css, /\.alliance-warriors-cell-class\s*\{[^}]*text-align:\s*center/s);
+});
+
+test("las columnas de Grandes Guerreros siguen el orden solicitado", () => {
+  const html = read("pages/alliance.html");
+
+  /* El orden de los encabezados en el HTML. */
+  const order = [
+    "allianceWarriorsThRank", "allianceWarriorsThPlayer", "allianceWarriorsThRole",
+    "allianceWarriorsThPoints", "allianceWarriorsThActivity", "allianceWarriorsThClass"
+  ];
+
+  const positions = order.map((id) => html.indexOf(`id="${id}"`));
+  assert.ok(positions.every((position) => position >= 0),
+    "deben existir los seis encabezados de la mini tabla");
+
+  for (let i = 1; i < positions.length; i++) {
+    assert.ok(positions[i] > positions[i - 1],
+      "el encabezado " + order[i] + " debe ir despues de " + order[i - 1]);
+  }
+
+  /* Y el orden de las celdas generadas en el cuerpo. */
+  const { registry } = require("./helpers/alliance-dom-harness.cjs");
+  return runScenario({}).then(({ registry: reg }) => {
+    const rows = readWarriorRows(reg);
+
+    /* Rank, Player, Rol, Duel Points, Activity y Class. */
+    assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "135", "R4"]);
+    assert.deepEqual(rows[9], ["10", "drminimouse", "", "9.81M", "", "R3"]);
+  });
+});
+
+test("los encabezados y las celdas comparten la misma fuente de orden", () => {
+  const js = read("js/alliance.js");
+
+  /* El orden vive en una sola definicion de columnas. */
+  const definition = js.match(/var WARRIORS_COLUMNS = \[([\s\S]*?)\n  \];/);
+  assert.ok(definition, "debe existir la definicion de columnas");
+
+  const keys = [...definition[1].matchAll(/key:\s*"(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(keys, ["rank", "player", "role", "points", "activity", "class"]);
+
+  /* Cada columna declara su encabezado y su clase de celda. */
+  for (const key of keys) {
+    assert.match(definition[1], new RegExp("key:\\s*\"" + key + "\"[\\s\\S]*?header:\\s*\"allianceWarriorsTh"),
+      "la columna " + key + " debe declarar su encabezado");
+    assert.match(definition[1], new RegExp("key:\\s*\"" + key + "\"[\\s\\S]*?cell:\\s*\"alliance-warriors-cell"),
+      "la columna " + key + " debe declarar su clase de celda");
+  }
+
+  /* Y el render recorre esa misma definicion, sin escribir las celdas a mano. */
+  assert.match(js, /WARRIORS_COLUMNS\.forEach\(function \(column\) \{\s*appendWarriorCell\(tr, warrior, column\);/);
+});
+
+test("los recursos de la pagina se sirven con version para evitar cache", () => {
+  const html = read("pages/alliance.html");
+
+  assert.match(html, /<script src="\.\.\/js\/alliance\.js\?v=\d+"><\/script>/,
+    "el script propio debe llevar version para no servir una copia antigua");
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/alliance\.css\?v=\d+">/,
+    "la hoja propia debe llevar version para no servir una copia antigua");
 });
