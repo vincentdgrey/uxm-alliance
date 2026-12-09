@@ -68,7 +68,7 @@
         SOLDLST: { objective: "Pierde Soldados, Duelo de Alianzas", resource: "Defensa" },
         SOLDMTC: { objective: "Derrota Soldados (partida específica)", resource: "T8 vs T8" },
         DYSOLDIER: {
-          objective: "Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra",
+          objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra",
           staticObjective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra",
           resource: "Soldado T7"
         },
@@ -193,7 +193,7 @@
         SOLDDFT: { objective: "Defeating Soldiers, Alliance Duel", resource: "Attacking" },
         SOLDLST: { objective: "Losing Soldiers, Alliance Duel", resource: "Defense" },
         SOLDMTC: { objective: "Defeating Soldiers (specific match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Optimal Training Time {train-time} Train T6 or T7 Soldiers (Battle Survival {countdown-end}), Promote on the War Preparation Day", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs is the Optimal Training Time T6/T7 (Battle Survival {countdown-end}), Promote in War Preparation", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
         DYWALL: { objective: "Withdraw your soldiers from the Wall; War Day", resource: "Sanctuary Wall" },
 
         HEA1SP: { objective: "Use Healing Speedup, Healing Buff +150%", resource: "Healing Speedup" },
@@ -295,7 +295,7 @@
         SOLDDFT: { objective: "Derrote Soldados, Duelo de Alianças", resource: "Atacando" },
         SOLDLST: { objective: "Perca Soldados, Duelo de Alianças", resource: "Defesa" },
         SOLDMTC: { objective: "Derrote Soldados (partida específica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Tempo Ótimo de Treinamento {train-time} Treine Soldados T6 ou T7 (Battle Survival {countdown-end}), Promova no Dia de Preparação para a Guerra", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs é o Tempo Ótimo de Treinamento T6/T7 (Battle Survival {countdown-end}), Promova na Preparação para a Guerra", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
         DYWALL: { objective: "Retire seus soldados do Muro; Dia de Guerra", resource: "Muro do Santuário" },
 
         HEA1SP: { objective: "Use Aceleração de Cura, Bônus de Cura +150%", resource: "Aceleração de Cura" },
@@ -397,7 +397,7 @@
         SOLDDFT: { objective: "Sconfiggi Soldati, Duelo delle Alleanze", resource: "Attacco" },
         SOLDLST: { objective: "Perdi Soldati, Duelo delle Alleanze", resource: "Difesa" },
         SOLDMTC: { objective: "Sconfiggi Soldati (partita specifica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Tempo di Addestramento Ottimale {train-time} Addestra Soldati T6 o T7 (Battle Survival {countdown-end}), Promuovi il Giorno di Preparazione alla Guerra", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs è il Tempo di Addestramento Ottimale T6/T7 (Battle Survival {countdown-end}), Promuovi nella Preparazione alla Guerra", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
         DYWALL: { objective: "Ritira i tuoi soldati dal Muro; Giorno di Guerra", resource: "Muro del Santuario" },
 
         HEA1SP: { objective: "Usa Accelerazione di Cura, Bonus di Cura +150%", resource: "Accelerazione di Cura" },
@@ -499,7 +499,7 @@
         SOLDDFT: { objective: "Besiege Soldaten, Allianz-Duell", resource: "Angriff" },
         SOLDLST: { objective: "Verliere Soldaten, Allianz-Duell", resource: "Verteidigung" },
         SOLDMTC: { objective: "Besiege Soldaten (bestimmtes Match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Optimale Trainingszeit {train-time} Trainiere T6- oder T7-Soldaten (Battle Survival {countdown-end}), am Vorkriegstag befördern", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} Std ist die optimale Trainingszeit T6/T7 (Battle Survival {countdown-end}), in Kriegsvorbereitung befördern", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
         DYWALL: { objective: "Ziehe deine Soldaten von der Mauer zurück; Kriegstag", resource: "Heiligtums-Mauer" },
 
         HEA1SP: { objective: "Nutze Heilungsbeschleunigung, Heilungsbuff +150%", resource: "Heilungsbeschleunigung" },
@@ -620,7 +620,7 @@
         SOLDDFT: { objective: "Vaincre des Soldats, Duel d'Alliance", resource: "Attaque" },
         SOLDLST: { objective: "Perdre des Soldats, Duel d'Alliance", resource: "Défense" },
         SOLDMTC: { objective: "Vaincre des Soldats (match spécifique)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Temps d'Entraînement Optimal {train-time} Entraînez des Soldats T6 ou T7 (Battle Survival {countdown-end}), promouvez-les le Jour de Préparation à la Guerre", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} h correspond au Temps d'Entraînement Optimal T6/T7 (Battle Survival {countdown-end}), promouvez en Préparation à la Guerre", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
         DYWALL: { objective: "Retirez vos soldats du Mur ; Jour de Guerre", resource: "Mur du Sanctuaire" },
 
         HEA1SP: { objective: "Utilisez une Accélération de Soin, Bonus de Soin +150%", resource: "Accélération de Soin" },
@@ -722,7 +722,7 @@
         SOLDDFT: { objective: "兵士を撃破する、同盟対決", resource: "攻撃" },
         SOLDLST: { objective: "兵士を失う、同盟対決", resource: "防御" },
         SOLDMTC: { objective: "兵士を撃破する（特定の戦闘）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "最適な訓練時間 {train-time} T6またはT7兵士を訓練 (Battle Survival {countdown-end})、戦争準備日に昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
+        DYSOLDIER: { objective: "{train-time}時間は最適な訓練時間T6/T7です（Battle Survival {countdown-end}）。戦争準備で昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
         DYWALL: { objective: "壁から兵士を撤退させる、戦争当日", resource: "聖域の壁" },
 
         HEA1SP: { objective: "治療速度アップを使う、治療バフ +150%", resource: "治療速度アップ" },
@@ -824,7 +824,7 @@
         SOLDDFT: { objective: "Победить Солдат, Дуэль Альянсов", resource: "Атака" },
         SOLDLST: { objective: "Потерять Солдат, Дуэль Альянсов", resource: "Оборона" },
         SOLDMTC: { objective: "Победить Солдат (конкретный матч)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Оптимальное время тренировки {train-time} Обучить Солдат T6 или T7 (Battle Survival {countdown-end}), повысить их в День Подготовки к Войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
+        DYSOLDIER: { objective: "{train-time} ч. — это оптимальное время тренировки T6/T7 (Battle Survival {countdown-end}), повысить в подготовке к войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
         DYWALL: { objective: "Отозвать солдат со Стены; День Войны", resource: "Стена Святилища" },
 
         HEA1SP: { objective: "Использовать Ускорение Лечения, Бонус Лечения +150%", resource: "Ускорение Лечения" },
@@ -925,7 +925,7 @@
         SOLDDFT: { objective: "击败士兵，联盟对决", resource: "攻击" },
         SOLDLST: { objective: "损失士兵，联盟对决", resource: "防御" },
         SOLDMTC: { objective: "击败士兵（指定战斗）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "最佳训练时间 {train-time} 训练T6或T7士兵 (Battle Survival {countdown-end})，并在战争准备日晋升他们", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
+        DYSOLDIER: { objective: "{train-time}小时是最佳的训练时间T6/T7 (Battle Survival {countdown-end})，在战争准备中晋升", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
         DYWALL: { objective: "将士兵从城墙撤回；战争日", resource: "圣所城墙" },
 
         HEA1SP: { objective: "使用治疗加速，治疗增益 +150%", resource: "治疗加速" },
@@ -1158,7 +1158,7 @@
           resource: "T8 vs T8"
         },
         DYSOLDIER: {
-          objective: "Optimal Eğitim Süresi {train-time} T6 veya T7 Askerleri Eğit (Battle Survival {countdown-end}), Savaş Hazırlık Gününde Yükselt",
+          objective: "{train-time} saat, T6/T7 için Optimal Eğitim Süresi (Battle Survival {countdown-end}), Savaş Hazırlığı sırasında Yükselt",
           staticObjective: "T6 veya T7 Askerleri Eğit, Savaş Hazırlık Gününde Yükselt",
           resource: "Asker T7"
         },
@@ -1352,7 +1352,7 @@
         SOLDDFT: { objective: "Pokonaj Żołnierzy, Pojedynek Sojuszy", resource: "Atak" },
         SOLDLST: { objective: "Strac żołnierzy, Pojedynek Sojuszy", resource: "Obrona" },
         SOLDMTC: { objective: "Pokonaj Żołnierzy (wybrane starcie)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "Optymalny Czas Szkolenia {train-time} Wyszkol żołnierzy T6 lub T7 (Battle Survival {countdown-end}), awansuj w Dniu Przygotowania do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
+        DYSOLDIER: { objective: "{train-time} godz. to Optymalny Czas Szkolenia T6/T7 (Battle Survival {countdown-end}), awansuj w Przygotowaniu do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
         DYWALL: { objective: "Wycofaj swoich żołnierzy z Muru; Dzień Wojny", resource: "Mur Sanktuarium" },
 
         HEA1SP: { objective: "Użyj Przyspieszenia Leczenia, Bonus Leczenia +150%", resource: "Przyspieszenie Leczenia" },
