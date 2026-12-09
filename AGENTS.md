@@ -88,7 +88,8 @@ uxm-alliance/
 - La fuente de verdad del listado de miembros de la Alianza es `db/alliance/alliance-50358851.json`, la de sus puntos del Duelo de Alianza es `db/alliance/alliance-duel.json` y la de los roles es `db/alliance/alliance-leaders.json`. Los tres declaran `importedAt` con la fecha de actualización. El resto de `db/alliance/` (`donation.json`, `kills.json`, `uxm.json`) es histórico y no lo carga el sitio.
 - `db/alliance/alliance-leaders.json` declara el array `leaders` con `role` y `player`. El `player` es la clave de vinculación: se une con el listado de miembros por el mismo criterio de nombres que el Duelo de Alianza.
 - El listado de la Alianza se reparte en dos arrays: `roster` (miembros activos) e `inactive` (miembros inactivos). **Ambos forman la tabla de Miembros**, en ese orden; `retired` queda fuera. Cada registro declara `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity` y `joined`.
-- El campo `members` del archivo declara 77, pero los arrays suman 78 registros (30 activos y 48 inactivos). **Prevalece el contenido de los arrays**: la tabla muestra los 78 registros reales y el pie de totales declara ese recuento.
+- El campo `members` del archivo declara 78, y los arrays suman 78 registros (39 activos en `roster` y 39 inactivos en `inactive`). **Prevalece el contenido de los arrays**: la tabla muestra los 78 registros reales y el pie de totales declara ese recuento.
+- El pie de totales (`allianceMembersFoot`) tiene tres filas en este orden: **Fuerza Total** (`roster` + `inactive`), **Guerreros de Duelo** (registros de `alliance-duel.json` con `points > 0`) y **Centinelas Activos** (registros de `roster`).
 
 ---
 

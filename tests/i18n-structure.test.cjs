@@ -148,7 +148,7 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
     EQGEAR: { objective: "Usa Piedra de Equipo, Prioridad en Equipo UR", resource: "Piedra de Equipo" },
     EQBPRN: { objective: "Usa Plano de Equipo, Promueve Estadísticas Adicionales UR", resource: "Plano el Equipo" },
     SHIELD: { objective: "Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H", resource: "Escudo" },
-    DYSOLDIER: { objective: "Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra", staticObjective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra", resource: "Soldado T7" },
+    DYSOLDIER: { objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra", staticObjective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra", resource: "Soldado T7" },
     DYWALL: { objective: "Retira tus soldados del Muro; Día de Guerra", resource: "Muro Santuario" },
     CHEESE7: { objective: "350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1", resource: "Trampa del Queso" },
     UNDEAD: { objective: "Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado", resource: "Murallas" },

@@ -3,7 +3,7 @@ name: Sync Alliance JSON
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 */3 * *'
+    - cron: '0 0 * * *'
 
 concurrency:
   group: sync-alliance-${{ github.event_name }}

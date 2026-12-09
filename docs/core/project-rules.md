@@ -525,7 +525,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - **El consejo de tiempo de entrenamiento óptimo se integra en la tarea de Consejo Diario `DYSOLDIER` del día actual**:
   - `DYSOLDIER` se declara en `ACTIVITY_CODE` con `group: "FOCUS"`, `icon: "soldier-t7"` y `codebs: "SOLDIER"`, y su fila vive en `DAILY` en el evento `DY` de domingo a jueves. **El viernes y el sábado no existe la tarea**, por lo que esos días no muestran consejo.
   - **La fila del día actual recibe la clase `ad-training-advice`** y no lleva `ad-off-task` ni `ad-bs-task`: el consejo ya no pertenece al grupo de Batalla Supervivencia, sino al grupo de Consejo Diario. La actividad `BSTRAIN` permanece en `ACTIVITY_CODE` y en las traducciones como entrada de catálogo, pero **ya no se renderiza**: no existe fila `BSTRAIN` en ninguna tabla.
-  - **La columna Tarea** muestra la redacción de `adActivities.DYSOLDIER.objective`, que declara dos marcadores: `{train-time}` y `{countdown-end}`. En español es `Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra`.
+  - **La columna Tarea** muestra la redacción de `adActivities.DYSOLDIER.objective`, que declara dos marcadores: `{train-time}` y `{countdown-end}`. En español es `{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra`.
   - El marcador `{train-time}` se sustituye por un `<span class="ad-training-advice-time">` con el tiempo restante del entrenamiento óptimo en formato `HH:MM:SS`, y el marcador `{countdown-end}` por un `<span class="ad-countdown-end">` con la hora de término en formato `⚑︎ HH:MM`. Ambos nodos se crean dentro de la celda de Tarea y **solo ellos se actualizan en cada tick**, de modo que la frase no se reconstruye.
   - `appendTrainingAdviceText()` recorre la plantilla con la expresión `split(/(\{train-time\}|\{countdown-end\})/)`, que conserva los marcadores como partes propias, y reparte el texto restante en nodos `<span class="ad-training-advice-text">`.
   - **La hora de término se muestra en línea dentro de la frase**: la regla `.ad-training-advice .ad-objective .ad-countdown-end { display: inline; font-size: inherit; text-align: left; }` anula la presentación de bloque que la misma clase usa en la columna Contador de las filas `BS` en curso, sin alterar el color rojo oscuro `#8a0000` ni la bandera `⚑︎`.
@@ -605,10 +605,11 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - `DYBOTT` → objetivo «Guarda Botellas de Resistencia para la Próxima Fase del Cuervo, siguiente Reinicio del juego», recurso «Botella Resistencia».
   - `DYBOTWAR` → objetivo «Guarda Botellas de Resistencia para la Fase de Guerra», recurso «Botella Resistencia».
   - `STMN` → objetivo «Puntos por usar tu Resistencia, usa y compra, disponible 24 botellas en Tienda VIP», recurso «Botella Resistencia».
-  - `DYSOLDIER` → objetivo «Tiempo de Entrenamiento Optimo {train-time} Soldados T6 o T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra», redacción estática «Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra», recurso «Soldado T7».
+  - `DYSOLDIER` → objetivo «{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra», redacción estática «Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra», recurso «Soldado T7».
 - El término del recurso es **Resistencia** (Stamina), no «Energía/Stamina»: cada idioma emplea su denominación local de la resistencia (`Endurance`, `Resistência`, `Resistenza`, `Ausdauer`, `Endurance`, `スタミナ`, `Выносливость`, `体力`, `Dayanıklılık`, `Wytrzymałość`).
 - Estos textos se propagan a los otros diez idiomas con el español como fuente, sin sobrescribir el texto español.
 - **`DYSOLDIER` declara dos campos de objetivo**: `objective` es la plantilla del día actual, con los marcadores `{train-time}` y `{countdown-end}`, y `staticObjective` es la redacción fija de los días futuros. Los dos campos se traducen a los once idiomas y **los marcadores deben conservarse literalmente** en todas las traducciones, porque `buildRow()` los sustituye por nodos en tiempo de render.
+- La redacción vigente de `objective` **empieza por el marcador `{train-time}`** en los once idiomas: el tiempo restante se muestra al principio de la frase. `staticObjective` y `resource` se conservan sin cambios.
 
 ### Redacciones manuales de `FALCON` y `DYFALCON`
 
@@ -758,7 +759,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 
 - La mini tabla se construye a partir de los mismos datos de la tabla de Miembros: no vuelve a leer los JSON ni duplica la vinculación de nombres.
 - La tabla declara `class="alliance-table alliance-warriors-table"`. Sus celdas usan el prefijo `alliance-warriors-cell-*`, propio de esta tabla.
-- Las columnas desde **Class** hasta **Duel Points** se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas. `Rank` queda centrado y `Player` y `Rol` a la izquierda.
+- Las tres ultimas columnas, **Duel Points**, **Activity** y **Class**, se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas. `Rank` queda centrado y `Player` y `Rol` a la izquierda.
 - La selección descarta, en este orden:
   1. Los miembros con `roster.rank === 5` (constante `WARRIORS_EXCLUDED_RANK`).
   2. Los jugadores reservados de `WARRIORS_EXCLUDED_NAMES`: `VıиceитÐGяey`, `ShardExchangeBank`, `NathanianFlintt` y `HiCortana`.
@@ -766,7 +767,9 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del `roster`.
 - El listado vigente de `db/alliance/alliance-50358851.json` contiene **78 registros**: 30 en `roster` y 48 en `inactive`.
 - La columna **Rank** de la mini tabla es la posición recalculada dentro de Grandes Guerreros, **no** `clasification.position` del evento original.
-- Las columnas son `Rank`, `Player`, **`Role`**, `Class`, `Activity` y `Duel Points`. La columna **Class** muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
+- Las columnas son, en este orden, `Rank`, `Player`, **`Role`**, `Duel Points`, `Activity` y `Class`. La columna **Class** muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
+- **El orden de las columnas se define una sola vez**, en `WARRIORS_COLUMNS` de `js/alliance.js`. Esa lista declara, para cada columna, su clave, su encabezado y su clase de celda; los encabezados se colocan por posición y las celdas se generan recorriendo la misma lista. Así el encabezado y su dato **no pueden quedar desalineados**, aunque el HTML se actualice por separado.
+- Ese orden se mantiene en el cuerpo y en el pie de líderes adicionales, de modo que las filas del pie queden alineadas con las columnas.
 - La columna **Rol** muestra el papel del jugador en la Alianza, tomado de `db/alliance/alliance-leaders.json` y vinculado por `leaders.player`. Los valores se muestran tal como vienen en el archivo, sin traducir.
 - La mini tabla es estática: no ofrece controles de ordenación y conserva siempre el orden por puntos descendentes.
 - El archivo de líderes es **opcional**: si no se puede cargar, la tabla y el resto de la página siguen funcionando, con la columna Rol y el pie de líderes vacíos.
@@ -792,19 +795,23 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 
 | Fila | Jugador | Clase | Poder | Bajas | Santuario | Actividad | Duelo Alianza |
 |---|---|---|---|---|---|---|---|
-| Totales | `78 jugadores` | Vacío | Poder de los 78 | Bajas de los 78 | Vacío | Vacío | Vacío |
-| Activos | `30 activos` | Vacío | Poder de los activos | Vacío | Vacío | Actividad de los activos | Vacío |
-| Guerreros | `48 guerreros` | Vacío | Poder de los que participan en el duelo | Vacío | Vacío | Vacío | Suma de los puntos |
+| Fuerza Total | `Fuerza Total 78` | Vacío | Poder de los 78 | Bajas de los 78 | Vacío | Vacío | Vacío |
+| Guerreros de Duelo | `48 Guerreros de Duelo` | Vacío | Poder de los que participan en el duelo | Vacío | Vacío | Vacío | Suma de los puntos |
+| Centinelas Activos | `39 Centinelas Activos` | Vacío | Poder de los activos | Vacío | Vacío | Actividad de los activos | Vacío |
 
 - Las etiquetas se traducen en los once idiomas: `allianceMembersTotalPlayers`, `allianceMembersTotalActive` y `allianceMembersTotalWarriors`.
-- Los **guerreros** son los miembros con puntos del Duelo de Alianza, no los diez destacados de Grandes Guerreros.
+- El **orden de las filas** es: fuerza total de la Alianza, guerreros de Duelo y centinelas activos.
+- Los **guerreros de duelo** son los registros de `alliance-duel.json` con `points > 0`: el total se toma del archivo del evento, no de los diez destacados de Grandes Guerreros.
+- Los **centinelas activos** son los registros del array `roster`; los de `inactive` no cuentan como activos.
+- La fuerza total suma `roster` e `inactive`, por lo que coincide con el total de filas de la tabla.
 - Los puntos se suman en bruto y se presentan en millones con dos decimales; la actividad ignora los valores nulos.
 - Los totales se calculan sobre el conjunto completo, por lo que **no cambian al reordenar** la tabla.
 
 ### Lideres fuera de la mini tabla
 
 - Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de seis celdas vacías.
-- Cada fila muestra el nombre del jugador, su rol y su clase; la actividad y los puntos quedan vacíos.
+- Cada fila muestra el nombre del jugador, su rol y su clase; la actividad y los puntos quedan vacíos. Las celdas respetan el orden de columnas de la tabla.
+- La celda del jugador lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`). Es decorativo y no altera el nombre.
 - El nombre se toma del listado de miembros cuando existe, de modo que `-шшш-` se muestra como `-ɯıɯı-`.
 - El orden sigue el del archivo de líderes. Con los datos vigentes son dos: `VıиceитÐGяey` (Leader, R5) y `-ɯıɯı-` (Mini Boss, R4).
 - Un líder que ya está en el cuerpo de la tabla **no se repite** en el pie: solo se muestra su rol en la columna correspondiente.
@@ -861,6 +868,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - `db/alliance/alliance-50358851.json`: array `roster` con `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity` y `joined`.
   - `db/alliance/alliance-duel.json`: array `clasification` con `position`, `player` y `points`.
 - Los archivos se leen con `fetch` local y se parsean como texto para eliminar el BOM antes de `JSON.parse`, igual que hace `js/hero-upgrade.js` con los archivos de `db/research/`.
+- La hoja `css/alliance.css` y el script `js/alliance.js` se cargan con un parámetro de versión (`?v=YYYYMMDD`): sin él el navegador puede servir una copia antigua del script y los encabezados reordenados no coincidirían con los datos.
 - El resto de `db/alliance/` (`donation.json`, `kills.json` y `uxm.json`) es histórico y no lo carga el sitio.
 - El sitio nunca escribe en estos JSON.
 

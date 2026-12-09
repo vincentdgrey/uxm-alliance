@@ -1,5 +1,30 @@
 # Changelog
 
+## [261208f] - 2026-12-08
+
+### Changed (redaccion del consejo de entrenamiento)
+- Se propaga a los diez idiomas restantes la redaccion manual de `texts.es.adActivities.DYSOLDIER.objective`: «{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra».
+  - En los once idiomas la plantilla **empieza por el marcador `{train-time}`**, de modo que el tiempo restante se muestra al principio de la frase.
+  - Los marcadores `{train-time}` y `{countdown-end}` se conservan literalmente: `appendTrainingAdviceText()` los sustituye por nodos en tiempo de render.
+  - `staticObjective` y `resource` no cambian.
+- `tests/i18n-structure.test.cjs` y `tests/ui-contract.test.cjs` actualizan el texto español canonico y anaden la comprobacion de que la plantilla empieza por `{train-time}` en los once idiomas.
+
+## [261208e] - 2026-12-08
+
+### Fixed (columnas de Grandes Guerreros)
+- **El orden de las columnas se aplica de forma efectiva y no puede desalinearse**:
+  - El orden de las columnas pasa a definirse en una sola lista, `WARRIORS_COLUMNS` de `js/alliance.js`, que declara para cada columna su clave, su encabezado y su clase de celda. Los encabezados se colocan por posicion y las celdas se generan recorriendo esa misma lista, de modo que el encabezado y su dato no puedan quedar desalineados.
+  - `css/alliance.css` y `js/alliance.js` se cargan con un parametro de version (`?v=20261208`) para que el navegador no sirva una copia antigua del script.
+- Con estas dos medidas, reordenar las columnas se refleja de inmediato en la tabla, sin depender de que el HTML y el script se actualicen a la vez.
+
+## [261208d] - 2026-12-08
+
+### Changed (columnas de Grandes Guerreros)
+- **Reordenacion de las columnas** de la mini tabla de Grandes Guerreros: `Rank`, `Player`, `Rol`, **`Duel Points`**, `Activity`, `Class`.
+  - Se actualizan los encabezados en `pages/alliance.html` y el orden de las celdas generadas en `js/alliance.js`.
+  - El pie de lideres adicionales mantiene el mismo orden de columnas, de modo que sus filas quedan alineadas.
+  - Los datos de cada columna no cambian: solo su posicion. La alineacion derecha de las tres ultimas columnas se mantiene.
+
 ## [261208c] - 2026-12-08
 
 ### Changed (estilos de las tablas de Alianza)
