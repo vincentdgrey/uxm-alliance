@@ -103,10 +103,10 @@ function buildDom() {
     allianceThPlayer: "player",
     allianceThRank: "rank",
     allianceThPower: "power",
+    allianceThDuel: "duel",
+    allianceThDonation: "donation",
     allianceThKills: "kills",
-    allianceThCastle: "castle",
-    allianceThActivity: "activity",
-    allianceThDuel: "duel"
+    allianceThActivity: "activity"
   };
 
   for (const [id, column] of Object.entries(headers)) {
@@ -125,7 +125,8 @@ function buildDom() {
   /* Los encabezados de la mini tabla de Grandes Guerreros. */
   for (const id of ["allianceWarriorsThRank", "allianceWarriorsThPlayer",
                     "allianceWarriorsThRole", "allianceWarriorsThClass",
-                    "allianceWarriorsThActivity", "allianceWarriorsThPoints"]) {
+                    "allianceWarriorsThDonation", "allianceWarriorsThActivity",
+                    "allianceWarriorsThPoints"]) {
     registry[id] = makeElement("th");
     registry[id].id = id;
   }
@@ -135,7 +136,8 @@ function buildDom() {
   const warriorsHeadRow = makeElement("tr");
   for (const id of ["allianceWarriorsThRank", "allianceWarriorsThPlayer",
                     "allianceWarriorsThRole", "allianceWarriorsThPoints",
-                    "allianceWarriorsThActivity", "allianceWarriorsThClass"]) {
+                    "allianceWarriorsThDonation", "allianceWarriorsThActivity",
+                    "allianceWarriorsThClass"]) {
     warriorsHeadRow.appendChild(registry[id]);
   }
   registry["sel:.alliance-warriors-table thead tr"] = warriorsHeadRow;
@@ -156,7 +158,7 @@ function buildDom() {
   return { doc, registry };
 }
 
-function runScenario({ lang = "es", fail = false, failLeaders = false } = {}) {
+function runScenario({ lang = "es", fail = false, failLeaders = false, failContribution = false } = {}) {
   const { doc, registry } = buildDom();
 
   const context = {
@@ -172,6 +174,9 @@ function runScenario({ lang = "es", fail = false, failLeaders = false } = {}) {
       const name = url.split("/").pop();
       if (failLeaders && name === "alliance-leaders.json") {
         return Promise.reject(new Error("sin lideres"));
+      }
+      if (failContribution && name === "alliance-contribution.json") {
+        return Promise.reject(new Error("sin contribuciones"));
       }
 
       const payload = JSON.parse(read("db/alliance/" + name));
@@ -261,7 +266,8 @@ function readMemberFlags(registry) {
 function readWarriorHeaders(registry) {
   return [
     "allianceWarriorsThRank", "allianceWarriorsThPlayer", "allianceWarriorsThRole",
-    "allianceWarriorsThPoints", "allianceWarriorsThActivity", "allianceWarriorsThClass"
+    "allianceWarriorsThPoints", "allianceWarriorsThDonation",
+    "allianceWarriorsThActivity", "allianceWarriorsThClass"
   ].map((id) => registry[id].textContent);
 }
 

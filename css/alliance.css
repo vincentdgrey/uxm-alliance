@@ -130,6 +130,15 @@
   white-space: nowrap;
 }
 
+/* La donacion muestra dos cifras: la donacion en miles y el acumulado en
+   millones. */
+.alliance-member-cell-donation {
+  width: 150px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
 /* ---------- Tabla de Grandes Guerreros ---------- */
 /* Mini tabla compacta con los ocho mejores del Duelo de Alianza. */
 .alliance-warriors-table {
@@ -205,6 +214,15 @@
 
 .alliance-warriors-cell-points {
   width: 120px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* La donacion muestra dos cifras: la donacion en miles y el acumulado en
+   millones. */
+.alliance-warriors-cell-donation {
+  width: 150px;
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
