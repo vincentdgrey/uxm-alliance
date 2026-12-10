@@ -1,0 +1,458 @@
+{
+  "development":[
+    {
+      "research":"development",
+      "tech":[
+        {
+          "id":0,
+          "name":"Auto Rally",
+          "desc":"Offline alliance members will automatically dispatch troops to join the rally",
+          "bonus": "Join the rally offine",
+          "levels":[
+            {
+              "lv":1,
+              "exp":10000,
+              "price":100,
+              "time":"00:03:00"
+            }
+          ]
+        },
+        {
+          "id":1,
+          "name":"Fast Build",
+          "desc":"Increases Construction Speed for alliance members",
+          "bonus": "Construction Speed",
+          "percent":true,
+          "levels":[
+            {
+              "lv": 1,
+              "exp": 100000,
+              "price": 100,
+              "time": "02:00:00",
+              "value": 2.5
+            },
+            {
+              "lv": 2,
+              "exp": 300000,
+              "price": 200,
+              "time": "04:00:00",
+              "bonus": "Construction Speed",
+              "value": 5
+            },
+            {
+              "lv": 3,
+              "exp": 600000,
+              "price": 300,
+              "time": "06:00:00",
+              "bonus": "Construction Speed",
+              "value": 7.5
+            },
+            {
+              "lv": 4,
+              "exp": 1000000,
+              "price": 400,
+              "time": "08:00:00",
+              "bonus": "Construction Speed",
+              "value": 10
+            },
+            {
+              "lv": 5,
+              "exp": 1500000,
+              "price": 500,
+              "time": "10:00:00",
+              "bonus": "Construction Speed",
+              "value": 12.5
+            },
+            {
+              "lv": 6,
+              "exp": 2000000,
+              "price": 600,
+              "time": "12:00:00",
+              "bonus": "Construction Speed",
+              "value": 15
+            },
+            {
+              "lv": 7,
+              "exp": 3000000,
+              "price": 700,
+              "time": "14:00:00",
+              "bonus": "Construction Speed",
+              "value": 17.5
+            },
+            {
+              "lv": 8,
+              "exp": 4500000,
+              "price": 800,
+              "time": "16:00:00",
+              "bonus": "Construction Speed",
+              "value": 20
+            },
+            {
+              "lv": 9,
+              "exp": 6000000,
+              "price": 900,
+              "time": "18:00:00",
+              "bonus": "Construction Speed",
+              "value": 22.5
+            },
+            {
+              "lv": 10,
+              "exp": 8000000,
+              "price": 1000,
+              "time": "20:00:00",
+              "bonus": "Construction Speed",
+              "value": 25
+            }
+          ]
+        },
+        {
+          "id":2,
+          "name":"Enhance Help",
+          "desc":"Enhances Alliance Help effect, reducing time additionally with each help",
+          "bonus": "Time Reduced",
+          "percent":false,
+          "levels":[
+            {
+              "lv": 1,
+              "exp": 100000,
+              "price": 100,
+              "time": "02:00:00",
+              "value": "00:00:30"
+            },
+            {
+              "lv": 2,
+              "exp": 300000,
+              "price": 200,
+              "time": "04:00:00",
+              "value": "00:01:00"
+            },
+            {
+              "lv": 3,
+              "exp": 600000,
+              "price": 300,
+              "time": "06:00:00",
+              "value": "00:01:30"
+            },
+            {
+              "lv": 4,
+              "exp": 1000000,
+              "price": 400,
+              "time": "08:00:00",
+              "value": "00:02:00"
+            },
+            {
+              "lv": 5,
+              "exp": 1500000,
+              "price": 500,
+              "time": "10:00:00",
+              "value": "00:02:30"
+            },
+            {
+              "lv": 6,
+              "exp": 2000000,
+              "price": 600,
+              "time": "12:00:00",
+              "value": "00:03:00"
+            },
+            {
+              "lv": 7,
+              "exp": 3000000,
+              "price": 700,
+              "time": "14:00:00",
+              "value": "00:03:30"
+            },
+            {
+              "lv": 8,
+              "exp": 4500000,
+              "price": 800,
+              "time": "16:00:00",
+              "value": "00:04:00"
+            },
+            {
+              "lv": 9,
+              "exp": 6000000,
+              "price": 900,
+              "time": "18:00:00",
+              "value": "00:04:30"
+            },
+            {
+              "lv": 10,
+              "exp": 8000000,
+              "price": 1000,
+              "time": "20:00:00",
+              "value": "00:05:00"
+            }
+          ]
+        },
+        {
+          "id":3,
+          "name":"Gathering Speedup",
+          "desc":"Increases Resource Gathering Speed for alliance members",
+          "bonus": "Gathering Speedup",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":4,
+          "name":"Grain Output",
+          "desc":"Increases Grain Output for alliance members' cities",
+          "bonus": "Grain Output",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":5,
+          "name":"Timber Output",
+          "desc":"Increases Timber Output for alliance members' cities",
+          "bonus": "Timber Output",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":5,
+          "name":"Herb Output",
+          "desc":"Increases Herb Output for alliance members' cities",
+          "bonus": "Herb Output",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":6,
+          "name":"Research Speedup",
+          "desc":"Increases Tech Research Speed for alliance members",
+          "bonus": "Research Speed",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":7,
+          "name":"Research Upgrade",
+          "desc":"Reduces Tech Research resource cost for alliance members",
+          "bonus": "Research Resource Cost↓",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":8,
+          "name":"Grain Protection",
+          "desc":"Increases Grain protection limit for alliance members",
+          "bonus": "Protected Grain Capacity",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":9,
+          "name":"Timber Protection",
+          "desc":"Increases Timber protection limit for alliance members",
+          "bonus": "Protected Wood Capacity",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":10,
+          "name":"Herb Protection",
+          "desc":"Increases Herb protection limit for alliance members",
+          "bonus": "Protected Herb Capacity",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":11,
+          "name":"Crafting Speedup",
+          "desc":"Increases Gear crafting speed for alliance members",
+          "bonus": "Hero Gear Crafting Speedup",
+          "percent":true,
+          "levels":[
+            
+          ]
+        },
+        {
+          "id":12,
+          "name":"Crafting Technique",
+          "desc":"Reduces Gear crafting Herb cost for alliance members",
+          "bonus": "Hero Gear Crafting Resource Cost↓",
+          "percent":true,
+          "levels":[
+            {
+              "lv": 1,
+              "exp": 100000,
+              "price": 100,
+              "time": "02:00:00",
+              "value": 0.02
+            },
+            {
+              "lv": 2,
+              "exp": 300000,
+              "price": 200,
+              "time": "04:00:00",
+              "value": 0.04
+            },
+            {
+              "lv": 3,
+              "exp": 600000,
+              "price": 300,
+              "time": "06:00:00",
+              "value": 0.06
+            },
+            {
+              "lv": 4,
+              "exp": 1000000,
+              "price": 400,
+              "time": "08:00:00",
+              "value": 0.08
+            },
+            {
+              "lv": 5,
+              "exp": 1500000,
+              "price": 500,
+              "time": "10:00:00",
+              "value": 0.1
+            },
+            {
+              "lv": 6,
+              "exp": 2000000,
+              "price": 600,
+              "time": "12:00:00",
+              "value": 0.12
+            },
+            {
+              "lv": 7,
+              "exp": 3000000,
+              "price": 700,
+              "time": "14:00:00",
+              "value": 0.14
+            },
+            {
+              "lv": 8,
+              "exp": 4500000,
+              "price": 800,
+              "time": "16:00:00",
+              "value": 0.16
+            },
+            {
+              "lv": 9,
+              "exp": 6000000,
+              "price": 900,
+              "time": "18:00:00",
+              "value": 0.18
+            },
+            {
+              "lv": 10,
+              "exp": 8000000,
+              "price": 1000,
+              "time": "20:00:00",
+              "value": 0.2
+            }
+          ]
+        },
+        {
+          "id":13,
+          "name":"Construction Cost",
+          "desc":"Reduces construction resource cost for alliance members",
+          "bonus": "Construction Resource Cost↓",
+          "percent":true,
+          "levels":[
+            {
+              "lv": 1,
+              "exp": 100000,
+              "price": 100,
+              "time": "02:00:00",
+              "value": 0.005
+            },
+            {
+              "lv": 2,
+              "exp": 300000,
+              "price": 200,
+              "time": "04:00:00",
+              "value": 0.01
+            },
+            {
+              "lv": 3,
+              "exp": 600000,
+              "price": 300,
+              "time": "06:00:00",
+              "value": 0.015
+            },
+            {
+              "lv": 4,
+              "exp": 1000000,
+              "price": 400,
+              "time": "08:00:00",
+              "value": 0.02
+            },
+            {
+              "lv": 5,
+              "exp": 1500000,
+              "price": 500,
+              "time": "10:00:00",
+              "value": 0.025
+            },
+            {
+              "lv": 6,
+              "exp": 2000000,
+              "price": 600,
+              "time": "12:00:00",
+              "value": 0.03
+            },
+            {
+              "lv": 7,
+              "exp": 3000000,
+              "price": 700,
+              "time": "14:00:00",
+              "value": 0.035
+            },
+            {
+              "lv": 8,
+              "exp": 4500000,
+              "price": 800,
+              "time": "16:00:00",
+              "value": 0.04
+            },
+            {
+              "lv": 9,
+              "exp": 6000000,
+              "price": 900,
+              "time": "18:00:00",
+              "value": 0.045
+            },
+            {
+              "lv": 10,
+              "exp": 8000000,
+              "price": 1000,
+              "time": "20:00:00",
+              "value": 0.05
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "war":[
+    {
+      "research":"war",
+      "tech":[
+        {
+          "id":0
+        }
+      ]
+    }
+  ]
+}

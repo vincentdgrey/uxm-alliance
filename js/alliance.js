@@ -7,12 +7,14 @@
 
   /* ---------- Fuentes de datos ---------- */
   /* El listado de miembros vive en db/alliance/alliance-<id>.json, la
-     clasificacion del Duelo de Alianza en db/alliance/alliance-duel.json y los
-     roles de la Alianza en db/alliance/alliance-leaders.json.
+     clasificacion del Duelo de Alianza en db/alliance/alliance-duel.json, los
+     roles de la Alianza en db/alliance/alliance-leaders.json y las
+     donaciones en db/alliance/alliance-contribution.json.
      El sitio es estatico: los archivos se leen con fetch local, sin API. */
   var ALLIANCE_FILE = "../db/alliance/alliance-50358851.json";
   var ALLIANCE_DUEL_FILE = "../db/alliance/alliance-duel.json";
   var ALLIANCE_LEADERS_FILE = "../db/alliance/alliance-leaders.json";
+  var ALLIANCE_CONTRIBUTION_FILE = "../db/alliance/alliance-contribution.json";
 
   /* ---------- Equivalencias de nombres ---------- */
   /* El juego y las capturas del Duelo pueden escribir el mismo jugador de
@@ -192,6 +194,9 @@
         castle: Number(row.castle) || 0,
         activity: row.activity === null || row.activity === undefined ? null : Number(row.activity),
         duelPoints: null,
+        /* Donacion: la aporta el archivo de contribuciones. */
+        contribution: null,
+        accumulate: null,
         /* Procedencia del listado: los activos llevan su propia actividad. */
         active: item.active,
         /* El rango R5 dirige la Alianza y la Diosa tiene su propio distintivo. */
@@ -222,6 +227,20 @@
       return {
         name: stripInvisible(row.player),
         role: String(row.role || "")
+      };
+    });
+  }
+
+  /* Normaliza las contribuciones de la Alianza: cada jugador declara lo
+     donado en el periodo (`contribution`) y lo acumulado (`accumulate`). */
+  function normalizeContribution(payload) {
+    var list = Array.isArray(payload) ? payload : [];
+
+    return list.map(function (row) {
+      return {
+        name: stripInvisible(row.player),
+        contribution: Number(row.contribution) || 0,
+        accumulate: Number(row.accumulate) || 0
       };
     });
   }
@@ -287,6 +306,31 @@
     return members;
   }
 
+  /* ---------- Vinculacion de las contribuciones ---------- */
+
+  /* Asocia a cada miembro lo que ha donado. La clave es `player`, con la
+     misma normalizacion y las mismas equivalencias que usa el Duelo de
+     Alianza: asi «-шшш-» se reconoce como «-ɯıɯı-». */
+  function linkContribution(members, contributionRows) {
+    var groups = groupDuelByKey(contributionRows);
+
+    members.forEach(function (member) {
+      var group = groups[canonicalName(member.name)];
+
+      /* Sin coincidencia, o con mas de un candidato, la celda queda vacia. */
+      if (!group || group.length !== 1) {
+        member.contribution = null;
+        member.accumulate = null;
+        return;
+      }
+
+      member.contribution = group[0].contribution;
+      member.accumulate = group[0].accumulate;
+    });
+
+    return members;
+  }
+
   /* ---------- Seleccion de los Grandes Guerreros ---------- */
 
   /* Un jugador excluido no aparece en la mini tabla, aunque tenga mas puntos. */
@@ -323,6 +367,8 @@
         class: member.rank,
         activity: member.activity,
         points: member.duelPoints,
+        contribution: member.contribution,
+        accumulate: member.accumulate,
         highlighted: index < WARRIORS_HIGHLIGHT_COUNT
       };
     });
@@ -380,6 +426,31 @@
     return (value / 1000000).toFixed(2) + "M";
   }
 
+  /* El poder se expresa en millones con dos decimales, precedido por el
+     nivel de Santuario entre corchetes: por ejemplo «[27] 77.35M». */
+  function formatPower(power, castle) {
+    if (power === null || power === undefined) return "";
+
+    var value = (power / 1000000).toFixed(2) + "M";
+
+    if (castle === null || castle === undefined) return value;
+
+    return "[" + formatNumber(castle) + "] " + value;
+  }
+
+  /* La donacion muestra lo donado en el periodo y lo acumulado: la
+     contribucion en miles y el acumulado en millones, por ejemplo
+     «21.25K/0.02M». */
+  function formatDonation(contribution, accumulate) {
+    if (contribution === null || contribution === undefined) return "";
+
+    var donated = (contribution / 1000).toFixed(2) + "K";
+
+    if (accumulate === null || accumulate === undefined) return donated;
+
+    return donated + " / " + (accumulate / 1000000).toFixed(2) + "M";
+  }
+
   function formatRank(value) {
     if (value === null || value === undefined) return "";
     return "R" + value;
@@ -406,7 +477,10 @@
 
   /* Traduce el nombre de la columna al campo que la sostiene. */
   function columnField(column) {
-    return column === "duel" ? "duelPoints" : column;
+    if (column === "duel") return "duelPoints";
+    /* La donacion se ordena por la contribucion, no por el acumulado. */
+    if (column === "donation") return "contribution";
+    return column;
   }
 
   /* Compara dos filas segun la columna activa. Los valores vacios quedan
@@ -454,10 +528,10 @@
     { column: "player", header: "allianceThPlayer", label: "allianceColumnPlayer" },
     { column: "rank", header: "allianceThRank", label: "allianceColumnRank" },
     { column: "power", header: "allianceThPower", label: "allianceColumnPower" },
+    { column: "duel", header: "allianceThDuel", label: "allianceColumnDuel" },
+    { column: "donation", header: "allianceThDonation", label: "allianceColumnDonation" },
     { column: "kills", header: "allianceThKills", label: "allianceColumnKills" },
-    { column: "castle", header: "allianceThCastle", label: "allianceColumnCastle" },
-    { column: "activity", header: "allianceThActivity", label: "allianceColumnActivity" },
-    { column: "duel", header: "allianceThDuel", label: "allianceColumnDuel" }
+    { column: "activity", header: "allianceThActivity", label: "allianceColumnActivity" }
   ];
 
   function renderHeaders() {
@@ -528,11 +602,11 @@
 
       appendMemberPlayerCell(tr, member);
       appendCell(tr, formatRank(member.rank), "alliance-member-cell-rank");
-      appendCell(tr, formatNumber(member.power), "alliance-member-cell-numeric");
-      appendCell(tr, formatNumber(member.kills), "alliance-member-cell-numeric");
-      appendCell(tr, formatNumber(member.castle), "alliance-member-cell-numeric");
-      appendCell(tr, member.activity === null ? "" : formatNumber(member.activity), "alliance-member-cell-numeric");
+      appendCell(tr, formatPower(member.power, member.castle), "alliance-member-cell-numeric");
       appendCell(tr, formatDuelPoints(member.duelPoints), "alliance-member-cell-duel");
+      appendCell(tr, formatDonation(member.contribution, member.accumulate), "alliance-member-cell-donation");
+      appendCell(tr, formatNumber(member.kills), "alliance-member-cell-numeric");
+      appendCell(tr, member.activity === null ? "" : formatNumber(member.activity), "alliance-member-cell-numeric");
 
       body.appendChild(tr);
     });
@@ -586,9 +660,9 @@
       "alliance-total-players");
     appendCell(total, "", "alliance-total-blank");
     appendCell(total, formatNumber(power), "alliance-total-numeric");
+    appendCell(total, "", "alliance-total-blank");
+    appendCell(total, "", "alliance-total-blank");
     appendCell(total, formatNumber(kills), "alliance-total-numeric");
-    appendCell(total, "", "alliance-total-blank");
-    appendCell(total, "", "alliance-total-blank");
     appendCell(total, "", "alliance-total-blank");
     foot.appendChild(total);
 
@@ -598,10 +672,10 @@
       "alliance-total-players");
     appendCell(warriors, "", "alliance-total-blank");
     appendCell(warriors, formatNumber(warriorPower), "alliance-total-numeric");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, "", "alliance-total-blank");
-    appendCell(warriors, "", "alliance-total-blank");
     appendCell(warriors, formatDuelPoints(warriorPoints), "alliance-total-numeric");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, "", "alliance-total-blank");
+    appendCell(warriors, "", "alliance-total-blank");
     foot.appendChild(warriors);
 
     /* Fila 3: los centinelas activos del roster. */
@@ -612,8 +686,8 @@
     appendCell(actives, formatNumber(activePower), "alliance-total-numeric");
     appendCell(actives, "", "alliance-total-blank");
     appendCell(actives, "", "alliance-total-blank");
-    appendCell(actives, formatNumber(activeActivity), "alliance-total-numeric");
     appendCell(actives, "", "alliance-total-blank");
+    appendCell(actives, formatNumber(activeActivity), "alliance-total-numeric");
     foot.appendChild(actives);
   }
 
@@ -631,6 +705,8 @@
       cell: "alliance-warriors-cell-role" },
     { key: "points", header: "allianceWarriorsThPoints", label: "allianceWarriorsColumnPoints",
       cell: "alliance-warriors-cell-points" },
+    { key: "donation", header: "allianceWarriorsThDonation", label: "allianceWarriorsColumnDonation",
+      cell: "alliance-warriors-cell-donation" },
     { key: "activity", header: "allianceWarriorsThActivity", label: "allianceWarriorsColumnActivity",
       cell: "alliance-warriors-cell-activity" },
     { key: "class", header: "allianceWarriorsThClass", label: "allianceWarriorsColumnClass",
@@ -668,6 +744,7 @@
     if (key === "rank") return String(warrior.rank);
     if (key === "role") return warrior.role || "";
     if (key === "points") return formatDuelPoints(warrior.points);
+    if (key === "donation") return formatDonation(warrior.contribution, warrior.accumulate);
     if (key === "activity") return warrior.activity === null ? "" : formatNumber(warrior.activity);
     if (key === "class") return formatRank(warrior.class);
     return "";
@@ -922,7 +999,10 @@
       fetchJson(ALLIANCE_DUEL_FILE),
       /* Los roles son un archivo adicional: si falta, el resto de la pagina
          sigue funcionando y la columna Rol queda vacia. */
-      fetchJson(ALLIANCE_LEADERS_FILE).catch(function () { return null; })
+      fetchJson(ALLIANCE_LEADERS_FILE).catch(function () { return null; }),
+      /* Las contribuciones son opcionales por el mismo motivo: la columna
+         Donacion queda vacia y las demas siguen mostrando sus datos. */
+      fetchJson(ALLIANCE_CONTRIBUTION_FILE).catch(function () { return null; })
     ]).then(function (payloads) {
       /* Una respuesta anterior no debe pisar los datos ya cargados. */
       if (requestId !== state.requestId) return null;
@@ -930,6 +1010,7 @@
       var members = normalizeMembers(payloads[0]);
       var duelRows = normalizeDuel(payloads[1]);
       var leaderRows = payloads[2] ? normalizeLeaders(payloads[2]) : [];
+      var contributionRows = payloads[3] ? normalizeContribution(payloads[3]) : [];
 
       linkLeaderRoles(members, leaderRows);
 
@@ -939,7 +1020,7 @@
         return row.points > 0;
       }).length;
 
-      state.rows = linkDuelPoints(members, duelRows);
+      state.rows = linkContribution(linkDuelPoints(members, duelRows), contributionRows);
       state.warriors = selectWarriors(state.rows);
       state.additionalLeaders = selectAdditionalLeaders(state.rows, leaderRows);
 

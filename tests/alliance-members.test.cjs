@@ -12,16 +12,16 @@ const { runScenario, readRows, readHeaders, readWarriorRows, readWarriorHearts, 
 
 const HEADERS = [
   "allianceThPlayer", "allianceThRank", "allianceThPower",
-  "allianceThKills", "allianceThCastle", "allianceThActivity", "allianceThDuel"
+  "allianceThDuel", "allianceThDonation", "allianceThKills", "allianceThActivity"
 ];
 
 const COLUMNS = [
-  "player", "rank", "power", "kills", "castle", "activity", "duel"
+  "player", "rank", "power", "duel", "donation", "kills", "activity"
 ];
 
-/* El listado de miembros vigente: 30 activos y 48 inactivos. */
+/* El listado de miembros vigente: 39 activos y 39 inactivos. */
 const MEMBERS_COUNT = 78;
-const ACTIVE_COUNT = 30;
+const ACTIVE_COUNT = 39;
 const WARRIORS_COUNT = 48;
 
 function headerByColumn(registry, column) {
@@ -53,11 +53,12 @@ test("la tabla muestra los 78 miembros del listado de la Alianza", async () => {
 
   assert.equal(rows.length, MEMBERS_COUNT);
 
-  /* El orden inicial conserva el del archivo, que viene por poder descendente. */
+  /* El orden inicial conserva el del archivo, que viene por poder descendente.
+     El poder lleva delante el nivel de Santuario entre corchetes. */
   assert.deepEqual(plainRow(rows[0]),
-    ["VıиceитÐGяey", "R5", "80.456.610", "1.747.579", "27", "200", "95.63M"]);
+    ["VıиceитÐGяey", "R5", "[27] 77.36M", "95.63M", "12.35K/0.01M", "1.747.579", "385"]);
   assert.deepEqual(plainRow(rows[1]),
-    ["-Atis-", "R4", "67.452.950", "73.513", "27", "170", "10.98M"]);
+    ["-Atis-", "R4", "[28] 73.61M", "10.98M", "12.50K/0.01M", "73.513", "350"]);
 
   assert.equal(registry.allianceMembersEmpty.hidden, true);
 });
@@ -68,7 +69,7 @@ test("los encabezados se traducen y siguen el orden de columnas", async () => {
 
   assert.deepEqual(headers.map((header) => header.id), HEADERS);
   assert.deepEqual(headers.map((header) => header.label), [
-    "Jugador", "Clase", "Poder", "Bajas", "Santuario", "Actividad", "Duelo Alianza"
+    "Jugador", "Clase", "Poder", "Duelo Alianza", "Donación", "Bajas", "Actividad"
   ]);
   assert.ok(headers.every((header) => header.sort === "none"));
 });
@@ -77,14 +78,14 @@ test("los puntos del Duelo de Alianza se expresan en millones con dos decimales"
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
-  const withPoints = rows.filter((row) => row[6] !== "");
+  const withPoints = rows.filter((row) => row[3] !== "");
   assert.equal(withPoints.length, WARRIORS_COUNT);
 
   /* Los puntos viajan como texto en millones: nunca como numero sin formato. */
-  assert.ok(withPoints.every((row) => /^\d+\.\d{2}M$/.test(row[6])),
+  assert.ok(withPoints.every((row) => /^\d+\.\d{2}M$/.test(row[3])),
     "cada celda de Duelo Alianza usa el formato M con dos decimales");
 
-  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[6]]));
+  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
   assert.equal(duel["VıиceитÐGяey"], "95.63M");
   assert.equal(duel["PlagueSurvivor1"], "62.79M");
   assert.equal(duel["-Atis-"], "10.98M");
@@ -96,21 +97,21 @@ test("los miembros sin clasificacion dejan la celda de Duelo Alianza vacia", asy
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
-  const withoutPoints = rows.filter((row) => row[6] === "");
+  const withoutPoints = rows.filter((row) => row[3] === "");
   assert.equal(withoutPoints.length, MEMBERS_COUNT - WARRIORS_COUNT);
 
   const names = withoutPoints.map((row) => plainName(row));
-  assert.ok(names.includes("HiCortana"), "HiCortana no tiene clasificacion");
   assert.ok(names.includes("RaevenDel"), "RaevenDel no tiene clasificacion");
+  assert.ok(names.includes("Doctor4ZBBQYRh") === false, "Doctor4ZBBQYRh si tiene clasificacion");
 
   /* Una celda vacia no se rellena con 0.00M. */
-  assert.ok(withoutPoints.every((row) => row[6] === ""));
+  assert.ok(withoutPoints.every((row) => row[3] === ""));
 });
 
 test("las diferencias de nombre confirmadas enlazan al jugador correcto", async () => {
   const { registry } = await runScenario({});
   const rows = readRows(registry);
-  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[6]]));
+  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
 
   /* Variante de guion, acentos y caracteres estilizados. */
   assert.equal(duel["-ɯıɯı-"], "5.95M");
@@ -118,6 +119,136 @@ test("las diferencias de nombre confirmadas enlazan al jugador correcto", async 
 
   /* El cambio de la ultima letra es un error de lectura, no otro jugador. */
   assert.equal(duel["Doctor4ZBBQYRh"], "0.71M");
+});
+
+/* ---------- Donacion ---------- */
+
+/* Contribuciones del archivo, leidas para que las pruebas no dependan de
+   una copia manual de las cifras. */
+function readContributions() {
+  const payload = JSON.parse(read("db/alliance/alliance-contribution.json").replace(/^﻿/, ""));
+  const rows = [];
+
+  for (const row of payload) {
+    rows.push({
+      name: row.player,
+      contribution: Number(row.contribution),
+      accumulate: Number(row.accumulate)
+    });
+  }
+
+  return rows;
+}
+
+test("la donacion muestra la contribucion en miles y el acumulado en millones", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  const withDonation = rows.filter((row) => row[4] !== "");
+  assert.ok(withDonation.length > 0, "debe haber miembros con donacion");
+
+  /* Cada celda usa el formato K/KM con dos decimales. */
+  assert.ok(withDonation.every((row) => /^\d+\.\d{2}K\/\d+\.\d{2}M$/.test(row[4])),
+    "cada celda de Donacion usa el formato K/M con dos decimales");
+
+  const donation = Object.fromEntries(rows.map((row) => [plainName(row), row[4]]));
+  assert.equal(donation["ROCHA67"], "21.25K/0.02M");
+  assert.equal(donation["-ɯıɯı-"], "13.60K/0.01M");
+  assert.equal(donation["-Atis-"], "12.50K/0.01M");
+});
+
+test("los miembros sin donacion dejan la celda vacia", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  const contributions = readContributions();
+  const names = new Set(contributions.map((row) => row.name));
+
+  const withoutDonation = rows.filter((row) => row[4] === "");
+  assert.ok(withoutDonation.length > 0, "debe haber miembros sin donacion");
+
+  /* Los miembros sin donacion no aparecen en el archivo. */
+  for (const row of withoutDonation) {
+    assert.ok(!names.has(plainName(row)),
+      plainName(row) + " no deberia tener donacion");
+  }
+
+  /* Una celda vacia no se rellena con 0.00K/0.00M. */
+  assert.ok(withoutDonation.every((row) => row[4] === ""));
+});
+
+test("el orden por donacion usa la contribucion y no el acumulado", async () => {
+  const { registry } = await runScenario({});
+
+  sortBy(registry, "donation");
+  const ascending = readRows(registry).filter((row) => row[4] !== "");
+
+  const contributions = readContributions();
+  const byName = new Map(contributions.map((row) => [row.name, row]));
+
+  const values = ascending.map((row) => {
+    const entry = byName.get(plainName(row));
+    return entry ? entry.contribution : null;
+  }).filter((value) => value !== null);
+
+  /* Los valores brutos suben de forma monotona. */
+  for (let i = 1; i < values.length; i++) {
+    assert.ok(values[i] >= values[i - 1], "la contribucion sube de forma monotona");
+  }
+
+  /* La primera pulsacion ordena de menor a mayor. */
+  assert.equal(plainName(ascending[0]), "blin1980");
+  assert.equal(ascending[0][4], "0.10K/0.00M");
+
+  /* La segunda pulsacion invierte el sentido: el mayor queda primero. */
+  sortBy(registry, "donation");
+  const reversed = readRows(registry).filter((row) => row[4] !== "");
+  assert.equal(plainName(reversed[0]), "ROCHA67");
+  assert.equal(reversed[0][4], "21.25K/0.02M");
+
+  /* Y las filas sin donacion quedan al final. */
+  const rows = readRows(registry);
+  const emptyIndex = rows.findIndex((row) => row[4] === "");
+  assert.equal(emptyIndex, ascending.length, "las filas sin donacion quedan al final");
+});
+
+test("sin el archivo de contribuciones la tabla sigue funcionando", async () => {
+  const { registry } = await runScenario({ failContribution: true });
+  const rows = readRows(registry);
+
+  /* Los miembros se muestran igual, pero sin donacion. */
+  assert.equal(rows.length, MEMBERS_COUNT);
+  assert.ok(rows.every((row) => row[4] === ""), "la columna Donacion queda vacia");
+
+  /* Y las demas columnas conservan sus datos. */
+  assert.equal(rows[0][2], "[27] 77.36M");
+  assert.equal(rows[0][3], "95.63M");
+});
+
+/* ---------- Poder y Santuario ---------- */
+
+test("el poder lleva delante el nivel de Santuario y se expresa en millones", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  /* Cada celda de Poder empieza por el Santuario entre corchetes. */
+  assert.ok(rows.every((row) => /^\[\d+\] \d+\.\d{2}M$/.test(row[2])),
+    "cada celda de Poder usa el formato [Santuario] Millions");
+
+  assert.equal(rows[0][2], "[27] 77.36M");
+  assert.equal(rows[1][2], "[28] 73.61M");
+});
+
+test("la columna Santuario ya no existe como columna propia", async () => {
+  const html = read("pages/alliance.html");
+  const js = read("js/alliance.js");
+
+  /* Ni el encabezado ni su control de ordenacion siguen en el sitio. */
+  assert.doesNotMatch(html, /allianceThCastle/);
+  assert.doesNotMatch(html, /data-column="castle"/);
+
+  /* Y el script ya no ordena por el santuario. */
+  assert.doesNotMatch(js, /column:\s*"castle"/);
 });
 
 test("la tabla se ordena por cualquier columna en ambos sentidos", async () => {
@@ -162,27 +293,27 @@ test("el orden descendente por Duelo Alianza muestra los puntos de mayor a menor
   sortBy(registry, "duel");
 
   const rows = readRows(registry);
-  const withPoints = rows.filter((row) => row[6] !== "");
-  const withoutPoints = rows.filter((row) => row[6] === "");
+  const withPoints = rows.filter((row) => row[3] !== "");
+  const withoutPoints = rows.filter((row) => row[3] === "");
 
   assert.equal(withPoints.length, WARRIORS_COUNT);
   assert.equal(withoutPoints.length, MEMBERS_COUNT - WARRIORS_COUNT);
 
   /* El mayor puntaje encabeza la tabla. */
   assert.equal(plainName(rows[0]), "VıиceитÐGяey");
-  assert.equal(rows[0][6], "95.63M");
+  assert.equal(rows[0][3], "95.63M");
 
   /* Y los puntos descienden hasta el mas pequeno. */
-  const points = withPoints.map((row) => Number(row[6].replace("M", "")));
+  const points = withPoints.map((row) => Number(row[3].replace("M", "")));
   for (let i = 1; i < points.length; i++) {
     assert.ok(points[i] <= points[i - 1], "los puntos descienden de forma monotona");
   }
-  assert.equal(withPoints[withPoints.length - 1][6], "0.00M");
+  assert.equal(withPoints[withPoints.length - 1][3], "0.00M");
 
   /* Los registros sin datos quedan al final, no al principio. */
-  const emptyIndex = rows.findIndex((row) => row[6] === "");
+  const emptyIndex = rows.findIndex((row) => row[3] === "");
   assert.equal(emptyIndex, WARRIORS_COUNT, "las filas sin datos siguen a las que tienen puntos");
-  assert.ok(rows.slice(emptyIndex).every((row) => row[6] === ""));
+  assert.ok(rows.slice(emptyIndex).every((row) => row[3] === ""));
 });
 
 test("el orden ascendente por Duelo Alianza deja los datos sin puntos al final", async () => {
@@ -191,14 +322,14 @@ test("el orden ascendente por Duelo Alianza deja los datos sin puntos al final",
   sortBy(registry, "duel");
 
   const rows = readRows(registry);
-  const emptyIndex = rows.findIndex((row) => row[6] === "");
+  const emptyIndex = rows.findIndex((row) => row[3] === "");
 
   assert.equal(emptyIndex, WARRIORS_COUNT, "las filas sin datos quedan al final");
-  assert.ok(rows.slice(emptyIndex).every((row) => row[6] === ""));
+  assert.ok(rows.slice(emptyIndex).every((row) => row[3] === ""));
 
   /* Y el menor puntaje encabeza la tabla. */
   assert.equal(plainName(rows[0]), "robski7697");
-  assert.equal(rows[0][6], "0.00M");
+  assert.equal(rows[0][3], "0.00M");
 });
 
 test("el orden por jugador es alfabetico segun el idioma activo", async () => {
@@ -215,7 +346,7 @@ test("el orden por poder usa el valor numerico y no el texto formateado", async 
   const { registry } = await runScenario({});
 
   sortBy(registry, "power");
-  const ascending = readRows(registry).map((row) => Number(row[2].replace(/\./g, "")));
+  const ascending = readRows(registry).map((row) => Number(row[2].match(/([\d.]+)M$/)[1]));
 
   for (let i = 1; i < ascending.length; i++) {
     assert.ok(ascending[i] >= ascending[i - 1], "el poder crece de forma monotona");
@@ -259,7 +390,7 @@ test("el orden por Duelo Alianza usa los puntos brutos y no los millones", async
   sortBy(registry, "duel");
   const rows = readRows(registry);
 
-  const withPoints = rows.filter((row) => row[6] !== "");
+  const withPoints = rows.filter((row) => row[3] !== "");
   const values = withPoints.map((row) => points[canonicalName(plainName(row))]);
 
   /* Todos los jugadores con puntos tienen su valor bruto en el archivo. */
@@ -272,14 +403,14 @@ test("el orden por Duelo Alianza usa los puntos brutos y no los millones", async
 
   /* La primera pulsacion ordena de menor a mayor: el menor tiene 4265 puntos. */
   assert.equal(plainName(withPoints[0]), "robski7697");
-  assert.equal(withPoints[0][6], "0.00M");
-  assert.equal(withPoints[withPoints.length - 1][6], "95.63M");
+  assert.equal(withPoints[0][3], "0.00M");
+  assert.equal(withPoints[withPoints.length - 1][3], "95.63M");
 
   /* La segunda pulsacion invierte el sentido: el mayor queda primero. */
   sortBy(registry, "duel");
-  const reversed = readRows(registry).filter((row) => row[6] !== "");
+  const reversed = readRows(registry).filter((row) => row[3] !== "");
   assert.equal(plainName(reversed[0]), "VıиceитÐGяey");
-  assert.equal(reversed[0][6], "95.63M");
+  assert.equal(reversed[0][3], "95.63M");
 });
 
 test("el estado de orden se marca en el encabezado activo", async () => {
@@ -310,7 +441,7 @@ test("las dos fechas de actualizacion se muestran al final de la tabla", async (
   const localFormat = (iso) => new Intl.DateTimeFormat("es", { dateStyle: "short", timeStyle: "short" })
     .format(new Date(iso));
 
-  assert.ok(registry.allianceMembersUpdated.textContent.includes(localFormat("2026-12-07T20:35:03Z")),
+  assert.ok(registry.allianceMembersUpdated.textContent.includes(localFormat("2026-12-08T23:02:31Z")),
     "la fecha del listado de miembros debe mostrarse en la hora local");
   assert.ok(registry.allianceDuelUpdated.textContent.includes(localFormat("2026-12-07T10:11:09Z")),
     "la fecha del duelo debe mostrarse en la hora local");
@@ -375,13 +506,20 @@ test("la mini tabla muestra los diez grandes guerreros con sus datos", async () 
     "17.14M", "13.53M", "10.98M", "10.21M", "9.81M"
   ]);
 
+  /* La columna Donacion muestra la donacion en miles y el acumulado en
+     millones. */
+  assert.deepEqual(rows.map((row) => row[4]), [
+    "11.20K/0.01M", "14.05K/0.01M", "13.45K/0.01M", "8.05K/0.01M", "6.45K/0.01M",
+    "7.70K/0.01M", "21.25K/0.02M", "12.50K/0.01M", "7.55K/0.01M", "2.65K/0.00M"
+  ]);
+
   /* La columna Activity muestra la actividad del listado de miembros. */
   /* Los dos ultimos son inactivos: su actividad es null en el archivo. */
-  assert.deepEqual(rows.map((row) => row[4]),
-    ["135", "165", "150", "145", "120", "80", "190", "170", "", ""]);
+  assert.deepEqual(rows.map((row) => row[5]),
+    ["180", "290", "320", "295", "245", "215", "415", "350", "215", "160"]);
 
   /* La columna Class muestra el rango del jugador. */
-  assert.deepEqual(rows.map((row) => row[5]),
+  assert.deepEqual(rows.map((row) => row[6]),
     ["R4", "R4", "R4", "R4", "R3", "R3", "R4", "R4", "R4", "R3"]);
 });
 
@@ -389,7 +527,7 @@ test("los encabezados de la mini tabla se traducen", async () => {
   const { registry } = await runScenario({});
 
   assert.deepEqual(readWarriorHeaders(registry),
-    ["Rank", "Player", "Rol", "Duel Points", "Activity", "Class"]);
+    ["Rank", "Player", "Rol", "Duel Points", "Donación", "Activity", "Class"]);
 });
 
 test("los grandes guerreros excluyen el rango R5 y los jugadores reservados", async () => {
@@ -558,9 +696,9 @@ test("la tabla de Miembros cierra con tres filas de totales", async () => {
   assert.equal(total[0], "Fuerza Total 78");
   assert.equal(total[1], "");
   assert.equal(total[2], "1.629.239.546");
-  assert.equal(total[3], "4.195.768");
+  assert.equal(total[3], "");
   assert.equal(total[4], "");
-  assert.equal(total[5], "");
+  assert.equal(total[5], "4.195.768");
   assert.equal(total[6], "");
 
   /* Fila 2: los guerreros del Duelo de Alianza, con su poder y sus puntos. */
@@ -569,10 +707,10 @@ test("la tabla de Miembros cierra con tres filas de totales", async () => {
   assert.equal(warriors[0], "48 Guerreros de Duelo");
   assert.equal(warriors[1], "");
   assert.equal(warriors[2], "1.416.037.537");
-  assert.equal(warriors[3], "");
+  assert.equal(warriors[3], "543.41M");
   assert.equal(warriors[4], "");
   assert.equal(warriors[5], "");
-  assert.equal(warriors[6], "543.41M");
+  assert.equal(warriors[6], "");
 
   /* Fila 3: los centinelas activos del roster, con su poder y su actividad. */
   const active = foot[2];
@@ -582,8 +720,8 @@ test("la tabla de Miembros cierra con tres filas de totales", async () => {
   assert.equal(active[2], "1.234.890.821");
   assert.equal(active[3], "");
   assert.equal(active[4], "");
-  assert.equal(active[5], "8485");
-  assert.equal(active[6], "");
+  assert.equal(active[5], "");
+  assert.equal(active[6], "8485");
 });
 
 test("los totales no cambian al ordenar la tabla", async () => {
@@ -613,14 +751,14 @@ test("los guerreros de duelo son los jugadores del evento con puntos", async () 
   assert.equal(foot[1][0], positive + " Guerreros de Duelo");
 
   /* Y coincide con los miembros que muestran puntos en la tabla. */
-  const withPoints = readRows(registry).filter((row) => row[6] !== "").length;
+  const withPoints = readRows(registry).filter((row) => row[3] !== "").length;
   assert.equal(foot[1][0], withPoints + " Guerreros de Duelo");
 });
 
 test("el listado incluye a los miembros inactivos con sus puntos", async () => {
   const { registry } = await runScenario({});
   const rows = readRows(registry);
-  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[6]]));
+  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
 
   /* Miembros que solo constan en el array inactive. */
   assert.equal(duel["Queenie98"], "10.21M");
@@ -631,7 +769,7 @@ test("el listado incluye a los miembros inactivos con sus puntos", async () => {
 
   /* Su actividad es null en el archivo: la celda queda vacia. */
   const naruta = rows.find((row) => plainName(row) === "Naruta");
-  assert.equal(naruta[5], "");
+  assert.equal(naruta[6], "");
 });
 
 /* ---------- Estilos compartidos de las tablas ---------- */
@@ -716,19 +854,19 @@ test("los lideres que no son grandes guerreros se muestran en el pie", async () 
   const { registry } = await runScenario({});
   const foot = readWarriorFootRows(registry);
 
-  /* Una fila separadora con seis celdas vacias. */
+  /* Una fila separadora con siete celdas vacias. */
   assert.equal(foot.length, 3);
   assert.equal(foot[0].className, "alliance-warriors-separator");
-  assert.deepEqual(foot[0].cells, ["", "", "", "", "", ""]);
+  assert.deepEqual(foot[0].cells, ["", "", "", "", "", "", ""]);
 
   /* El lider de la Alianza, que esta excluido por ser R5. */
   assert.equal(foot[1].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "", "", "R5"]);
+  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "", "", "", "R5"]);
 
   /* El Mini Boss: el archivo lo escribe como «-шшш-» y se muestra con el
      nombre del listado de miembros. */
   assert.equal(foot[2].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[2].cells, ["", "-ɯıɯı-", "Mini Boss", "", "", "R4"]);
+  assert.deepEqual(foot[2].cells, ["", "-ɯıɯı-", "Mini Boss", "", "", "", "R4"]);
 });
 
 test("los lideres del pie llevan el distintivo de Badge antes del nombre", async () => {
@@ -866,12 +1004,13 @@ test("las columnas de Grandes Guerreros siguen el orden solicitado", () => {
   /* El orden de los encabezados en el HTML. */
   const order = [
     "allianceWarriorsThRank", "allianceWarriorsThPlayer", "allianceWarriorsThRole",
-    "allianceWarriorsThPoints", "allianceWarriorsThActivity", "allianceWarriorsThClass"
+    "allianceWarriorsThPoints", "allianceWarriorsThDonation",
+    "allianceWarriorsThActivity", "allianceWarriorsThClass"
   ];
 
   const positions = order.map((id) => html.indexOf(`id="${id}"`));
   assert.ok(positions.every((position) => position >= 0),
-    "deben existir los seis encabezados de la mini tabla");
+    "deben existir los siete encabezados de la mini tabla");
 
   for (let i = 1; i < positions.length; i++) {
     assert.ok(positions[i] > positions[i - 1],
@@ -883,9 +1022,9 @@ test("las columnas de Grandes Guerreros siguen el orden solicitado", () => {
   return runScenario({}).then(({ registry: reg }) => {
     const rows = readWarriorRows(reg);
 
-    /* Rank, Player, Rol, Duel Points, Activity y Class. */
-    assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "135", "R4"]);
-    assert.deepEqual(rows[9], ["10", "drminimouse", "", "9.81M", "", "R3"]);
+    /* Rank, Player, Rol, Duel Points, Donacion, Activity y Class. */
+    assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "11.20K/0.01M", "180", "R4"]);
+    assert.deepEqual(rows[9], ["10", "drminimouse", "", "9.81M", "2.65K/0.00M", "160", "R3"]);
   });
 });
 
@@ -897,7 +1036,7 @@ test("los encabezados y las celdas comparten la misma fuente de orden", () => {
   assert.ok(definition, "debe existir la definicion de columnas");
 
   const keys = [...definition[1].matchAll(/key:\s*"(\w+)"/g)].map((match) => match[1]);
-  assert.deepEqual(keys, ["rank", "player", "role", "points", "activity", "class"]);
+  assert.deepEqual(keys, ["rank", "player", "role", "points", "donation", "activity", "class"]);
 
   /* Cada columna declara su encabezado y su clase de celda. */
   for (const key of keys) {
