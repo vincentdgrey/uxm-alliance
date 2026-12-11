@@ -3,19 +3,19 @@
   "tag": "UXM",
   "name": "UnderXtremeMadness",
   "server": 277,
-  "power": 1678664875,
+  "power": 1696763367,
   "level": 7,
   "members": 79,
   "disbanded": null,
   "asOf": 1796947200,
-  "importedAt": "2026-12-11T01:50:23Z",
-  "importedAtEpoch": 1796953823,
+  "importedAt": "2026-12-11T05:48:28Z",
+  "importedAtEpoch": 1796968108,
   "roster": [
     {
       "id": "282608910613",
       "name": "VıиceитÐGяey",
       "rank": 5,
-      "power": 79174858,
+      "power": 89913417,
       "kills": 1747579,
       "castle": 27,
       "activity": 710,
@@ -25,7 +25,7 @@
       "id": "284023496981",
       "name": "-Atis-",
       "rank": 3,
-      "power": 73803788,
+      "power": 73782615,
       "kills": 73513,
       "castle": 28,
       "activity": 770,
@@ -55,7 +55,7 @@
       "id": "283259076885",
       "name": "PlagueSurvivor1",
       "rank": 4,
-      "power": 58113106,
+      "power": 58045346,
       "kills": 587152,
       "castle": 27,
       "activity": 405,
@@ -122,6 +122,16 @@
       "joined": null
     },
     {
+      "id": "283915206933",
+      "name": "Cristhianoo",
+      "rank": 3,
+      "power": 40580470,
+      "kills": 12907,
+      "castle": 22,
+      "activity": 505,
+      "joined": null
+    },
+    {
       "id": "283759190293",
       "name": "Rainhanegra",
       "rank": 3,
@@ -132,30 +142,20 @@
       "joined": null
     },
     {
-      "id": "283915206933",
-      "name": "Cristhianoo",
-      "rank": 3,
-      "power": 39873689,
-      "kills": 12907,
-      "castle": 21,
-      "activity": 505,
-      "joined": null
-    },
-    {
-      "id": "282115227925",
-      "name": "Dani306",
-      "rank": 4,
-      "power": 39249376,
-      "kills": 11834,
+      "id": "297022693653",
+      "name": "NathanianFlintt",
+      "rank": 2,
+      "power": 37729867,
+      "kills": 105135,
       "castle": 23,
-      "activity": 485,
+      "activity": 675,
       "joined": null
     },
     {
       "id": "281011036437",
       "name": "-ɯıɯı-",
       "rank": 4,
-      "power": 37604616,
+      "power": 37652451,
       "kills": 16932,
       "castle": 26,
       "activity": 675,
@@ -172,6 +172,16 @@
       "joined": null
     },
     {
+      "id": "282115227925",
+      "name": "Dani306",
+      "rank": 4,
+      "power": 36453448,
+      "kills": 11834,
+      "castle": 23,
+      "activity": 485,
+      "joined": null
+    },
+    {
       "id": "281816981781",
       "name": "Yersınıa",
       "rank": 3,
@@ -182,16 +192,6 @@
       "joined": null
     },
     {
-      "id": "297022693653",
-      "name": "NathanianFlintt",
-      "rank": 2,
-      "power": 34077532,
-      "kills": 105135,
-      "castle": 23,
-      "activity": 675,
-      "joined": null
-    },
-    {
       "id": "281828311317",
       "name": "lidydoctor4XCWS8TV",
       "rank": 3,
@@ -199,6 +199,16 @@
       "kills": 6063,
       "castle": 25,
       "activity": 445,
+      "joined": null
+    },
+    {
+      "id": "346798514453",
+      "name": "ShardExchangeBank",
+      "rank": 2,
+      "power": 32422462,
+      "kills": 42575,
+      "castle": 23,
+      "activity": 690,
       "joined": null
     },
     {
@@ -222,16 +232,6 @@
       "joined": null
     },
     {
-      "id": "346798514453",
-      "name": "ShardExchangeBank",
-      "rank": 2,
-      "power": 29260698,
-      "kills": 42575,
-      "castle": 23,
-      "activity": 690,
-      "joined": null
-    },
-    {
       "id": "282707829013",
       "name": "palangski",
       "rank": 3,
@@ -252,6 +252,16 @@
       "joined": null
     },
     {
+      "id": "282112262421",
+      "name": "docbigbeack",
+      "rank": 3,
+      "power": 28165414,
+      "kills": 17681,
+      "castle": 25,
+      "activity": 465,
+      "joined": null
+    },
+    {
       "id": "284280783125",
       "name": "Josiejosie",
       "rank": 3,
@@ -262,20 +272,10 @@
       "joined": null
     },
     {
-      "id": "282112262421",
-      "name": "docbigbeack",
-      "rank": 3,
-      "power": 28127074,
-      "kills": 17681,
-      "castle": 25,
-      "activity": 465,
-      "joined": null
-    },
-    {
       "id": "282196820245",
       "name": "Queenie98",
       "rank": 4,
-      "power": 27634200,
+      "power": 27927521,
       "kills": 29988,
       "castle": 20,
       "activity": 495,
@@ -285,7 +285,7 @@
       "id": "281772433685",
       "name": "andres281772433685",
       "rank": 3,
-      "power": 26010164,
+      "power": 26035587,
       "kills": 9112,
       "castle": 21,
       "activity": 405,
@@ -315,7 +315,7 @@
       "id": "401842602261",
       "name": "xMimi-",
       "rank": 2,
-      "power": 18915495,
+      "power": 19362621,
       "kills": 2,
       "castle": 23,
       "activity": 625,
@@ -335,7 +335,7 @@
       "id": "440806793493",
       "name": "和啊了让",
       "rank": 2,
-      "power": 16581903,
+      "power": 16585413,
       "kills": 234,
       "castle": 21,
       "activity": 585,
@@ -345,7 +345,7 @@
       "id": "401973633301",
       "name": "ℋèàlěř",
       "rank": 2,
-      "power": 14832004,
+      "power": 14841509,
       "kills": 54,
       "castle": 21,
       "activity": 415,
@@ -402,6 +402,16 @@
       "joined": null
     },
     {
+      "id": "526576181525",
+      "name": "Coятaиa⍣⃝",
+      "rank": 2,
+      "power": 6014235,
+      "kills": 0,
+      "castle": 17,
+      "activity": 650,
+      "joined": null
+    },
+    {
       "id": "283640791317",
       "name": "Doctor4ZBBQYRh",
       "rank": 1,
@@ -409,16 +419,6 @@
       "kills": 68,
       "castle": 13,
       "activity": 110,
-      "joined": null
-    },
-    {
-      "id": "526576181525",
-      "name": "Coятaиa⍣⃝",
-      "rank": 2,
-      "power": 4155381,
-      "kills": 0,
-      "castle": 17,
-      "activity": 650,
       "joined": null
     },
     {
