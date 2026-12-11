@@ -285,15 +285,19 @@ jobs:
           fi
 
           # ---------- 2e) PATCH desaparecidos -> retired=true ----------
-          if [ -s /tmp/sb/vanished.json ] && [ "$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")" -gt 0 ]; then
-            NAMES=$(python3 - <<'PY'
-          import json
+          VANISHED_N=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")
+          if [ "$VANISHED_N" -gt 0 ]; then
+            python3 - "$IMPORT_ISO" <<'PY'
+          import json, sys, datetime
+          iso = sys.argv[1]
+          now_ts = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%d %H:%M:%S")
           names = json.load(open("/tmp/sb/vanished.json"))
-          # comillas dobles para PostgREST in.(...)
-          print(",".join('"' + n.replace('"','\\"') + '"' for n in names))
+          in_list = ",".join('"' + n.replace('"', '\\"') + '"' for n in names)
+          open("/tmp/sb/patch_body.json", "w").write(json.dumps({"retired": True, "updated_at": now_ts}))
+          open("/tmp/sb/vanished_filter.txt", "w").write(in_list)
           PY
-          )
-            echo "→ PATCH retired=true para: $NAMES"
+            NAMES=$(cat /tmp/sb/vanished_filter.txt)
+            echo "→ PATCH retired=true para $VANISHED_N miembros"
             code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
               -X PATCH "$SUPABASE_URL/rest/v1/alliance_members?name=in.($NAMES)&alliance_id=eq.$ALLIANCE_ID" \
               -H "apikey: $SUPABASE_KEY" \
@@ -301,7 +305,7 @@ jobs:
               -H "Content-Type: application/json" \
               -H "Prefer: return=minimal" \
               --max-time 30 --retry 2 --retry-delay 2 \
-              --data-binary "{\"retired\":true,\"updated_at\":\"$now_ts_placeholder\"}") || true
+              --data-binary @/tmp/sb/patch_body.json) || true
             echo "  HTTP $code"
             if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
               echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
