@@ -15,7 +15,7 @@ env:
   REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
 
 jobs:
-  download-and-commit:
+  sync-data-alliance:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -24,6 +24,7 @@ jobs:
       - name: Debug - Context info
         run: |
           echo "::group::DEBUG contexto"
+          echo "APP ENV   : ${{ vars.APP_ENV }}"
           echo "Repo      : ${{ github.repository }}"
           echo "Ref       : ${{ github.ref }}"
           echo "SHA       : ${{ github.sha }}"
@@ -242,7 +243,6 @@ jobs:
         if: steps.transform.outputs.changed == 'true'
         continue-on-error: true
         env:
-          APP_ENV: ${{ vars.APP_ENV }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
@@ -250,7 +250,7 @@ jobs:
           echo "::group::DEBUG supabase"
 
           if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
-            echo "::warning::Faltan secrets SUPABASE_URL o SUPABASE_SERVICE_KEY. Se omite sync."
+            echo "::warning::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets). Se omite sync."
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::endgroup::"
             exit 0
@@ -259,34 +259,79 @@ jobs:
           IMPORT_ISO="${{ steps.transform.outputs.import_iso }}"
           ALLIANCE_ID="${{ env.ALLIANCE_ID }}"
 
-          # Preparar payloads en /tmp
           python3 - "$TARGET_PATH" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
-          import json, sys, os
-          target, alliance_id, iso = sys.argv[1:4]
+          import json, sys, os, datetime
+
+          target, alliance_id, iso_import = sys.argv[1:4]
+
+          def to_iso(v):
+              """Normaliza a ISO 8601 UTC o None. Acepta: None, int/float,
+              str numérico (s o ms), str ISO."""
+              if v is None:
+                  return None
+              # numérico (int, float o str numérico)
+              try:
+                  if isinstance(v, bool):
+                      raise ValueError
+                  n = float(v) if not isinstance(v, str) else float(v.strip())
+              except (ValueError, TypeError):
+                  n = None
+              if n is not None:
+                  if n <= 0:
+                      return None
+                  # segundos Unix razonables: 2001-09-09 .. 2286-11-20
+                  if 1_000_000_000 <= n < 10_000_000_000:
+                      return datetime.datetime.utcfromtimestamp(n).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  # milisegundos
+                  if 1_000_000_000_000 <= n < 10_000_000_000_000:
+                      return datetime.datetime.utcfromtimestamp(n / 1000.0).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  # fuera de rango → no es timestamp utilizable
+                  return None
+              # str ISO
+              if isinstance(v, str):
+                  s = v.strip().replace("Z", "+00:00")
+                  try:
+                      dt = datetime.datetime.fromisoformat(s)
+                      if dt.tzinfo is None:
+                          dt = dt.replace(tzinfo=datetime.timezone.utc)
+                      return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  except ValueError:
+                      return None
+              return None
+
           data = json.load(open(target, encoding="utf-8"))
+          aid = int(alliance_id)
 
           meta = {
-              "id": int(alliance_id),
+              "id": aid,
               "name": data.get("name"),
-              "as_of": data.get("asOf"),
-              "imported_at": iso,
+              "as_of": to_iso(data.get("asOf")),
+              "imported_at": iso_import,
           }
-          members = []
+
+          members, bad_activity = [], 0
           for m in (data.get("roster") or []) + (data.get("inactive") or []):
+              act = to_iso(m.get("activity"))
+              if m.get("activity") is not None and act is None:
+                  bad_activity += 1
               members.append({
                   "member_id": str(m.get("id")),
-                  "alliance_id": int(alliance_id),
+                  "alliance_id": aid,
                   "name": m.get("name"),
-                  "activity": m.get("activity"),
+                  "activity": act,
                   "raw": m,
               })
-          retired = []
+
+          retired, bad_retired = [], 0
           for m in (data.get("retired") or []):
+              ret = to_iso(m.get("retiredAt"))
+              if m.get("retiredAt") is not None and ret is None:
+                  bad_retired += 1
               retired.append({
                   "member_id": str(m.get("id")),
-                  "alliance_id": int(alliance_id),
+                  "alliance_id": aid,
                   "name": m.get("name"),
-                  "retired_at": m.get("retiredAt"),
+                  "retired_at": ret,
                   "raw": m,
               })
 
@@ -295,6 +340,8 @@ jobs:
           json.dump(members, open("/tmp/sb/members.json", "w"))
           json.dump(retired, open("/tmp/sb/retired.json", "w"))
           print(f"payloads: meta=1 members={len(members)} retired={len(retired)}")
+          print(f"fechas inválidas normalizadas a null: activity={bad_activity} retiredAt={bad_retired}")
+          print(f"as_of normalizado: {meta['as_of']!r} (original {data.get('asOf')!r})")
           PY
 
           upsert() {
@@ -326,7 +373,7 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
             echo "OK: Supabase sincronizado."
           else
-            echo "::warning::Falló la sync a Supabase. Se hará fallback a commit en develop."
+            echo "::warning::Falló la sync a Supabase. Fallback JSON en develop aplicado."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
           echo "::endgroup::"
