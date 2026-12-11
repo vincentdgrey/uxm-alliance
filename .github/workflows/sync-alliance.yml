@@ -10,15 +10,15 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET_PATH: ./db/alliance/alliance-50358851.json
   ALLIANCE_ID: "50358851"
   REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
+  TMP_JSON: /tmp/alliance-50358851.json
 
 jobs:
   sync-data-alliance:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - name: Debug - Context info
@@ -32,14 +32,14 @@ jobs:
           echo "UTC now   : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           echo "::endgroup::"
 
-      - name: Checkout develop branch
+      - name: Checkout (solo contexto)
         uses: actions/checkout@v4
         with:
           ref: develop
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Debug - Verify branch and tooling
+      - name: Debug - Verify tooling
         run: |
           echo "::group::DEBUG rama y herramientas"
           echo "Branch actual : $(git rev-parse --abbrev-ref HEAD)"
@@ -48,6 +48,9 @@ jobs:
           echo "python3       : $(python3 --version 2>&1)"
           echo "::endgroup::"
 
+      # -----------------------------------------------------------------
+      # 1) Descarga a /tmp
+      # -----------------------------------------------------------------
       - name: Download JSON via curl
         id: download
         run: |
@@ -55,8 +58,7 @@ jobs:
           echo "::group::DEBUG descarga"
           echo "URL    : $REMOTE_URL"
           echo "Inicio : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-          mkdir -p "$(dirname "$TARGET_PATH")"
-          HTTP_CODE=$(curl -L -sS -o "$TARGET_PATH" \
+          HTTP_CODE=$(curl -L -sS -o "$TMP_JSON" \
             -w "%{http_code}" \
             --max-time 30 \
             --retry 2 --retry-delay 2 --retry-connrefused \
@@ -64,212 +66,55 @@ jobs:
             -H "Accept: application/json" \
             "$REMOTE_URL") || { echo "::error::curl falló"; exit 1; }
           echo "HTTP code  : $HTTP_CODE"
-          echo "Size bytes : $(wc -c < "$TARGET_PATH")"
-          echo "First 120  : $(head -c 120 "$TARGET_PATH" | tr '\n' ' ')"
+          echo "Size bytes : $(wc -c < "$TMP_JSON")"
+          echo "First 120  : $(head -c 120 "$TMP_JSON" | tr '\n' ' ')"
           echo "::endgroup::"
           [ "$HTTP_CODE" = "200" ] || { echo "::error::HTTP $HTTP_CODE"; exit 1; }
-          [ -s "$TARGET_PATH" ]    || { echo "::error::Vacío"; exit 1; }
-          head -c 1 "$TARGET_PATH" | grep -q '<' && { echo "::error::HTML"; exit 1; }
-          python3 -c "import json;json.load(open('$TARGET_PATH'))" 2>err.log || { echo "::error::JSON inválido"; cat err.log; exit 1; }
+          [ -s "$TMP_JSON" ]       || { echo "::error::Vacío"; exit 1; }
+          head -c 1 "$TMP_JSON" | grep -q '<' && { echo "::error::HTML"; exit 1; }
+          python3 -c "import json;json.load(open('$TMP_JSON'))" 2>err.log || { echo "::error::JSON inválido"; cat err.log; exit 1; }
           echo "OK: JSON válido."
 
-      - name: Detect changes, split roster, compute retired
-        id: transform
-        run: |
-          set -euo pipefail
-          echo "::group::DEBUG detect + transform"
-
-          IMPORT_ISO=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
-          IMPORT_EPOCH=$(date -u +'%s')
-          echo "Import ISO   : $IMPORT_ISO"
-          echo "Import epoch : $IMPORT_EPOCH"
-
-          PREV_FILE="/tmp/prev.json"
-          if git cat-file -e "HEAD:$TARGET_PATH" 2>/dev/null; then
-            git show "HEAD:$TARGET_PATH" > "$PREV_FILE"
-            echo "HEAD previo  : encontrado ($(wc -c < "$PREV_FILE") bytes)"
-          else
-            echo "HEAD previo  : NO existe (primer sync)"
-            : > "$PREV_FILE"
-          fi
-
-          python3 - "$TARGET_PATH" "$PREV_FILE" "$IMPORT_ISO" "$IMPORT_EPOCH" <<'PY'
-          import json, sys, hashlib, os, shutil
-
-          target, prev_path, iso, epoch_str = sys.argv[1:5]
-          epoch = int(epoch_str)
-          VOLATILE = {"importedAt", "importedAtEpoch"}
-
-          def canonical_hash(obj):
-              if isinstance(obj, dict):
-                  clean = {k: v for k, v in obj.items() if k not in VOLATILE}
-              else:
-                  clean = obj
-              blob = json.dumps(clean, sort_keys=True, ensure_ascii=False,
-                                separators=(",", ":")).encode("utf-8")
-              return hashlib.sha256(blob).hexdigest()
-
-          def split_roster(data):
-              if not isinstance(data, dict) or "roster" not in data:
-                  return data, 0, 0
-              roster = data.get("roster") or []
-              active, inactive = [], []
-              for m in roster:
-                  if isinstance(m, dict) and m.get("activity") is None:
-                      inactive.append(m)
-                  else:
-                      active.append(m)
-              data["roster"] = active
-              data["inactive"] = inactive
-              data.pop("rosterInactive", None)
-              return data, len(active), len(inactive)
-
-          def collect_current(data):
-              out = {}
-              for key in ("roster", "inactive"):
-                  for m in data.get(key, []) or []:
-                      if isinstance(m, dict) and m.get("id"):
-                          out[m["id"]] = m
-              return out
-
-          def collect_retired(data):
-              return {m["id"]: m for m in (data.get("retired") or [])
-                      if isinstance(m, dict) and m.get("id")}
-
-          with open(target, "r", encoding="utf-8") as f:
-              fresh = json.load(f)
-          if not isinstance(fresh, dict):
-              print("::error::La raíz del JSON no es un objeto."); sys.exit(1)
-
-          fresh, n_act, n_ina = split_roster(fresh)
-          print(f"Roster nuevo   : activos={n_act} inactivos={n_ina}")
-
-          prev = None
-          if os.path.getsize(prev_path) > 0:
-              try:
-                  with open(prev_path, "r", encoding="utf-8") as f:
-                      prev = json.load(f)
-              except Exception as e:
-                  print(f"::warning::No se pudo parsear el previo: {e}")
-                  prev = None
-
-          if isinstance(prev, dict):
-              if "inactive" not in prev and "rosterInactive" in prev:
-                  prev["inactive"] = prev.pop("rosterInactive")
-              if "inactive" not in prev:
-                  prev, _, _ = split_roster(prev)
-
-          nuevos_ids = set(collect_current(fresh).keys())
-          retired_final = []
-
-          if isinstance(prev, dict):
-              prev_activos   = collect_current(prev)
-              prev_retirados = collect_retired(prev)
-
-              for pid, jug in prev_retirados.items():
-                  if pid not in nuevos_ids:
-                      retired_final.append(jug)
-
-              for pid, jug in prev_activos.items():
-                  if pid not in nuevos_ids:
-                      copia = dict(jug)
-                      copia["retired"] = True
-                      copia["retiredAt"] = iso
-                      retired_final.append(copia)
-
-          fresh["retired"] = retired_final
-          print(f"Retired total  : {len(retired_final)} "
-                f"(previos={len(collect_retired(prev)) if isinstance(prev, dict) else 0})")
-
-          fresh_hash = canonical_hash(fresh)
-          prev_hash = canonical_hash(prev) if isinstance(prev, dict) else None
-          print(f"Hash nuevo     : {fresh_hash}")
-          print(f"Hash previo    : {prev_hash}")
-          changed = (prev_hash is None) or (fresh_hash != prev_hash)
-          print(f"¿Cambió?       : {changed}")
-
-          if changed:
-              new_data = {}
-              inserted = False
-              for k, v in fresh.items():
-                  if k in VOLATILE:
-                      continue
-                  new_data[k] = v
-                  if k == "asOf" and not inserted:
-                      new_data["importedAt"] = iso
-                      new_data["importedAtEpoch"] = epoch
-                      inserted = True
-              if not inserted:
-                  new_data["importedAt"] = iso
-                  new_data["importedAtEpoch"] = epoch
-
-              with open(target, "w", encoding="utf-8") as f:
-                  json.dump(new_data, f, ensure_ascii=False, indent=2)
-                  f.write("\n")
-              print("OK: archivo reescrito.")
-          else:
-              if os.path.getsize(prev_path) > 0:
-                  shutil.copyfile(prev_path, target)
-                  print("OK: sin cambios; archivo restaurado a HEAD.")
-              else:
-                  print("OK: sin cambios.")
-
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"changed={'true' if changed else 'false'}\n")
-              f.write(f"import_iso={iso}\n")
-              f.write(f"active_count={n_act}\n")
-              f.write(f"inactive_count={n_ina}\n")
-              f.write(f"retired_count={len(retired_final)}\n")
-          PY
-
-          echo "::endgroup::"
-
-      - name: Debug - Diff preview
-        if: steps.transform.outputs.changed == 'true'
-        run: |
-          echo "::group::DEBUG diff"
-          git status --porcelain
-          echo "---"
-          git --no-pager diff --stat
-          echo "--- muestra (40 líneas)"
-          git --no-pager diff -- "$TARGET_PATH" | head -n 40
-          echo "::endgroup::"
-
       # -----------------------------------------------------------------
-      # Sync a Supabase. Si falla, NO rompe el job: marca ok=false y sigue.
+      # 2) Sync a Supabase. Fuente de verdad: alliance_members.
+      #    Identificación por `name` (UNIQUE). activity = int 5..5000 o null.
       # -----------------------------------------------------------------
       - name: Sync to Supabase
         id: supabase
-        if: steps.transform.outputs.changed == 'true'
-        continue-on-error: true
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          set -uo pipefail
+          set -euo pipefail
           echo "::group::DEBUG supabase"
 
           if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
-            echo "::warning::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets). Se omite sync."
+            echo "::error::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets)."
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::endgroup::"
-            exit 0
+            exit 1
           fi
 
-          IMPORT_ISO="${{ steps.transform.outputs.import_iso }}"
+          IMPORT_ISO=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
           ALLIANCE_ID="${{ env.ALLIANCE_ID }}"
+          echo "Import ISO : $IMPORT_ISO"
 
-          python3 - "$TARGET_PATH" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
-          import json, sys, os, datetime
+          # ---------- 2a) Construir payload normalizado ----------
+          python3 - "$TMP_JSON" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
+          import json, sys, os, datetime, math
 
           target, alliance_id, iso_import = sys.argv[1:4]
+          aid = int(alliance_id)
 
-          def to_iso(v):
-              """Normaliza a ISO 8601 UTC o None. Acepta: None, int/float,
-              str numérico (s o ms), str ISO."""
+          # "YYYY-MM-DD HH:MM:SS" para columnas timestamp without time zone
+          now_ts = datetime.datetime.strptime(iso_import, "%Y-%m-%dT%H:%M:%SZ") \
+                                 .strftime("%Y-%m-%d %H:%M:%S")
+
+          def to_ts(v):
               if v is None:
                   return None
-              # numérico (int, float o str numérico)
+              # numérico (segundos o ms)
+              n = None
               try:
                   if isinstance(v, bool):
                       raise ValueError
@@ -277,151 +122,204 @@ jobs:
               except (ValueError, TypeError):
                   n = None
               if n is not None:
-                  if n <= 0:
+                  if not math.isfinite(n) or n <= 0:
                       return None
-                  # segundos Unix razonables: 2001-09-09 .. 2286-11-20
                   if 1_000_000_000 <= n < 10_000_000_000:
-                      return datetime.datetime.utcfromtimestamp(n).strftime("%Y-%m-%dT%H:%M:%SZ")
-                  # milisegundos
+                      return datetime.datetime.utcfromtimestamp(n).strftime("%Y-%m-%d %H:%M:%S")
                   if 1_000_000_000_000 <= n < 10_000_000_000_000:
-                      return datetime.datetime.utcfromtimestamp(n / 1000.0).strftime("%Y-%m-%dT%H:%M:%SZ")
-                  # fuera de rango → no es timestamp utilizable
+                      return datetime.datetime.utcfromtimestamp(n / 1000.0).strftime("%Y-%m-%d %H:%M:%S")
                   return None
-              # str ISO
               if isinstance(v, str):
                   s = v.strip().replace("Z", "+00:00")
                   try:
                       dt = datetime.datetime.fromisoformat(s)
-                      if dt.tzinfo is None:
-                          dt = dt.replace(tzinfo=datetime.timezone.utc)
-                      return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                      if dt.tzinfo is not None:
+                          dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+                      return dt.strftime("%Y-%m-%d %H:%M:%S")
                   except ValueError:
                       return None
               return None
 
+          def to_num(v, default=0):
+              try:
+                  if v is None:
+                      return default
+                  n = float(v)
+                  if not math.isfinite(n):
+                      return default
+                  return int(n) if n.is_integer() else n
+              except (ValueError, TypeError):
+                  return default
+
+          def to_activity(v):
+              """activity: entero 5..5000 o None."""
+              if v is None:
+                  return None
+              try:
+                  n = int(v) if not isinstance(v, bool) else None
+              except (ValueError, TypeError):
+                  return None
+              if n is None or n < 5 or n > 5000:
+                  return None
+              return n
+
           data = json.load(open(target, encoding="utf-8"))
-          aid = int(alliance_id)
+          if not isinstance(data, dict):
+              print("::error::La raíz del JSON no es un objeto."); sys.exit(1)
+
+          roster = list(data.get("roster") or []) + list(data.get("inactive") or [])
 
           meta = {
               "id": aid,
               "name": data.get("name"),
-              "as_of": to_iso(data.get("asOf")),
-              "imported_at": iso_import,
+              "as_of": to_ts(data.get("asOf")),
+              "imported_at": iso_import,        # text en tu tabla
+              "tag": data.get("tag"),
+              "server": to_num(data.get("server"), None),
           }
 
-          members, bad_activity = [], 0
-          for m in (data.get("roster") or []) + (data.get("inactive") or []):
-              act = to_iso(m.get("activity"))
+          members = []
+          bad_activity = 0
+          seen_names = set()
+          for m in roster:
+              if not isinstance(m, dict):
+                  continue
+              name = (m.get("name") or "").strip()
+              if not name:
+                  continue
+              if name in seen_names:
+                  # name es UNIQUE; si el origen duplica, nos quedamos con el primero
+                  continue
+              seen_names.add(name)
+
+              act = to_activity(m.get("activity"))
               if m.get("activity") is not None and act is None:
                   bad_activity += 1
-              members.append({
-                  "member_id": str(m.get("id")),
-                  "alliance_id": aid,
-                  "name": m.get("name"),
-                  "activity": act,
-                  "raw": m,
-              })
 
-          retired, bad_retired = [], 0
-          for m in (data.get("retired") or []):
-              ret = to_iso(m.get("retiredAt"))
-              if m.get("retiredAt") is not None and ret is None:
-                  bad_retired += 1
-              retired.append({
-                  "member_id": str(m.get("id")),
+              members.append({
                   "alliance_id": aid,
-                  "name": m.get("name"),
-                  "retired_at": ret,
+                  "name": name,
+                  "activity": act,
+                  "rank": to_num(m.get("rank"), 1),
+                  "power": to_num(m.get("power"), 0),
+                  "kills": to_num(m.get("kills"), 0),
+                  "castle": to_num(m.get("castle"), 7),
+                  "joined": to_ts(m.get("joined")),
+                  "inactive": act is None,
+                  "retired": False,
+                  "updated_at": now_ts,
                   "raw": m,
               })
 
           os.makedirs("/tmp/sb", exist_ok=True)
           json.dump(meta,    open("/tmp/sb/meta.json", "w"))
           json.dump(members, open("/tmp/sb/members.json", "w"))
-          json.dump(retired, open("/tmp/sb/retired.json", "w"))
-          print(f"payloads: meta=1 members={len(members)} retired={len(retired)}")
-          print(f"fechas inválidas normalizadas a null: activity={bad_activity} retiredAt={bad_retired}")
+          print(f"payloads: meta=1 members={len(members)}")
+          print(f"activity inválidas -> null: {bad_activity}")
           print(f"as_of normalizado: {meta['as_of']!r} (original {data.get('asOf')!r})")
           PY
 
-          upsert() {
-            local table="$1" file="$2"
-            echo "→ upsert $table ($(wc -c < "$file") bytes)"
-            local code
+          # ---------- 2b) Leer estado actual ----------
+          echo "→ GET alliance_members (name, retired)"
+          curl -sS -f -o /tmp/sb/existing.json \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_members?select=name,retired&alliance_id=eq.$ALLIANCE_ID"
+
+          python3 - <<'PY'
+          import json
+          existing = json.load(open("/tmp/sb/existing.json"))
+          current  = json.load(open("/tmp/sb/members.json"))
+
+          current_names = {m["name"] for m in current}
+          prev_names    = {m["name"] for m in existing if m.get("name")}
+          prev_retired  = {m["name"] for m in existing if m.get("retired") is True}
+
+          # todos los actuales vuelven a retired=false (reaparecen o son nuevos)
+          for m in current:
+              m["retired"] = False
+
+          # desaparecidos = estaban activos y ya no aparecen
+          vanished = sorted(prev_names - current_names - prev_retired)
+
+          json.dump(current,   open("/tmp/sb/members.json", "w"))
+          json.dump(vanished,  open("/tmp/sb/vanished.json", "w"))
+          print(f"actuales       : {len(current)}")
+          print(f"previos        : {len(prev_names)}")
+          print(f"nuevos         : {len(current_names - prev_names)}")
+          print(f"retornan       : {len(current_names & prev_retired)}")
+          print(f"desaparecidos  : {len(vanished)} -> retired=true")
+          PY
+
+          # ---------- 2c) Upsert alliance_meta (PK id) ----------
+          echo "→ upsert alliance_meta"
+          code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
+            -X POST "$SUPABASE_URL/rest/v1/alliance_meta?on_conflict=id" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: resolution=merge-duplicates,return=minimal" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            --data-binary @/tmp/sb/meta.json) || true
+          echo "  HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
+            echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
+          fi
+
+          # ---------- 2d) Upsert alliance_members (conflict por name) ----------
+          echo "→ upsert alliance_members"
+          code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
+            -X POST "$SUPABASE_URL/rest/v1/alliance_members?on_conflict=name" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: resolution=merge-duplicates,return=minimal" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            --data-binary @/tmp/sb/members.json) || true
+          echo "  HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
+            echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
+          fi
+
+          # ---------- 2e) PATCH desaparecidos -> retired=true ----------
+          if [ -s /tmp/sb/vanished.json ] && [ "$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")" -gt 0 ]; then
+            NAMES=$(python3 - <<'PY'
+          import json
+          names = json.load(open("/tmp/sb/vanished.json"))
+          # comillas dobles para PostgREST in.(...)
+          print(",".join('"' + n.replace('"','\\"') + '"' for n in names))
+          PY
+          )
+            echo "→ PATCH retired=true para: $NAMES"
             code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
-              -X POST "$SUPABASE_URL/rest/v1/$table" \
+              -X PATCH "$SUPABASE_URL/rest/v1/alliance_members?name=in.($NAMES)&alliance_id=eq.$ALLIANCE_ID" \
               -H "apikey: $SUPABASE_KEY" \
               -H "Authorization: Bearer $SUPABASE_KEY" \
               -H "Content-Type: application/json" \
-              -H "Prefer: resolution=merge-duplicates,return=minimal" \
+              -H "Prefer: return=minimal" \
               --max-time 30 --retry 2 --retry-delay 2 \
-              --data-binary @"$file") || return 1
+              --data-binary "{\"retired\":true,\"updated_at\":\"$now_ts_placeholder\"}") || true
             echo "  HTTP $code"
             if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
-              echo "  respuesta:"; head -c 500 /tmp/sb/resp.txt; echo
-              return 1
+              echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
+              echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
             fi
-            return 0
-          }
-
-          rc=0
-          upsert "alliance_meta"    /tmp/sb/meta.json    || rc=1
-          upsert "alliance_members" /tmp/sb/members.json || rc=1
-          upsert "alliance_retired" /tmp/sb/retired.json || rc=1
-
-          if [ "$rc" -eq 0 ]; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-            echo "OK: Supabase sincronizado."
           else
-            echo "::warning::Falló la sync a Supabase. Fallback JSON en develop aplicado."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "sin desaparecidos"
           fi
+
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "OK: Supabase sincronizado."
           echo "::endgroup::"
 
-      # -----------------------------------------------------------------
-      # Fallback / commit normal. Se ejecuta si:
-      #   - Supabase falló (ok != true), o
-      #   - hubo cambios y Supabase no estaba configurado.
-      # Si Supabase tuvo éxito, también commiteamos para mantener develop como espejo.
-      # -----------------------------------------------------------------
-      - name: Commit and push changes
-        if: steps.transform.outputs.changed == 'true'
-        env:
-          COMMIT_TS: ${{ steps.transform.outputs.import_iso }}
-          N_ACT: ${{ steps.transform.outputs.active_count }}
-          N_INA: ${{ steps.transform.outputs.inactive_count }}
-          N_RET: ${{ steps.transform.outputs.retired_count }}
-          SB_OK: ${{ steps.supabase.outputs.ok }}
+      - name: Notice - Sync result
+        if: always()
         run: |
-          set -euo pipefail
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "$TARGET_PATH"
-          if git diff --staged --quiet; then
-            echo "::notice::Sin cambios staged. Se omite commit."; exit 0
+          echo "Sync Supabase ok: ${{ steps.supabase.outputs.ok }}"
+          if [ "${{ steps.supabase.outputs.ok }}" != "true" ]; then
+            echo "::error::La sincronización con Supabase falló. Revisa los logs de 'Sync to Supabase'."
+            exit 1
           fi
-          TAG=""
-          if [ "${SB_OK:-false}" = "true" ]; then
-            TAG="supabase=ok"
-          else
-            TAG="supabase=failed-fallback-json"
-            echo "::warning::Commit de respaldo: Supabase no quedó sincronizado."
-          fi
-          git commit -m "chore(data): sync alliance 50358851 @ ${COMMIT_TS} (active=${N_ACT}, inactive=${N_INA}, retired=${N_RET}) [${TAG}] [skip ci]"
-          echo "::group::DEBUG push"
-          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:develop
-          echo "OK push."
-          echo "::endgroup::"
-
-      # Si Supabase falló Y hubo cambios, igual queremos que el job quede en rojo
-      # para que te enteres, aunque el JSON ya esté en develop.
-      - name: Mark job failed if Supabase failed
-        if: steps.transform.outputs.changed == 'true' && steps.supabase.outputs.ok != 'true'
-        run: |
-          echo "::error::Supabase no se sincronizó. Fallback JSON en develop aplicado. Revisa logs de 'Sync to Supabase'."
-          exit 1
-
-      - name: Notice - No substantive changes
-        if: steps.transform.outputs.changed == 'false'
-        run: |
-          echo "::notice::Sin cambios sustantivos (solo timestamp). No se commitea ni sincroniza."
