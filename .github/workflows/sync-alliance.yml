@@ -11,6 +11,8 @@ concurrency:
 
 env:
   TARGET_PATH: ./db/alliance/alliance-50358851.json
+  ALLIANCE_ID: "50358851"
+  REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
 
 jobs:
   download-and-commit:
@@ -47,8 +49,6 @@ jobs:
 
       - name: Download JSON via curl
         id: download
-        env:
-          REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
         run: |
           set -euo pipefail
           echo "::group::DEBUG descarga"
@@ -99,7 +99,6 @@ jobs:
           epoch = int(epoch_str)
           VOLATILE = {"importedAt", "importedAtEpoch"}
 
-          # ---------- helpers ----------
           def canonical_hash(obj):
               if isinstance(obj, dict):
                   clean = {k: v for k, v in obj.items() if k not in VOLATILE}
@@ -110,7 +109,6 @@ jobs:
               return hashlib.sha256(blob).hexdigest()
 
           def split_roster(data):
-              """Separa roster en activos e inactive (activity null)."""
               if not isinstance(data, dict) or "roster" not in data:
                   return data, 0, 0
               roster = data.get("roster") or []
@@ -122,12 +120,10 @@ jobs:
                       active.append(m)
               data["roster"] = active
               data["inactive"] = inactive
-              # limpiar residuos de esquemas viejos
               data.pop("rosterInactive", None)
               return data, len(active), len(inactive)
 
           def collect_current(data):
-              """id -> miembro, uniendo roster + inactive."""
               out = {}
               for key in ("roster", "inactive"):
                   for m in data.get(key, []) or []:
@@ -139,7 +135,6 @@ jobs:
               return {m["id"]: m for m in (data.get("retired") or [])
                       if isinstance(m, dict) and m.get("id")}
 
-          # ---------- cargar nuevo ----------
           with open(target, "r", encoding="utf-8") as f:
               fresh = json.load(f)
           if not isinstance(fresh, dict):
@@ -148,7 +143,6 @@ jobs:
           fresh, n_act, n_ina = split_roster(fresh)
           print(f"Roster nuevo   : activos={n_act} inactivos={n_ina}")
 
-          # ---------- cargar previo ----------
           prev = None
           if os.path.getsize(prev_path) > 0:
               try:
@@ -159,13 +153,11 @@ jobs:
                   prev = None
 
           if isinstance(prev, dict):
-              # normalizar previo al esquema actual para comparar equivalencias
               if "inactive" not in prev and "rosterInactive" in prev:
                   prev["inactive"] = prev.pop("rosterInactive")
               if "inactive" not in prev:
                   prev, _, _ = split_roster(prev)
 
-          # ---------- construir retired ----------
           nuevos_ids = set(collect_current(fresh).keys())
           retired_final = []
 
@@ -173,20 +165,16 @@ jobs:
               prev_activos   = collect_current(prev)
               prev_retirados = collect_retired(prev)
 
-              # 1) Retirados previos que NO volvieron → se preservan tal cual (retiredAt original)
               for pid, jug in prev_retirados.items():
                   if pid not in nuevos_ids:
                       retired_final.append(jug)
 
-              # 2) Activos/inactivos previos que desaparecieron → nuevo retiro
               for pid, jug in prev_activos.items():
                   if pid not in nuevos_ids:
                       copia = dict(jug)
                       copia["retired"] = True
                       copia["retiredAt"] = iso
                       retired_final.append(copia)
-
-              # 3) Los que estaban retirados y volvieron → no se añaden (regresan a roster/inactive)
 
           fresh["retired"] = retired_final
           print(f"Retired total  : {len(retired_final)} "
@@ -246,6 +234,108 @@ jobs:
           git --no-pager diff -- "$TARGET_PATH" | head -n 40
           echo "::endgroup::"
 
+      # -----------------------------------------------------------------
+      # Sync a Supabase. Si falla, NO rompe el job: marca ok=false y sigue.
+      # -----------------------------------------------------------------
+      - name: Sync to Supabase
+        id: supabase
+        if: steps.transform.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -uo pipefail
+          echo "::group::DEBUG supabase"
+
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::warning::Faltan secrets SUPABASE_URL o SUPABASE_SERVICE_KEY. Se omite sync."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          IMPORT_ISO="${{ steps.transform.outputs.import_iso }}"
+          ALLIANCE_ID="${{ env.ALLIANCE_ID }}"
+
+          # Preparar payloads en /tmp
+          python3 - "$TARGET_PATH" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
+          import json, sys, os
+          target, alliance_id, iso = sys.argv[1:4]
+          data = json.load(open(target, encoding="utf-8"))
+
+          meta = {
+              "id": int(alliance_id),
+              "name": data.get("name"),
+              "as_of": data.get("asOf"),
+              "imported_at": iso,
+          }
+          members = []
+          for m in (data.get("roster") or []) + (data.get("inactive") or []):
+              members.append({
+                  "member_id": str(m.get("id")),
+                  "alliance_id": int(alliance_id),
+                  "name": m.get("name"),
+                  "activity": m.get("activity"),
+                  "raw": m,
+              })
+          retired = []
+          for m in (data.get("retired") or []):
+              retired.append({
+                  "member_id": str(m.get("id")),
+                  "alliance_id": int(alliance_id),
+                  "name": m.get("name"),
+                  "retired_at": m.get("retiredAt"),
+                  "raw": m,
+              })
+
+          os.makedirs("/tmp/sb", exist_ok=True)
+          json.dump(meta,    open("/tmp/sb/meta.json", "w"))
+          json.dump(members, open("/tmp/sb/members.json", "w"))
+          json.dump(retired, open("/tmp/sb/retired.json", "w"))
+          print(f"payloads: meta=1 members={len(members)} retired={len(retired)}")
+          PY
+
+          upsert() {
+            local table="$1" file="$2"
+            echo "→ upsert $table ($(wc -c < "$file") bytes)"
+            local code
+            code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
+              -X POST "$SUPABASE_URL/rest/v1/$table" \
+              -H "apikey: $SUPABASE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_KEY" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: resolution=merge-duplicates,return=minimal" \
+              --max-time 30 --retry 2 --retry-delay 2 \
+              --data-binary @"$file") || return 1
+            echo "  HTTP $code"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+              echo "  respuesta:"; head -c 500 /tmp/sb/resp.txt; echo
+              return 1
+            fi
+            return 0
+          }
+
+          rc=0
+          upsert "alliance_meta"    /tmp/sb/meta.json    || rc=1
+          upsert "alliance_members" /tmp/sb/members.json || rc=1
+          upsert "alliance_retired" /tmp/sb/retired.json || rc=1
+
+          if [ "$rc" -eq 0 ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "OK: Supabase sincronizado."
+          else
+            echo "::warning::Falló la sync a Supabase. Se hará fallback a commit en develop."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # Fallback / commit normal. Se ejecuta si:
+      #   - Supabase falló (ok != true), o
+      #   - hubo cambios y Supabase no estaba configurado.
+      # Si Supabase tuvo éxito, también commiteamos para mantener develop como espejo.
+      # -----------------------------------------------------------------
       - name: Commit and push changes
         if: steps.transform.outputs.changed == 'true'
         env:
@@ -253,6 +343,7 @@ jobs:
           N_ACT: ${{ steps.transform.outputs.active_count }}
           N_INA: ${{ steps.transform.outputs.inactive_count }}
           N_RET: ${{ steps.transform.outputs.retired_count }}
+          SB_OK: ${{ steps.supabase.outputs.ok }}
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
@@ -261,13 +352,28 @@ jobs:
           if git diff --staged --quiet; then
             echo "::notice::Sin cambios staged. Se omite commit."; exit 0
           fi
-          git commit -m "chore(data): sync alliance 50358851 @ ${COMMIT_TS} (active=${N_ACT}, inactive=${N_INA}, retired=${N_RET}) [skip ci]"
+          TAG=""
+          if [ "${SB_OK:-false}" = "true" ]; then
+            TAG="supabase=ok"
+          else
+            TAG="supabase=failed-fallback-json"
+            echo "::warning::Commit de respaldo: Supabase no quedó sincronizado."
+          fi
+          git commit -m "chore(data): sync alliance 50358851 @ ${COMMIT_TS} (active=${N_ACT}, inactive=${N_INA}, retired=${N_RET}) [${TAG}] [skip ci]"
           echo "::group::DEBUG push"
           git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:develop
           echo "OK push."
           echo "::endgroup::"
 
+      # Si Supabase falló Y hubo cambios, igual queremos que el job quede en rojo
+      # para que te enteres, aunque el JSON ya esté en develop.
+      - name: Mark job failed if Supabase failed
+        if: steps.transform.outputs.changed == 'true' && steps.supabase.outputs.ok != 'true'
+        run: |
+          echo "::error::Supabase no se sincronizó. Fallback JSON en develop aplicado. Revisa logs de 'Sync to Supabase'."
+          exit 1
+
       - name: Notice - No substantive changes
         if: steps.transform.outputs.changed == 'false'
         run: |
-          echo "::notice::Sin cambios sustantivos (solo timestamp). No se commitea."
+          echo "::notice::Sin cambios sustantivos (solo timestamp). No se commitea ni sincroniza."
