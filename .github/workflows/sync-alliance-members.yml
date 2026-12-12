@@ -210,7 +210,6 @@ jobs:
                   "kills": to_num(m.get("kills"), 0),
                   "castle": to_num(m.get("castle"), 7),
                   "updated_at": now_ts,
-                  "raw": m,
               })
 
           os.makedirs("/tmp/sb", exist_ok=True)
