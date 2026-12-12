@@ -77,7 +77,10 @@ jobs:
 
       # -----------------------------------------------------------------
       # 2) Sync a Supabase. Fuente de verdad: alliance_members.
-      #    Identificación por `name` (UNIQUE). activity = int 5..5000 o null.
+      #    joined NUNCA se toma del JSON de la página web.
+      #    joined = ahora solo si el jugador es nuevo o está volviendo.
+      #    joined = valor de la tabla si el jugador sigue activo.
+      #    joined no se toca cuando el jugador se retira.
       # -----------------------------------------------------------------
       - name: Sync to Supabase
         id: supabase
@@ -99,21 +102,19 @@ jobs:
           ALLIANCE_ID="${{ env.ALLIANCE_ID }}"
           echo "Import ISO : $IMPORT_ISO"
 
-          # ---------- 2a) Construir payload normalizado ----------
+          # ---------- 2a) Construir payload base (SIN joined, retired, rejoin_count) ----------
           python3 - "$TMP_JSON" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
           import json, sys, os, datetime, math
 
           target, alliance_id, iso_import = sys.argv[1:4]
           aid = int(alliance_id)
 
-          # "YYYY-MM-DD HH:MM:SS" para columnas timestamp without time zone
           now_ts = datetime.datetime.strptime(iso_import, "%Y-%m-%dT%H:%M:%SZ") \
                                  .strftime("%Y-%m-%d %H:%M:%S")
 
           def to_ts(v):
               if v is None:
                   return None
-              # numérico (segundos o ms)
               n = None
               try:
                   if isinstance(v, bool):
@@ -152,7 +153,6 @@ jobs:
                   return default
 
           def to_activity(v):
-              """activity: entero 5..5000 o None."""
               if v is None:
                   return None
               try:
@@ -173,13 +173,16 @@ jobs:
               "id": aid,
               "name": data.get("name"),
               "as_of": to_ts(data.get("asOf")),
-              "imported_at": iso_import,        # text en tu tabla
+              "imported_at": iso_import,
               "tag": data.get("tag"),
               "server": to_num(data.get("server"), None),
           }
 
+          # SIN joined (viene del JSON pero se descarta a propósito),
+          # SIN retired, SIN rejoin_count. Se calculan en 2b contra la tabla.
           members = []
           bad_activity = 0
+          joined_from_source_ignored = 0
           seen_names = set()
           for m in roster:
               if not isinstance(m, dict):
@@ -188,9 +191,11 @@ jobs:
               if not name:
                   continue
               if name in seen_names:
-                  # name es UNIQUE; si el origen duplica, nos quedamos con el primero
                   continue
               seen_names.add(name)
+
+              if m.get("joined") is not None:
+                  joined_from_source_ignored += 1
 
               act = to_activity(m.get("activity"))
               if m.get("activity") is not None and act is None:
@@ -204,9 +209,6 @@ jobs:
                   "power": to_num(m.get("power"), 0),
                   "kills": to_num(m.get("kills"), 0),
                   "castle": to_num(m.get("castle"), 7),
-                  "joined": to_ts(m.get("joined")),
-                  "inactive": act is None,
-                  "retired": False,
                   "updated_at": now_ts,
                   "raw": m,
               })
@@ -214,45 +216,74 @@ jobs:
           os.makedirs("/tmp/sb", exist_ok=True)
           json.dump(meta,    open("/tmp/sb/meta.json", "w"))
           json.dump(members, open("/tmp/sb/members.json", "w"))
-          print(f"payloads: meta=1 members={len(members)}")
+          print(f"payloads base: meta=1 members={len(members)}")
           print(f"activity inválidas -> null: {bad_activity}")
+          print(f"joined del origen descartados: {joined_from_source_ignored}")
           print(f"as_of normalizado: {meta['as_of']!r} (original {data.get('asOf')!r})")
           PY
 
-          # ---------- 2b) Leer estado actual ----------
-          echo "→ GET alliance_members (name, retired)"
+          # ---------- 2b) GET estado actual + calcular retired/rejoin/joined ----------
+          echo "→ GET alliance_members (name, retired, rejoin_count, joined)"
           curl -sS -f -o /tmp/sb/existing.json \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
             --max-time 30 --retry 2 --retry-delay 2 \
-            "$SUPABASE_URL/rest/v1/alliance_members?select=name,retired&alliance_id=eq.$ALLIANCE_ID"
+            "$SUPABASE_URL/rest/v1/alliance_members?select=name,retired,rejoin_count,joined&alliance_id=eq.$ALLIANCE_ID"
 
-          python3 - <<'PY'
-          import json
+          python3 - "$IMPORT_ISO" <<'PY'
+          import json, sys, datetime
+
+          iso = sys.argv[1]
+          now_ts = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%d %H:%M:%S")
+
           existing = json.load(open("/tmp/sb/existing.json"))
           current  = json.load(open("/tmp/sb/members.json"))
 
+          prev = {m["name"]: m for m in existing if m.get("name")}
           current_names = {m["name"] for m in current}
-          prev_names    = {m["name"] for m in existing if m.get("name")}
-          prev_retired  = {m["name"] for m in existing if m.get("retired") is True}
+          prev_names    = set(prev.keys())
+          prev_retired  = {n for n, m in prev.items() if m.get("retired") is True}
 
-          # todos los actuales vuelven a retired=false (reaparecen o son nuevos)
+          nuevos   = 0
+          vuelven  = 0
+          siguen   = 0
+
           for m in current:
-              m["retired"] = False
+              name = m["name"]
+              if name not in prev:
+                  # nuevo: joined=ahora, rejoin_count=0, retired=false
+                  m["joined"]       = now_ts
+                  m["rejoin_count"] = 0
+                  m["retired"]      = False
+                  nuevos += 1
+              else:
+                  p = prev[name]
+                  if p.get("retired") is True:
+                      # vuelve: joined=ahora, rejoin_count+1, retired=false
+                      m["joined"]       = now_ts
+                      m["rejoin_count"] = int(p.get("rejoin_count") or 0) + 1
+                      m["retired"]      = False
+                      vuelven += 1
+                  else:
+                      # sigue activo: preservar joined y rejoin_count de la tabla
+                      m["joined"]       = p.get("joined") or now_ts
+                      m["rejoin_count"] = int(p.get("rejoin_count") or 0)
+                      m["retired"]      = False
+                      siguen += 1
 
-          # desaparecidos = estaban activos y ya no aparecen
           vanished = sorted(prev_names - current_names - prev_retired)
 
-          json.dump(current,   open("/tmp/sb/members.json", "w"))
-          json.dump(vanished,  open("/tmp/sb/vanished.json", "w"))
+          json.dump(current,  open("/tmp/sb/members.json", "w"))
+          json.dump(vanished, open("/tmp/sb/vanished.json", "w"))
           print(f"actuales       : {len(current)}")
           print(f"previos        : {len(prev_names)}")
-          print(f"nuevos         : {len(current_names - prev_names)}")
-          print(f"retornan       : {len(current_names & prev_retired)}")
-          print(f"desaparecidos  : {len(vanished)} -> retired=true")
+          print(f"nuevos         : {nuevos}   (joined=ahora, rejoin_count=0)")
+          print(f"vuelven        : {vuelven} (joined=ahora, rejoin_count+1)")
+          print(f"siguen activos : {siguen}  (joined preservado)")
+          print(f"desaparecidos  : {len(vanished)} -> retired=true (joined no se toca)")
           PY
 
-          # ---------- 2c) Upsert alliance_meta (PK id) ----------
+          # ---------- 2c) Upsert alliance_meta ----------
           echo "→ upsert alliance_meta"
           code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
             -X POST "$SUPABASE_URL/rest/v1/alliance_meta?on_conflict=id" \
@@ -268,7 +299,7 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
           fi
 
-          # ---------- 2d) Upsert alliance_members (conflict por name) ----------
+          # ---------- 2d) Upsert alliance_members ----------
           echo "→ upsert alliance_members"
           code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
             -X POST "$SUPABASE_URL/rest/v1/alliance_members?on_conflict=name" \
@@ -284,7 +315,7 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
           fi
 
-          # ---------- 2e) PATCH desaparecidos -> retired=true ----------
+          # ---------- 2e) PATCH desaparecidos -> retired=true (NO toca joined) ----------
           VANISHED_N=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")
           if [ "$VANISHED_N" -gt 0 ]; then
             python3 - "$IMPORT_ISO" <<'PY'
@@ -293,6 +324,7 @@ jobs:
           now_ts = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%d %H:%M:%S")
           names = json.load(open("/tmp/sb/vanished.json"))
           in_list = ",".join('"' + n.replace('"', '\\"') + '"' for n in names)
+          # OJO: solo retired y updated_at. joined NO se envía.
           open("/tmp/sb/patch_body.json", "w").write(json.dumps({"retired": True, "updated_at": now_ts}))
           open("/tmp/sb/vanished_filter.txt", "w").write(in_list)
           PY
