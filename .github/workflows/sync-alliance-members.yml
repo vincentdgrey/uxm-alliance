@@ -1,4 +1,4 @@
-name: Sync Alliance JSON
+name: Sync Alliance Members
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     - cron: '0 0 * * *'
 
 concurrency:
-  group: sync-alliance-${{ github.event_name }}
+  group: sync-alliance-members-${{ github.event_name }}
   cancel-in-progress: false
 
 env:
