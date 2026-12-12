@@ -263,8 +263,8 @@
     { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "DEMONR", "server_time": "" },
 
     { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "CON1SP", "server_time": "", "ani": "S" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
     { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
+    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
     { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "HEA1SP", "server_time": "" },
     { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLDDFT", "server_time": "" },
     { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLDLST", "server_time": "" },

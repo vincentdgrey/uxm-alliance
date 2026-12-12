@@ -1,0 +1,639 @@
+[
+  {
+    "name": "Old Oak Lv.1",
+    "level": 1,
+    "coordinates": "39:935",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Gravel Slope Lv.1",
+    "level": 1,
+    "coordinates": "135:941",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Windmill Town Lv.1",
+    "level": 1,
+    "coordinates": "265:947",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Plaster Wall Lv.1",
+    "level": 1,
+    "coordinates": "501:946",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Raven's Roost Lv.1",
+    "level": 1,
+    "coordinates": "655:938",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Bluestone Slope Lv.1",
+    "level": 1,
+    "coordinates": "752:964",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Wheatsheaf Lv.1",
+    "level": 1,
+    "coordinates": "896:962",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Stonebrook Town Lv.1",
+    "level": 1,
+    "coordinates": "955:919",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Stag Path Lv.1",
+    "level": 1,
+    "coordinates": "948:783",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Broken Bridgehead Lv.1",
+    "level": 1,
+    "coordinates": "304:833",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Opal Mine Lv.1",
+    "level": 1,
+    "coordinates": "65:820",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Redsoil Wastes Lv.1",
+    "level": 1,
+    "coordinates": "115:745",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Fisher's Bay Lv.1",
+    "level": 1,
+    "coordinates": "256:738",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Birchwood Grove Lv.1",
+    "level": 1,
+    "coordinates": "851:718",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Pinewood Grove Lv.1",
+    "level": 1,
+    "coordinates": "963:657",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Millstone Creek Lv.1",
+    "level": 1,
+    "coordinates": "35:643",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Crow's Beak Lv.1",
+    "level": 1,
+    "coordinates": "104:576",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Springhead Lv.1",
+    "level": 1,
+    "coordinates": "951:528",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Mossy Crag Lv.1",
+    "level": 1,
+    "coordinates": "944:399",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Fox Den Lv.1",
+    "level": 1,
+    "coordinates": "41:485",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Maple Town Lv.1",
+    "level": 1,
+    "coordinates": "33:369",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Graywolf Vale Lv.1",
+    "level": 1,
+    "coordinates": "120:370",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Mistveil Village Lv.1",
+    "level": 1,
+    "coordinates": "845:208",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Redbrick House Lv.1",
+    "level": 1,
+    "coordinates": "955:271",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Pinecone Market Lv.1",
+    "level": 1,
+    "coordinates": "931:166",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Scavenger Lv.1",
+    "level": 1,
+    "coordinates": "599:109",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Dripping Cavern Lv.1",
+    "level": 1,
+    "coordinates": "477:136",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Old Mill Lv.1",
+    "level": 1,
+    "coordinates": "132:202",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Eagles' Peak Lv.1",
+    "level": 1,
+    "coordinates": "39:192",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Dry Well Lv.1",
+    "level": 1,
+    "coordinates": "247:88",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Haystack Lv.1",
+    "level": 1,
+    "coordinates": "67:39",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Frostleaf Market Lv.1",
+    "level": 1,
+    "coordinates": "212:25",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Coal Pit Lv.1",
+    "level": 1,
+    "coordinates": "345:40",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Narroway Lv.1",
+    "level": 1,
+    "coordinates": "458:36",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Snail Shell Lv.1",
+    "level": 1,
+    "coordinates": "583:39",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Wildberry Thicket Lv.1",
+    "level": 1,
+    "coordinates": "714:34",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Lamp Pavilion Lv.1",
+    "level": 1,
+    "coordinates": "849:31",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Howling Vale Lv.1",
+    "level": 1,
+    "coordinates": "954:64",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Copper Street Lv.2",
+    "level": 2,
+    "coordinates": "388:928",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Anvil Town Lv.2",
+    "level": 2,
+    "coordinates": "863:844",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Sailport Lv.2",
+    "level": 2,
+    "coordinates": "777:887",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Stonechant Market Lv.2",
+    "level": 2,
+    "coordinates": "598:877",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Violet Lv.2",
+    "level": 2,
+    "coordinates": "498:817",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Whitestone Town Lv.2",
+    "level": 2,
+    "coordinates": "196:838",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Amber Road Lv.2",
+    "level": 2,
+    "coordinates": "409:780",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Twinspire Town Lv.2",
+    "level": 2,
+    "coordinates": "731:777",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Windwhisper Market Lv.2",
+    "level": 2,
+    "coordinates": "871:635",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Goldgrain Town Lv.2",
+    "level": 2,
+    "coordinates": "154:659",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Nymph Falls Lv.2",
+    "level": 2,
+    "coordinates": "829:382",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Lark Lane Lv.2",
+    "level": 2,
+    "coordinates": "140:479",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Blackwater Ferry Lv.2",
+    "level": 2,
+    "coordinates": "639:221",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Rose Garden Lv.2",
+    "level": 2,
+    "coordinates": "745:221",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Greatwood Town Lv.2",
+    "level": 2,
+    "coordinates": "855:296",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Stagcall Vale Lv.2",
+    "level": 2,
+    "coordinates": "831:102",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Beacon Point Lv.2",
+    "level": 2,
+    "coordinates": "728:134",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Irongate Town Lv.2",
+    "level": 2,
+    "coordinates": "370:129",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Rose Court Lv.2",
+    "level": 2,
+    "coordinates": "239:306",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Stardust Road Lv.2",
+    "level": 2,
+    "coordinates": "238:190",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Sailshadow Harbor Lv.2",
+    "level": 2,
+    "coordinates": "109:297",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Echo Town Lv.2",
+    "level": 2,
+    "coordinates": "128:106",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Drywell Tower Lv.3",
+    "level": 3,
+    "coordinates": "602:756",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Ironwall City Lv.3",
+    "level": 3,
+    "coordinates": "758:663",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Falcon's Keep Lv.3",
+    "level": 3,
+    "coordinates": "391:691",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Deepmere Town Lv.3",
+    "level": 3,
+    "coordinates": "295:658",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Gale Heights Lv.3",
+    "level": 3,
+    "coordinates": "219:583",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Holyspring City Lv.3",
+    "level": 3,
+    "coordinates": "833:549",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Silverleaf Grove Lv.3",
+    "level": 3,
+    "coordinates": "846:468",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Stormgate Lv.3",
+    "level": 3,
+    "coordinates": "206:411",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Frostwolf Camp Lv.3",
+    "level": 3,
+    "coordinates": "731:302",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Stillwater River Lv.3",
+    "level": 3,
+    "coordinates": "523:204",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Cliffside Citadel Lv.3",
+    "level": 3,
+    "coordinates": "402:235",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Cloudtop Highlands Lv.3",
+    "level": 3,
+    "coordinates": "311:244",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "Dawnhold Lv.4",
+    "level": 4,
+    "coordinates": "503:682",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Everpeak Lv.4",
+    "level": 4,
+    "coordinates": "716:566",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Mithril Hall Lv.4",
+    "level": 4,
+    "coordinates": "704:370",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Phantom City Lv.4",
+    "level": 4,
+    "coordinates": "293:503",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Sandwind Keep Lv.4",
+    "level": 4,
+    "coordinates": "306:415",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Emerald City Lv.4",
+    "level": 4,
+    "coordinates": "487:296",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Sunspire City Lv.4",
+    "level": 4,
+    "coordinates": "580:290",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 15
+  },
+  {
+    "name": "Temple of Nature Lv.5",
+    "level": 5,
+    "coordinates": "653:670",
+    "nameBonus": "Grain Gathering Speed↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Temple of Order Lv.5",
+    "level": 5,
+    "coordinates": "381:603",
+    "nameBonus": "Herb Output↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Temple of War Lv.5",
+    "level": 5,
+    "coordinates": "687:453",
+    "nameBonus": "Grain Output↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Temple of Chaos Lv.5",
+    "level": 5,
+    "coordinates": "383:343",
+    "nameBonus": "Timber Output↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Lionheart Fortress Lv.6",
+    "level": 6,
+    "coordinates": "578:570",
+    "nameBonus": "Training Speed↑",
+    "valueBonus": 5
+  },
+  {
+    "name": "Nightfall Fortress Lv.6",
+    "level": 6,
+    "coordinates": "559:404",
+    "nameBonus": "Research Speed↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Sky Fortress Lv.6",
+    "level": 6,
+    "coordinates": "421:485",
+    "nameBonus": "Building Construction Speed↑",
+    "valueBonus": 20
+  },
+  {
+    "name": "Royal City",
+    "level": 7,
+    "coordinates": "500:500",
+    "nameBonus": "Overall March Speed↑",
+    "valueBonus": 10
+  },
+  {
+    "name": "East Turret",
+    "level": 7,
+    "coordinates": "509:491",
+    "nameBonus": null,
+    "valueBonus": null
+  },
+  {
+    "name": "West Turret",
+    "level": 7,
+    "coordinates": "491:509",
+    "nameBonus": null,
+    "valueBonus": null
+  },
+  {
+    "name": "South Turret",
+    "level": 7,
+    "coordinates": "491:491",
+    "nameBonus": null,
+    "valueBonus": null
+  },
+  {
+    "name": "North Turret",
+    "level": 7,
+    "coordinates": "509:509",
+    "nameBonus": null,
+    "valueBonus": null
+  }
+]
