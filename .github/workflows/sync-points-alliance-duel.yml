@@ -1,0 +1,370 @@
+name: Sync Points Alliance Duel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'db/img/duel/**'
+
+concurrency:
+  group: sync-points-alliance-duel-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  ALLIANCE_ID: "50358851"
+  GEMINI_MODEL: "gemini-3.8-flash"
+  MAX_ROWS_PER_PLAYER: "10"
+
+jobs:
+  sync-points-aduel:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout (develop)
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Debug - Contexto
+        run: |
+          echo "Repo   : ${{ github.repository }}"
+          echo "Ref    : ${{ github.ref }}"
+          echo "Evento : ${{ github.event_name }}"
+          echo "SHA    : ${{ github.sha }}"
+          echo "UTC    : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "Imágenes encontradas:"
+          ls -la db/img/duel/ || true
+
+      - name: Validar entorno
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${GEMINI_KEY:-}" ]   || { echo "::error::Falta secrets.GEMINI_API_KEY"; exit 1; }
+          [ -n "${SUPABASE_URL:-}" ] || { echo "::error::Falta vars.SUPABASE_URL"; exit 1; }
+          [ -n "${SUPABASE_KEY:-}" ] || { echo "::error::Falta secrets.SUPABASE_SERVICE_KEY"; exit 1; }
+          count=$(find db/img/duel -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)
+          echo "Imágenes a procesar: $count"
+          [ "$count" -gt 0 ] || { echo "::error::No hay imágenes en db/img/duel/"; exit 1; }
+
+      # -----------------------------------------------------------------
+      # 1) GET diccionario unificado: TODOS los alliance_members
+      # -----------------------------------------------------------------
+      - name: Fetch alliance_members (nombres oficiales)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS -f -o /tmp/members.json \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_members?select=name&alliance_id=eq.$ALLIANCE_ID"
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/members.json"))
+          print(f"alliance_members: {len(d)} filas")
+          PY
+
+      # -----------------------------------------------------------------
+      # 2) GET historial actual (solo columnas necesarias)
+      # -----------------------------------------------------------------
+      - name: Fetch alliance_points_aduel (historial)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS -f -o /tmp/points_aduel.json \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            --max-time 60 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_points_aduel?select=player,points,update"
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/points_aduel.json"))
+          players = {r["player"] for r in d if r.get("player")}
+          print(f"alliance_points_aduel: {len(d)} filas / {len(players)} jugadores distintos")
+          PY
+
+      # -----------------------------------------------------------------
+      # 3) Enviar imágenes a Gemini y extraer JSON (player + points)
+      # -----------------------------------------------------------------
+      - name: Extract points via Gemini
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ env.GEMINI_MODEL }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, json, base64, glob, sys, urllib.request, urllib.error
+
+          api_key = os.environ["GEMINI_KEY"]
+          model   = os.environ["GEMINI_MODEL"]
+          url     = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+
+          files = sorted(
+              glob.glob("db/img/duel/*.png") +
+              glob.glob("db/img/duel/*.jpg") +
+              glob.glob("db/img/duel/*.jpeg")
+          )
+          if not files:
+              print("::error::No hay imágenes"); sys.exit(1)
+
+          members = json.load(open("/tmp/members.json"))
+          official_names = sorted({m["name"] for m in members if m.get("name")})
+
+          parts = [
+              {"text": "Eres un experto en extracción de datos. Lee las imágenes proporcionadas y extrae el nombre del jugador (Doctor) y sus puntos (Points) del evento Alliance Duel."},
+              {"text": "IMPORTANTE: usa esta lista de nombres oficiales para corregir errores tipográficos: " + ", ".join(official_names)},
+              {"text": "Devuelve ÚNICAMENTE un array JSON válido con la estructura exacta: [{\"player\": \"NombreCorrecto\", \"points\": 12345}]. Sin markdown ni texto extra."},
+          ]
+
+          for f in files:
+              print(f"  -> {f}")
+              with open(f, "rb") as fh:
+                  b64 = base64.b64encode(fh.read()).decode()
+              mime = "image/png" if f.lower().endswith(".png") else "image/jpeg"
+              parts.append({"inline_data": {"mime_type": mime, "data": b64}})
+
+          body = {
+              "contents": [{"parts": parts}],
+              "generationConfig": {
+                  "response_mime_type": "application/json",
+                  "temperature": 0.1,
+              },
+          }
+
+          req = urllib.request.Request(
+              url,
+              data=json.dumps(body).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  resp = json.load(r)
+          except urllib.error.HTTPError as e:
+              print("::error::Gemini HTTP", e.code, e.read().decode()[:800])
+              sys.exit(1)
+
+          text = resp["candidates"][0]["content"]["parts"][0]["text"]
+          text = text.replace("```json", "").replace("```", "").strip()
+
+          try:
+              data = json.loads(text)
+          except json.JSONDecodeError as e:
+              print("::error::JSON de Gemini inválido:", e)
+              print(text[:800])
+              sys.exit(1)
+
+          if not isinstance(data, list):
+              print("::error::Gemini no devolvió un array"); sys.exit(1)
+
+          json.dump(data, open("/tmp/extracted.json", "w"))
+          print(f"Extraídos: {len(data)} registros")
+          for r in data[:5]:
+              print("  ", r)
+          PY
+
+      # -----------------------------------------------------------------
+      # 4) Merge lógica (historial real: 1 INSERT por player oficial)
+      #    Casos:
+      #      1) hist + img → insert con points extraídos
+      #      2) nuevo + img → insert con points extraídos
+      #      3) hist, sin img → insert con points=0
+      # -----------------------------------------------------------------
+      - name: Merge points aduel (casos 1, 2, 3)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, datetime, sys
+
+          now_iso = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+
+          members   = json.load(open("/tmp/members.json"))
+          history   = json.load(open("/tmp/points_aduel.json"))
+          extracted = json.load(open("/tmp/extracted.json"))
+
+          official = {m["name"] for m in members if m.get("name")}
+          hist_players = {h["player"] for h in history if h.get("player")}
+
+          # Validar y normalizar lo extraído
+          new_data = {}
+          ignored = []
+          for item in extracted:
+              if not isinstance(item, dict):
+                  continue
+              name = (item.get("player") or "").strip()
+              if not name:
+                  continue
+              if name not in official:
+                  ignored.append(name)
+                  continue
+              try:
+                  new_data[name] = int(item.get("points") or 0)
+              except (ValueError, TypeError):
+                  ignored.append(name)
+
+          print(f"official={len(official)} hist_players={len(hist_players)} new_valid={len(new_data)}")
+          if ignored:
+              print("Ignorados (no en members):", ignored[:10], f"... total={len(ignored)}")
+
+          # --- Construcción del payload de INSERT ---
+          # Una fila por player (histórico). created_at lo pone DEFAULT now().
+          to_insert = []
+          c1 = c2 = c3 = 0
+
+          for name in official:
+              if name in new_data:
+                  points = new_data[name]
+                  if name in hist_players:
+                      c1 += 1   # Caso 1
+                  else:
+                      c2 += 1   # Caso 2
+                  to_insert.append({
+                      "player": name,
+                      "points": points,
+                      "update": now_iso,
+                  })
+              else:
+                  if name in hist_players:
+                      # Caso 3: existe historial y NO viene en imagen → points=0
+                      to_insert.append({
+                          "player": name,
+                          "points": 0,
+                          "update": now_iso,
+                      })
+                      c3 += 1
+                  # si NO está en historial ni en imagen → no se inserta nada
+
+          json.dump(to_insert, open("/tmp/to_insert.json", "w"))
+          print(f"Filas a INSERTAR: {len(to_insert)}")
+          print(f"  - Caso 1 (hist + img): {c1}")
+          print(f"  - Caso 2 (nuevo + img): {c2}")
+          print(f"  - Caso 3 (hist, sin img): {c3}")
+          PY
+
+      # -----------------------------------------------------------------
+      # 5) INSERT masivo (historial: sin on_conflict)
+      # -----------------------------------------------------------------
+      - name: Insert points aduel (casos 1, 2, 3)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          N=$(python3 -c "import json;print(len(json.load(open('/tmp/to_insert.json'))))")
+          if [ "$N" -eq 0 ]; then
+            echo "Sin filas a insertar"; exit 0
+          fi
+          echo "→ INSERT $N filas"
+          code=$(curl -sS -o /tmp/resp.txt -w "%{http_code}" \
+            -X POST "$SUPABASE_URL/rest/v1/alliance_points_aduel" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            --max-time 120 --retry 2 --retry-delay 2 \
+            --data-binary @/tmp/to_insert.json) || true
+          echo "  HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "  respuesta:"; head -c 800 /tmp/resp.txt; echo
+            exit 1
+          fi
+
+      # -----------------------------------------------------------------
+      # 6) PURGA: por cada player, si tiene > MAX_ROWS_PER_PLAYER filas,
+      #    borrar las más antiguas por update hasta dejar exactamente MAX.
+      # -----------------------------------------------------------------
+      - name: Purge old points aduel (keep last 10 per player)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MAX_ROWS: ${{ env.MAX_ROWS_PER_PLAYER }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+
+          SB_URL = os.environ["SUPABASE_URL"]
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          MAX    = int(os.environ["MAX_ROWS"])
+
+          def api_get(path):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+              }
+              req = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return json.loads(r.read() or b"[]")
+              except urllib.error.HTTPError as e:
+                  print("::error::GET HTTP", e.code, e.read().decode()[:400])
+                  sys.exit(1)
+
+          def api_delete(filter_qs):
+              url = f"{SB_URL}/rest/v1/{filter_qs}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+                  "Prefer": "return=minimal",
+              }
+              req = urllib.request.Request(url, headers=headers, method="DELETE")
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      pass
+              except urllib.error.HTTPError as e:
+                  print("::error::DELETE HTTP", e.code, e.read().decode()[:400])
+                  sys.exit(1)
+
+          # Traer todas las filas (uuid, player, update) ordenadas por update asc
+          rows = api_get("alliance_points_aduel?select=uuid,player,update&order=player.asc,update.asc")
+          if not rows:
+              print("Sin filas para purgar"); sys.exit(0)
+
+          by_player = {}
+          for r in rows:
+              p = r.get("player")
+              if not p:
+                  continue
+              by_player.setdefault(p, []).append(r)
+
+          to_delete = []
+          for p, lst in by_player.items():
+              if len(lst) <= MAX:
+                  continue
+              excess = lst[: len(lst) - MAX]   # más antiguas
+              for r in excess:
+                  to_delete.append(r["uuid"])
+
+          print(f"players con exceso: {sum(1 for l in by_player.values() if len(l) > MAX)}")
+          print(f"filas a borrar     : {len(to_delete)}")
+
+          if not to_delete:
+              sys.exit(0)
+
+          CHUNK = 50
+          for i in range(0, len(to_delete), CHUNK):
+              chunk = to_delete[i:i+CHUNK]
+              filt = ",".join('"' + u.replace('"', '\\"') + '"' for u in chunk)
+              api_delete(f"alliance_points_aduel?uuid=in.({filt})")
+              print(f"  lote borrado: {len(chunk)}")
+          PY
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "=== Resumen ==="
+          echo "Imágenes procesadas : $(find db/img/duel -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)"
+          echo "Filas insertadas    : $(python3 -c "import json;print(len(json.load(open('/tmp/to_insert.json'))))" 2>/dev/null || echo n/a)"
