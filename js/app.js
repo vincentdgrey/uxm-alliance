@@ -1499,6 +1499,57 @@
     buildLangSelector(sideLangsBox, "side", "top-start");
   }
 
+  /* ---------- Aviso de desplazamiento horizontal de las tablas ---------- */
+  /* Las tablas anchas se desplazan dentro de su contenedor. En pantallas
+     estrechas ese desplazamiento no es evidente, asi que se inserta un aviso
+     antes de la tabla. El aviso solo se muestra cuando la tabla desborda
+     de verdad: en escritorio no aparece. */
+  var SCROLLABLE_WRAPPERS = [
+    ".bs-wrap",
+    ".ad-wrap",
+    ".alliance-table-wrap",
+    ".kingdom-table-wrap",
+    ".hero-upgrade-table-wrap"
+  ];
+
+  function updateTableScrollHint(wrapper, hint) {
+    var overflows = wrapper.scrollWidth > wrapper.clientWidth;
+    if (overflows) {
+      hint.hidden = false;
+    } else {
+      hint.hidden = true;
+    }
+  }
+
+  function initTableScrollHints() {
+    var wrappers = document.querySelectorAll(SCROLLABLE_WRAPPERS.join(", "));
+    if (!wrappers.length) return;
+
+    for (var i = 0; i < wrappers.length; i++) {
+      (function (wrapper) {
+        var parent = wrapper.parentNode;
+        if (!parent) return;
+
+        /* Se evita insertar dos avisos en el mismo contenedor. */
+        if (parent.querySelector(".table-scroll-hint")) return;
+
+        var hint = document.createElement("p");
+        hint.className = "table-scroll-hint";
+        hint.textContent = T.tableScrollHint || "";
+        hint.hidden = true;
+
+        parent.insertBefore(hint, wrapper);
+        updateTableScrollHint(wrapper, hint);
+
+        /* El ancho cambia al rotar el dispositivo o al redimensionar la
+           ventana, asi que el aviso se recalcula. */
+        window.addEventListener("resize", function () {
+          updateTableScrollHint(wrapper, hint);
+        });
+      })(wrappers[i]);
+    }
+  }
+
   /* ---------- Init ---------- */
   buildAllianceBonuses();
   buildNav();
@@ -1512,5 +1563,6 @@
   syncNavState();
   initHeroVideo();
   initCoverLightning();
+  initTableScrollHints();
   renderVisitCounter();
 })();
