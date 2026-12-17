@@ -46,7 +46,9 @@ test("el contador se muestra con texto de 10px en color #ccc", () => {
 test("el contador se ubica en la columna central del footer, bajo el copyright", () => {
   const css = read("css/style.css");
   assert.match(css, /\.visit-counter\s*\{[^}]*grid-column:\s*2[^}]*grid-row:\s*2/s);
-  assert.match(css, /@media\s*\(max-width:\s*620px\)\s*\{[^@]*\.visit-counter\s*\{[^}]*grid-column:\s*1[^}]*grid-row:\s*auto/s);
+  /* En anchos estrechos el footer pasa a una sola columna y el contador
+     deja de ocupar la segunda celda de la rejilla. */
+  assert.match(css, /@media\s*\(max-width:\s*768px\)\s*\{[^@]*\.visit-counter\s*\{[^}]*grid-column:\s*1[^}]*grid-row:\s*auto/s);
 });
 
 test("el texto del contador esta traducido en los once idiomas", () => {
