@@ -69,6 +69,7 @@ uxm-alliance/
 ## Sitio Web (root)
 
 > Detalle completo en `docs/core/project-rules.md`.
+> El diseño responsive y los tokens de espaciado están en `docs/core/responsive-design.md`.
 
 ### Fuente de verdad y cambios manuales
 
@@ -199,9 +200,13 @@ La fuente de verdad de los datos de actividades son las variables declaradas en 
 | `ACTIVITY_CODE` | Datos estructurales de las actividades codificadas del Duelo de Alianzas (group, icon, point, codebs) |
 | `EVENT_CODE` | Definición de eventos (es/en) |
 | `PHASES` | Fases del Duelo de Alianzas (P00-P06) |
-| `DAILY` | Actividades diarias del Duelo de Alianzas por día (noday, server_time, server_duration) |
+| `DAILY` | Programación diaria del Duelo de Alianzas agrupada por día (7 días: noday, phase, tasks) |
 
 > Los horarios `server_time` y las duraciones `server_duration` se expresan en UTC-2 y en formato `hh:mm:ss`.
+
+> `DAILY` agrupa la programación por día. Cada día declara `noday`, `phase` y `tasks`; cada tarea declara solo `event`, `code_task`, horarios y flags, sin repetir el día ni la fase. Para mover o corregir una actividad existente basta editar el bloque de su día. Para añadir una actividad nueva hay que registrar además su ficha en `ACTIVITY_CODE` y sus textos en `js/i18n/actividades-diarias/i18n.js`.
+
+> `ACTIVITY_CODE.icon` admite extensión `.png` o `.webp`. Si no la declara, se resuelve con `.png`.
 
 ### Archivos obsoletos en db/
 
