@@ -103,7 +103,8 @@
   padding: 3px 6px;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  /* 16px evita el zoom automatico del navegador en iOS al enfocar. */
+  font-size: 16px;
 }
 .hero-upgrade-menu-level::-webkit-outer-spin-button,
 .hero-upgrade-menu-level::-webkit-inner-spin-button {
@@ -123,7 +124,8 @@
 .hero-upgrade-table-wrap {
   width: 100%;
   max-height: 70vh;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--button-radius);
 }
