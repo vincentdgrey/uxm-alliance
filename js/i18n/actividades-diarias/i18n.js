@@ -34,6 +34,8 @@
         DYWOOD: { objective: "Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]", resource: "Aserradero" },
         WOOD: { objective: "Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10", resource: "Aserradero" },
 
+        DYFARMS: { objective: "Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]", resource: "Aserradero/Granja" },
+
         EPIUR: { objective: "Obtén Fragmentos de Epígrafe UR, usar toda clase de cofre Epígrafe", resource: "Cofres de Epígrafes" },
         RAVESS: { objective: "Consume Esencia de Cuervo, Prioridad Nido de Cuervo", resource: "Esencia de Cuervo" },
         RAVFRT: { objective: "Consume Fruta de Cuervo, Prioridad Nido de Cuervo", resource: "Fruta de Cuervo" },
@@ -62,13 +64,16 @@
         SHRDUR: { objective: "Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque", resource: "Fragmento de Héroe UR" },
         SKILLB: { objective: "Usa Insignia de Habilidad, Prioridad Aumentar Habilidad Héroe UR", resource: "Insignia de Habilidad" },
 
+        WEAPON: { objective: "Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Exclusiva" },
+        WAKEUP: { objective: "Consume Fragmento Despertar Héroe u Omnifragmento de Despertar", resource: "Despertar Héroe" },
+
         SOLD1TRN: { objective: "Usa Aceleración de Entrenamiento, Activa Ministerio de Guerra", resource: "Acelerador Entrenamiento" },
         SOLDT10: { objective: "Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover", resource: "Soldado T10" },
         SOLDDFT: { objective: "Derrota Soldados, Duelo de Alianzas", resource: "Atacando" },
         SOLDLST: { objective: "Pierde Soldados, Duelo de Alianzas", resource: "Defensa" },
         SOLDMTC: { objective: "Derrota Soldados (partida específica)", resource: "T8 vs T8" },
         DYSOLDIER: {
-          objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra",
+          objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo (Batalla Supervivencia {countdown-end}); Promover T6/T7 en Preparación de Guerra",
           staticObjective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra",
           resource: "Soldado T7"
         },
@@ -90,9 +95,9 @@
 
         CHEESE7: { objective: "350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1", resource: "Trampa del Queso" },
         UNDEAD: { objective: "Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado", resource: "Murallas" },
-        DEMONW: { objective: "Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
-        DEMONR: { objective: "Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
-        DEMONZ: { objective: "Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
+        DEMONW: { objective: "Rey Demonio Guerrero [x10 Golpes], Daño Héroe Montaraz +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
+        DEMONR: { objective: "Rey Demonio Montaraz [x10 Golpes], Daño Héroe Brujo +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
+        DEMONZ: { objective: "Rey Demonio Brujo [x10 Golpes], Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
 
         BSBUILD: { objective: "★ Insignias de Habilidad, Oportunidad al Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H]", resource: "Edificios" },
         BSHERO: { objective: "★ Insignias de Habilidad, Oportunidad al Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe", resource: "Heroes" },
@@ -160,6 +165,8 @@
         DYWOOD: { objective: "Opportunity, Start Gathering Timber Lv.10 [6.5H 2.2M]", resource: "Lumberyard" },
         WOOD: { objective: "Gather x100 Timber in Lumberyard [6.5H 2.2M], High Priority Lv.10", resource: "Lumberyard" },
 
+        DYFARMS: { objective: "Opportunity, Start Gathering Timber/Grain Lv.10 [6.5H 2.2M]", resource: "Lumberyard/Farm" },
+
         EPIUR: { objective: "Get UR Epigraph Shards, use every kind of Epigraph Chest", resource: "Epigraph Chests" },
         RAVESS: { objective: "Consume Raven Essence, Priority Raven Nest", resource: "Raven Essence" },
         RAVFRT: { objective: "Consume Raven Fruit, Priority Raven Nest", resource: "Raven Fruit" },
@@ -188,12 +195,15 @@
         SHRDUR: { objective: "Consume Hero Shard [UR], prioritize DPS > Support > Tank", resource: "Hero Shard UR" },
         SKILLB: { objective: "Use Skill Badge, Priority Increase UR Hero Skill", resource: "Skill Badge" },
 
+        WEAPON: { objective: "Consume Exclusive Weapon Shard: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Exclusive Weapon" },
+        WAKEUP: { objective: "Consume Hero Awakening Shard or Omni-Awakening Shard", resource: "Hero Awakening" },
+
         SOLD1TRN: { objective: "Use Training Boost, Activate Ministry of War", resource: "Training Boost" },
         SOLDT10: { objective: "Priority PROMOTE to Maximum Level (less speedup time), Train Soldiers to Promote", resource: "T10 Soldier" },
         SOLDDFT: { objective: "Defeating Soldiers, Alliance Duel", resource: "Attacking" },
         SOLDLST: { objective: "Losing Soldiers, Alliance Duel", resource: "Defense" },
         SOLDMTC: { objective: "Defeating Soldiers (specific match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs is the Optimal Training Time T6/T7 (Battle Survival {countdown-end}), Promote in War Preparation", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs is the Optimal Training Time (Battle Survival {countdown-end}); Promote T6/T7 in War Preparation", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
         DYWALL: { objective: "Withdraw your soldiers from the Wall; War Day", resource: "Sanctuary Wall" },
 
         HEA1SP: { objective: "Use Healing Speedup, Healing Buff +150%", resource: "Healing Speedup" },
@@ -214,7 +224,6 @@
         DEMONW: { objective: "Demon King Warrior [x10 Hits], Ranger Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
         DEMONR: { objective: "Demon King Ranger [x10 Hits], Wizard Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
         DEMONZ: { objective: "Demon King Wizard [x10 Hits], Warrior Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
-
         BSBUILD: { objective: "★ Skill Badges, Opportunity when finishing Constructions [raise 30.000 might] or Speed up [50H]", resource: "Buildings" },
         BSHERO: { objective: "★ Skill Badges, Opportunity when using [23.4M] Antitoxins or [30] Hero Tickets", resource: "Heroes" },
         BSRAVEN: { objective: "★ Skill Badges, Opportunity to use Stamina/Energy in [15] Rallys or Raven Fruit", resource: "Raven" },
@@ -262,6 +271,8 @@
         DYWOOD: { objective: "Oportunidade, Comece a Coletar Madeira Nv.10 [6.5H 2.2M]", resource: "Serraria" },
         WOOD: { objective: "Colete x100 Madeira na Serraria [6.5H 2.2M], Prioridade Alta Nv.10", resource: "Serraria" },
 
+        DYFARMS: { objective: "Oportunidade, Comece a Coletar Madeira/Grão Nv.10 [6.5H 2.2M]", resource: "Serraria/Fazenda" },
+
         EPIUR: { objective: "Obtenha Fragmentos de Epígrafe UR, use todos os tipos de Cofre de Epígrafe", resource: "Cofres de Epígrafes" },
         RAVESS: { objective: "Consuma Essência de Corvo, Prioridade Ninho de Corvo", resource: "Essência de Corvo" },
         RAVFRT: { objective: "Consuma Fruta de Corvo, Prioridade Ninho de Corvo", resource: "Fruta de Corvo" },
@@ -290,12 +301,15 @@
         SHRDUR: { objective: "Consuma Fragmento de Herói [UR], priorize DPS > Suporte > Tanque", resource: "Fragmento de Herói UR" },
         SKILLB: { objective: "Use Emblema de Habilidade, Prioridade Aumentar a Habilidade do Herói UR", resource: "Emblema de Habilidade" },
 
+        WEAPON: { objective: "Consuma Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Exclusiva" },
+        WAKEUP: { objective: "Consuma Fragmento de Despertar de Herói ou Omnifragmente de Despertar", resource: "Despertar de Herói" },
+
         SOLD1TRN: { objective: "Use Aceleração de Treinamento, Ative Ministério da Guerra", resource: "Aceleração de Treinamento" },
         SOLDT10: { objective: "Prioridade PROMOVER ao Nível Máximo (menor tempo de aceleração), Treine Soldados para Promover", resource: "Soldado T10" },
         SOLDDFT: { objective: "Derrote Soldados, Duelo de Alianças", resource: "Atacando" },
         SOLDLST: { objective: "Perca Soldados, Duelo de Alianças", resource: "Defesa" },
         SOLDMTC: { objective: "Derrote Soldados (partida específica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs é o Tempo Ótimo de Treinamento T6/T7 (Battle Survival {countdown-end}), Promova na Preparação para a Guerra", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs é o Tempo Ótimo de Treinamento (Battle Survival {countdown-end}); Promova T6/T7 na Preparação para a Guerra", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
         DYWALL: { objective: "Retire seus soldados do Muro; Dia de Guerra", resource: "Muro do Santuário" },
 
         HEA1SP: { objective: "Use Aceleração de Cura, Bônus de Cura +150%", resource: "Aceleração de Cura" },
@@ -364,6 +378,8 @@
         DYWOOD: { objective: "Occasione, Inizia a Raccogliere Legno Lv.10 [6.5H 2.2M]", resource: "Segheria" },
         WOOD: { objective: "Raccogli x100 Legno nella Segheria [6.5H 2.2M], Priorità Alta Lv.10", resource: "Segheria" },
 
+        DYFARMS: { objective: "Occasione, Inizia a Raccogliere Legno/Grano Lv.10 [6.5H 2.2M]", resource: "Segheria/Fattoria" },
+
         EPIUR: { objective: "Ottieni Frammenti di Epigrafe UR, usa ogni tipo di Cofano Epigrafe", resource: "Cofani di Epigrafi" },
         RAVESS: { objective: "Consuma Essenza di Corvo, Priorità Nido di Corvo", resource: "Essenza di Corvo" },
         RAVFRT: { objective: "Consuma Frutto di Corvo, Priorità Nido di Corvo", resource: "Frutto di Corvo" },
@@ -392,12 +408,15 @@
         SHRDUR: { objective: "Consuma Frammento di Eroe [UR], priorità DPS > Supporto > Tank", resource: "Frammento di Eroe UR" },
         SKILLB: { objective: "Usa Distintivo di Abilità, Priorità Aumenta l'Abilità dell'Eroe UR", resource: "Distintivo di Abilità" },
 
+        WEAPON: { objective: "Consuma Frammento di Arma Esclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Esclusiva" },
+        WAKEUP: { objective: "Consuma Frammento di Risveglio dell'Eroe o Omniframmento di Risveglio", resource: "Risveglio dell'Eroe" },
+
         SOLD1TRN: { objective: "Usa Accelerazione di Addestramento, Attiva il Ministero della Guerra", resource: "Accelerazione di Addestramento" },
         SOLDT10: { objective: "Priorità PROMOZIONE al Livello Massimo (tempo di accelerazione minore), Addestra Soldati per Promuovere", resource: "Soldato T10" },
         SOLDDFT: { objective: "Sconfiggi Soldati, Duelo delle Alleanze", resource: "Attacco" },
         SOLDLST: { objective: "Perdi Soldati, Duelo delle Alleanze", resource: "Difesa" },
         SOLDMTC: { objective: "Sconfiggi Soldati (partita specifica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs è il Tempo di Addestramento Ottimale T6/T7 (Battle Survival {countdown-end}), Promuovi nella Preparazione alla Guerra", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs è il Tempo di Addestramento Ottimale (Battle Survival {countdown-end}); Promuovi T6/T7 nella Preparazione alla Guerra", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
         DYWALL: { objective: "Ritira i tuoi soldati dal Muro; Giorno di Guerra", resource: "Muro del Santuario" },
 
         HEA1SP: { objective: "Usa Accelerazione di Cura, Bonus di Cura +150%", resource: "Accelerazione di Cura" },
@@ -466,6 +485,8 @@
         DYWOOD: { objective: "Gelegenheit, Beginne Holz zu sammeln Lv.10 [6.5H 2.2M]", resource: "Holzhof" },
         WOOD: { objective: "Sammle x100 Holz auf dem Holzhof [6.5H 2.2M], Hohe Priorität Lv.10", resource: "Holzhof" },
 
+        DYFARMS: { objective: "Gelegenheit, Beginne Holz/Getreide zu sammeln Lv.10 [6.5H 2.2M]", resource: "Holzhof/Farm" },
+
         EPIUR: { objective: "Erhalte UR-Inschrift-Fragmente, nutze jede Art von Inschriftentruhe", resource: "Inschriftentruhen" },
         RAVESS: { objective: "Verbrauche Rabenessenz, Priorität Rabennest", resource: "Rabenessenz" },
         RAVFRT: { objective: "Verbrauche Rabenfrucht, Priorität Rabennest", resource: "Rabenfrucht" },
@@ -494,12 +515,15 @@
         SHRDUR: { objective: "Verbrauche Heldenfragment [UR], Priorität DPS > Support > Tank", resource: "Heldenfragment UR" },
         SKILLB: { objective: "Nutze das Fähigkeitsabzeichen, Priorität UR-Heldenfähigkeit erhöhen", resource: "Fähigkeitsabzeichen" },
 
+        WEAPON: { objective: "Verbrauche Exklusive Waffen-Fragmente: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Exklusive Waffe" },
+        WAKEUP: { objective: "Verbrauche Helden-Erweckungs-Fragment oder Omni-Erweckungs-Fragment", resource: "Helden-Erweckung" },
+
         SOLD1TRN: { objective: "Nutze Trainingsbeschleunigung, aktiviere Kriegsministerium", resource: "Trainingsbeschleunigung" },
         SOLDT10: { objective: "Priorität, auf die Höchste Stufe zu BEFÖRDERN (kürzere Beschleunigungszeit), Soldaten zum Befördern trainieren", resource: "Soldat T10" },
         SOLDDFT: { objective: "Besiege Soldaten, Allianz-Duell", resource: "Angriff" },
         SOLDLST: { objective: "Verliere Soldaten, Allianz-Duell", resource: "Verteidigung" },
         SOLDMTC: { objective: "Besiege Soldaten (bestimmtes Match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Std ist die optimale Trainingszeit T6/T7 (Battle Survival {countdown-end}), in Kriegsvorbereitung befördern", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} Std ist die optimale Trainingszeit (Battle Survival {countdown-end}); in der Kriegsvorbereitung T6/T7 befördern", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
         DYWALL: { objective: "Ziehe deine Soldaten von der Mauer zurück; Kriegstag", resource: "Heiligtums-Mauer" },
 
         HEA1SP: { objective: "Nutze Heilungsbeschleunigung, Heilungsbuff +150%", resource: "Heilungsbeschleunigung" },
@@ -587,6 +611,8 @@
         DYWOOD: { objective: "Occasion, Commencez à Récolter du Bois Nv.10 [6.5H 2.2M]", resource: "Scierie" },
         WOOD: { objective: "Récoltez x100 Bois à la Scierie [6.5H 2.2M], Priorité Haute Nv.10", resource: "Scierie" },
 
+        DYFARMS: { objective: "Occasion, Commencez à Récolter du Bois/Blé Nv.10 [6.5H 2.2M]", resource: "Scierie/Ferme" },
+
         EPIUR: { objective: "Obtenez des Fragments d'Épigraphe UR, utilisez tous les types de Coffret d'Épigraphe", resource: "Coffrets d'Épigraphes" },
         RAVESS: { objective: "Consommez de l'Essence de Corbeau, Priorité Nid de Corbeau", resource: "Essence de Corbeau" },
         RAVFRT: { objective: "Consommez un Fruit de Corbeau, Priorité Nid de Corbeau", resource: "Fruit de Corbeau" },
@@ -615,12 +641,15 @@
         SHRDUR: { objective: "Consommez un Fragment de Héros [UR], priorité DPS > Support > Tank", resource: "Fragment de Héros UR" },
         SKILLB: { objective: "Utilisez un Badge de Compétence, Priorité Augmentez la Compétence du Héros UR", resource: "Badge de Compétence" },
 
+        WEAPON: { objective: "Consommez un Fragment d'Arme Exclusive : Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arme Exclusive" },
+        WAKEUP: { objective: "Consommez un Fragment d'Éveil de Héros ou un Omni-Fragment d'Éveil", resource: "Éveil de Héros" },
+
         SOLD1TRN: { objective: "Utilisez une Accélération d'Entraînement, Activez le Ministère de la Guerre", resource: "Accélération d'Entraînement" },
         SOLDT10: { objective: "Priorité PROMOTION au Niveau Maximum (temps d'accélération réduit), Entraînez des Soldats à Promouvoir", resource: "Soldat T10" },
         SOLDDFT: { objective: "Vaincre des Soldats, Duel d'Alliance", resource: "Attaque" },
         SOLDLST: { objective: "Perdre des Soldats, Duel d'Alliance", resource: "Défense" },
         SOLDMTC: { objective: "Vaincre des Soldats (match spécifique)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} h correspond au Temps d'Entraînement Optimal T6/T7 (Battle Survival {countdown-end}), promouvez en Préparation à la Guerre", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} h correspond au Temps d'Entraînement Optimal (Battle Survival {countdown-end}) ; promouvez T6/T7 en Préparation à la Guerre", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
         DYWALL: { objective: "Retirez vos soldats du Mur ; Jour de Guerre", resource: "Mur du Sanctuaire" },
 
         HEA1SP: { objective: "Utilisez une Accélération de Soin, Bonus de Soin +150%", resource: "Accélération de Soin" },
@@ -689,6 +718,8 @@
         DYWOOD: { objective: "機会、木材採取を開始する Lv.10 [6.5H 2.2M]", resource: "製材場" },
         WOOD: { objective: "製材場でx100木材採取 [6.5H 2.2M]、優先度高 Lv.10", resource: "製材場" },
 
+        DYFARMS: { objective: "機会、木材/穀物採取を開始する Lv.10 [6.5H 2.2M]", resource: "製材場/農園" },
+
         EPIUR: { objective: "UR碑片を獲得する、すべての種類の碑の宝箱を使う", resource: "碑の宝箱" },
         RAVESS: { objective: "レイベンのエッセンスを消費する、優先度レイベンの巣", resource: "レイベンのエッセンス" },
         RAVFRT: { objective: "レイベンの果物を消費する、優先度レイベンの巣", resource: "レイベンの果物" },
@@ -717,12 +748,15 @@
         SHRDUR: { objective: "英雄の欠片[UR]を消費する、DPS > サポート > タンクの順を優先", resource: "UR英雄の欠片" },
         SKILLB: { objective: "スキルバッジを使う、優先してUR英雄のスキルを上げる", resource: "スキルバッジ" },
 
+        WEAPON: { objective: "専用武器の欠片を消費する：Crimson Greatsword、Forest Blade、Thorn Shackles、Crimson Edge、Puppet Frame、Wolven Claw", resource: "専用武器" },
+        WAKEUP: { objective: "英雄覚醒の欠片または Awakening オムニ欠片を消費する", resource: "英雄覚醒" },
+
         SOLD1TRN: { objective: "訓練速度アップを使う、戦争大臣の役職を発動", resource: "訓練速度アップ" },
         SOLDT10: { objective: "最優先で最大レベルまで昇格させる（加速時間の短縮）、昇格用の兵士を訓練する", resource: "兵士 T10" },
         SOLDDFT: { objective: "兵士を撃破する、同盟対決", resource: "攻撃" },
         SOLDLST: { objective: "兵士を失う、同盟対決", resource: "防御" },
         SOLDMTC: { objective: "兵士を撃破する（特定の戦闘）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time}時間は最適な訓練時間T6/T7です（Battle Survival {countdown-end}）。戦争準備で昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
+        DYSOLDIER: { objective: "{train-time}時間は最適な訓練時間です（Battle Survival {countdown-end}）。戦争準備でT6/T7を昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
         DYWALL: { objective: "壁から兵士を撤退させる、戦争当日", resource: "聖域の壁" },
 
         HEA1SP: { objective: "治療速度アップを使う、治療バフ +150%", resource: "治療速度アップ" },
@@ -791,6 +825,8 @@
         DYWOOD: { objective: "Возможность, Начать собирать Древесину Ур.10 [6.5H 2.2M]", resource: "Лесопилка" },
         WOOD: { objective: "Собрать x100 Древесины на Лесопилке [6.5H 2.2M], Высокий Приоритет Ур.10", resource: "Лесопилка" },
 
+        DYFARMS: { objective: "Возможность, Начать собирать Древесину/Зерно Ур.10 [6.5H 2.2M]", resource: "Лесопилка/Ферма" },
+
         EPIUR: { objective: "Получить Осколки Эпиграфа UR, используйте все виды Сундуков Эпиграфов", resource: "Сундуки Эпиграфов" },
         RAVESS: { objective: "Потребить Эссенцию Ворона, Приоритет Гнездо Ворона", resource: "Эссенция Ворона" },
         RAVFRT: { objective: "Потребить Плод Ворона, Приоритет Гнездо Ворона", resource: "Плод Ворона" },
@@ -819,12 +855,15 @@
         SHRDUR: { objective: "Потребить Осколок Героя [UR], приоритет DPS > Поддержка > Танк", resource: "Осколок Героя UR" },
         SKILLB: { objective: "Использовать Значок Навыка, Приоритет повысить Навык Героя UR", resource: "Значок Навыка" },
 
+        WEAPON: { objective: "Потребить Осколок Эксклюзивного Оружия: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Эксклюзивное Оружие" },
+        WAKEUP: { objective: "Потребить Осколок Пробуждения Героя или Омни-Осколок Пробуждения", resource: "Пробуждение Героя" },
+
         SOLD1TRN: { objective: "Использовать Ускорение Обучения, Активировать Министерство Обучения", resource: "Ускорение Обучения" },
         SOLDT10: { objective: "Приоритет — повышение до Максимального уровня (меньше время ускорения), Обучайте Солдат для повышения", resource: "Солдат T10" },
         SOLDDFT: { objective: "Победить Солдат, Дуэль Альянсов", resource: "Атака" },
         SOLDLST: { objective: "Потерять Солдат, Дуэль Альянсов", resource: "Оборона" },
         SOLDMTC: { objective: "Победить Солдат (конкретный матч)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} ч. — это оптимальное время тренировки T6/T7 (Battle Survival {countdown-end}), повысить в подготовке к войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
+        DYSOLDIER: { objective: "{train-time} ч. — это оптимальное время тренировки (Battle Survival {countdown-end}); повысить T6/T7 в подготовке к войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
         DYWALL: { objective: "Отозвать солдат со Стены; День Войны", resource: "Стена Святилища" },
 
         HEA1SP: { objective: "Использовать Ускорение Лечения, Бонус Лечения +150%", resource: "Ускорение Лечения" },
@@ -892,6 +931,8 @@
         DYWOOD: { objective: "机会，开始采集木材 10 级 [6.5H 2.2M]", resource: "伐木场" },
         WOOD: { objective: "在伐木场采集 x100 木材 [6.5H 2.2M]，高优先级 10 级", resource: "伐木场" },
 
+        DYFARMS: { objective: "机会，开始采集木材/谷物 10 级 [6.5H 2.2M]", resource: "伐木场/农场" },
+
         EPIUR: { objective: "获取UR碑文碎片，使用所有种类的碑文宝箱", resource: "碑文宝箱" },
         RAVESS: { objective: "消耗渡鸦精华，优先渡鸦巢", resource: "渡鸦精华" },
         RAVFRT: { objective: "消耗渡鸦果实，优先渡鸦巢", resource: "渡鸦果实" },
@@ -920,12 +961,15 @@
         SHRDUR: { objective: "消耗英雄碎片[UR]，优先输出 > 辅助 > 坦克", resource: "UR英雄碎片" },
         SKILLB: { objective: "使用技能徽章，优先提升UR英雄技能", resource: "技能徽章" },
 
+        WEAPON: { objective: "消耗专属武器碎片：Crimson Greatsword、Forest Blade、Thorn Shackles、Crimson Edge、Puppet Frame、Wolven Claw", resource: "专属武器" },
+        WAKEUP: { objective: "消耗英雄觉醒碎片或觉醒万能碎片", resource: "英雄觉醒" },
+
         SOLD1TRN: { objective: "使用训练加速，激活战争大臣", resource: "训练加速" },
         SOLDT10: { objective: "优先晋升至最高等级（减少加速时间），训练士兵以进行晋升", resource: "士兵 T10" },
         SOLDDFT: { objective: "击败士兵，联盟对决", resource: "攻击" },
         SOLDLST: { objective: "损失士兵，联盟对决", resource: "防御" },
         SOLDMTC: { objective: "击败士兵（指定战斗）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time}小时是最佳的训练时间T6/T7 (Battle Survival {countdown-end})，在战争准备中晋升", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
+        DYSOLDIER: { objective: "{train-time}小时是最佳的训练时间 (Battle Survival {countdown-end})，在战争准备中晋升T6/T7", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
         DYWALL: { objective: "将士兵从城墙撤回；战争日", resource: "圣所城墙" },
 
         HEA1SP: { objective: "使用治疗加速，治疗增益 +150%", resource: "治疗加速" },
@@ -1046,6 +1090,11 @@
           resource: "Kerestehane"
         },
 
+        DYFARMS: {
+          objective: "Fırsat, Odun/Tahıl Toplamaya Başla Sv.10 [6.5S 2.2M]",
+          resource: "Kerestehane/Çiftlik"
+        },
+
         EPIUR: {
           objective: "UR Epigraf Parçalarını Edin, her türden Epigraf Sandığı kullan",
           resource: "Epigraf Sandıkları"
@@ -1137,6 +1186,15 @@
           resource: "Yetenek Rozeti"
         },
 
+        WEAPON: {
+          objective: "Özel Silah Parçası Tüket: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw",
+          resource: "Özel Silah"
+        },
+        WAKEUP: {
+          objective: "Kahraman Uyanış Parçası veya Omni Uyanış Parçası Tüket",
+          resource: "Kahraman Uyanışı"
+        },
+
         SOLD1TRN: {
           objective: "Eğitim Hızlandırması Kullan, Savaş Bakanlığını Etkinleştir",
           resource: "Eğitim Hızlandırması"
@@ -1158,7 +1216,7 @@
           resource: "T8 vs T8"
         },
         DYSOLDIER: {
-          objective: "{train-time} saat, T6/T7 için Optimal Eğitim Süresi (Battle Survival {countdown-end}), Savaş Hazırlığı sırasında Yükselt",
+          objective: "{train-time} saat, Optimal Eğitim Süresi (Battle Survival {countdown-end}); Savaş Hazırlığı sırasında T6/T7 Yükselt",
           staticObjective: "T6 veya T7 Askerleri Eğit, Savaş Hazırlık Gününde Yükselt",
           resource: "Asker T7"
         },
@@ -1319,6 +1377,8 @@
         DYWOOD: { objective: "Szansa, Rozpocznij Zbieranie Drewna Lv.10 [6.5H 2.2M]", resource: "Tartak" },
         WOOD: { objective: "Zbierz x100 Drewna w Tartaku [6.5H 2.2M], Wysoki Priorytet Lv.10", resource: "Tartak" },
 
+        DYFARMS: { objective: "Szansa, Rozpocznij Zbieranie Drewna/Zboża Lv.10 [6.5H 2.2M]", resource: "Tartak/Farma" },
+
         EPIUR: { objective: "Zdobądź Fragmenty Epigrafu UR, użyj każdego rodzaju Skrzyni Epigrafu", resource: "Skrzynie Epigrafów" },
         RAVESS: { objective: "Zużyj Esencję Kruka, Priorytet Gniazdo Kruka", resource: "Esencja Kruka" },
         RAVFRT: { objective: "Zużyj Owoc Kruka, Priorytet Gniazdo Kruka", resource: "Owoc Kruka" },
@@ -1347,12 +1407,15 @@
         SHRDUR: { objective: "Zużyj Fragment Bohatera [UR], priorytet: DPS > Wsparcie > Czołg", resource: "Fragment Bohatera UR" },
         SKILLB: { objective: "Użyj Odznaki Umiejętności, Priorytet: Zwiększ Umiejętność Bohatera UR", resource: "Odznaka Umiejętności" },
 
+        WEAPON: { objective: "Zużyj Fragmentu Ekskluzywnej Broni: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Ekskluzywna Broń" },
+        WAKEUP: { objective: "Zużyj Fragmentu Przebudzenia Bohatera lub Omni-Fragmentu Przebudzenia", resource: "Przebudzenie Bohatera" },
+
         SOLD1TRN: { objective: "Użyj Przyspieszenia Szkolenia, aktywuj Ministerstwo Wojny", resource: "Przyspieszenie Szkolenia" },
         SOLDT10: { objective: "Priorytet: Awansuj do Najwyższego Poziomu (krótszy czas przyspieszenia), Szkol Żołnierzy do awansu", resource: "Żołnierz T10" },
         SOLDDFT: { objective: "Pokonaj Żołnierzy, Pojedynek Sojuszy", resource: "Atak" },
         SOLDLST: { objective: "Strac żołnierzy, Pojedynek Sojuszy", resource: "Obrona" },
         SOLDMTC: { objective: "Pokonaj Żołnierzy (wybrane starcie)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} godz. to Optymalny Czas Szkolenia T6/T7 (Battle Survival {countdown-end}), awansuj w Przygotowaniu do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
+        DYSOLDIER: { objective: "{train-time} godz. to Optymalny Czas Szkolenia (Battle Survival {countdown-end}); awansuj T6/T7 w Przygotowaniu do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
         DYWALL: { objective: "Wycofaj swoich żołnierzy z Muru; Dzień Wojny", resource: "Mur Sanktuarium" },
 
         HEA1SP: { objective: "Użyj Przyspieszenia Leczenia, Bonus Leczenia +150%", resource: "Przyspieszenie Leczenia" },
