@@ -168,7 +168,6 @@ Todos los identificadores técnicos del sitio se escriben en inglés. Esta regla
 ### Estilos compartidos de las tablas
 
 Todas las tablas del sitio comparten los mismos estilos base, declarados en `css/style.css`:
-
 | Token | Valor | Uso |
 |---|---|---|
 | `--table-font` | `system-ui, -apple-system, "Segoe UI", sans-serif` | Fuente legible de `table`, `th` y `td` |
@@ -202,6 +201,27 @@ Reglas:
 | `--button-radius` | `4px` | Radio de botones y enlaces con aspecto de botón |
 
 El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa la paleta oscura de Bootstrap y el título del hero aplica sombra clara y oscura para conservar el contraste.
+
+### Diseño responsive y espaciado
+
+> Detalle completo en `docs/core/responsive-design.md`.
+
+El espaciado del sitio se declara con tokens en `:root` de `css/style.css`:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--content-gutter` | `clamp(10px, 2.5vw, 24px)` | Único margen lateral del contenido |
+| `--section-space` | `clamp(24px, 4vw, 40px)` | Separación vertical entre secciones |
+| `--touch-target` | `44px` | Área táctil mínima de los controles en móvil |
+
+Reglas:
+
+- **El margen lateral vive solo en `.block-content-info` y `.block-content-featured`**, que aplican `padding: 0 var(--content-gutter)`. `.subtitle-info` no declara padding lateral: antes añadía otro 3% y desalineaba los subtítulos respecto al texto.
+- Los puntos de corte son **tablet a `768px`** y **móvil a `640px`**. Cada comportamiento responsive entra en el bloque correspondiente de `css/style.css`, no en una media query aislada.
+- Las tablas anchas conservan su `min-width` y se desplazan dentro de su contenedor, que declara `overflow-x: auto`. `js/app.js` inserta un aviso `.table-scroll-hint` que solo se muestra si la tabla desborda de verdad.
+- `width: 100vw` está prohibido: desborda la página cuando aparece la barra de desplazamiento vertical.
+- En móvil, `.alliance-data-meta` usa 11px como mínimo legible y `.hero-upgrade-menu-level` usa 16px para evitar el zoom automático de iOS al enfocar.
+- `.kingdom-render canvas` declara `touch-action: pan-y` para que el scroll vertical de la página funcione sobre el plano 3D.
 
 ### Reglas generales de interacción
 
@@ -420,15 +440,32 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 |---|---|---|
 | `ACTIVITIES` | 6 | Actividades y objetivos de Battle Survival |
 | `CALENDAR` | 42 | Calendario semanal de Battle Survival, 6 slots por día |
-| `ACTIVITY_CODE` | 65 | Datos estructurales de las actividades codificadas (group, icon, point, codebs) |
+| `ACTIVITY_CODE` | 68 | Datos estructurales de las actividades codificadas (group, icon, point, codebs) |
 | `EVENT_CODE` | 9 | Definición de eventos (es/en) |
 | `PHASES` | 7 | Fases del Duelo de Alianzas (P00-P06) |
-| `DAILY` | 92 | Actividades diarias del Duelo de Alianzas por día (noday, server_time, server_duration) |
+| `DAILY` | 7 | Programación diaria del Duelo de Alianzas agrupada por día (noday, phase, tasks) |
 
 - Los archivos `db/*.json` son **obsoletos**: se conservan como histórico, no los carga el sitio y no deben editarse ni usarse como referencia.
 - Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos; `db/research/`, `db/buildings/` y `db/player/research.json` sí los carga `js/hero-upgrade.js` y son la fuente de verdad de la Ruta Investigación de HERO UPGRADE.
 - La estructura `src/` también es obsoleta y no se enlaza.
 - Al modificar datos deben respetarse las referencias: todo `CALENDAR.codebs` existe en `ACTIVITIES`, todo `ACTIVITY_CODE.codebs` vacío o existente en `ACTIVITIES`, todo `DAILY.code_task` en `ACTIVITY_CODE`, todo `DAILY.event` en `EVENT_CODE` y toda fase usada en `PHASES`.
+
+#### Estructura de `DAILY` (programación agrupada por día)
+
+- `DAILY` es un array de **siete días**. Cada día declara `noday` (0-6), `phase` (por ejemplo `PH03`) y `tasks`, la lista de tareas de ese día.
+- Cada tarea declara solo lo que la distingue: `event`, `code_task`, `server_time`, `server_duration` y los indicadores opcionales `flag` y `ani`. **Las tareas no repiten `noday`, `day` ni `phase`**: esos valores se heredan del bloque de día.
+- El nombre abreviado del día se deriva de `noday` mediante `DAY_ABBR` al aplanar la programación. La función `flattenDaily()` convierte la estructura agrupada en las filas planas que consume el renderizado, y su resultado se guarda en `DAILY_ROWS`.
+- `DAILY_ROWS` es la lista de filas que usa el renderizador: cada fila lleva `noday`, `day`, `phase` y los campos de la tarea.
+- **Consecuencia práctica**: para mover, corregir o reordenar una actividad existente basta editar el bloque de su día. El día, la fase y el nombre abreviado se ajustan solos.
+- Para **añadir una actividad nueva** hay que registrar además su ficha en `ACTIVITY_CODE` (icono y puntos) y sus textos en `js/i18n/actividades-diarias/i18n.js`. Esa separación es intencionada: el catálogo evita repetir icono y puntos cada vez que la actividad aparece en la semana.
+- `ACTIVITIES` y `CALENDAR` pertenecen al cronograma de Battle Survival y **no se tocan** al programar una actividad del Duelo de Alianzas. `EVENT_CODE` solo aporta el orden de los grupos de eventos y tampoco se modifica.
+
+#### Iconos de las actividades
+
+- El valor `ACTIVITY_CODE.icon` puede declarar su propia extensión (`.png` o `.webp`) u omitirla, en cuyo caso se resuelve con la extensión por defecto `.png`.
+- La resolución vive en `iconPath()` de `js/activities-daily.js`, con `ICON_EXTENSIONS = [".png", ".webp"]` e `ICON_DEFAULT_EXT = ".png"`.
+- Los iconos que solo existen en WebP declaran la extensión de forma explícita, por ejemplo `shard-weapon.webp` y `shard-awakening.webp`. Así se evita una petición fallida antes de mostrar la imagen correcta.
+- La columna de imagen mantiene la clase `ad-task-icon`, el atributo `data-code` y el ocultado de la imagen cuando el archivo no existe.
 - Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 11 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
 - La fuente de verdad de los textos de actividades es `texts.es.adActivities` de `js/i18n/actividades-diarias/i18n.js`. `ACTIVITY_CODE` conserva únicamente los datos estructurales (`group`, `icon`, `point` y `codebs`) y no duplica `objective` ni `resource`. Cuando el usuario modifique `texts.es`, sus valores prevalecen y se traducen a los otros nueve idiomas sin sobrescribir el español.
 - Los horarios `DAILY.server_time` y las duraciones `DAILY.server_duration` se expresan en UTC-2 y en formato `hh:mm:ss`. Toda fila con `server_time` debe declarar también `server_duration`. Las duraciones se validan con el mismo reloj (`hh:mm:ss`, hasta `23:59:59`), por lo que una duración de 24 h se expresa con `server_time` y un final de día distinto.
@@ -451,17 +488,18 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
 - La lógica vive en `initAllianceDuel()` de `js/activities-daily.js`.
 - Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `scheduleAllianceDuel` (encabezado de sección) y `adHeaders` (cinco encabezados de tabla), presentes en los 11 idiomas. El calendario no mantiene una tabla de traducciones propia.
 - Los textos de las actividades, las fases y los eventos también se localizan en `js/i18n/actividades-diarias/i18n.js`, mediante tres mapas por idioma:
-  - `adActivities`: indexado por el `code` de `ACTIVITY_CODE` (65 registros activos), con los campos `objective` y `resource`. El mapa i18n declara **66 entradas**: las 65 activas más `CHEESE7`, traducción preparada y pendiente de integrar en los datos.
+  - `adActivities`: indexado por el `code` de `ACTIVITY_CODE` (68 registros activos), con los campos `objective` y `resource`. El mapa i18n declara **69 entradas**: las 68 activas más `CHEESE7`, traducción preparada y pendiente de integrar en los datos.
   - `adPhases`: indexado por la fase normalizada (`P00`-`P06`).
   - `adEvents`: indexado por el `event` de `EVENT_CODE` (`DY`, `AD`, `KVK`, `ROY`, `BS`, `EQ`, `BEX`, `CUM`, `US`), más `CHE` («Trampa del Queso»), pendiente de integrar en los datos.
-- **El orden canónico de `adActivities` y `adEvents` lo define el bloque español** (`texts.es`), no `ACTIVITY_CODE`. Los once idiomas deben declarar las mismas claves en el mismo orden que el español; las pruebas comparan contra el canon español y verifican que los 65 `code` de `ACTIVITY_CODE` esten cubiertos.
+- **El orden canónico de `adActivities` y `adEvents` lo define el bloque español** (`texts.es`), no `ACTIVITY_CODE`. Los once idiomas deben declarar las mismas claves en el mismo orden que el español; las pruebas comparan contra el canon español y verifican que todos los `code` de `ACTIVITY_CODE` esten cubiertos.
 - La resolucion de cada texto sigue el orden **idioma activo → inglés → texto canónico en español**. `js/activities-daily.js` lo aplica con `activityText(code, field)`, `phaseText(phase)` y `eventLabel(r)`. El inglés se toma de `window.I18N.en` mediante la constante `T_EN` y el español canónico de `window.I18N.es` mediante `T_ES`.
 - Los códigos, `codebs`, `icon` y `point` **no se traducen**: son identificadores estables del juego. Los `resource` vacíos en el texto canónico en español permanecen vacíos en los 11 idiomas.
 - Las definiciones vigentes de las operaciones UR en `texts.es.adActivities` son: `CRVNUR` → `Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte` con recurso `Caravanas`; `OPENUR` → `Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]` con recurso `Operaciones Encubiertas`. Las traducciones de `adActivities` en los 11 idiomas se ajustan a esas definiciones, con el español como fuente. Las cifras `4`, `7`, `6` y las marcas `[UR]` y `[SSR]` se conservan en todas las traducciones.
 - Las últimas ediciones manuales de `texts.es.adActivities` también son la fuente de verdad para las siguientes actividades: `ANTX` → `Consume Antitoxinas x660, priorizar primer escuadrón UR`; `HERBS` → `Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10` con recurso `Jardín de Hierbas`; `DYHERBS` → `Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]` con recurso `Jardín de Hierbas`; `GRAIN` → `Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Granja`; `DYGRAIN` → `Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]` con recurso `Granja`; `WOOD` → `Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Aserradero`; `DYWOOD` → `Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]` con recurso `Aserradero`; `SCRAMBLE` → objetivo `100K Puntos de Honor, Captura/Defiende una Granja en el lodo` y recurso `Granjas de la Ciudad Real`; `KWAR` → objetivo `1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados` y recurso `Guerra de Reinos (KvK)`; `CUMULUS` → objetivo `150K Cristales Purificados en Evento, 30min duración` y recurso `Cúmulos de Cristal`. Las cifras, el identificador `KvK` y los recursos vacíos deben conservarse en las traducciones.
 - Las redacciones manuales de los fragmentos de héroe en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas: `SHRDSR` → objetivo `Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin` y recurso `Fragmento de Héroe SR`; `SHRDSS` → objetivo `Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella` y recurso `Fragmento de Héroe SSR`; `SHRDUR` → objetivo `Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque` y recurso `Fragmento de Héroe UR`. La rareza se marca **entre corchetes en el objetivo** (`[SR]`, `[SSR]`, `[UR]`), mientras el recurso conserva el orden habitual de cada idioma. El recurso ya **no** es la tienda del santuario, sino el fragmento concreto; los nombres `Robin`, `Claire` y `Bella` se transliteran en cada idioma y la prioridad `DPS > Soporte > Tanque` se mantiene en ese orden.
 - Las ediciones manuales de los tickets en `texts.es.adActivities` son la fuente de verdad y ya se propagan a los once idiomas: `TCKSUR` → objetivo `Recluta Supervivientes, usando TODOS los Tickets de Superviviente` y recurso `Ticket de Superviviente`; `FREETS` → objetivo `Usa SOLO 1 Ticket GRATIS de Superviviente` y recurso `Ticket de Superviviente`; `TCKHER` → objetivo `Recluta Héroes, usando TODOS los Tickets de Héroe, +50 obtienes Héroe UR` y recurso `Ticket de Héroe`; `FREETH` → objetivo `Usa SOLO 1 Ticket GRATIS de Héroe` y recurso `Ticket de Héroe`. El recurso se mantiene en singular en los 11 idiomas, la cifra `1` se conserva y `TODOS` se traduce como uso exhaustivo de tickets.
-- La actividad `DYWALL` → objetivo `Retira tus soldados del Muro; Día de Guerra` y recurso `Muro Santuario` fue añadida manualmente en `texts.es.adActivities` y está presente en los 11 idiomas, registrada en `ACTIVITY_CODE` y en `DAILY` (día 6, fase `P06`).
+- La actividad `DYWALL` → objetivo `Retira tus soldados del Muro; Día de Guerra` y recurso `Muro Santuario` fue añadida manualmente en `texts.es.adActivities` y está presente en los 11 idiomas, registrada en `ACTIVITY_CODE` y en `DAILY` (día 6, fase `PH06`).
+- Las actividades añadidas manualmente en los días de semana también son la fuente de verdad y están presentes en los 11 idiomas: `WEAPON` → objetivo `Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw` con recurso `Arma Exclusiva`, programada el **martes** (día 2, fase `PH02`); `WAKEUP` → objetivo `Consume Fragmento Despertar Héroe u Omnifragmento de Despertar` con recurso `Despertar Héroe`, programada el **jueves** (día 4, fase `PH04`); `DYFARMS` → objetivo `Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]` con recurso `Aserradero/Granja`, programada el **domingo** (día 0, fase `PH00`). Sus iconos son `shard-weapon.webp` y `shard-awakening.webp`, por lo que declaran la extensión de forma explícita.
 - Las redacciones manuales de las actividades de oportunidad siguiente en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas:
   - `OFFBUILD` → objetivo `Próxima Batalla Supervivencia, Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H] Construcción`, recurso `Edificios`.
   - `OFFHERO` → objetivo `Próxima Batalla Supervivencia, Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe`, recurso `Heroes`.
@@ -523,9 +561,9 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - Las filas `OFF` no reciben la estrella de habilidad: su texto no contiene el símbolo `★`.
   - **Las actividades `OFF...` no muestran ningún dato de tiempo de entrenamiento**: ese cálculo vive exclusivamente en la tarea de Consejo Diario `DYSOLDIER`.
 - **El consejo de tiempo de entrenamiento óptimo se integra en la tarea de Consejo Diario `DYSOLDIER` del día actual**:
-  - `DYSOLDIER` se declara en `ACTIVITY_CODE` con `group: "FOCUS"`, `icon: "soldier-t7"` y `codebs: "SOLDIER"`, y su fila vive en `DAILY` en el evento `DY` de domingo a jueves. **El viernes y el sábado no existe la tarea**, por lo que esos días no muestran consejo.
+  - `DYSOLDIER` se declara en `ACTIVITY_CODE` con `group: "FOCUS"`, `icon: "soldier-t7"` y `codebs: "SOLDIER"`, y su fila vive en `DAILY` en el evento `DY` de domingo a viernes. **El sábado no existe la tarea**, por lo que ese día no muestra consejo.
   - **La fila del día actual recibe la clase `ad-training-advice`** y no lleva `ad-off-task` ni `ad-bs-task`: el consejo ya no pertenece al grupo de Batalla Supervivencia, sino al grupo de Consejo Diario. La actividad `BSTRAIN` permanece en `ACTIVITY_CODE` y en las traducciones como entrada de catálogo, pero **ya no se renderiza**: no existe fila `BSTRAIN` en ninguna tabla.
-  - **La columna Tarea** muestra la redacción de `adActivities.DYSOLDIER.objective`, que declara dos marcadores: `{train-time}` y `{countdown-end}`. En español es `{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra`.
+  - **La columna Tarea** muestra la redacción de `adActivities.DYSOLDIER.objective`, que declara dos marcadores: `{train-time}` y `{countdown-end}`. En español es `{train-time} Hrs es el Tiempo de Entrenamiento Optimo (Batalla Supervivencia {countdown-end}); Promover T6/T7 en Preparación de Guerra`.
   - El marcador `{train-time}` se sustituye por un `<span class="ad-training-advice-time">` con el tiempo restante del entrenamiento óptimo en formato `HH:MM:SS`, y el marcador `{countdown-end}` por un `<span class="ad-countdown-end">` con la hora de término en formato `⚑︎ HH:MM`. Ambos nodos se crean dentro de la celda de Tarea y **solo ellos se actualizan en cada tick**, de modo que la frase no se reconstruye.
   - `appendTrainingAdviceText()` recorre la plantilla con la expresión `split(/(\{train-time\}|\{countdown-end\})/)`, que conserva los marcadores como partes propias, y reparte el texto restante en nodos `<span class="ad-training-advice-text">`.
   - **La hora de término se muestra en línea dentro de la frase**: la regla `.ad-training-advice .ad-objective .ad-countdown-end { display: inline; font-size: inherit; text-align: left; }` anula la presentación de bloque que la misma clase usa en la columna Contador de las filas `BS` en curso, sin alterar el color rojo oscuro `#8a0000` ni la bandera `⚑︎`.
@@ -566,7 +604,7 @@ El fondo del sitio es gris suave (`#e9ecef`). Por ese fondo claro, el texto usa 
   - La consolidación **no se extiende a otras actividades**: `CUMULUS`, que declara cuatro horarios el domingo, conserva sus cuatro filas.
 - Las tablas de días futuros muestran la fecha `MM/DD` de la tabla para toda tarea con horario, ya sea `server_time` o vínculo `codebs`. Las tareas sin horario ni vínculo (OFF) muestran la celda vacía. `server_time` y `server_duration` no se utilizan para calcular contadores en los días futuros. El valor `DAILY.time_init` ya no se utiliza para este renderizado.
 - El Duelo de Alianzas no muestra un reloj de zona horaria: se eliminaron `#ad-tzinfo`, su regla CSS y sus referencias en JavaScript.
-- Las celdas de imagen usan las clases `.ad-icon` y `.ad-task-icon`; la columna conserva `35 px` de ancho y la imagen admite hasta `64 px`. La segunda columna muestra el PNG indicado por `ACTIVITY_CODE.icon`; si el archivo no existe, la imagen se oculta y la celda queda vacía. El atributo `data-code` guarda el código de la tarea.
+- Las celdas de imagen usan las clases `.ad-icon` y `.ad-task-icon`; la columna conserva `35 px` de ancho y la imagen admite hasta `64 px`. La segunda columna muestra el icono indicado por `ACTIVITY_CODE.icon`, resuelto por `iconPath()` con extensión `.png` o `.webp`; si el archivo no existe, la imagen se oculta y la celda queda vacía. El atributo `data-code` guarda el código de la tarea.
 - Los iconos vinculados a las actividades recientes viven en `media/glyph/`: `farm` (`GRAIN`, `DYGRAIN`), `lumberyard` (`WOOD`, `DYWOOD`), `shield-warrior`, `shield-ranger` y `shield-warlock` (`DEMONW`, `DEMONR`, `DEMONZ`) y `undead-siege` (`UNDEAD`). `ELIXIR` es la única actividad con `icon` vacío: su celda de imagen queda vacía a propósito.
 - El valor `resource` se toma de la traducción de `adActivities`; si la traducción, el respaldo inglés y el texto canónico en español están vacíos, la celda queda vacía.
 - **Cada grupo de eventos ocupa un cuerpo de tabla propio** (`<tbody class="ad-event-body" data-event="<código>">`) y el orden de los grupos lo define exclusivamente el valor `view` de `EVENT_CODE`, con independencia del idioma:

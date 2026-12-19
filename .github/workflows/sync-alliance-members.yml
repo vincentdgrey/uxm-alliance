@@ -3,22 +3,26 @@ name: Sync Alliance Members
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '30 1 * * *'
 
 concurrency:
-  group: sync-alliance-members-${{ github.event_name }}
+  group: sync-alliance-members
   cancel-in-progress: false
 
 env:
   ALLIANCE_ID: "50358851"
-  REMOTE_URL: "https://lastasylum.gg/api/alliance/50358851"
-  TMP_JSON: /tmp/alliance-50358851.json
+  REMOTE_URL: "https://api.lastasylumtracker.com/v1/alliances/277/UXM"
+  TMP_JSON: /tmp/alliance-uxm.json
+  SNAPSHOT_PATH: db/alliance/alliance-uxm.json
+  TECH_HISTORY_LIMIT: "14"
+  HONOR_HISTORY_LIMIT: "14"
+  ACTIVE_HISTORY_LIMIT: "5"
 
 jobs:
   sync-data-alliance:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Debug - Context info
@@ -30,14 +34,14 @@ jobs:
           echo "SHA       : ${{ github.sha }}"
           echo "Evento    : ${{ github.event_name }}"
           echo "UTC now   : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "UTC-2 now : $(TZ=Etc/GMT+2 date +'%Y-%m-%dT%H:%M:%S-02:00')"
           echo "::endgroup::"
 
-      - name: Checkout (solo contexto)
+      - name: Checkout (develop)
         uses: actions/checkout@v4
         with:
           ref: develop
           fetch-depth: 1
-          persist-credentials: false
 
       - name: Debug - Verify tooling
         run: |
@@ -49,26 +53,38 @@ jobs:
           echo "::endgroup::"
 
       # -----------------------------------------------------------------
-      # 1) Descarga a /tmp
+      # 1) Descarga del JSON desde la API de LATracker.
+      #    Autenticacion: Bearer token almacenado en secrets.LATRACKER_API_KEY.
       # -----------------------------------------------------------------
       - name: Download JSON via curl
         id: download
+        env:
+          LATRACKER_API_KEY: ${{ secrets.LATRACKER_API_KEY }}
         run: |
           set -euo pipefail
           echo "::group::DEBUG descarga"
+
+          if [ -z "${LATRACKER_API_KEY:-}" ]; then
+            echo "::error::Falta secrets.LATRACKER_API_KEY"
+            echo "::endgroup::"
+            exit 1
+          fi
+
           echo "URL    : $REMOTE_URL"
-          echo "Inicio : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "Inicio (UTC)   : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "Inicio (UTC-2) : $(TZ=Etc/GMT+2 date +'%Y-%m-%dT%H:%M:%S-02:00')"
           HTTP_CODE=$(curl -L -sS -o "$TMP_JSON" \
             -w "%{http_code}" \
-            --max-time 30 \
-            --retry 2 --retry-delay 2 --retry-connrefused \
+            --max-time 60 \
+            --retry 3 --retry-delay 3 --retry-connrefused \
             -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
             -H "Accept: application/json" \
-            "$REMOTE_URL") || { echo "::error::curl falló"; exit 1; }
+            -H "Authorization: Bearer $LATRACKER_API_KEY" \
+            "$REMOTE_URL") || { echo "::error::curl falló"; echo "::endgroup::"; exit 1; }
           echo "HTTP code  : $HTTP_CODE"
           echo "Size bytes : $(wc -c < "$TMP_JSON")"
-          echo "First 120  : $(head -c 120 "$TMP_JSON" | tr '\n' ' ')"
           echo "::endgroup::"
+
           [ "$HTTP_CODE" = "200" ] || { echo "::error::HTTP $HTTP_CODE"; exit 1; }
           [ -s "$TMP_JSON" ]       || { echo "::error::Vacío"; exit 1; }
           head -c 1 "$TMP_JSON" | grep -q '<' && { echo "::error::HTML"; exit 1; }
@@ -76,9 +92,231 @@ jobs:
           echo "OK: JSON válido."
 
       # -----------------------------------------------------------------
-      # 2) Sync a Supabase. Fuente de verdad: alliance_members.
-      #    joined NUNCA se toma del JSON de la página web.
-      #    joined = ahora solo si el jugador es nuevo o está volviendo.
+      # 2) Preservación del registro: la respuesta cruda se guarda tal cual
+      #    en db/alliance/alliance-uxm.json dentro de la rama develop.
+      #    Sobrescribe el archivo anterior. Se hace ANTES de tocar Supabase
+      #    para no perder la captura si la base de datos falla.
+      # -----------------------------------------------------------------
+      - name: Save snapshot to develop
+        id: snapshot
+        env:
+          GIT_NAME: github-actions[bot]
+          GIT_EMAIL: github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG snapshot"
+
+          mkdir -p "$(dirname "$SNAPSHOT_PATH")"
+          cp "$TMP_JSON" "$SNAPSHOT_PATH"
+
+          git config user.name  "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+
+          git add "$SNAPSHOT_PATH"
+
+          if git diff --staged --quiet; then
+            echo "::notice::El snapshot no cambió. No se commitea."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          ROWS=$(python3 -c "import json;print(len(json.load(open('$TMP_JSON')).get('members') or []))")
+          MSG="chore(alliance): update UXM tracker snapshot (${ROWS} members) [skip ci]"
+          git commit -m "$MSG"
+
+          echo "::group::DEBUG push"
+          git push origin HEAD:develop
+          echo "OK push."
+          echo "::endgroup::"
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # -----------------------------------------------------------------
+      # 3) Parseo del JSON.
+      #    SOLO se usan los datos de `members`. Los campos del root
+      #    (union_id, sid, name, abbr, member_count, updated_at...) se
+      #    ignoran por completo para la sincronizacion.
+      # -----------------------------------------------------------------
+      - name: Parse members payload
+        id: parse
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG parse"
+
+          # Instante de referencia unico. De aqui salen todos los timestamps:
+          # now_ts e history_date en UTC-2 (base de datos) y week_code en UTC
+          # (la actividad semanal se reinicia el lunes a las 00:00 UTC).
+          eval "$(python3 - <<'PY'
+          import datetime, shlex
+          utc_offset = datetime.timezone.utc
+          local_offset = datetime.timezone(datetime.timedelta(hours=-2))
+          now_utc = datetime.datetime.now(utc_offset)
+          now_local = now_utc.astimezone(local_offset)
+          # La semana ISO se calcula sobre la fecha UTC: la actividad del juego
+          # se reinicia el lunes a las 00:00 UTC.
+          iso_year, iso_week, _ = now_utc.date().isocalendar()
+          print(f"import_iso={shlex.quote(now_local.isoformat(timespec='seconds'))}")
+          print(f"now_ts={shlex.quote(now_local.strftime('%Y-%m-%d %H:%M:%S'))}")
+          print(f"week_code={shlex.quote(str((iso_year % 100) * 100 + iso_week))}")
+          print(f"history_date={shlex.quote(now_local.date().isoformat())}")
+          PY
+          )"
+
+          echo "Import ISO   : $import_iso"
+          echo "Now TS       : $now_ts"
+          echo "Week code    : $week_code"
+          echo "History date : $history_date"
+
+          python3 - "$TMP_JSON" "$ALLIANCE_ID" "$now_ts" <<'PY'
+          import json, sys, os
+
+          target, alliance_id, now_ts = sys.argv[1:4]
+          aid_expected = int(alliance_id)
+
+          def to_num(v, default=0):
+              if v is None or isinstance(v, bool):
+                  return default
+              try:
+                  n = float(v)
+              except (ValueError, TypeError):
+                  return default
+              if n != n or n in (float("inf"), float("-inf")):
+                  return default
+              return int(n) if float(n).is_integer() else n
+
+          def to_int(v):
+              """Enteros exactos: nunca se convierten a float ni se truncan.
+
+              Acepta enteros y cadenas enteras. Un float solo se acepta si su
+              valor es entero; un valor fraccionario se rechaza en lugar de
+              perder precision en silencio.
+              """
+              if v is None or isinstance(v, bool):
+                  return None
+              if isinstance(v, int):
+                  return v
+              if isinstance(v, float):
+                  if v != v or v in (float("inf"), float("-inf")):
+                      return None
+                  return int(v) if float(v).is_integer() else None
+              if isinstance(v, str):
+                  s = v.strip()
+                  if not s:
+                      return None
+                  try:
+                      return int(s)
+                  except ValueError:
+                      return None
+              return None
+
+          def to_text(v):
+              """Texto opcional: cadena sin espacios sobrantes o None."""
+              if v is None:
+                  return None
+              if not isinstance(v, str):
+                  return None
+              s = v.strip()
+              return s or None
+
+          data = json.load(open(target, encoding="utf-8"))
+          if not isinstance(data, dict):
+              print("::error::La raíz del JSON no es un objeto."); sys.exit(1)
+
+          # Unicamente `members`. El root no se lee para ningun dato de negocio.
+          members_raw = data.get("members")
+          if not isinstance(members_raw, list):
+              print("::error::El JSON no contiene la lista 'members'."); sys.exit(1)
+          if not members_raw:
+              print("::error::La lista 'members' está vacía."); sys.exit(1)
+
+          members = []
+          history = []
+          seen_ids = set()
+          seen_names = set()
+          skipped = 0
+
+          for m in members_raw:
+              if not isinstance(m, dict):
+                  skipped += 1
+                  continue
+
+              player_id = to_int(m.get("player_id"))
+              if player_id is None:
+                  print("::error::Miembro sin 'player_id' válido."); sys.exit(1)
+
+              name = (m.get("nick_name") or "").strip()
+              if not name:
+                  print(f"::error::Miembro {player_id} sin 'nick_name'."); sys.exit(1)
+
+              aid = to_int(m.get("aid"))
+              if aid is None:
+                  print(f"::error::Miembro {player_id} sin 'aid' válido."); sys.exit(1)
+              if aid != aid_expected:
+                  print(f"::error::Miembro {player_id} con aid {aid} != {aid_expected}."); sys.exit(1)
+
+              if player_id in seen_ids:
+                  print(f"::error::player_id duplicado en la captura: {player_id}"); sys.exit(1)
+              if name in seen_names:
+                  print(f"::error::nick_name duplicado en la captura: {name}"); sys.exit(1)
+              seen_ids.add(player_id)
+              seen_names.add(name)
+
+              level = to_int(m.get("level"))
+              if level is None:
+                  level = to_int(m.get("lv"))
+              if level is None:
+                  level = 7
+
+              members.append({
+                  "alliance_id": aid,
+                  "name": name,
+                  "player_id": player_id,
+                  "rank_label": to_text(m.get("rank_label")),
+                  "rank_code": to_int(m.get("rank_code")),
+                  "power": to_num(m.get("power"), 0),
+                  "kills": to_num(m.get("kills"), 0),
+                  "level": level,
+                  "ll_x": to_num(m.get("x"), None),
+                  "ll_y": to_num(m.get("y"), None),
+                  # Avatar del jugador: el texto se guarda tal como llega,
+                  # tanto URL absoluta como ruta relativa.
+                  "url_avatar": to_text(m.get("avatar_url")),
+              })
+
+              # Metricas de historico: viven en otras tablas, no en alliance_members.
+              history.append({
+                  "player_id": player_id,
+                  "name": name,
+                  # Historico diario: un NULL se registra como 0.
+                  "daily_tech": to_num(m.get("daily_tech"), 0),
+                  "daily_honor": to_num(m.get("daily_honor"), 0),
+                  "week_active": to_num(m.get("active"), 0),
+              })
+
+          if not members:
+              print("::error::No se obtuvo ningún miembro válido."); sys.exit(1)
+
+          os.makedirs("/tmp/sb", exist_ok=True)
+          json.dump(members, open("/tmp/sb/members.json", "w"))
+          json.dump(history, open("/tmp/sb/history.json", "w"))
+          print(f"miembros válidos : {len(members)}")
+          print(f"omitidos         : {skipped}")
+          print(f"nulos->0         : tech={sum(1 for x in history if x['daily_tech'] == 0)} honor={sum(1 for x in history if x['daily_honor'] == 0)}")
+          PY
+
+          echo "import_iso=$import_iso" >> "$GITHUB_OUTPUT"
+          echo "now_ts=$now_ts" >> "$GITHUB_OUTPUT"
+          echo "week_code=$week_code" >> "$GITHUB_OUTPUT"
+          echo "history_date=$history_date" >> "$GITHUB_OUTPUT"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 4) Sincronizacion con Supabase.
+      #    Fuente de verdad: alliance_members.
+      #    joined NUNCA se toma del JSON de la API.
+      #    joined = ahora solo si el jugador es nuevo o esta volviendo.
       #    joined = valor de la tabla si el jugador sigue activo.
       #    joined no se toca cuando el jugador se retira.
       # -----------------------------------------------------------------
@@ -87,6 +325,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IMPORT_ISO: ${{ steps.parse.outputs.import_iso }}
+          NOW_TS: ${{ steps.parse.outputs.now_ts }}
+          WEEK_CODE: ${{ steps.parse.outputs.week_code }}
         run: |
           set -euo pipefail
           echo "::group::DEBUG supabase"
@@ -98,215 +339,210 @@ jobs:
             exit 1
           fi
 
-          IMPORT_ISO=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          if [ -z "${NOW_TS:-}" ] || [ -z "${WEEK_CODE:-}" ]; then
+            echo "::error::El paso 'Parse members payload' no entrego now_ts/week_code. No se escribe nada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
+
           ALLIANCE_ID="${{ env.ALLIANCE_ID }}"
           echo "Import ISO : $IMPORT_ISO"
+          echo "Now TS     : $NOW_TS"
+          echo "Week code  : $WEEK_CODE"
 
-          # ---------- 2a) Construir payload base (SIN joined, retired, rejoin_count) ----------
-          python3 - "$TMP_JSON" "$ALLIANCE_ID" "$IMPORT_ISO" <<'PY'
-          import json, sys, os, datetime, math
-
-          target, alliance_id, iso_import = sys.argv[1:4]
-          aid = int(alliance_id)
-
-          now_ts = datetime.datetime.strptime(iso_import, "%Y-%m-%dT%H:%M:%SZ") \
-                                 .strftime("%Y-%m-%d %H:%M:%S")
-
-          def to_ts(v):
-              if v is None:
-                  return None
-              n = None
-              try:
-                  if isinstance(v, bool):
-                      raise ValueError
-                  n = float(v) if not isinstance(v, str) else float(v.strip())
-              except (ValueError, TypeError):
-                  n = None
-              if n is not None:
-                  if not math.isfinite(n) or n <= 0:
-                      return None
-                  if 1_000_000_000 <= n < 10_000_000_000:
-                      return datetime.datetime.utcfromtimestamp(n).strftime("%Y-%m-%d %H:%M:%S")
-                  if 1_000_000_000_000 <= n < 10_000_000_000_000:
-                      return datetime.datetime.utcfromtimestamp(n / 1000.0).strftime("%Y-%m-%d %H:%M:%S")
-                  return None
-              if isinstance(v, str):
-                  s = v.strip().replace("Z", "+00:00")
-                  try:
-                      dt = datetime.datetime.fromisoformat(s)
-                      if dt.tzinfo is not None:
-                          dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
-                      return dt.strftime("%Y-%m-%d %H:%M:%S")
-                  except ValueError:
-                      return None
-              return None
-
-          def to_num(v, default=0):
-              try:
-                  if v is None:
-                      return default
-                  n = float(v)
-                  if not math.isfinite(n):
-                      return default
-                  return int(n) if n.is_integer() else n
-              except (ValueError, TypeError):
-                  return default
-
-          def to_activity(v):
-              if v is None:
-                  return None
-              try:
-                  n = int(v) if not isinstance(v, bool) else None
-              except (ValueError, TypeError):
-                  return None
-              if n is None or n < 5 or n > 5000:
-                  return None
-              return n
-
-          data = json.load(open(target, encoding="utf-8"))
-          if not isinstance(data, dict):
-              print("::error::La raíz del JSON no es un objeto."); sys.exit(1)
-
-          roster = list(data.get("roster") or []) + list(data.get("inactive") or [])
-
-          meta = {
-              "id": aid,
-              "name": data.get("name"),
-              "as_of": to_ts(data.get("asOf")),
-              "imported_at": iso_import,
-              "tag": data.get("tag"),
-              "server": to_num(data.get("server"), None),
-          }
-
-          # SIN joined (viene del JSON pero se descarta a propósito),
-          # SIN retired, SIN rejoin_count. Se calculan en 2b contra la tabla.
-          members = []
-          bad_activity = 0
-          joined_from_source_ignored = 0
-          seen_names = set()
-          for m in roster:
-              if not isinstance(m, dict):
-                  continue
-              name = (m.get("name") or "").strip()
-              if not name:
-                  continue
-              if name in seen_names:
-                  continue
-              seen_names.add(name)
-
-              if m.get("joined") is not None:
-                  joined_from_source_ignored += 1
-
-              act = to_activity(m.get("activity"))
-              if m.get("activity") is not None and act is None:
-                  bad_activity += 1
-
-              members.append({
-                  "alliance_id": aid,
-                  "name": name,
-                  "activity": act,
-                  "rank": to_num(m.get("rank"), 1),
-                  "power": to_num(m.get("power"), 0),
-                  "kills": to_num(m.get("kills"), 0),
-                  "castle": to_num(m.get("castle"), 7),
-                  "updated_at": now_ts,
-              })
-
-          os.makedirs("/tmp/sb", exist_ok=True)
-          json.dump(meta,    open("/tmp/sb/meta.json", "w"))
-          json.dump(members, open("/tmp/sb/members.json", "w"))
-          print(f"payloads base: meta=1 members={len(members)}")
-          print(f"activity inválidas -> null: {bad_activity}")
-          print(f"joined del origen descartados: {joined_from_source_ignored}")
-          print(f"as_of normalizado: {meta['as_of']!r} (original {data.get('asOf')!r})")
-          PY
-
-          # ---------- 2b) GET estado actual + calcular retired/rejoin/joined ----------
-          echo "→ GET alliance_members (name, retired, rejoin_count, joined)"
-          curl -sS -f -o /tmp/sb/existing.json \
+          # ---------- 4a) GET estado actual + calcular retired/rejoin/joined ----------
+          echo "→ GET alliance_members (uuid, name, player_id, retired, rejoin_count, joined)"
+          code=$(curl -sS -o /tmp/sb/existing.json -w "%{http_code}" \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
-            --max-time 30 --retry 2 --retry-delay 2 \
-            "$SUPABASE_URL/rest/v1/alliance_members?select=name,retired,rejoin_count,joined&alliance_id=eq.$ALLIANCE_ID"
+            --max-time 60 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_members?select=uuid,name,player_id,retired,rejoin_count,joined&alliance_id=eq.$ALLIANCE_ID") || true
+          echo "  HTTP $code"
+          if [ -z "$code" ] || [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "::error::GET alliance_members fallo (HTTP ${code:-000})."
+            head -c 800 /tmp/sb/existing.json 2>/dev/null || true; echo
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
 
-          python3 - "$IMPORT_ISO" <<'PY'
-          import json, sys, datetime
+          python3 - "$IMPORT_ISO" "$NOW_TS" <<'PY'
+          import json, sys, os
 
-          iso = sys.argv[1]
-          now_ts = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%d %H:%M:%S")
+          iso, now_ts = sys.argv[1:3]
 
           existing = json.load(open("/tmp/sb/existing.json"))
           current  = json.load(open("/tmp/sb/members.json"))
 
-          prev = {m["name"]: m for m in existing if m.get("name")}
-          current_names = {m["name"] for m in current}
-          prev_names    = set(prev.keys())
-          prev_retired  = {n for n, m in prev.items() if m.get("retired") is True}
+          # Identidad: primero por player_id; el nombre solo sirve para
+          # enlazar registros antiguos que todavia no tienen player_id.
+          by_id   = {m["player_id"]: m for m in existing if m.get("player_id") is not None}
+          by_name = {}
+          for m in existing:
+              if m.get("name") and m.get("player_id") is None:
+                  by_name.setdefault(m["name"], m)
 
+          # ---------- Pre-flight: colisiones de name (UNIQUE en la tabla) ----------
+          # Si un nick_name entrante ya pertenece a otro player_id, el upsert
+          # violaria la restriccion UNIQUE(name). Se aborta antes de escribir
+          # nada, con un mensaje que indique el conflicto.
+          #
+          # Dos situaciones:
+          #  a) el nombre lo tiene OTRO jugador que no aparece en la captura
+          #     (o que aparece con otro nombre): la fila existente lo ocupa.
+          #  b) intercambio: dos jugadores se toman mutuamente el nombre.
+          incoming = {m["player_id"]: m["name"] for m in current}
+          incoming_names = {}
+          for pid, name in incoming.items():
+              incoming_names.setdefault(name, []).append(pid)
+
+          # Nombres que quedan ocupados tras aplicar la captura.
+          nuevos_nombres = {}
+          for m in existing:
+              pid = m.get("player_id")
+              if pid is None:
+                  continue
+              # si el jugador aparece en la captura, su nombre pasara a ser
+              # el entrante; si no, conserva el que tiene en la tabla.
+              nuevos_nombres.setdefault(incoming.get(pid, m.get("name")), []).append(pid)
+
+          conflicts = []
+          for name, pids in incoming_names.items():
+              if len(pids) > 1:
+                  conflicts.append((name, pids, "varios jugadores de la captura toman el mismo nombre"))
+                  continue
+              pid = pids[0]
+              # el nombre ya lo ocupa otra fila que no es la de este jugador
+              ocupados = [p for p in nuevos_nombres.get(name, []) if p != pid]
+              if ocupados:
+                  conflicts.append((name, [pid], f"el nombre ya pertenece a {ocupados}"))
+                  continue
+              # intercambio: el dueño actual del nombre tambien va a cambiar
+              # de nombre, asi que la fila se actualizaria en un orden que
+              # viola UNIQUE(name).
+              dueno = next((p for p, r in by_id.items() if r.get("name") == name), None)
+              if dueno is not None and dueno != pid and incoming.get(dueno) != name:
+                  conflicts.append((name, [pid],
+                                    f"intercambio con {dueno}, que pasa a llamarse "
+                                    f"'{incoming.get(dueno)}'"))
+
+          if conflicts:
+              print("::error::Conflicto de nombres (name es UNIQUE). No se escribe nada:")
+              for name, pids, detalle in conflicts:
+                  print(f"::error::  nombre '{name}' (player_id {pids}): {detalle}")
+              print("::error::Resuelve el conflicto en Supabase y vuelve a ejecutar.")
+              sys.exit(1)
+
+          matched_uuids = set()
           nuevos   = 0
           vuelven  = 0
           siguen   = 0
+          enlazados = 0
 
           for m in current:
+              pid  = m["player_id"]
               name = m["name"]
-              if name not in prev:
+
+              prev = by_id.get(pid)
+              if prev is None:
+                  prev = by_name.get(name)
+
+              if prev is None:
                   # nuevo: joined=ahora, rejoin_count=0, retired=false
                   m["joined"]       = now_ts
                   m["rejoin_count"] = 0
                   m["retired"]      = False
                   nuevos += 1
-              else:
-                  p = prev[name]
-                  if p.get("retired") is True:
-                      # vuelve: joined=ahora, rejoin_count+1, retired=false
-                      m["joined"]       = now_ts
-                      m["rejoin_count"] = int(p.get("rejoin_count") or 0) + 1
-                      m["retired"]      = False
-                      vuelven += 1
-                  else:
-                      # sigue activo: preservar joined y rejoin_count de la tabla
-                      m["joined"]       = p.get("joined") or now_ts
-                      m["rejoin_count"] = int(p.get("rejoin_count") or 0)
-                      m["retired"]      = False
-                      siguen += 1
+                  continue
 
-          vanished = sorted(prev_names - current_names - prev_retired)
+              uuid_prev = prev.get("uuid")
+              matched_uuids.add(uuid_prev)
+
+              if prev.get("player_id") is None:
+                  # Registro antiguo: se enlaza con el player_id de la API.
+                  m["_link_uuid"] = uuid_prev
+                  enlazados += 1
+
+              if prev.get("retired") is True:
+                  # vuelve: joined=ahora, rejoin_count+1, retired=false
+                  m["joined"]       = now_ts
+                  m["rejoin_count"] = int(prev.get("rejoin_count") or 0) + 1
+                  m["retired"]      = False
+                  vuelven += 1
+              else:
+                  # sigue activo: preservar joined y rejoin_count de la tabla
+                  m["joined"]       = prev.get("joined") or now_ts
+                  m["rejoin_count"] = int(prev.get("rejoin_count") or 0)
+                  m["retired"]      = False
+                  siguen += 1
+
+          # Los miembros ya retirados que no aparecen se dejan intactos.
+          vanished = []
+          for m in existing:
+              if m.get("retired") is True:
+                  continue
+              if m.get("uuid") in matched_uuids:
+                  continue
+              vanished.append({
+                  "uuid": m.get("uuid"),
+                  "name": m.get("name"),
+                  "player_id": m.get("player_id"),
+              })
 
           json.dump(current,  open("/tmp/sb/members.json", "w"))
           json.dump(vanished, open("/tmp/sb/vanished.json", "w"))
           print(f"actuales       : {len(current)}")
-          print(f"previos        : {len(prev_names)}")
+          print(f"previos        : {len(existing)}")
           print(f"nuevos         : {nuevos}   (joined=ahora, rejoin_count=0)")
           print(f"vuelven        : {vuelven} (joined=ahora, rejoin_count+1)")
           print(f"siguen activos : {siguen}  (joined preservado)")
+          print(f"enlazados      : {enlazados} (player_idNull -> player_id de la API)")
           print(f"desaparecidos  : {len(vanished)} -> retired=true (joined no se toca)")
           PY
 
-          # ---------- 2c) Upsert alliance_meta ----------
-          echo "→ upsert alliance_meta"
-          code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
-            -X POST "$SUPABASE_URL/rest/v1/alliance_meta?on_conflict=id" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            -H "Content-Type: application/json" \
-            -H "Prefer: resolution=merge-duplicates,return=minimal" \
-            --max-time 30 --retry 2 --retry-delay 2 \
-            --data-binary @/tmp/sb/meta.json) || true
-          echo "  HTTP $code"
-          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
-            echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
-            echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
+          # ---------- 4b) Enlazar registros antiguos que no tienen player_id ----------
+          LINK_N=$(python3 -c "import json;print(len([m for m in json.load(open('/tmp/sb/members.json')) if m.get('_link_uuid')]))")
+          if [ "$LINK_N" -gt 0 ]; then
+            echo "→ PATCH player_id para $LINK_N registros antiguos"
+            python3 -c "import json;m=json.load(open('/tmp/sb/members.json'));json.dump([{'uuid':x['_link_uuid'],'player_id':x['player_id']} for x in m if x.get('_link_uuid')],open('/tmp/sb/links.json','w'))"
+            LINKS_N=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/links.json'))))")
+            for i in $(seq 1 "$LINKS_N"); do
+              LINK_UUID=$(python3 -c "import json;print(json.load(open('/tmp/sb/links.json'))[$i-1]['uuid'])")
+              LINK_PID=$(python3 -c "import json;print(json.load(open('/tmp/sb/links.json'))[$i-1]['player_id'])")
+              code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
+                -X PATCH "$SUPABASE_URL/rest/v1/alliance_members?uuid=eq.$LINK_UUID" \
+                -H "apikey: $SUPABASE_KEY" \
+                -H "Authorization: Bearer $SUPABASE_KEY" \
+                -H "Content-Type: application/json" \
+                -H "Prefer: return=minimal" \
+                --max-time 60 --retry 2 --retry-delay 2 \
+                --data-binary "{\"player_id\":$LINK_PID}") || true
+              echo "  enlace $i/$LINKS_N HTTP $code"
+              if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+                echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
+                echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
+              fi
+            done
           fi
 
-          # ---------- 2d) Upsert alliance_members ----------
+          # ---------- 4c) Upsert alliance_members ----------
+          python3 - <<'PY'
+          import json
+          members = json.load(open("/tmp/sb/members.json"))
+          for m in members:
+              m.pop("_link_uuid", None)
+          json.dump(members, open("/tmp/sb/members.json", "w"))
+          PY
+
           echo "→ upsert alliance_members"
           code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
-            -X POST "$SUPABASE_URL/rest/v1/alliance_members?on_conflict=name" \
+            -X POST "$SUPABASE_URL/rest/v1/alliance_members?on_conflict=player_id" \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
             -H "Content-Type: application/json" \
             -H "Prefer: resolution=merge-duplicates,return=minimal" \
-            --max-time 30 --retry 2 --retry-delay 2 \
+            --max-time 120 --retry 2 --retry-delay 2 \
             --data-binary @/tmp/sb/members.json) || true
           echo "  HTTP $code"
           if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
@@ -314,34 +550,33 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
           fi
 
-          # ---------- 2e) PATCH desaparecidos -> retired=true (NO toca joined) ----------
+          # ---------- 4d) PATCH desaparecidos -> retired=true (NO toca joined) ----------
           VANISHED_N=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")
           if [ "$VANISHED_N" -gt 0 ]; then
-            python3 - "$IMPORT_ISO" <<'PY'
-          import json, sys, datetime
-          iso = sys.argv[1]
-          now_ts = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%d %H:%M:%S")
-          names = json.load(open("/tmp/sb/vanished.json"))
-          in_list = ",".join('"' + n.replace('"', '\\"') + '"' for n in names)
-          # OJO: solo retired y updated_at. joined NO se envía.
-          open("/tmp/sb/patch_body.json", "w").write(json.dumps({"retired": True, "updated_at": now_ts}))
-          open("/tmp/sb/vanished_filter.txt", "w").write(in_list)
-          PY
-            NAMES=$(cat /tmp/sb/vanished_filter.txt)
+            # OJO: solo retired y updated_at. joined NO se envia.
+            # El PATCH se aplica por uuid: nunca sobre la tabla completa.
+            python3 -c "import json;v=json.load(open('/tmp/sb/vanished.json'));json.dump({'retired':True,'updated_at':'$NOW_TS'},open('/tmp/sb/patch_body.json','w'));json.dump([x['uuid'] for x in v if x.get('uuid')],open('/tmp/sb/vanished_uuids.json','w'))"
             echo "→ PATCH retired=true para $VANISHED_N miembros"
-            code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
-              -X PATCH "$SUPABASE_URL/rest/v1/alliance_members?name=in.($NAMES)&alliance_id=eq.$ALLIANCE_ID" \
-              -H "apikey: $SUPABASE_KEY" \
-              -H "Authorization: Bearer $SUPABASE_KEY" \
-              -H "Content-Type: application/json" \
-              -H "Prefer: return=minimal" \
-              --max-time 30 --retry 2 --retry-delay 2 \
-              --data-binary @/tmp/sb/patch_body.json) || true
-            echo "  HTTP $code"
-            if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
-              echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
-              echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
-            fi
+
+            # PATCH por uuid: PostgREST no admite uuid=in.(...) sin filtro por columna única
+            python3 -c "import json;uuids=json.load(open('/tmp/sb/vanished_uuids.json'));chunks=[uuids[i:i+50] for i in range(0,len(uuids),50)];json.dump(chunks,open('/tmp/sb/vanished_chunks.json','w'))"
+            CHUNKS=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished_chunks.json'))))")
+            for i in $(seq 1 "$CHUNKS"); do
+              FILTER=$(python3 -c "import json;c=json.load(open('/tmp/sb/vanished_chunks.json'))[$i-1];print(','.join('\"'+u+'\"' for u in c))")
+              code=$(curl -sS -o /tmp/sb/resp.txt -w "%{http_code}" \
+                -X PATCH "$SUPABASE_URL/rest/v1/alliance_members?uuid=in.($FILTER)" \
+                -H "apikey: $SUPABASE_KEY" \
+                -H "Authorization: Bearer $SUPABASE_KEY" \
+                -H "Content-Type: application/json" \
+                -H "Prefer: return=minimal" \
+                --max-time 60 --retry 2 --retry-delay 2 \
+                --data-binary @/tmp/sb/patch_body.json) || true
+              echo "  lote $i/$CHUNKS HTTP $code"
+              if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+                echo "  respuesta:"; head -c 800 /tmp/sb/resp.txt; echo
+                echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; exit 1
+              fi
+            done
           else
             echo "sin desaparecidos"
           fi
@@ -350,11 +585,277 @@ jobs:
           echo "OK: Supabase sincronizado."
           echo "::endgroup::"
 
+      # -----------------------------------------------------------------
+      # 5) Historicos diarios: alliance_tech y alliance_honor.
+      #    Un registro por jugador capturado. Los NULL se registran como 0.
+      #    Se conservan hasta 14 registros por jugador.
+      # -----------------------------------------------------------------
+      - name: Sync daily histories (tech + honor)
+        id: histories
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NOW_TS: ${{ steps.parse.outputs.now_ts }}
+          HISTORY_DATE: ${{ steps.parse.outputs.history_date }}
+          TECH_HISTORY_LIMIT: ${{ env.TECH_HISTORY_LIMIT }}
+          HONOR_HISTORY_LIMIT: ${{ env.HONOR_HISTORY_LIMIT }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG historicos"
+
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::error::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          if [ -z "${NOW_TS:-}" ] || [ -z "${HISTORY_DATE:-}" ]; then
+            echo "::error::El paso 'Parse members payload' no entrego now_ts/history_date. No se escribe nada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          python3 - "$NOW_TS" "$HISTORY_DATE" <<'PY'
+          import json, sys, os, urllib.request, urllib.error
+
+          now_ts = sys.argv[1]
+          history_date = sys.argv[2]
+          SB_URL = os.environ["SUPABASE_URL"]
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          TECH_MAX = int(os.environ["TECH_HISTORY_LIMIT"])
+          HONOR_MAX = int(os.environ["HONOR_HISTORY_LIMIT"])
+
+          def api(method, path, body=None):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+                  "Content-Type": "application/json",
+              }
+              if method in ("POST", "PATCH", "DELETE"):
+                  headers["Prefer"] = "return=minimal"
+              req = urllib.request.Request(url, data=body, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else []
+              except urllib.error.HTTPError as e:
+                  print(f"::error::{method} {path} HTTP {e.code}: {e.read().decode()[:400]}")
+                  sys.exit(1)
+
+          history = json.load(open("/tmp/sb/history.json"))
+
+          def sync_history(table, value_field, max_rows):
+              """Un registro por jugador y dia local (UTC-2).
+
+              Si el jugador ya tiene un registro del dia, se actualiza el
+              mas reciente en vez de insertar otro. La consulta es por
+              jugador: nunca se recorre la tabla completa, de modo que el
+              limite de filas de PostgREST no puede truncar el historico.
+              """
+              inserts = 0
+              updates = 0
+              purgas  = 0
+
+              for m in history:
+                  pid = m["player_id"]
+                  rows = api("GET", f"{table}"
+                                 f"?select=uuid,created_at&player_id=eq.{pid}"
+                                 f"&order=created_at.asc,uuid.asc")
+                  if not isinstance(rows, list):
+                      rows = []
+
+                  # Los timestamps son naive en UTC-2: el dia local es el
+                  # prefijo de la fecha de created_at.
+                  same_day = [r for r in rows
+                              if str(r.get("created_at") or "")[:10] == history_date]
+                  same_day.sort(key=lambda r: (str(r.get("created_at") or ""), str(r.get("uuid") or "")))
+
+                  payload = {
+                      value_field: m[value_field],
+                      "update": now_ts,
+                  }
+
+                  if same_day:
+                      keep = same_day[-1]
+                      api("PATCH", f"{table}?uuid=eq.{keep['uuid']}",
+                          json.dumps(payload).encode("utf-8"))
+                      updates += 1
+                      # Duplicados del mismo dia: se elimina el mas antiguo.
+                      for r in same_day[:-1]:
+                          if r.get("uuid"):
+                              api("DELETE", f"{table}?uuid=eq.{r['uuid']}")
+                              purgas += 1
+                  else:
+                      body = {
+                          "player_id": pid,
+                          value_field: m[value_field],
+                          "created_at": now_ts,
+                          "update": now_ts,
+                      }
+                      if table == "alliance_tech":
+                          body["player"] = m["name"]
+                      api("POST", table, json.dumps(body).encode("utf-8"))
+                      inserts += 1
+
+                  # Retencion: como maximo max_rows registros por jugador.
+                  filas = api("GET", f"{table}"
+                                    f"?select=uuid,created_at&player_id=eq.{pid}"
+                                    f"&order=created_at.asc,uuid.asc")
+                  if len(filas) > max_rows:
+                      for r in filas[: len(filas) - max_rows]:
+                          if r.get("uuid"):
+                              api("DELETE", f"{table}?uuid=eq.{r['uuid']}")
+                              purgas += 1
+
+              print(f"  {table}: {inserts} insertados, {updates} actualizados, {purgas} purgados"
+                    f" (max {max_rows} por jugador)")
+
+          sync_history("alliance_tech", "daily_tech", TECH_MAX)
+          sync_history("alliance_honor", "daily_honor", HONOR_MAX)
+          PY
+
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 6) Actividad semanal: alliance_active.
+      #    week_code = YYSS (año ISO + semana ISO, en UTC).
+      #    Si el jugador ya tiene un registro de la semana, se actualiza.
+      #    Se conservan hasta 5 registros por jugador.
+      # -----------------------------------------------------------------
+      - name: Sync weekly activity
+        id: active
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NOW_TS: ${{ steps.parse.outputs.now_ts }}
+          WEEK_CODE: ${{ steps.parse.outputs.week_code }}
+          ACTIVE_HISTORY_LIMIT: ${{ env.ACTIVE_HISTORY_LIMIT }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG actividad semanal"
+
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::error::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          if [ -z "${NOW_TS:-}" ] || [ -z "${WEEK_CODE:-}" ]; then
+            echo "::error::El paso 'Parse members payload' no entrego now_ts/week_code. No se escribe nada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          python3 - "$NOW_TS" "$WEEK_CODE" <<'PY'
+          import json, sys, os, urllib.request, urllib.error
+
+          now_ts = sys.argv[1]
+          week_code = int(sys.argv[2])
+          SB_URL = os.environ["SUPABASE_URL"]
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          ACTIVE_MAX = int(os.environ["ACTIVE_HISTORY_LIMIT"])
+
+          # El week_code lo calcula el paso de parseo con el mismo instante
+          # de referencia: 2026 semana 51 -> 2651
+          print(f"week_code : {week_code}")
+
+          def api(method, path, body=None):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+                  "Content-Type": "application/json",
+              }
+              if method in ("POST", "PATCH", "DELETE"):
+                  headers["Prefer"] = "return=minimal"
+              req = urllib.request.Request(url, data=body, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else []
+              except urllib.error.HTTPError as e:
+                  print(f"::error::{method} {path} HTTP {e.code}: {e.read().decode()[:400]}")
+                  sys.exit(1)
+              except urllib.error.URLError as e:
+                  print(f"::error::{method} {path} no se pudo conectar: {e.reason}")
+                  sys.exit(1)
+
+          history = json.load(open("/tmp/sb/history.json"))
+
+          inserts = 0
+          updates = 0
+          purgas  = 0
+
+          for m in history:
+              pid = m["player_id"]
+
+              # Historial del jugador: se consulta por jugador para no
+              # depender del limite global de filas de PostgREST.
+              filas = api("GET", f"alliance_active"
+                                f"?select=uuid,week_code,week_active,created_at"
+                                f"&player_id=eq.{pid}"
+                                f"&order=created_at.asc,uuid.asc")
+              if not isinstance(filas, list):
+                  filas = []
+
+              semana = [r for r in filas if r.get("week_code") == week_code]
+              if len(semana) > 1:
+                  print(f"::error::Registros duplicados en alliance_active para player_id {pid} "
+                        f"y week_code {week_code}.")
+                  sys.exit(1)
+
+              if semana:
+                  # Actualiza la semana actual. El PATCH filtra por uuid Y por
+                  # week_code, y no modifica created_at ni week_code.
+                  api("PATCH", f"alliance_active?uuid=eq.{semana[0]['uuid']}&week_code=eq.{week_code}",
+                      json.dumps({
+                          "week_active": m["week_active"],
+                          "update": now_ts,
+                      }).encode("utf-8"))
+                  updates += 1
+              else:
+                  api("POST", "alliance_active", json.dumps({
+                      "player_id": pid,
+                      "week_active": m["week_active"],
+                      "week_code": week_code,
+                      "created_at": now_ts,
+                      "update": now_ts,
+                  }).encode("utf-8"))
+                  inserts += 1
+
+              # Retencion: como maximo ACTIVE_MAX semanas por jugador.
+              filas = api("GET", f"alliance_active"
+                                f"?select=uuid,created_at&player_id=eq.{pid}"
+                                f"&order=created_at.asc,uuid.asc")
+              if len(filas) > ACTIVE_MAX:
+                  for r in filas[: len(filas) - ACTIVE_MAX]:
+                      if r.get("uuid"):
+                          api("DELETE", f"alliance_active?uuid=eq.{r['uuid']}")
+                          purgas += 1
+
+          print(f"  alliance_active: {inserts} insertados, {updates} actualizados, "
+                f"{purgas} purgados (max {ACTIVE_MAX} por jugador)")
+          PY
+
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "::endgroup::"
+
       - name: Notice - Sync result
         if: always()
         run: |
-          echo "Sync Supabase ok: ${{ steps.supabase.outputs.ok }}"
-          if [ "${{ steps.supabase.outputs.ok }}" != "true" ]; then
-            echo "::error::La sincronización con Supabase falló. Revisa los logs de 'Sync to Supabase'."
+          echo "Snapshot actualizado : ${{ steps.snapshot.outputs.changed }}"
+          echo "Supabase sincronizado : ${{ steps.supabase.outputs.ok }}"
+          echo "Historicos ok         : ${{ steps.histories.outputs.ok }}"
+          echo "Actividad semanal ok   : ${{ steps.active.outputs.ok }}"
+          if [ "${{ steps.supabase.outputs.ok }}" != "true" ] \
+            || [ "${{ steps.histories.outputs.ok }}" != "true" ] \
+            || [ "${{ steps.active.outputs.ok }}" != "true" ]; then
+            echo "::error::La sincronización falló. Revisa los logs del paso correspondiente."
             exit 1
           fi

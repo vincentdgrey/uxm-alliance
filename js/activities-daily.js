@@ -89,7 +89,7 @@
     { "code": "WOOD", "group": "FARM", "icon": "lumberyard", "point": 12.5, "codebs": "" },
 
     { "code": "CON1SP", "group": "BUILD", "icon": "speedup-build", "point": 150, "codebs": "BUILD" },
-    { "code": "CONMGH", "group": "BUILD", "icon": "might-building", "point": 29, "codebs": "BUILD" },
+    { "code": "CONMGH", "group": "BUILD", "icon": "might-building", "point": 30, "codebs": "BUILD" },
 
     { "code": "CRVNUR", "group": "OPER", "icon": "caravan-ur", "point": 300000, "codebs": "" },
     { "code": "OPENUR", "group": "OPER", "icon": "black-ops-swag", "point": 225000, "codebs": "" },
@@ -106,6 +106,9 @@
     { "code": "SHRDSS", "group": "HERO", "icon": "shard-ssr", "point": 8750, "codebs": "" },
     { "code": "SHRDUR", "group": "HERO", "icon": "shard-ur", "point": 25000, "codebs": "" },
     { "code": "SKILLB", "group": "HERO", "icon": "skill-badge", "point": 25, "codebs": "" },
+
+    { "code": "WEAPON", "group": "HERO", "icon": "shard-weapon.webp", "point": 25000, "codebs": "" },
+    { "code": "WAKEUP", "group": "HERO", "icon": "shard-awakening.webp", "point": 25000, "codebs": "" },
 
     { "code": "TCKHER", "group": "TAVERN", "icon": "ticket-hero", "point": 4500, "codebs": "HEROE" },
     { "code": "SAVETH", "group": "TAVERN", "icon": "lock", "point": "", "codebs": "" },
@@ -125,6 +128,7 @@
     { "code": "DYHERBS", "group": "FOCUS", "icon": "garden", "point": "", "codebs": "" },
     { "code": "DYGRAIN", "group": "FOCUS", "icon": "farm", "point": "", "codebs": "" },
     { "code": "DYWOOD", "group": "FOCUS", "icon": "lumberyard", "point": "", "codebs": "" },
+    { "code": "DYFARMS", "group": "FOCUS", "icon": "farm", "point": "", "codebs": "" },
     { "code": "DYSOLDIER", "group": "FOCUS", "icon": "soldier-t7", "point": "", "codebs": "SOLDIER" },
     { "code": "DYHOSPITAL", "group": "FOCUS", "icon": "speedup-healing", "point": "", "codebs": "" },
     { "code": "SHIELD", "group": "FOCUS", "icon": "shield", "point": "", "codebs": "" },
@@ -184,122 +188,173 @@
     { "phase": "P06", "desc": "Phase 6 : Raid the Enemy" }
   ];
 
+  /* Programacion diaria del Duelo de Alianzas.
+     Cada entrada declara un dia (noday y phase) y la lista de tareas de
+     ese dia. El nombre del dia se deriva de noday y cada tarea declara
+     unicamente lo que la distingue: evento, actividad, horario y flags.
+
+     Para mover o corregir una actividad existente basta editar su bloque
+     de dia. Para anadir una actividad nueva hay que registrar ademas su
+     ficha en ACTIVITY_CODE (icono y puntos) y sus textos en el archivo
+     i18n de la pagina. */
   var DAILY = [
-    { "noday": 1, "day": "Mon", "event": "US", "phase": "PH01", "code_task": "UNDEAD", "server_time": "" },
+    {
+      "noday": 1, "phase": "PH01", "tasks": [
+        { "event": "US", "code_task": "UNDEAD", "server_time": "" },
 
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "ANTX", "server_time": "", "ani": "S" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "FALCON", "server_time": "", "flag": "S" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVESS", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "RAVFRT", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "STMN", "server_time": "", "ani": "S" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "EPIUR", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "GRAIN", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "WOOD", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "AD", "phase": "PH01", "code_task": "HERBS", "server_time": "" },
+        { "event": "AD", "code_task": "ANTX", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "FALCON", "server_time": "", "flag": "S" },
+        { "event": "AD", "code_task": "RAVESS", "server_time": "" },
+        { "event": "AD", "code_task": "RAVFRT", "server_time": "" },
+        { "event": "AD", "code_task": "STMN", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "EPIUR", "server_time": "" },
+        { "event": "AD", "code_task": "GRAIN", "server_time": "" },
+        { "event": "AD", "code_task": "WOOD", "server_time": "" },
+        { "event": "AD", "code_task": "HERBS", "server_time": "" },
 
-    { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "FREETH", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "SAVETS", "server_time": "" },
-    { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "DYSOLDIER", "server_time": "" },
-    
-    { "noday": 1, "day": "Mon", "event": "DY", "phase": "PH01", "code_task": "DEMONZ", "server_time": "" },
+        { "event": "DY", "code_task": "FREETH", "server_time": "" },
+        { "event": "DY", "code_task": "SAVETS", "server_time": "" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
 
-    { "noday": 2, "day": "Tue", "event": "AD", "phase": "PH02", "code_task": "TCKSUR", "server_time": "" },
-    { "noday": 2, "day": "Tue", "event": "AD", "phase": "PH02", "code_task": "CON1SP", "server_time": "", "ani": "S" },
-    { "noday": 2, "day": "Tue", "event": "AD", "phase": "PH02", "code_task": "CONMGH", "server_time": "", "ani": "S" },
-    { "noday": 2, "day": "Tue", "event": "AD", "phase": "PH02", "code_task": "CRVNUR", "server_time": "", "flag": "W" },
-    { "noday": 2, "day": "Tue", "event": "AD", "phase": "PH02", "code_task": "OPENUR", "server_time": "", "flag": "W" },
+        { "event": "DY", "code_task": "DEMONZ", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 2, "phase": "PH02", "tasks": [
+        { "event": "AD", "code_task": "WEAPON", "server_time": "" },
+        { "event": "AD", "code_task": "TCKSUR", "server_time": "" },
+        { "event": "AD", "code_task": "CON1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "CONMGH", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "CRVNUR", "server_time": "", "flag": "W" },
+        { "event": "AD", "code_task": "OPENUR", "server_time": "", "flag": "W" },
 
-    { "noday": 2, "day": "Tue", "event": "DY", "phase": "PH02", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
-    { "noday": 2, "day": "Tue", "event": "DY", "phase": "PH02", "code_task": "DYELITE", "server_time": "" },
-    { "noday": 2, "day": "Tue", "event": "DY", "phase": "PH02", "code_task": "FREETH", "server_time": "" },
-    { "noday": 2, "day": "Tue", "event": "DY", "phase": "PH02", "code_task": "DYSOLDIER", "server_time": "" },
+        { "event": "DY", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
+        { "event": "DY", "code_task": "DYELITE", "server_time": "" },
+        { "event": "DY", "code_task": "FREETH", "server_time": "" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
 
-    { "noday": 2, "day": "Tue", "event": "DY", "phase": "PH02", "code_task": "DEMONR", "server_time": "" },
+        { "event": "DY", "code_task": "DEMONR", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 3, "phase": "PH03", "tasks": [
+        { "event": "AD", "code_task": "RAVCH1", "server_time": "" },
+        { "event": "AD", "code_task": "STDSCR", "server_time": "" },
+        { "event": "AD", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "TCHMGH", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "FALCON", "server_time": "", "flag": "S" },
 
-    { "noday": 3, "day": "Wed", "event": "AD", "phase": "PH03", "code_task": "RAVCH1", "server_time": "" },
-    { "noday": 3, "day": "Wed", "event": "AD", "phase": "PH03", "code_task": "STDSCR", "server_time": "" },
-    { "noday": 3, "day": "Wed", "event": "AD", "phase": "PH03", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
-    { "noday": 3, "day": "Wed", "event": "AD", "phase": "PH03", "code_task": "TCHMGH", "server_time": "", "ani": "S" },
-    { "noday": 3, "day": "Wed", "event": "AD", "phase": "PH03", "code_task": "FALCON", "server_time": "", "flag": "S" },
+        { "event": "DY", "code_task": "SAVETH", "server_time": "" },
+        { "event": "DY", "code_task": "FREETS", "server_time": "" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
 
-    { "noday": 3, "day": "Wed", "event": "DY", "phase": "PH03", "code_task": "SAVETH", "server_time": "" },
-    { "noday": 3, "day": "Wed", "event": "DY", "phase": "PH03", "code_task": "FREETS", "server_time": "" },
-    { "noday": 3, "day": "Wed", "event": "DY", "phase": "PH03", "code_task": "DYSOLDIER", "server_time": "" },
+        { "event": "DY", "code_task": "DEMONW", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 4, "phase": "PH04", "tasks": [
+        { "event": "AD", "code_task": "WAKEUP", "server_time": "" },
+        { "event": "AD", "code_task": "TCKHER", "server_time": "" },
+        { "event": "AD", "code_task": "ANTX", "server_time": "" },
+        { "event": "AD", "code_task": "SHRDSR", "server_time": "" },
+        { "event": "AD", "code_task": "SHRDSS", "server_time": "" },
+        { "event": "AD", "code_task": "SHRDUR", "server_time": "" },
+        { "event": "AD", "code_task": "SKILLB", "server_time": "" },
 
-    { "noday": 3, "day": "Wed", "event": "DY", "phase": "PH03", "code_task": "DEMONW", "server_time": "" },
+        { "event": "DY", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
+        { "event": "DY", "code_task": "DYELITE", "server_time": "" },
+        { "event": "DY", "code_task": "FREETS", "server_time": "" },
+        { "event": "DY", "code_task": "DYBOTWAR", "server_time": "" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
 
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "TCKHER", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "ANTX", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "SHRDSR", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "SHRDSS", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "SHRDUR", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "AD", "phase": "PH04", "code_task": "SKILLB", "server_time": "" },
+        { "event": "DY", "code_task": "DEMONZ", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 5, "phase": "PH05", "tasks": [
+        { "event": "AD", "code_task": "SOLDT10", "server_time": "", "flag": "S", "ani": "S" },
+        { "event": "AD", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "FALCON", "server_time": "", "flag": "S" },
+        { "event": "AD", "code_task": "CON1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "CONMGH", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "TCHMGH", "server_time": "", "ani": "S" },
 
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DYELITE", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "FREETS", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DYBOTWAR", "server_time": "" },
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DYSOLDIER", "server_time": "" },
-    
-    { "noday": 4, "day": "Thu", "event": "DY", "phase": "PH04", "code_task": "DEMONZ", "server_time": "" },
+        { "event": "ROY", "code_task": "SCRAMBLE", "server_time": "12:00:00", "server_duration": "02:00:00", "flag": "A", "ani": "A" },
+        { "event": "BEX", "code_task": "ELIXIR", "server_time": "09:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
+        { "event": "BEX", "code_task": "ELIXIR", "server_time": "18:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
+        { "event": "BEX", "code_task": "ELIXIR", "server_time": "22:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
+        { "event": "DY", "code_task": "FREETH", "server_time": "" },
+        { "event": "DY", "code_task": "FREETS", "server_time": "" },
+        { "event": "DY", "code_task": "DYBOTWAR", "server_time": "" },
+        { "event": "DY", "code_task": "DYHOSPITAL", "server_time": "", "flag": "W" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
 
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "SOLDT10", "server_time": "", "flag": "S", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "FALCON", "server_time": "", "flag": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "CON1SP", "server_time": "", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "CONMGH", "server_time": "", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "AD", "phase": "PH05", "code_task": "TCHMGH", "server_time": "", "ani": "S" },
+        { "event": "DY", "code_task": "DEMONR", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 6, "phase": "PH06", "tasks": [
+        { "event": "AD", "code_task": "CON1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
+        { "event": "AD", "code_task": "HEA1SP", "server_time": "" },
+        { "event": "AD", "code_task": "SOLDDFT", "server_time": "" },
+        { "event": "AD", "code_task": "SOLDLST", "server_time": "" },
+        { "event": "AD", "code_task": "SOLDMTC", "server_time": "" },
+        { "event": "AD", "code_task": "CRVNUR", "server_time": "", "flag": "W" },
+        { "event": "AD", "code_task": "OPENUR", "server_time": "", "flag": "W" },
 
-    { "noday": 5, "day": "Fri", "event": "ROY", "phase": "PH05", "code_task": "SCRAMBLE", "server_time": "12:00:00", "server_duration": "02:00:00", "flag": "A", "ani": "A" },
-    { "noday": 5, "day": "Fri", "event": "BEX", "phase": "PH05", "code_task": "ELIXIR", "server_time": "09:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "BEX", "phase": "PH05", "code_task": "ELIXIR", "server_time": "18:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "BEX", "phase": "PH05", "code_task": "ELIXIR", "server_time": "22:00:00", "server_duration": "00:30:00", "flag": "I", "ani": "S" },
-    { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "FREETH", "server_time": "" },
-    { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "FREETS", "server_time": "" },
-    { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "DYBOTWAR", "server_time": "" },
-    { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "DYHOSPITAL", "server_time": "", "flag": "W" },
-    
-    { "noday": 5, "day": "Fri", "event": "DY", "phase": "PH05", "code_task": "DEMONR", "server_time": "" },
+        { "event": "EQ", "code_task": "EQGEAR", "server_time": "" },
+        { "event": "EQ", "code_task": "EQBPRN", "server_time": "" },
+        { "event": "DY", "code_task": "FREETH", "server_time": "" },
+        { "event": "DY", "code_task": "FREETS", "server_time": "" },
+        { "event": "DY", "code_task": "SHIELD", "server_time": "00:00:00", "server_duration": "23:00:00", "flag": "W", "ani": "A" },
+        { "event": "DY", "code_task": "DYWALL", "server_time": "00:00:00", "server_duration": "23:00:00", "flag": "W", "ani": "A" },
 
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "CON1SP", "server_time": "", "ani": "S" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "TCH1SP", "server_time": "", "ani": "S" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "HEA1SP", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLDDFT", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLDLST", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "SOLDMTC", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "CRVNUR", "server_time": "", "flag": "W" },
-    { "noday": 6, "day": "Sat", "event": "AD", "phase": "PH06", "code_task": "OPENUR", "server_time": "", "flag": "W" },
+        { "event": "KVK", "code_task": "KWAR", "server_time": "12:00:00", "server_duration": "02:00:00", "flag": "S", "ani": "S" },
 
-    { "noday": 6, "day": "Sat", "event": "EQ", "phase": "PH06", "code_task": "EQGEAR", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "EQ", "phase": "PH06", "code_task": "EQBPRN", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "DY", "phase": "PH06", "code_task": "FREETH", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "DY", "phase": "PH06", "code_task": "FREETS", "server_time": "" },
-    { "noday": 6, "day": "Sat", "event": "DY", "phase": "PH06", "code_task": "SHIELD", "server_time": "00:00:00", "server_duration": "23:00:00", "flag": "W", "ani": "A" },
-    { "noday": 6, "day": "Sat", "event": "DY", "phase": "PH06", "code_task": "DYWALL", "server_time": "00:00:00", "server_duration": "23:00:00", "flag": "W", "ani": "A" },
+        { "event": "DY", "code_task": "DEMONW", "server_time": "" }
+      ]
+    },
+    {
+      "noday": 0, "phase": "PH00", "tasks": [
+        { "event": "DY", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
+        { "event": "DY", "code_task": "DYELITE", "server_time": "" },
+        { "event": "DY", "code_task": "DYBOTT", "server_time": "" },
+        { "event": "DY", "code_task": "DYFARMS", "server_time": "16:30:00", "server_duration": "08:00:00" },
+        { "event": "DY", "code_task": "FREETH", "server_time": "" },
+        { "event": "DY", "code_task": "SAVETS", "server_time": "" },
+        { "event": "DY", "code_task": "DYSOLDIER", "server_time": "" },
+        { "event": "DY", "code_task": "DYHOSPITAL", "server_time": "", "flag": "W" },
 
-    { "noday": 6, "day": "Sat", "event": "KVK", "phase": "PH06", "code_task": "KWAR", "server_time": "12:00:00", "server_duration": "02:00:00", "flag": "S", "ani": "S" },
+        { "event": "EQ", "code_task": "EQGEAR", "server_time": "" },
+        { "event": "EQ", "code_task": "EQBPRN", "server_time": "" },
 
-    { "noday": 6, "day": "Sat", "event": "DY", "phase": "PH06", "code_task": "DEMONW", "server_time": "" },
-
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYFALCON", "server_time": "", "flag": "A" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYELITE", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYBOTT", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYGRAIN", "server_time": "16:30:00", "server_duration": "08:00:00" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYWOOD", "server_time": "16:30:00", "server_duration": "08:00:00" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "FREETH", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "SAVETS", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "DY", "phase": "PH00", "code_task": "DYSOLDIER", "server_time": "" },
-
-    { "noday": 0, "day": "Sun", "event": "EQ", "phase": "PH00", "code_task": "EQGEAR", "server_time": "" },
-    { "noday": 0, "day": "Sun", "event": "EQ", "phase": "PH00", "code_task": "EQBPRN", "server_time": "" },
-
-    { "noday": 0, "day": "Sun", "event": "CUM", "phase": "PH00", "code_task": "CUMULUS", "server_time": "02:00:00", "server_duration": "00:30:00", "ani": "S" },
-    { "noday": 0, "day": "Sun", "event": "CUM", "phase": "PH00", "code_task": "CUMULUS", "server_time": "09:00:00", "server_duration": "00:30:00", "ani": "S" },
-    { "noday": 0, "day": "Sun", "event": "CUM", "phase": "PH00", "code_task": "CUMULUS", "server_time": "18:00:00", "server_duration": "00:30:00", "ani": "S" },
-    { "noday": 0, "day": "Sun", "event": "CUM", "phase": "PH00", "code_task": "CUMULUS", "server_time": "23:00:00", "server_duration": "00:30:00", "ani": "S" },
+        { "event": "CUM", "code_task": "CUMULUS", "server_time": "02:00:00", "server_duration": "00:30:00", "ani": "S" },
+        { "event": "CUM", "code_task": "CUMULUS", "server_time": "09:00:00", "server_duration": "00:30:00", "ani": "S" },
+        { "event": "CUM", "code_task": "CUMULUS", "server_time": "18:00:00", "server_duration": "00:30:00", "ani": "S" },
+        { "event": "CUM", "code_task": "CUMULUS", "server_time": "23:00:00", "server_duration": "00:30:00", "ani": "S" }
+      ]
+    }
   ];
+
+  /* Aplana la programacion por dia en filas con la forma que consume el
+     renderizado: cada fila lleva su dia, su fase y su tarea. El nombre
+     abreviado del dia se deriva de noday, de modo que no se repite en
+     cada tarea. */
+  function flattenDaily(days) {
+    var rows = [];
+    days.forEach(function (day) {
+      var label = DAY_ABBR[day.noday] || "";
+      day.tasks.forEach(function (task) {
+        var row = Object.assign({ noday: day.noday, day: label, phase: day.phase }, task);
+        rows.push(row);
+      });
+    });
+    return rows;
+  }
+
 
   /* ---------- Utilidades compartidas ---------- */
 
@@ -307,8 +362,29 @@
   var FALLBACK_LANG = "en";
   var WEEK_SECONDS = 604800;
   var DAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  /* Filas de la programacion diaria, ya aplanadas por dia y tarea. */
+  var DAILY_ROWS = flattenDaily(DAILY);
   /* Ventana de aviso del cierre del proximo dia: 1 hora. */
   var ALERT_WINDOW_SEC = 3600;
+  /* Extensiones admitidas para los iconos de media/glyph. */
+  var ICON_EXTENSIONS = [".png", ".webp"];
+  /* Extension por defecto de los iconos que no la declaran. */
+  var ICON_DEFAULT_EXT = ".png";
+
+  /* Resuelve la ruta de un icono a partir del valor icon del catalogo.
+     El valor puede declarar su propia extension (.png o .webp); cuando no
+     la declara se usa la extension por defecto, de modo que los catalogos
+     historicos siguen funcionando sin cambios. */
+  function iconPath(icon) {
+    var name = String(icon || "");
+    var lower = name.toLowerCase();
+    for (var i = 0; i < ICON_EXTENSIONS.length; i++) {
+      if (lower.slice(-ICON_EXTENSIONS[i].length) === ICON_EXTENSIONS[i]) {
+        return "../media/glyph/" + encodeURIComponent(name);
+      }
+    }
+    return "../media/glyph/" + encodeURIComponent(name + ICON_DEFAULT_EXT);
+  }
 
   /* El idioma lo resuelve js/app.js y lo publica en <html data-lang>. */
   function resolveLang() {
@@ -594,7 +670,7 @@
 
     var byDay = {};
     var dayPhase = {};
-    DAILY.forEach(function (r) {
+    DAILY_ROWS.forEach(function (r) {
       if (!byDay[r.noday]) byDay[r.noday] = [];
       byDay[r.noday].push(r);
       if (dayPhase[r.noday] === undefined) {
@@ -1335,7 +1411,7 @@
       var activity = actMap[code];
       if (cls === "ad-task-icon" && activity && activity.icon) {
         var img = document.createElement("img");
-        img.src = "../media/glyph/" + encodeURIComponent(activity.icon) + ".png";
+        img.src = iconPath(activity.icon);
         img.alt = "";
         img.addEventListener("error", function () {
           img.style.display = "none";

@@ -55,6 +55,14 @@ body {
   --warning: var(--safety-orange-500);
 
   --button-radius: 4px;
+  /* Espaciado global del sitio.
+     --content-gutter es el unico margen lateral del contenido: 10px en movil
+     y 24px en pantallas anchas. Ningun bloque lo duplica.
+     --section-space separa las secciones verticales. */
+  --content-gutter: clamp(10px, 2.5vw, 24px);
+  --section-space: clamp(24px, 4vw, 40px);
+  /* Area tactil minima recomendada para controles en movil. */
+  --touch-target: 44px;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --nav-panel-width: min(100vw, 400px);
   --nav-toggle-line-origin: 25px;
@@ -590,7 +598,7 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 120px 16px 96px;
+  padding: 120px var(--content-gutter) 96px;
   overflow: hidden;
   background-color: #082f3a;
   background-repeat: no-repeat;
@@ -633,10 +641,12 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
 }
 
 /* ---------- Bloques de contenido informativo ---------- */
+/* El margen lateral vive solo en el bloque: los subtitulos y el contenido
+   que cuelgan de el heredan el mismo ancho y quedan alineados. */
 .block-content-info,
 .block-content-featured {
-  margin: 40px auto;
-  padding: 0 3%;
+  margin: var(--section-space) auto;
+  padding: 0 var(--content-gutter);
   text-align: left;
 }
 .block-content-info.center-content,
@@ -664,7 +674,7 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
    completo de la pagina sin margenes negativos. */
 .subpage-banner {
   width: 100%;
-  margin: 40px 0 12px;
+  margin: var(--section-space) 0 12px;
 }
 .subpage-banner .banner-subpage {
   margin: 0;
@@ -674,8 +684,6 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   margin-top: 0;
 }
 .subtitle-info {
-  padding-left: 3%;
-  padding-right: 3%;
   color: var(--concrete);
   font-family: "Cinzel", Georgia, "Times New Roman", serif;
   font-weight: 700;
@@ -824,19 +832,8 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
 .component-buttons .btn-outline {
   width: 100%;
 }
-/* Responsivo: si no caben lado a lado, se apilan */
-@media (max-width: 640px) {
-  .video-tutorial {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .component-buttons {
-    max-width: 100%;
-    width: 100%;
-    margin-top: 24px;
-  }
-}
+/* El apilado del video tutorial y de los botones se declara en el bloque
+   de tablet (768px), que cubre tambien el corte de movil. */
 
 /* ---------- Tarjetas de video tutorial ---------- */
 /* Dos tarjetas por ancho de pagina */
@@ -988,11 +985,6 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   line-height: 1.55;
   text-align: left;
 }
-@media (max-width: 640px) {
-  .tutorials-content {
-    grid-template-columns: 1fr;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .card-video,
   .card-video-play,
@@ -1065,12 +1057,6 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
 .form-fallback {
   margin: 0;
   text-align: center;
-}
-@media (max-width: 640px) {
-  .form-frame {
-    height: 640px;
-    min-height: 420px;
-  }
 }
 
 /* ---------- Footer ---------- */
@@ -1210,7 +1196,27 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   border-color: #26b;
 }
 
-@media (max-width: 620px) {
+/* El footer se apila en el bloque de tablet (768px). */
+
+/* ---------- Ajustes de tablet ---------- */
+/* Entre 641px y 768px dos tarjetas de video quedan demasiado estrechas y el
+   footer compite por el ancho, asi que ambas estructuras colapsan aqui. */
+@media (max-width: 768px) {
+  .tutorials-content {
+    grid-template-columns: 1fr;
+  }
+
+  .video-tutorial {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .component-buttons {
+    max-width: 100%;
+    width: 100%;
+    margin-top: 24px;
+  }
+
   .site-footer {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -1219,4 +1225,78 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   .yt-link { justify-self: center; }
   .langs { justify-self: end; }
   .visit-counter { grid-column: 1; grid-row: auto; }
+}
+
+/* ---------- Ajustes de movil ---------- */
+/* La portada de subpagina reduce su aire vertical y los controles crecen
+   hasta el area tactil minima, sin cambiar el diseno de escritorio. */
+@media (max-width: 640px) {
+  #content.subpage-content {
+    padding: 88px var(--content-gutter) 48px;
+  }
+
+  .form-frame {
+    height: 640px;
+    min-height: 420px;
+  }
+
+  .nav-toggle {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  .lang-toggle {
+    min-height: 36px;
+  }
+
+  .card-video-play {
+    width: 64px;
+    height: 44px;
+  }
+
+  .card-video-sound {
+    right: 6px;
+    bottom: 6px;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .text-video-learning {
+    padding: 10px 12px 12px;
+  }
+
+  .extra-top-space {
+    padding-top: 16px;
+  }
+}
+
+/* ---------- Aviso de desplazamiento horizontal de las tablas ---------- */
+/* Las tablas anchas se desplazan dentro de su contenedor. El aviso explica
+   ese desplazamiento en lugar de dejarlo oculto. */
+.table-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  background-color: rgba(0, 0, 0, .04);
+  border-radius: var(--button-radius);
+}
+.table-scroll-hint::before {
+  content: "\21C4";
+  flex: 0 0 auto;
+  font-size: 14px;
+}
+.table-scroll-hint[hidden] {
+  display: none;
 }

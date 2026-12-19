@@ -151,12 +151,18 @@ tr.bs-current td.bs-event::after {
 }
 
 /* ---------- Calendario de Duelo de Alianzas ---------- */
+.duel-alliance-table{
+  max-width: 1200px;
+}
 .ad-item {
   margin: 0 0 20px 0;
 }
 .ad-item-title {
   display: flex;
   align-items: center;
+  /* En pantallas estrechas la fase, el contador y el reset se reparten
+     en varias lineas en lugar de desbordar el ancho. */
+  flex-wrap: wrap;
   gap: 8px;
   font-family: Roboto, Arial, Helvetica, sans-serif;
   font-size: 1.2rem;

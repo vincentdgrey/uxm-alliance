@@ -1,5 +1,71 @@
 # Changelog
 
+## [261217a] - 2026-12-17
+
+### Added (diseno responsive y espaciado)
+- Tokens de espaciado en `:root` de `css/style.css`: `--content-gutter` (`clamp(10px, 2.5vw, 24px)`), `--section-space` (`clamp(24px, 4vw, 40px)`) y `--touch-target` (`44px`).
+- `docs/core/responsive-design.md`: reglas vigentes del diseño adaptativo, con el ancho útil resultante por tamaño de pantalla y la lista de contenedores de tabla.
+- `tests/responsive-layout.test.cjs`: 20 comprobaciones del diseño responsive (tokens, gutter unico, areas tactiles, tipografia minima, breakpoints, aviso de scroll, contenedores de tabla, `touch-action`, ausencia de `100vw`).
+- `tests/helpers/scroll-hint-dom-harness.cjs`: arnés minimo de DOM que ejercita `initTableScrollHints()` sin navegador.
+- Aviso de desplazamiento horizontal para las tablas anchas: `js/app.js` inserta un `.table-scroll-hint` antes de cada tabla, que solo se muestra si la tabla desborda de verdad (`scrollWidth > clientWidth`) y se recalcula en cada `resize`. El texto viene de la clave `tableScrollHint` de `js/i18n.js`, presente en los once idiomas.
+
+### Changed (margenes y breakpoints)
+- El margen lateral del contenido pasa a declararse **una sola vez**, en `.block-content-info` y `.block-content-featured` (`padding: 0 var(--content-gutter)`). Antes cada bloque aplicaba `padding: 0 3%` y `.subtitle-info` añadia otro `3%`, de modo que los subtitulos quedaban desalineados respecto al texto que colgaba de ellos.
+- El gutter nuevo es mas estrecho que el anterior en todos los anchos salvo a 320px, donde la diferencia es de 0.8px. En 1440px el margen por lado baja de 43.2px a 24px.
+- `.subtitle-info` deja de declarar `padding-left` y `padding-right`.
+- La separacion vertical entre secciones pasa de `margin: 40px` fijo a `var(--section-space)`: 48px en movil frente a los 80px anteriores.
+- La portada de subpagina (`#content.subpage-content`) reduce su aire vertical en movil de `120px 16px 96px` a `88px var(--content-gutter) 48px`: de 216px a 136px.
+- Los puntos de corte se consolidan: tablet a `768px` y movil a `640px`. Se eliminan las media queries aisladas de `620px`, `640px` y `900px` que respondian a lo mismo, y las tres de `640px` de `css/style.css` se fusionan en una sola.
+- Las tarjetas de tutoriales y el footer ahora colapsan a una columna a `768px` en lugar de `640px`/`620px`, porque por debajo de 768px quedaban demasiado estrechas.
+- `.ad-item-title` declara `flex-wrap: wrap`: en pantallas estrechas la fase, el contador y el reset se reparten en varias lineas en lugar de desbordar.
+
+### Fixed (movil)
+- `.alliance-data-meta` pasa de `font-size: 8px` a `11px`, que era ilegible en movil.
+- `.hero-upgrade-menu-level` pasa de `13px` a `16px`: 16px evita el zoom automatico del navegador en iOS al enfocar el campo.
+- `.kingdom-render canvas` pasa de `touch-action: none` a `touch-action: pan-y`. Con `none` el plano 3D capturaba el gesto y el visitante no podia desplazar la pagina verticalmente.
+- `.hero-upgrade-table-wrap` declara `overflow-x` y `overflow-y` por separado, igual que el resto de contenedores de tabla, en lugar de `overflow: auto`.
+- El aviso de scroll conserva su propio contenedor: el bucle de `initTableScrollHints()` usa una IIFE para que los escuchadores de `resize` no cierren todos sobre la ultima iteracion.
+
+### Changed (pruebas)
+- `tests/ui-contract.test.cjs` actualiza la asercion de las tarjetas de tutorial: el colapso a una columna ocurre a `768px`.
+- `tests/visit-counter.test.cjs` actualiza la asercion del contador del footer: el footer pasa a una columna a `768px`.
+- `tests/responsive-layout.test.cjs` documenta el comportamiento esperado del aviso de scroll mediante el arnés de DOM, no solo mediante coincidencia de texto.
+
+## [261215a] - 2026-12-15
+
+### Added (iconos WebP en la columna de imagen)
+- La columna ICONOS del Duelo de Alianzas admite iconos en formato `.webp`:
+  - `ACTIVITY_CODE.icon` puede declarar su propia extensión (`.png` o `.webp`). Si no la declara, se resuelve con `.png`, de modo que los 66 iconos históricos siguen funcionando sin cambios.
+  - La resolución vive en `iconPath()` de `js/activities-daily.js`, con `ICON_EXTENSIONS = [".png", ".webp"]` e `ICON_DEFAULT_EXT = ".png"`.
+  - `shard-weapon.webp` y `shard-awakening.webp` declaran su extension de forma explicita: antes, esos iconos quedaban vacios porque el renderizado foraba `.png`.
+- No hay peticiones fallidas: la extension se decide en el dato, no con reintentos en el navegador.
+
+### Changed (programacion diaria agrupada por dia)
+- `DAILY` pasa de una lista plana de 95 filas a una **programacion agrupada por dia** (7 dias):
+  - Cada dia declara `noday`, `phase` y `tasks`. Cada tarea declara solo lo que la distingue: `event`, `code_task`, `server_time`, `server_duration` y los indicadores `flag` y `ani`.
+  - Las tareas ya no repiten `noday`, `day` ni `phase`. El nombre abreviado del dia se deriva de `noday` con `DAY_ABBR`.
+  - `flattenDaily()` aplana la estructura al aplanar la programacion y su resultado se guarda en `DAILY_ROWS`, que es lo que consume el renderizador. El comportamiento de render no cambia.
+- **Consecuencia practica**: mover, corregir o reordenar una actividad existente requiere editar **un unico bloque** (el de su dia). Antes habia que editar tres campos en cada fila.
+- Se conservan sin cambios las ediciones manuales del usuario: `WEAPON` (martes), `WAKEUP` (jueves), `DYFARMS` (domingo), `DYSOLDIER` (viernes) y `DYHOSPITAL` (domingo).
+
+### Fixed (traducciones de actividades)
+- Se sincroniza `js/i18n/actividades-diarias/i18n.js` en los once idiomas:
+  - **Claves nuevas** que faltaban en los diez idiomas restantes: `DYFARMS`, `WEAPON` y `WAKEUP`.
+  - **Redacciones actualizadas** segun la fuente de verdad en espanol: `DYSOLDIER.objective` («{train-time} Hrs es el Tiempo de Entrenamiento Optimo (Batalla Supervivencia {countdown-end}); Promover T6/T7 en Preparación de Guerra») y `DEMONW`, `DEMONR`, `DEMONZ`.
+  - Los once idiomas declaran las mismas 69 claves en el mismo orden que el espanol, con `objective` y `resource` en todos los idiomas.
+  - Los marcadores `{train-time}` y `{countdown-end}` se conservan literalmente en los once idiomas.
+
+### Changed (pruebas)
+- `tests/i18n-structure.test.cjs`:
+  - Elimina los recuentos rigidos de actividades y claves canonicas; ahora se derivan de los datos.
+  - Anade la comprobacion de que los marcadores dinamicos sobreviven a la traduccion en los once idiomas.
+  - Protege las redacciones manuales vigentes de `DYFARMS`, `WEAPON` y `WAKEUP`.
+- `tests/ui-contract.test.cjs`:
+  - Valida la nueva estructura agrupada de `DAILY`: siete dias, `noday` y `phase` unicos por dia, y tareas que no repiten `noday`, `day` ni `phase`.
+  - Anade la comprobacion de que todo icono declarado existe en `media/glyph` y que hay iconos de ambas extensiones.
+  - Actualiza la asercion del icono de la columna de imagen al uso de `iconPath()`.
+- `tests/activity-points.test.cjs` actualiza el caso «los dias sin DYSOLDIER no muestran el consejo»: el viernes ya incluye la tarea, por lo que el unico dia sin consejo es el sabado.
+
 ## [261208f] - 2026-12-08
 
 ### Changed (redaccion del consejo de entrenamiento)

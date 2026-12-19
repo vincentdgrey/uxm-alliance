@@ -951,11 +951,22 @@ test("el consejo admite valores superiores a 24 horas", () => {
 });
 
 test("los dias sin DYSOLDIER no muestran el consejo", () => {
-  /* El viernes y el sabado no tienen la tarea DYSOLDIER. */
-  for (const day of [5, 6]) {
+  /* La programacion declara la tarea DYSOLDIER en los dias que la
+     necesitan. El sabado no la incluye, por lo que no debe mostrar el
+     consejo. El resto de dias si lo hace. */
+  const withoutAdvice = [6];
+
+  for (const day of withoutAdvice) {
     const result = render(dayAt(day, 10, 0, 0));
     const rows = allRows(result.lists).filter((row) => row.classList.contains("ad-training-advice"));
     assert.equal(rows.length, 0, "no debe existir el consejo sin la tarea DYSOLDIER");
+  }
+
+  /* Los dias con la tarea si muestran el consejo. */
+  for (const day of [1, 2, 3, 4, 5, 0]) {
+    const result = render(dayAt(day, 10, 0, 0));
+    const rows = allRows(result.lists).filter((row) => row.classList.contains("ad-training-advice"));
+    assert.ok(rows.length > 0, "debe existir el consejo con la tarea DYSOLDIER");
   }
 });
 
