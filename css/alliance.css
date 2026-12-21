@@ -139,6 +139,19 @@
   white-space: nowrap;
 }
 
+/* ---------- Valores cero o negativos ---------- */
+/* Las celdas sin valor util (cero o negativo) se atenuan en gris claro.
+   La regla usa el contexto de la celda para imponerse al color base y
+   tambien al escarlata de la fila del lider R5, que tiene mas
+   especificidad. */
+.alliance-table tbody td.alliance-value-zero {
+  color: #ddd;
+}
+
+.alliance-members-table tbody tr.alliance-member-leader > td.alliance-value-zero {
+  color: #ddd;
+}
+
 /* ---------- Tabla de Grandes Guerreros ---------- */
 /* Mini tabla compacta con los ocho mejores del Duelo de Alianza. */
 .alliance-warriors-table {

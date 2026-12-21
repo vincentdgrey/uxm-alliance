@@ -6,54 +6,21 @@
   var FALLBACK_LANG = "en";
 
   /* ---------- Fuentes de datos ---------- */
-  /* El listado de miembros vive en db/alliance/alliance-<id>.json, la
-     clasificacion del Duelo de Alianza en db/alliance/alliance-duel.json, los
-     roles de la Alianza en db/alliance/alliance-leaders.json y las
-     donaciones en db/alliance/alliance-contribution.json.
-     El sitio es estatico: los archivos se leen con fetch local, sin API. */
-  var ALLIANCE_FILE = "../db/alliance/alliance-50358851.json";
-  var ALLIANCE_DUEL_FILE = "../db/alliance/alliance-duel.json";
-  var ALLIANCE_LEADERS_FILE = "../db/alliance/alliance-leaders.json";
-  var ALLIANCE_CONTRIBUTION_FILE = "../db/alliance/alliance-contribution.json";
+  /* Los datos de la Alianza viven en Supabase: una funcion publica de solo
+     lectura (`public.get_uxm_alliance_page`) devuelve el listado de miembros
+     ya vinculado con los puntos del Duelo, la donacion y la actividad.
+     La funcion aplica RLS y permisos en la base de datos: el navegador no
+     accede a ninguna tabla.
 
-  /* ---------- Equivalencias de nombres ---------- */
-  /* El juego y las capturas del Duelo pueden escribir el mismo jugador de
-     forma distinta. Estas equivalencias estan confirmadas y se aplican al
-     nombre completo: nunca se comparan prefijos, porque existen varios
-     jugadores nuevos cuyo nombre empieza por «Doctor». */
-  var NAME_ALIASES = [
-    ["-ɯıɯı-", "-шшш-"],
-    ["Yersınıa", "Yersinia"],
-    ["ℋèàlěř", "ᴎèàlëř"],
-    ["Doctor4ZBBQYRh", "Doctor4ZBBQYRn"]
-  ];
+     La Publishable Key es publica por diseno (viaja en el codigo del sitio).
+     La Secret Key nunca aparece aqui: solo vive en GitHub Secrets para los
+     workflows server-side que escriben en Supabase. */
+  var SUPABASE_URL = "https://tcieolcwgisuftkyzuji.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_drysWpOq7Hh40B-gEQTRLA_wUf5iu41";
+  var ALLIANCE_API_PATH = "/rest/v1/rpc/get_uxm_alliance_page";
 
-  /* Caracteres que se normalizan antes de comparar: la «i» sin punto y las
-     vocales acentuadas se tratan como su equivalente simple. */
-  var CHAR_FOLD = {
-    "ı": "i",
-    "İ": "i",
-    "ě": "e",
-    "ë": "e",
-    "è": "e",
-    "é": "e",
-    "á": "a",
-    "à": "a",
-    "â": "a",
-    "ä": "a",
-    "ó": "o",
-    "ò": "o",
-    "ô": "o",
-    "ö": "o",
-    "ú": "u",
-    "ù": "u",
-    "û": "u",
-    "ü": "u",
-    "ñ": "n",
-    "ç": "c",
-    "ș": "s",
-    "ţ": "t"
-  };
+  /* La peticion se corta si la respuesta no llega en este tiempo. */
+  var ALLIANCE_API_TIMEOUT = 12000;
 
   /* ---------- Grandes Guerreros ---------- */
   /* Los diez mejores del Duelo de Alianza, sin el rango R5 y sin los
@@ -71,17 +38,24 @@
   /* Los siete primeros reciben el corazon escarlata de destacado. */
   var WARRIORS_HIGHLIGHT_COUNT = 6;
 
-  /* Bandera negra para marcar a los grandes guerreros en la tabla de
+  /* La bandera negra para marcar a los grandes guerreros en la tabla de
      miembros, y corazon escarlata para destacar a los mejores. */
   var WARRIOR_FLAG = "⚑";
   var WARRIOR_HEART = "♥";
+
+  /* Clase de las celdas cuyo valor es cero o negativo: se muestran
+     atenuadas en gris claro. */
+  var ZERO_CELL_CLASS = "alliance-value-zero";
 
   /* ---------- Roles destacados ---------- */
   /* El rango R5 dirige la alianza: su fila se marca completa. */
   var LEADER_RANK = 5;
 
-  /* La Diosa de la Alianza recibe su propio corazon escarlata. */
-  var GODDESS_NAME = "-ɯıɯı-";
+  /* La Diosa de la Alianza recibe su propio corazon escarlata.
+     Su nombre en la base de datos es «ʍìʍì» (U+028D, U+00EC). El nombre
+     anterior era «-ɯıɯı-», con otros caracteres: se conservan ambos por si
+     el jugador recupera su nombre anterior. */
+  var GODDESS_NAMES = ["ʍìʍì", "-ɯıɯı-"];
   var GODDESS_LABEL = "Diosa";
 
   var state = {
@@ -113,7 +87,7 @@
     return T[key] || window.I18N[FALLBACK_LANG][key] || "";
   }
 
-  /* ---------- Normalizacion de nombres ---------- */
+  /* ---------- Lectura de los datos ---------- */
 
   /* Elimina los caracteres invisibles que algunos nombres del juego traen.
      No se tocan los guiones: forman parte de nombres como «-Atis-». */
@@ -123,213 +97,210 @@
       .trim();
   }
 
-  /* Normaliza el nombre para comparar: sin invisibles, sin diacriticos y
-     en minusculas. La comparacion normalizada solo se acepta cuando
-     identifica a un unico jugador en cada archivo. */
-  function normalizeName(value) {
-    var raw = stripInvisible(value);
-    var out = "";
+  /* Convierte un valor numerico remoto en numero finito. Los valores ausentes
+     o no numericos se tratan como 0: la base de datos ya garantiza el tipo. */
+  function toNumber(value) {
+    var number = Number(value);
 
-    for (var i = 0; i < raw.length; i++) {
-      var ch = raw.charAt(i);
-      var folded = CHAR_FOLD[ch] || ch;
-      out += folded.toLowerCase();
-    }
+    if (!isFinite(number)) return 0;
 
-    return out;
+    return number;
   }
 
-  /* Devuelve la clave canonica de un nombre, unificando las equivalencias
-     confirmadas en una sola clave por grupo. */
-  function canonicalName(value) {
-    var raw = stripInvisible(value);
+  /* Convierte un valor remoto en numero o nulo, segun exista el dato. */
+  function toNullableNumber(value) {
+    if (value === null || value === undefined || value === "") return null;
 
-    for (var i = 0; i < NAME_ALIASES.length; i++) {
-      var group = NAME_ALIASES[i];
-      for (var j = 0; j < group.length; j++) {
-        if (group[j] === raw) return "alias:" + group[0];
+    var number = Number(value);
+
+    if (!isFinite(number)) return null;
+
+    return number;
+  }
+
+  /* ---------- Validacion de la respuesta ---------- */
+
+  /* Limites de la respuesta aceptada. Acotan lo que puede llegar al
+     navegador si la base de datos devolviera algo inesperado. */
+  var MAX_MEMBERS = 500;
+  var MAX_NAME_LENGTH = 120;
+  var MAX_ROLE_LENGTH = 60;
+
+  /* Un numero remoto es valido si es un numero finito. No se aceptan
+     booleanos, arrays ni objetos: la conversion implicita esconderia
+     datos malformados. */
+  function isRemoteNumber(value) {
+    return typeof value === "number" && isFinite(value);
+  }
+
+  /* Un texto remoto es valido si es una cadena dentro del limite. */
+  function isRemoteText(value, maxLength) {
+    return typeof value === "string" && value.length <= maxLength;
+  }
+
+  /* Comprueba que la respuesta de la API tiene la forma esperada.
+     Un dato invalido invalida la respuesta completa: mostrar una parte
+     suelta seria peor que mostrar el mensaje de error. */
+  function isValidPayload(payload) {
+    if (!payload || typeof payload !== "object") return false;
+    if (!Array.isArray(payload.members)) return false;
+    if (payload.members.length > MAX_MEMBERS) return false;
+
+    for (var i = 0; i < payload.members.length; i++) {
+      var row = payload.members[i];
+
+      if (!row || typeof row !== "object" || Array.isArray(row)) return false;
+
+      if (!isRemoteText(row.name, MAX_NAME_LENGTH)) return false;
+
+      if (row.role !== null && row.role !== undefined &&
+          !isRemoteText(row.role, MAX_ROLE_LENGTH)) return false;
+
+      if (row.rankLabel !== null && row.rankLabel !== undefined &&
+          !isRemoteText(row.rankLabel, MAX_NAME_LENGTH)) return false;
+
+      /* Los campos numericos pueden venir nulos, pero nunca de otro tipo. */
+      var numbers = ["rank", "power", "kills", "castle", "activity",
+                     "duelPoints", "donated", "accumulated"];
+
+      for (var n = 0; n < numbers.length; n++) {
+        var value = row[numbers[n]];
+
+        if (value === null || value === undefined) continue;
+        if (!isRemoteNumber(value)) return false;
       }
     }
 
-    return "name:" + normalizeName(raw);
+    return true;
   }
 
-  /* ---------- Lectura de los datos ---------- */
+  /* Pide el listado publico de la Alianza a Supabase.
+     La respuesta es un unico JSON con los miembros ya vinculados. */
+  function fetchAlliancePage() {
+    /* La clave publica se configura en este archivo. Si el marcador sigue
+       puesto, la API respondera con 401: se avisa por consola para que el
+       fallo sea facil de diagnosticar. */
+    if (SUPABASE_PUBLISHABLE_KEY.indexOf("REEMPLAZAR") >= 0) {
+      console.warn("[UXM] Falta configurar SUPABASE_PUBLISHABLE_KEY en js/alliance.js");
+    }
 
-  /* Los archivos de db/ pueden traer BOM, que JSON.parse no acepta. */
-  function fetchJson(url) {
-    return fetch(url, { cache: "no-cache" }).then(function (response) {
-      if (!response.ok) throw new Error("No se pudo cargar " + url);
-      return response.text();
-    }).then(function (body) {
-      return JSON.parse(String(body).replace(/^﻿/, ""));
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+
+    if (controller) {
+      timer = setTimeout(function () { controller.abort(); }, ALLIANCE_API_TIMEOUT);
+    }
+
+    var options = {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: "{}",
+      /* No se envian credenciales ni se reenvia la pagina de referencia. */
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+      /* Sin redirecciones: la cabecera `apikey` no debe viajar a otro origen. */
+      redirect: "error"
+    };
+
+    if (controller) options.signal = controller.signal;
+
+    return fetch(SUPABASE_URL + ALLIANCE_API_PATH, options).then(function (response) {
+      if (timer) clearTimeout(timer);
+
+      if (!response.ok) {
+        /* Solo se registra el codigo HTTP: nunca el cuerpo, la clave ni
+           trazas internas. El visitante ve un mensaje generico. */
+        console.warn("[UXM] La API de la Alianza respondio HTTP " + response.status);
+        throw new Error("No se pudo cargar la API de la Alianza");
+      }
+
+      var type = response.headers && response.headers.get
+        ? response.headers.get("content-type") || ""
+        : "";
+
+      /* Una respuesta que no sea JSON no se intenta interpretar. */
+      if (type && type.indexOf("json") === -1) {
+        throw new Error("La API de la Alianza devolvio un formato inesperado");
+      }
+
+      return response.json();
+    }, function (error) {
+      if (timer) clearTimeout(timer);
+      throw error;
+    }).then(function (payload) {
+      /* La respuesta debe traer el listado de miembros: sin `members` la
+         pagina no tiene nada que mostrar y se trata como error. */
+      if (!isValidPayload(payload)) {
+        throw new Error("La API de la Alianza devolvio una respuesta inesperada");
+      }
+
+      return payload;
     });
   }
 
   /* Normaliza las filas del listado de miembros.
-     El archivo de la Alianza reparte sus miembros entre `roster` (activos) e
-     `inactive`: ambos forman el listado completo y se muestran en la misma
-     tabla, en ese orden. `retired` queda fuera. */
+     La respuesta llega con un solo array: cada registro declara si el jugador
+     esta activo y los valores de Duelo, donacion y actividad. */
   function normalizeMembers(payload) {
-    var roster = Array.isArray(payload && payload.roster) ? payload.roster : [];
-    var inactive = Array.isArray(payload && payload.inactive) ? payload.inactive : [];
+    var list = Array.isArray(payload && payload.members) ? payload.members : [];
 
-    var members = [];
+    /* Los activos se muestran primero y, dentro de cada grupo, se conserva
+       el orden que entrega la base de datos (poder descendente). */
+    var ordered = list.slice().sort(function (a, b) {
+      var aActive = a && a.active ? 1 : 0;
+      var bActive = b && b.active ? 1 : 0;
 
-    roster.forEach(function (row) { members.push({ row: row, active: true }); });
-    inactive.forEach(function (row) { members.push({ row: row, active: false }); });
+      if (aActive !== bActive) return bActive - aActive;
 
-    return members.map(function (item, index) {
-      var row = item.row;
+      return 0;
+    });
+
+    return ordered.map(function (row, index) {
       var name = stripInvisible(row.name);
-      var rank = row.rank === null || row.rank === undefined ? null : Number(row.rank);
+      var rank = toNullableNumber(row.rank);
 
       return {
         order: index,
         id: String(row.id || ""),
         name: name,
         rank: rank,
-        power: Number(row.power) || 0,
-        kills: Number(row.kills) || 0,
-        castle: Number(row.castle) || 0,
-        activity: row.activity === null || row.activity === undefined ? null : Number(row.activity),
-        duelPoints: null,
-        /* Donacion: la aporta el archivo de contribuciones. */
-        contribution: null,
-        accumulate: null,
-        /* Procedencia del listado: los activos llevan su propia actividad. */
-        active: item.active,
+        /* La etiqueta de clase llega ya formateada ("R1".."R5"): el sitio
+           no antepone la letra. Si falta, la celda queda vacia. */
+        rankLabel: String(row.rankLabel || ""),
+        power: toNumber(row.power),
+        kills: toNumber(row.kills),
+        castle: toNullableNumber(row.castle),
+        activity: toNullableNumber(row.activity),
+        /* Los puntos del Duelo llegan siempre: si el jugador no tiene
+           registro de la semana consultada, la base de datos devuelve 0. */
+        duelPoints: toNumber(row.duelPoints),
+        /* Donacion: lo donado en el ultimo registro y el acumulado. */
+        contribution: toNullableNumber(row.donated),
+        accumulate: toNullableNumber(row.accumulated),
+        /* Procedencia del listado: solo los activos llevan actividad. */
+        active: Boolean(row.active),
+        /* El rol llega como descripcion legible desde options_code. */
+        role: String(row.role || ""),
+        leaderCode: row.leaderCode === null || row.leaderCode === undefined
+          ? ""
+          : String(row.leaderCode),
         /* El rango R5 dirige la Alianza y la Diosa tiene su propio distintivo. */
         isLeader: rank === LEADER_RANK,
-        isGoddess: name === GODDESS_NAME,
+        isGoddess: GODDESS_NAMES.indexOf(name) >= 0,
         isWarrior: false
       };
     });
   }
 
-  /* Normaliza la clasificacion del Duelo de Alianza. */
-  function normalizeDuel(payload) {
-    var list = Array.isArray(payload && payload.clasification) ? payload.clasification : [];
-
-    return list.map(function (row) {
-      return {
-        name: stripInvisible(row.player),
-        points: Number(row.points) || 0
-      };
-    });
-  }
-
-  /* Normaliza los roles de la Alianza: cada jugador tiene un rol y una clase. */
-  function normalizeLeaders(payload) {
-    var list = Array.isArray(payload && payload.leaders) ? payload.leaders : [];
-
-    return list.map(function (row) {
-      return {
-        name: stripInvisible(row.player),
-        role: String(row.role || "")
-      };
-    });
-  }
-
-  /* Normaliza las contribuciones de la Alianza: cada jugador declara lo
-     donado en el periodo (`contribution`) y lo acumulado (`accumulate`). */
-  function normalizeContribution(payload) {
-    var list = Array.isArray(payload) ? payload : [];
-
-    return list.map(function (row) {
-      return {
-        name: stripInvisible(row.player),
-        contribution: Number(row.contribution) || 0,
-        accumulate: Number(row.accumulate) || 0
-      };
-    });
-  }
-
-  /* ---------- Vinculacion de los roles ---------- */
-
-  /* Asocia a cada miembro su rol. La clave es `leaders.player`, con la misma
-     normalizacion y las mismas equivalencias que usa el Duelo de Alianza:
-     asi «-шшш-» se reconoce como «-ɯıɯı-». */
-  function linkLeaderRoles(members, leaderRows) {
-    var groups = {};
-
-    leaderRows.forEach(function (row) {
-      var key = canonicalName(row.name);
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(row);
-    });
-
-    members.forEach(function (member) {
-      var group = groups[canonicalName(member.name)];
-
-      /* Sin coincidencia, o con mas de un candidato, el rol queda vacio. */
-      member.role = group && group.length === 1 ? group[0].role : "";
-    });
-
-    return members;
-  }
-
-  /* ---------- Vinculacion de los puntos del Duelo ---------- */
-
-  /* Agrupa la clasificacion del duelo por clave canonica. Un grupo con mas de
-     un jugador se descarta: la ambiguedad no se resuelve por aproximacion. */
-  function groupDuelByKey(duelRows) {
-    var groups = {};
-
-    duelRows.forEach(function (row) {
-      var key = canonicalName(row.name);
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(row);
-    });
-
-    return groups;
-  }
-
-  /* Asocia a cada miembro los puntos de su clasificacion. */
-  function linkDuelPoints(members, duelRows) {
-    var groups = groupDuelByKey(duelRows);
-
-    members.forEach(function (member) {
-      var key = canonicalName(member.name);
-      var group = groups[key];
-
-      /* Sin coincidencia exacta, o con mas de un candidato, la celda queda vacia. */
-      if (!group || group.length !== 1) {
-        member.duelPoints = null;
-        return;
-      }
-
-      member.duelPoints = group[0].points;
-      member.duelPosition = group[0].position;
-    });
-
-    return members;
-  }
-
-  /* ---------- Vinculacion de las contribuciones ---------- */
-
-  /* Asocia a cada miembro lo que ha donado. La clave es `player`, con la
-     misma normalizacion y las mismas equivalencias que usa el Duelo de
-     Alianza: asi «-шшш-» se reconoce como «-ɯıɯı-». */
-  function linkContribution(members, contributionRows) {
-    var groups = groupDuelByKey(contributionRows);
-
-    members.forEach(function (member) {
-      var group = groups[canonicalName(member.name)];
-
-      /* Sin coincidencia, o con mas de un candidato, la celda queda vacia. */
-      if (!group || group.length !== 1) {
-        member.contribution = null;
-        member.accumulate = null;
-        return;
-      }
-
-      member.contribution = group[0].contribution;
-      member.accumulate = group[0].accumulate;
-    });
-
-    return members;
-  }
+  /* El rol, los puntos del Duelo, la donacion y la actividad llegan ya
+     vinculados al miembro: la base de datos los resuelve por `player_id`.
+     El rol llega como descripcion legible desde options_code; si no hay
+     descripcion, queda vacio. */
 
   /* ---------- Seleccion de los Grandes Guerreros ---------- */
 
@@ -340,10 +311,12 @@
   }
 
   /* Elige los diez mejores por puntos del Duelo de Alianza. La clasificacion
-     se recalcula desde 1: no es la posicion original del evento. */
+     se recalcula desde 1: no es la posicion original del evento.
+     Solo entran los jugadores con puntos: una semana sin clasificacion no
+     llena la tabla con jugadores a cero. */
   function selectWarriors(members) {
     var eligible = members.filter(function (member) {
-      if (member.duelPoints === null || member.duelPoints === undefined) return false;
+      if (!(member.duelPoints > 0)) return false;
       return !isWarriorExcluded(member);
     });
 
@@ -364,7 +337,10 @@
         rank: index + 1,
         name: member.name,
         role: member.role || "",
+        /* La clase se presenta con la etiqueta que llega de la base de
+           datos. El rango numerico se conserva aparte para la logica. */
         class: member.rank,
+        classLabel: member.rankLabel,
         activity: member.activity,
         points: member.duelPoints,
         contribution: member.contribution,
@@ -377,32 +353,26 @@
   /* ---------- Selection de los lideres adicionales ---------- */
 
   /* Los lideres que no aparecen entre los grandes guerreros se muestran al
-     final de la mini tabla, en el orden del archivo de lideres. */
-  function selectAdditionalLeaders(members, leaderRows) {
+     final de la mini tabla. El orden es el del listado de miembros, que la
+     base de datos entrega por poder descendente. */
+  function selectAdditionalLeaders(members) {
     var inWarriors = {};
 
     state.warriors.forEach(function (warrior) {
-      inWarriors[canonicalName(warrior.name)] = true;
-    });
-
-    var byKey = {};
-
-    members.forEach(function (member) {
-      byKey[canonicalName(member.name)] = member;
+      inWarriors[warrior.name] = true;
     });
 
     var additional = [];
 
-    leaderRows.forEach(function (row) {
-      var key = canonicalName(row.name);
-      if (inWarriors[key]) return;
-
-      var member = byKey[key];
+    members.forEach(function (member) {
+      if (!member.role) return;
+      if (inWarriors[member.name]) return;
 
       additional.push({
-        name: member ? member.name : row.name,
-        role: row.role,
-        class: member ? member.rank : null
+        name: member.name,
+        role: member.role,
+        class: member.rank,
+        classLabel: member.rankLabel
       });
     });
 
@@ -438,9 +408,9 @@
     return "[" + formatNumber(castle) + "] " + value;
   }
 
-  /* La donacion muestra lo donado en el periodo y lo acumulado: la
-     contribucion en miles y el acumulado en millones, por ejemplo
-     «21.25K/0.02M». */
+  /* La donacion muestra lo donado en el ultimo registro y lo acumulado en
+     el periodo: la donacion en miles y el acumulado en millones, por ejemplo
+     «21.25K / 0.02M». */
   function formatDonation(contribution, accumulate) {
     if (contribution === null || contribution === undefined) return "";
 
@@ -451,9 +421,18 @@
     return donated + " / " + (accumulate / 1000000).toFixed(2) + "M";
   }
 
-  function formatRank(value) {
+  /* La clase se muestra tal como llega de la base de datos: `rank_label`
+     ya trae la letra ("R1".."R5"). El sitio no antepone nada. */
+  function formatRankLabel(value) {
     if (value === null || value === undefined) return "";
-    return "R" + value;
+    return String(value);
+  }
+
+  /* Un valor se atenua cuando es cero o negativo. Un valor nulo no se
+     atenua: la celda queda vacia, que es otra cosa que un cero. */
+  function isNonPositive(value) {
+    if (value === null || value === undefined) return false;
+    return value <= 0;
   }
 
   /* Convierte la marca de tiempo del archivo a la hora local del navegador. */
@@ -557,6 +536,13 @@
     row.appendChild(td);
   }
 
+  /* Escribe una celda que se atenua cuando su valor es cero o negativo.
+     La clase se anade al final para no perder la clase propia de la
+     columna: `className` sustituye el valor anterior. */
+  function appendMutedCell(row, value, className, muted) {
+    appendCell(row, value, muted ? className + " " + ZERO_CELL_CLASS : className);
+  }
+
   /* La celda del jugador de Miembros lleva la bandera verde cuando el
      jugador es uno de los grandes guerreros, y el corazon de la Diosa
      cuando le corresponde. Ambas marcas pueden coincidir. */
@@ -601,12 +587,19 @@
       if (member.isLeader) tr.className = "alliance-member-leader";
 
       appendMemberPlayerCell(tr, member);
-      appendCell(tr, formatRank(member.rank), "alliance-member-cell-rank");
+      appendCell(tr, formatRankLabel(member.rankLabel), "alliance-member-cell-rank");
       appendCell(tr, formatPower(member.power, member.castle), "alliance-member-cell-numeric");
-      appendCell(tr, formatDuelPoints(member.duelPoints), "alliance-member-cell-duel");
-      appendCell(tr, formatDonation(member.contribution, member.accumulate), "alliance-member-cell-donation");
-      appendCell(tr, formatNumber(member.kills), "alliance-member-cell-numeric");
-      appendCell(tr, member.activity === null ? "" : formatNumber(member.activity), "alliance-member-cell-numeric");
+      appendMutedCell(tr, formatDuelPoints(member.duelPoints), "alliance-member-cell-duel",
+        isNonPositive(member.duelPoints));
+      /* La donacion se atenua por lo donado, no por lo acumulado: un
+         acumulado positivo con donacion cero sigue siendo una celda
+         atenuada. */
+      appendMutedCell(tr, formatDonation(member.contribution, member.accumulate),
+        "alliance-member-cell-donation", isNonPositive(member.contribution));
+      appendMutedCell(tr, formatNumber(member.kills), "alliance-member-cell-numeric",
+        isNonPositive(member.kills));
+      appendMutedCell(tr, member.activity === null ? "" : formatNumber(member.activity),
+        "alliance-member-cell-numeric", isNonPositive(member.activity));
 
       body.appendChild(tr);
     });
@@ -746,8 +739,17 @@
     if (key === "points") return formatDuelPoints(warrior.points);
     if (key === "donation") return formatDonation(warrior.contribution, warrior.accumulate);
     if (key === "activity") return warrior.activity === null ? "" : formatNumber(warrior.activity);
-    if (key === "class") return formatRank(warrior.class);
+    if (key === "class") return formatRankLabel(warrior.classLabel);
     return "";
+  }
+
+  /* Indica si el valor de una columna se muestra atenuado: cero o
+     negativo. La donacion se decide por lo donado, no por el acumulado. */
+  function warriorValueIsMuted(warrior, key) {
+    if (key === "points") return isNonPositive(warrior.points);
+    if (key === "donation") return isNonPositive(warrior.contribution);
+    if (key === "activity") return isNonPositive(warrior.activity);
+    return false;
   }
 
   /* La celda del jugador lleva el corazon escarlata cuando el jugador esta
@@ -787,7 +789,8 @@
       className += " alliance-warrior-chosen";
     }
 
-    appendCell(row, warriorValue(warrior, column.key), className);
+    appendMutedCell(row, warriorValue(warrior, column.key), className,
+      warriorValueIsMuted(warrior, column.key));
   }
 
   function renderWarriors() {
@@ -866,7 +869,7 @@
         }
 
         if (column.key === "class") {
-          appendCell(tr, formatRank(leader.class), column.cell);
+          appendCell(tr, formatRankLabel(leader.classLabel), column.cell);
           return;
         }
 
@@ -878,12 +881,12 @@
   }
 
   /* Muestra las dos marcas de actualizacion, convertidas a la hora local. */
-  function renderUpdatedAt(alliancePayload, duelPayload) {
+  function renderUpdatedAt(payload) {
     var members = byId("allianceMembersUpdated");
     var duel = byId("allianceDuelUpdated");
 
-    var membersDate = formatUpdatedAt(alliancePayload && alliancePayload.importedAt);
-    var duelDate = formatUpdatedAt(duelPayload && duelPayload.importedAt);
+    var membersDate = formatUpdatedAt(payload && payload.membersUpdatedAt);
+    var duelDate = formatUpdatedAt(payload && payload.duelUpdatedAt);
 
     if (members) {
       members.textContent = membersDate
@@ -994,37 +997,23 @@
   function loadData() {
     var requestId = ++state.requestId;
 
-    return Promise.all([
-      fetchJson(ALLIANCE_FILE),
-      fetchJson(ALLIANCE_DUEL_FILE),
-      /* Los roles son un archivo adicional: si falta, el resto de la pagina
-         sigue funcionando y la columna Rol queda vacia. */
-      fetchJson(ALLIANCE_LEADERS_FILE).catch(function () { return null; }),
-      /* Las contribuciones son opcionales por el mismo motivo: la columna
-         Donacion queda vacia y las demas siguen mostrando sus datos. */
-      fetchJson(ALLIANCE_CONTRIBUTION_FILE).catch(function () { return null; })
-    ]).then(function (payloads) {
+    return fetchAlliancePage().then(function (payload) {
       /* Una respuesta anterior no debe pisar los datos ya cargados. */
       if (requestId !== state.requestId) return null;
 
-      var members = normalizeMembers(payloads[0]);
-      var duelRows = normalizeDuel(payloads[1]);
-      var leaderRows = payloads[2] ? normalizeLeaders(payloads[2]) : [];
-      var contributionRows = payloads[3] ? normalizeContribution(payloads[3]) : [];
+      var members = normalizeMembers(payload);
 
-      linkLeaderRoles(members, leaderRows);
-
-      /* Los guerreros de duelo son los jugadores del evento con puntos
-         estrictamente positivos: el total se toma del archivo del duelo. */
-      state.duelWarriorCount = duelRows.filter(function (row) {
-        return row.points > 0;
+      /* Los guerreros de duelo son los jugadores con puntos estrictamente
+         positivos: el total se toma de los datos de la semana consultada. */
+      state.duelWarriorCount = members.filter(function (member) {
+        return member.duelPoints > 0;
       }).length;
 
-      state.rows = linkContribution(linkDuelPoints(members, duelRows), contributionRows);
+      state.rows = members;
       state.warriors = selectWarriors(state.rows);
-      state.additionalLeaders = selectAdditionalLeaders(state.rows, leaderRows);
+      state.additionalLeaders = selectAdditionalLeaders(state.rows);
 
-      renderUpdatedAt(payloads[0], payloads[1]);
+      renderUpdatedAt(payload);
       renderTable();
       renderWarriorsTable();
     }, function () {
@@ -1034,7 +1023,7 @@
       state.warriors = [];
       state.additionalLeaders = [];
       state.duelWarriorCount = 0;
-      renderUpdatedAt(null, null);
+      renderUpdatedAt(null);
       renderTable(true);
       renderWarriorsTable(true);
     });
