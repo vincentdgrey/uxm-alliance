@@ -8,7 +8,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const { runScenario, readRows, readHeaders, readWarriorRows, readWarriorHearts, readWarriorClasses,
         readMemberFlags, readWarriorHeaders, readLeaderRows, readGoddessRows, readTotals,
-        readWarriorPointsClasses, readWarriorFootRows, readWarriorFootBadges } = require("./helpers/alliance-dom-harness.cjs");
+        readWarriorPointsClasses, readWarriorFootRows, readWarriorFootBadges,
+        readMemberCellClasses, readWarriorCellClasses } = require("./helpers/alliance-dom-harness.cjs");
 
 const HEADERS = [
   "allianceThPlayer", "allianceThRank", "allianceThPower",
@@ -19,10 +20,16 @@ const COLUMNS = [
   "player", "rank", "power", "duel", "donation", "kills", "activity"
 ];
 
-/* El listado de miembros vigente: 39 activos y 39 inactivos. */
-const MEMBERS_COUNT = 78;
-const ACTIVE_COUNT = 39;
-const WARRIORS_COUNT = 48;
+/* El fixture de la RPC describe 20 miembros: 12 activos y 8 inactivos.
+   De ellos, 15 tienen puntos del Duelo y 5 no. */
+const MEMBERS_COUNT = 20;
+const ACTIVE_COUNT = 12;
+const WARRIORS_COUNT = 15;
+
+/* El fixture de la RPC. */
+function readPayload() {
+  return JSON.parse(read("tests/fixtures/alliance-supabase-page.json"));
+}
 
 function headerByColumn(registry, column) {
   const button = registry["all:.alliance-sort"].find(
@@ -47,20 +54,44 @@ function plainRow(row) {
   return [plainName(row), ...row.slice(1)];
 }
 
-test("la tabla muestra los 78 miembros del listado de la Alianza", async () => {
+test("la tabla muestra los miembros que devuelve la API de Supabase", async () => {
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
   assert.equal(rows.length, MEMBERS_COUNT);
 
-  /* El orden inicial conserva el del archivo, que viene por poder descendente.
-     El poder lleva delante el nivel de Santuario entre corchetes. */
+  /* Los activos van primero: el listado llega por poder descendente y la
+     tabla separa los activos de los inactivos. */
   assert.deepEqual(plainRow(rows[0]),
-    ["VıиceитÐGяey", "R5", "[27] 77.36M", "95.63M", "12.35K/0.01M", "1.747.579", "385"]);
+    ["VıиceитÐGяey", "R5", "[27] 89.92M", "95.63M", "12.35K / 0.01M", "1.747.579", "710"]);
   assert.deepEqual(plainRow(rows[1]),
-    ["-Atis-", "R4", "[28] 73.61M", "10.98M", "12.50K/0.01M", "73.513", "350"]);
+    ["-Atis-", "R3", "[28] 73.78M", "10.98M", "12.50K / 0.02M", "73.513", "770"]);
 
   assert.equal(registry.allianceMembersEmpty.hidden, true);
+});
+
+test("los miembros inactivos van despues de los activos", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  const activeNames = readPayload().members
+    .filter((row) => row.active)
+    .map((row) => row.name);
+
+  const firstInactive = rows.findIndex((row) => !activeNames.includes(plainName(row)));
+
+  assert.ok(firstInactive > 0, "debe haber members inactivos");
+
+  /* Todas las filas anteriores son activas y las posteriores, inactivas. */
+  rows.slice(0, firstInactive).forEach((row) => {
+    assert.ok(activeNames.includes(plainName(row)), plainName(row) + " deberia ser activo");
+  });
+
+  rows.slice(firstInactive).forEach((row) => {
+    assert.ok(!activeNames.includes(plainName(row)), plainName(row) + " deberia ser inactivo");
+  });
+
+  assert.equal(firstInactive, ACTIVE_COUNT);
 });
 
 test("los encabezados se traducen y siguen el orden de columnas", async () => {
@@ -78,151 +109,105 @@ test("los puntos del Duelo de Alianza se expresan en millones con dos decimales"
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
-  const withPoints = rows.filter((row) => row[3] !== "");
-  assert.equal(withPoints.length, WARRIORS_COUNT);
-
-  /* Los puntos viajan como texto en millones: nunca como numero sin formato. */
-  assert.ok(withPoints.every((row) => /^\d+\.\d{2}M$/.test(row[3])),
+  /* Todos los miembros muestran puntos: quien no tiene registro de la semana
+     consultada muestra cero, nunca una celda vacia. */
+  assert.ok(rows.every((row) => /^\d+\.\d{2}M$/.test(row[3])),
     "cada celda de Duelo Alianza usa el formato M con dos decimales");
+
+  const withPoints = rows.filter((row) => row[3] !== "0.00M");
+  assert.equal(withPoints.length, WARRIORS_COUNT);
 
   const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
   assert.equal(duel["VıиceитÐGяey"], "95.63M");
   assert.equal(duel["PlagueSurvivor1"], "62.79M");
   assert.equal(duel["-Atis-"], "10.98M");
-  assert.equal(duel["Doctor4ZBBQYRh"], "0.71M");
-  assert.equal(duel["xMimi-"], "5.31M");
+  assert.equal(duel["ℋèàlěř"], "1.33M");
 });
 
-test("los miembros sin clasificacion dejan la celda de Duelo Alianza vacia", async () => {
+test("los miembros sin puntos del Duelo muestran cero", async () => {
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
-  const withoutPoints = rows.filter((row) => row[3] === "");
+  const withoutPoints = rows.filter((row) => row[3] === "0.00M");
   assert.equal(withoutPoints.length, MEMBERS_COUNT - WARRIORS_COUNT);
 
+  /* Un jugador sin registro de la semana consultada tiene 0 puntos: la
+     celda lo muestra y no queda vacia. */
   const names = withoutPoints.map((row) => plainName(row));
-  assert.ok(names.includes("RaevenDel"), "RaevenDel no tiene clasificacion");
-  assert.ok(names.includes("Doctor4ZBBQYRh") === false, "Doctor4ZBBQYRh si tiene clasificacion");
+  assert.ok(names.includes("RaevenDel"), "RaevenDel no tiene puntos");
+  assert.ok(names.includes("robski7697"), "robski7697 no tiene puntos");
 
-  /* Una celda vacia no se rellena con 0.00M. */
-  assert.ok(withoutPoints.every((row) => row[3] === ""));
-});
-
-test("las diferencias de nombre confirmadas enlazan al jugador correcto", async () => {
-  const { registry } = await runScenario({});
-  const rows = readRows(registry);
-  const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
-
-  /* Variante de guion, acentos y caracteres estilizados. */
-  assert.equal(duel["-ɯıɯı-"], "5.95M");
-  assert.equal(duel["ℋèàlěř"], "1.33M");
-
-  /* El cambio de la ultima letra es un error de lectura, no otro jugador. */
-  assert.equal(duel["Doctor4ZBBQYRh"], "0.71M");
+  assert.ok(withoutPoints.every((row) => row[3] === "0.00M"));
 });
 
 /* ---------- Donacion ---------- */
 
-/* Contribuciones del archivo, leidas para que las pruebas no dependan de
-   una copia manual de las cifras. */
-function readContributions() {
-  const payload = JSON.parse(read("db/alliance/alliance-contribution.json").replace(/^﻿/, ""));
-  const rows = [];
-
-  for (const row of payload) {
-    rows.push({
-      name: row.player,
-      contribution: Number(row.contribution),
-      accumulate: Number(row.accumulate)
-    });
-  }
-
-  return rows;
-}
-
-test("la donacion muestra la contribucion en miles y el acumulado en millones", async () => {
+test("la donacion muestra lo donado y lo acumulado", async () => {
   const { registry } = await runScenario({});
   const rows = readRows(registry);
 
   const withDonation = rows.filter((row) => row[4] !== "");
   assert.ok(withDonation.length > 0, "debe haber miembros con donacion");
 
-  /* Cada celda usa el formato K/KM con dos decimales. */
-  assert.ok(withDonation.every((row) => /^\d+\.\d{2}K\/\d+\.\d{2}M$/.test(row[4])),
-    "cada celda de Donacion usa el formato K/M con dos decimales");
+  /* Cada celda usa el formato donado/acumulado con dos decimales. */
+  assert.ok(withDonation.every((row) => /^\d+\.\d{2}K \/ \d+\.\d{2}M$/.test(row[4])),
+    "cada celda de Donacion usa el formato K / M con dos decimales");
 
   const donation = Object.fromEntries(rows.map((row) => [plainName(row), row[4]]));
-  assert.equal(donation["ROCHA67"], "21.25K/0.02M");
-  assert.equal(donation["-ɯıɯı-"], "13.60K/0.01M");
-  assert.equal(donation["-Atis-"], "12.50K/0.01M");
+  assert.equal(donation["ROCHA67"], "21.25K / 0.03M");
+  assert.equal(donation["ʍìʍì"], "13.60K / 0.02M");
+  assert.equal(donation["-Atis-"], "12.50K / 0.02M");
 });
 
 test("los miembros sin donacion dejan la celda vacia", async () => {
-  const { registry } = await runScenario({});
+  const { registry } = await runScenario({ emptyDonation: true });
   const rows = readRows(registry);
 
-  const contributions = readContributions();
-  const names = new Set(contributions.map((row) => row.name));
+  /* La base de datos no tiene registros de tecnologia para esos jugadores. */
+  const withDonation = rows.filter((row) => row[4] !== "");
+  assert.equal(withDonation.length, 0, "la columna Donacion queda vacia");
 
-  const withoutDonation = rows.filter((row) => row[4] === "");
-  assert.ok(withoutDonation.length > 0, "debe haber miembros sin donacion");
-
-  /* Los miembros sin donacion no aparecen en el archivo. */
-  for (const row of withoutDonation) {
-    assert.ok(!names.has(plainName(row)),
-      plainName(row) + " no deberia tener donacion");
-  }
-
-  /* Una celda vacia no se rellena con 0.00K/0.00M. */
-  assert.ok(withoutDonation.every((row) => row[4] === ""));
+  /* Y las demas columnas conservan sus datos. */
+  assert.equal(rows[0][2], "[27] 89.92M");
+  assert.equal(rows[0][3], "95.63M");
 });
 
-test("el orden por donacion usa la contribucion y no el acumulado", async () => {
+test("el orden por donacion usa lo donado y no el acumulado", async () => {
   const { registry } = await runScenario({});
 
   sortBy(registry, "donation");
   const ascending = readRows(registry).filter((row) => row[4] !== "");
 
-  const contributions = readContributions();
-  const byName = new Map(contributions.map((row) => [row.name, row]));
-
   const values = ascending.map((row) => {
-    const entry = byName.get(plainName(row));
-    return entry ? entry.contribution : null;
+    const match = row[4].match(/^([\d.]+)K/);
+    return match ? Number(match[1]) : null;
   }).filter((value) => value !== null);
 
   /* Los valores brutos suben de forma monotona. */
   for (let i = 1; i < values.length; i++) {
-    assert.ok(values[i] >= values[i - 1], "la contribucion sube de forma monotona");
+    assert.ok(values[i] >= values[i - 1], "la donacion sube de forma monotona");
   }
 
   /* La primera pulsacion ordena de menor a mayor. */
-  assert.equal(plainName(ascending[0]), "blin1980");
-  assert.equal(ascending[0][4], "0.10K/0.00M");
+  assert.equal(plainName(ascending[0]), "ShardeExchangBankPlaceholder");
+  assert.equal(ascending[0][4], "0.00K / 0.00M");
 
   /* La segunda pulsacion invierte el sentido: el mayor queda primero. */
   sortBy(registry, "donation");
-  const reversed = readRows(registry).filter((row) => row[4] !== "");
+  const reversed = readRows(registry);
   assert.equal(plainName(reversed[0]), "ROCHA67");
-  assert.equal(reversed[0][4], "21.25K/0.02M");
-
-  /* Y las filas sin donacion quedan al final. */
-  const rows = readRows(registry);
-  const emptyIndex = rows.findIndex((row) => row[4] === "");
-  assert.equal(emptyIndex, ascending.length, "las filas sin donacion quedan al final");
+  assert.equal(reversed[0][4], "21.25K / 0.03M");
 });
 
-test("sin el archivo de contribuciones la tabla sigue funcionando", async () => {
-  const { registry } = await runScenario({ failContribution: true });
+test("las filas sin donacion quedan al final al ordenar", async () => {
+  const { registry } = await runScenario({ emptyDonation: true });
+
+  /* Sin datos de donacion, la celda queda vacia y la fila se aparta. */
+  sortBy(registry, "donation");
   const rows = readRows(registry);
 
-  /* Los miembros se muestran igual, pero sin donacion. */
   assert.equal(rows.length, MEMBERS_COUNT);
-  assert.ok(rows.every((row) => row[4] === ""), "la columna Donacion queda vacia");
-
-  /* Y las demas columnas conservan sus datos. */
-  assert.equal(rows[0][2], "[27] 77.36M");
-  assert.equal(rows[0][3], "95.63M");
+  assert.ok(rows.every((row) => row[4] === ""), "sin donacion, la celda queda vacia");
 });
 
 /* ---------- Poder y Santuario ---------- */
@@ -235,8 +220,8 @@ test("el poder lleva delante el nivel de Santuario y se expresa en millones", as
   assert.ok(rows.every((row) => /^\[\d+\] \d+\.\d{2}M$/.test(row[2])),
     "cada celda de Poder usa el formato [Santuario] Millions");
 
-  assert.equal(rows[0][2], "[27] 77.36M");
-  assert.equal(rows[1][2], "[28] 73.61M");
+  assert.equal(rows[0][2], "[27] 89.92M");
+  assert.equal(rows[1][2], "[28] 73.78M");
 });
 
 test("la columna Santuario ya no existe como columna propia", async () => {
@@ -293,43 +278,16 @@ test("el orden descendente por Duelo Alianza muestra los puntos de mayor a menor
   sortBy(registry, "duel");
 
   const rows = readRows(registry);
-  const withPoints = rows.filter((row) => row[3] !== "");
-  const withoutPoints = rows.filter((row) => row[3] === "");
-
-  assert.equal(withPoints.length, WARRIORS_COUNT);
-  assert.equal(withoutPoints.length, MEMBERS_COUNT - WARRIORS_COUNT);
 
   /* El mayor puntaje encabeza la tabla. */
   assert.equal(plainName(rows[0]), "VıиceитÐGяey");
   assert.equal(rows[0][3], "95.63M");
 
   /* Y los puntos descienden hasta el mas pequeno. */
-  const points = withPoints.map((row) => Number(row[3].replace("M", "")));
+  const points = rows.map((row) => Number(row[3].replace("M", "")));
   for (let i = 1; i < points.length; i++) {
     assert.ok(points[i] <= points[i - 1], "los puntos descienden de forma monotona");
   }
-  assert.equal(withPoints[withPoints.length - 1][3], "0.00M");
-
-  /* Los registros sin datos quedan al final, no al principio. */
-  const emptyIndex = rows.findIndex((row) => row[3] === "");
-  assert.equal(emptyIndex, WARRIORS_COUNT, "las filas sin datos siguen a las que tienen puntos");
-  assert.ok(rows.slice(emptyIndex).every((row) => row[3] === ""));
-});
-
-test("el orden ascendente por Duelo Alianza deja los datos sin puntos al final", async () => {
-  const { registry } = await runScenario({});
-
-  sortBy(registry, "duel");
-
-  const rows = readRows(registry);
-  const emptyIndex = rows.findIndex((row) => row[3] === "");
-
-  assert.equal(emptyIndex, WARRIORS_COUNT, "las filas sin datos quedan al final");
-  assert.ok(rows.slice(emptyIndex).every((row) => row[3] === ""));
-
-  /* Y el menor puntaje encabeza la tabla. */
-  assert.equal(plainName(rows[0]), "robski7697");
-  assert.equal(rows[0][3], "0.00M");
 });
 
 test("el orden por jugador es alfabetico segun el idioma activo", async () => {
@@ -353,62 +311,31 @@ test("el orden por poder usa el valor numerico y no el texto formateado", async 
   }
 });
 
-/* Equivalencias de nombres confirmadas, iguales a las de js/alliance.js:
-   cada grupo comparte una sola clave, con independence del sentido. */
-const NAME_ALIASES = [
-  ["-ɯıɯı-", "-шшш-"],
-  ["Yersınıa", "Yersinia"],
-  ["ℋèàlěř", "ᴎèàlëř"],
-  ["Doctor4ZBBQYRh", "Doctor4ZBBQYRn"]
-];
-
-function canonicalName(name) {
-  for (const group of NAME_ALIASES) {
-    if (group.includes(name)) return "alias:" + group[0];
-  }
-  return "name:" + name.replace(/ı/g, "i").toLowerCase();
-}
-
-/* Puntos brutos del Duelo de Alianza, leidos del archivo para que las
-   pruebas no dependan de una copia manual de las cifras. */
-function readDuelPoints() {
-  const payload = JSON.parse(read("db/alliance/alliance-duel.json").replace(/^﻿/, ""));
-  const points = {};
-
-  for (const row of payload.clasification) {
-    points[canonicalName(row.player)] = row.points;
-  }
-
-  return points;
-}
-
 test("el orden por Duelo Alianza usa los puntos brutos y no los millones", async () => {
   const { registry } = await runScenario({});
-
-  const points = readDuelPoints();
 
   sortBy(registry, "duel");
   const rows = readRows(registry);
 
-  const withPoints = rows.filter((row) => row[3] !== "");
-  const values = withPoints.map((row) => points[canonicalName(plainName(row))]);
+  /* Cada jugador con puntos tiene su valor bruto en el payload. */
+  const payload = readPayload();
+  const points = Object.fromEntries(payload.members.map((row) => [row.name, row.duelPoints]));
 
-  /* Todos los jugadores con puntos tienen su valor bruto en el archivo. */
-  assert.ok(values.every((value) => typeof value === "number"),
-    "cada jugador con puntos aparece en la clasificacion del duelo");
+  const values = rows.map((row) => points[plainName(row)]);
 
   for (let i = 1; i < values.length; i++) {
     assert.ok(values[i] >= values[i - 1], "los puntos brutos suben de forma monotona");
   }
 
-  /* La primera pulsacion ordena de menor a mayor: el menor tiene 4265 puntos. */
-  assert.equal(plainName(withPoints[0]), "robski7697");
-  assert.equal(withPoints[0][3], "0.00M");
-  assert.equal(withPoints[withPoints.length - 1][3], "95.63M");
+  /* La primera pulsacion ordena de menor a mayor. Los empates a cero se
+     resuelven con el orden original del listado. */
+  assert.equal(plainName(rows[0]), "DrKakulski");
+  assert.equal(rows[0][3], "0.00M");
+  assert.equal(rows[rows.length - 1][3], "95.63M");
 
   /* La segunda pulsacion invierte el sentido: el mayor queda primero. */
   sortBy(registry, "duel");
-  const reversed = readRows(registry).filter((row) => row[3] !== "");
+  const reversed = readRows(registry);
   assert.equal(plainName(reversed[0]), "VıиceитÐGяey");
   assert.equal(reversed[0][3], "95.63M");
 });
@@ -437,13 +364,14 @@ test("las dos fechas de actualizacion se muestran al final de la tabla", async (
   assert.match(registry.allianceMembersUpdated.textContent, /^Miembros actualizados: .+/);
   assert.match(registry.allianceDuelUpdated.textContent, /^Duelo de Alianza actualizado: .+/);
 
-  /* La fecha se convierte a la zona horaria del navegador. */
+  /* La fecha se convierte a la zona horaria del navegador. Los timestamps
+     llegan con el desfase de la base de datos (UTC-2). */
   const localFormat = (iso) => new Intl.DateTimeFormat("es", { dateStyle: "short", timeStyle: "short" })
     .format(new Date(iso));
 
-  assert.ok(registry.allianceMembersUpdated.textContent.includes(localFormat("2026-12-08T23:02:31Z")),
+  assert.ok(registry.allianceMembersUpdated.textContent.includes(localFormat("2026-12-21T03:30:00Z")),
     "la fecha del listado de miembros debe mostrarse en la hora local");
-  assert.ok(registry.allianceDuelUpdated.textContent.includes(localFormat("2026-12-07T10:11:09Z")),
+  assert.ok(registry.allianceDuelUpdated.textContent.includes(localFormat("2026-12-21T03:30:00Z")),
     "la fecha del duelo debe mostrarse en la hora local");
 });
 
@@ -457,6 +385,38 @@ test("sin datos se muestra el estado vacio y el error de carga", async () => {
   /* Las fechas se ocultan cuando no hay datos que mostrar. */
   assert.equal(registry.allianceMembersUpdated.hidden, true);
   assert.equal(registry.allianceDuelUpdated.hidden, true);
+});
+
+test("un error HTTP de la API se muestra como error de carga", async () => {
+  const { registry } = await runScenario({ failStatus: 500 });
+
+  assert.equal(registry.allianceMembersEmpty.hidden, false);
+  assert.equal(registry.allianceMembersEmpty.textContent, "No se pudieron cargar los datos de la Alianza.");
+  assert.equal(readRows(registry).length, 0);
+});
+
+test("una respuesta que no es JSON se muestra como error de carga", async () => {
+  const { registry } = await runScenario({ badJson: true });
+
+  assert.equal(registry.allianceMembersEmpty.hidden, false);
+  assert.equal(registry.allianceMembersEmpty.textContent, "No se pudieron cargar los datos de la Alianza.");
+  assert.equal(readRows(registry).length, 0);
+});
+
+test("una respuesta sin miembros muestra el estado vacio, no un error", async () => {
+  const { registry } = await runScenario({ noRows: true });
+
+  assert.equal(registry.allianceMembersEmpty.hidden, false);
+  assert.equal(registry.allianceMembersEmpty.textContent, "Todavía no hay miembros cargados.");
+  assert.equal(readRows(registry).length, 0);
+});
+
+test("una respuesta sin el listado de miembros se trata como error", async () => {
+  const { registry } = await runScenario({ badShape: true });
+
+  assert.equal(registry.allianceMembersEmpty.hidden, false);
+  assert.equal(registry.allianceMembersEmpty.textContent, "No se pudieron cargar los datos de la Alianza.");
+  assert.equal(readRows(registry).length, 0);
 });
 
 /* ---------- Grandes Guerreros ---------- */
@@ -485,6 +445,7 @@ test("la mini tabla muestra los diez grandes guerreros con sus datos", async () 
      que se comprueba aparte. */
   assert.deepEqual(rows.map((row) => row[1]), [
     "PlagueSurvivor1",
+    "ShardeExchangBankPlaceholder",
     "Gadget1nz",
     "GabiAvan",
     "DeadReckoningg",
@@ -492,35 +453,32 @@ test("la mini tabla muestra los diez grandes guerreros con sus datos", async () 
     "Dani306",
     "ROCHA67",
     "-Atis-",
-    "Queenie98",
-    "drminimouse"
+    "Queenie98"
   ]);
 
   /* La columna Rol muestra el papel del jugador en la Alianza. */
   assert.deepEqual(rows.map((row) => row[2]),
-    ["Diplomat", "God of War", "Recruiter", "", "", "", "", "", "", ""]);
+    ["Diplomat", "", "God of War", "Recruiter", "", "", "", "", "", ""]);
 
   /* Los puntos se expresan en millones con dos decimales. */
   assert.deepEqual(rows.map((row) => row[3]), [
-    "62.79M", "33.39M", "33.23M", "25.18M", "18.63M",
-    "17.14M", "13.53M", "10.98M", "10.21M", "9.81M"
+    "62.79M", "47.85M", "33.39M", "33.23M", "25.18M",
+    "18.63M", "17.14M", "13.53M", "10.98M", "10.21M"
   ]);
 
-  /* La columna Donacion muestra la donacion en miles y el acumulado en
-     millones. */
+  /* La columna Donacion muestra lo donado y el acumulado. */
   assert.deepEqual(rows.map((row) => row[4]), [
-    "11.20K/0.01M", "14.05K/0.01M", "13.45K/0.01M", "8.05K/0.01M", "6.45K/0.01M",
-    "7.70K/0.01M", "21.25K/0.02M", "12.50K/0.01M", "7.55K/0.01M", "2.65K/0.00M"
+    "11.20K / 0.01M", "0.00K / 0.00M", "14.05K / 0.02M", "13.45K / 0.02M", "8.05K / 0.01M",
+    "7.70K / 0.01M", "6.45K / 0.01M", "21.25K / 0.03M", "12.50K / 0.02M", "7.55K / 0.01M"
   ]);
 
-  /* La columna Activity muestra la actividad del listado de miembros. */
-  /* Los dos ultimos son inactivos: su actividad es null en el archivo. */
+  /* La columna Activity muestra la actividad de la semana actual. */
   assert.deepEqual(rows.map((row) => row[5]),
-    ["180", "290", "320", "295", "245", "215", "415", "350", "215", "160"]);
+    ["405", "300", "290", "600", "550", "495", "215", "415", "770", ""]);
 
   /* La columna Class muestra el rango del jugador. */
   assert.deepEqual(rows.map((row) => row[6]),
-    ["R4", "R4", "R4", "R4", "R3", "R3", "R4", "R4", "R4", "R3"]);
+    ["R4", "R4", "R4", "R4", "R4", "R4", "R3", "R4", "R3", "R4"]);
 });
 
 test("los encabezados de la mini tabla se traducen", async () => {
@@ -535,9 +493,6 @@ test("los grandes guerreros excluyen el rango R5 y los jugadores reservados", as
   const rows = readWarriorRows(registry);
 
   const names = rows.map((row) => row[1].replace("♥", ""));
-
-  /* El R5 queda fuera aunque encabezara el Duelo de Alianza. */
-  assert.ok(!names.includes("VıиceитÐGяey"), "VıиceитÐGяey es R5 y queda excluido");
 
   /* Los jugadores reservados quedan fuera aunque tengan mas puntos. */
   assert.ok(!names.includes("ShardExchangeBank"), "ShardExchangeBank queda excluido");
@@ -618,11 +573,10 @@ test("la tabla de Miembros marca con bandera verde a los diez grandes guerreros"
 
   assert.deepEqual(flags.sort(), [
     "-Atis-", "Dani306", "DeadReckoningg", "GabiAvan", "Gadget1nz",
-    "PlagueSurvivor1", "Queenie98", "QueenReckoningg", "ROCHA67", "drminimouse"
+    "PlagueSurvivor1", "QueenReckoningg", "Queenie98", "ROCHA67", "ShardeExchangBankPlaceholder"
   ].sort());
 
-  /* Ni los R5 ni los jugadores reservados reciben bandera. */
-  assert.ok(!flags.includes("VıиceитÐGяey"), "el R5 no lleva bandera");
+  /* Los jugadores reservados no reciben bandera. */
   assert.ok(!flags.includes("ShardExchangeBank"), "ShardExchangeBank no lleva bandera");
   assert.ok(!flags.includes("NathanianFlintt"), "NathanianFlintt no lleva bandera");
   assert.ok(!flags.includes("HiCortana"), "HiCortana no lleva bandera");
@@ -673,7 +627,7 @@ test("la jugadora Diosa recibe su corazon escarlata", async () => {
   const { registry } = await runScenario({});
   const goddesses = readGoddessRows(registry);
 
-  assert.deepEqual(goddesses, ["-ɯıɯı-"]);
+  assert.deepEqual(goddesses, ["ʍìʍì"]);
 });
 
 test("el corazon de la Diosa es escarlata y lleva su identificacion", () => {
@@ -693,35 +647,35 @@ test("la tabla de Miembros cierra con tres filas de totales", async () => {
   /* Fila 1: la fuerza total de la Alianza, con poder y bajas. */
   const total = foot[0];
   assert.equal(total.length, 7);
-  assert.equal(total[0], "Fuerza Total 78");
+  assert.equal(total[0], "Fuerza Total 20");
   assert.equal(total[1], "");
-  assert.equal(total[2], "1.629.239.546");
+  assert.equal(total[2], "730.430.933");
   assert.equal(total[3], "");
   assert.equal(total[4], "");
-  assert.equal(total[5], "4.195.768");
+  assert.equal(total[5], "4.571.773");
   assert.equal(total[6], "");
 
   /* Fila 2: los guerreros del Duelo de Alianza, con su poder y sus puntos. */
   const warriors = foot[1];
   assert.equal(warriors.length, 7);
-  assert.equal(warriors[0], "48 Guerreros de Duelo");
+  assert.equal(warriors[0], "15 Guerreros de Duelo");
   assert.equal(warriors[1], "");
-  assert.equal(warriors[2], "1.416.037.537");
-  assert.equal(warriors[3], "543.41M");
+  assert.equal(warriors[2], "730.430.933");
+  assert.equal(warriors[3], "391.09M");
   assert.equal(warriors[4], "");
   assert.equal(warriors[5], "");
   assert.equal(warriors[6], "");
 
-  /* Fila 3: los centinelas activos del roster, con su poder y su actividad. */
+  /* Fila 3: los centinelas activos, con su poder y su actividad. */
   const active = foot[2];
   assert.equal(active.length, 7);
-  assert.equal(active[0], "39 Centinelas Activos");
+  assert.equal(active[0], "12 Centinelas Activos");
   assert.equal(active[1], "");
-  assert.equal(active[2], "1.234.890.821");
+  assert.equal(active[2], "717.130.933");
   assert.equal(active[3], "");
   assert.equal(active[4], "");
   assert.equal(active[5], "");
-  assert.equal(active[6], "8485");
+  assert.equal(active[6], "5435");
 });
 
 test("los totales no cambian al ordenar la tabla", async () => {
@@ -739,19 +693,18 @@ test("los totales no cambian al ordenar la tabla", async () => {
   assert.deepEqual(byDuel, before);
 });
 
-test("los guerreros de duelo son los jugadores del evento con puntos", async () => {
+test("los guerreros de duelo son los jugadores con puntos", async () => {
   const { registry } = await runScenario({});
   const foot = readTotals(registry);
 
-  /* El total sale del archivo del duel: solo los registros con puntos. */
-  const duel = JSON.parse(read("db/alliance/alliance-duel.json").replace(/^﻿/, ""));
-  const positive = duel.clasification.filter((row) => Number(row.points) > 0).length;
+  const payload = readPayload();
+  const positive = payload.members.filter((row) => row.duelPoints > 0).length;
 
-  assert.ok(positive > 0, "el archivo del duel debe tener registros con puntos");
+  assert.ok(positive > 0, "el payload debe tener miembros con puntos");
   assert.equal(foot[1][0], positive + " Guerreros de Duelo");
 
   /* Y coincide con los miembros que muestran puntos en la tabla. */
-  const withPoints = readRows(registry).filter((row) => row[3] !== "").length;
+  const withPoints = readRows(registry).filter((row) => row[3] !== "0.00M").length;
   assert.equal(foot[1][0], withPoints + " Guerreros de Duelo");
 });
 
@@ -760,16 +713,20 @@ test("el listado incluye a los miembros inactivos con sus puntos", async () => {
   const rows = readRows(registry);
   const duel = Object.fromEntries(rows.map((row) => [plainName(row), row[3]]));
 
-  /* Miembros que solo constan en el array inactive. */
+  /* Miembros sin actividad en la semana actual. */
   assert.equal(duel["Queenie98"], "10.21M");
   assert.equal(duel["drminimouse"], "9.81M");
   assert.equal(duel["Yersınıa"], "5.43M");
   assert.equal(duel["robski7697"], "0.00M");
   assert.equal(duel["Naruta"], "0.00M");
 
-  /* Su actividad es null en el archivo: la celda queda vacia. */
+  /* Su actividad llega nula: la celda queda vacia. */
+  const robski = rows.find((row) => plainName(row) === "robski7697");
+  assert.equal(robski[6], "");
+
+  /* Un miembro con actividad cero muestra el cero, no una celda vacia. */
   const naruta = rows.find((row) => plainName(row) === "Naruta");
-  assert.equal(naruta[6], "");
+  assert.equal(naruta[6], "0");
 });
 
 /* ---------- Estilos compartidos de las tablas ---------- */
@@ -838,16 +795,16 @@ test("la columna Rol muestra el papel de cada lider", async () => {
   const { registry } = await runScenario({});
   const rows = readWarriorRows(registry);
 
-  /* Los tres lideres que estan entre los grandes guerreros. */
+  /* Los lideres que estan entre los grandes guerreros. */
   assert.equal(rows[0][1], "PlagueSurvivor1");
   assert.equal(rows[0][2], "Diplomat");
-  assert.equal(rows[1][1], "Gadget1nz");
-  assert.equal(rows[1][2], "God of War");
-  assert.equal(rows[2][1], "GabiAvan");
-  assert.equal(rows[2][2], "Recruiter");
+  assert.equal(rows[2][1], "Gadget1nz");
+  assert.equal(rows[2][2], "God of War");
+  assert.equal(rows[3][1], "GabiAvan");
+  assert.equal(rows[3][2], "Recruiter");
 
   /* Los demas no tienen rol declarado. */
-  assert.deepEqual(rows.slice(3).map((row) => row[2]), ["", "", "", "", "", "", ""]);
+  assert.deepEqual(rows.slice(4).map((row) => row[2]), ["", "", "", "", "", ""]);
 });
 
 test("los lideres que no son grandes guerreros se muestran en el pie", async () => {
@@ -863,10 +820,9 @@ test("los lideres que no son grandes guerreros se muestran en el pie", async () 
   assert.equal(foot[1].className, "alliance-warriors-leader");
   assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "", "", "", "R5"]);
 
-  /* El Mini Boss: el archivo lo escribe como «-шшш-» y se muestra con el
-     nombre del listado de miembros. */
+  /* El Mini Boss, que tampoco entra en el top 10. */
   assert.equal(foot[2].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[2].cells, ["", "-ɯıɯı-", "Mini Boss", "", "", "", "R4"]);
+  assert.deepEqual(foot[2].cells, ["", "ʍìʍì", "Mini Boss", "", "", "", "R4"]);
 });
 
 test("los lideres del pie llevan el distintivo de Badge antes del nombre", async () => {
@@ -882,7 +838,7 @@ test("los lideres del pie llevan el distintivo de Badge antes del nombre", async
 
   /* El nombre se conserva intacto junto al distintivo. */
   assert.deepEqual(badges.map((badge) => badge.name),
-    ["VıиceитÐGяey", "-ɯıɯı-"]);
+    ["VıиceитÐGяey", "ʍìʍì"]);
 });
 
 test("el distintivo de Badge usa la imagen SVG local", () => {
@@ -893,8 +849,8 @@ test("el distintivo de Badge usa la imagen SVG local", () => {
     "debe existir el icono del distintivo de Badge");
 });
 
-test("sin el archivo de lideres la tabla sigue funcionando", async () => {
-  const { registry } = await runScenario({ failLeaders: true });
+test("sin roles en la base de datos la tabla sigue funcionando", async () => {
+  const { registry } = await runScenario({ emptyRole: true });
   const rows = readWarriorRows(registry);
 
   /* Los grandes guerreros se muestran igual, pero sin roles. */
@@ -1023,8 +979,8 @@ test("las columnas de Grandes Guerreros siguen el orden solicitado", () => {
     const rows = readWarriorRows(reg);
 
     /* Rank, Player, Rol, Duel Points, Donacion, Activity y Class. */
-    assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "11.20K/0.01M", "180", "R4"]);
-    assert.deepEqual(rows[9], ["10", "drminimouse", "", "9.81M", "2.65K/0.00M", "160", "R3"]);
+    assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "11.20K / 0.01M", "405", "R4"]);
+    assert.deepEqual(rows[9], ["10", "Queenie98", "", "10.21M", "7.55K / 0.01M", "", "R4"]);
   });
 });
 
@@ -1057,4 +1013,331 @@ test("los recursos de la pagina se sirven con version para evitar cache", () => 
     "el script propio debe llevar version para no servir una copia antigua");
   assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/alliance\.css\?v=\d+">/,
     "la hoja propia debe llevar version para no servir una copia antigua");
+});
+
+/* ---------- Origen de datos y seguridad ---------- */
+
+test("la pagina pide los datos a la API de Supabase y no a los JSON locales", () => {
+  const js = read("js/alliance.js");
+
+  /* La URL del proyecto y la ruta de la funcion publica. */
+  assert.match(js, /https:\/\/tcieolcwgisuftkyzuji\.supabase\.co/);
+  assert.match(js, /\/rest\/v1\/rpc\/get_uxm_alliance_page/);
+
+  /* No quedan lecturas de los archivos JSON de la Alianza. */
+  assert.doesNotMatch(js, /db\/alliance\//);
+  assert.doesNotMatch(js, /alliance-50358851\.json/);
+  assert.doesNotMatch(js, /alliance-duel\.json/);
+  assert.doesNotMatch(js, /alliance-leaders\.json/);
+  assert.doesNotMatch(js, /alliance-contribution\.json/);
+});
+
+test("el sitio no incrusta ninguna clave privilegiada de Supabase", () => {
+  const js = read("js/alliance.js");
+  const html = read("pages/alliance.html");
+
+  for (const file of [js, html]) {
+    /* Ni la Secret Key ni la antigua service_role. */
+    assert.doesNotMatch(file, /sb_secret_/);
+    assert.doesNotMatch(file, /service_role/);
+
+    /* La clave usada es la publishable, publica por diseno. */
+    assert.doesNotMatch(file, /eyJ[A-Za-z0-9_-]*\./);
+  }
+});
+
+test("la peticion a Supabase no envia cookies ni credenciales", () => {
+  const js = read("js/alliance.js");
+
+  assert.match(js, /credentials:\s*"omit"/);
+  assert.match(js, /referrerPolicy:\s*"no-referrer"/);
+});
+
+test("la peticion se corta si la API no responde a tiempo", () => {
+  const js = read("js/alliance.js");
+
+  assert.match(js, /ALLIANCE_API_TIMEOUT/);
+  assert.match(js, /AbortController/);
+});
+
+test("la peticion usa la cabecera apikey", () => {
+  const js = read("js/alliance.js");
+
+  assert.match(js, /"apikey":\s*SUPABASE_PUBLISHABLE_KEY/);
+});
+
+test("el script SQL de la API publica asegura las tablas base", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* RLS activo en todas las tablas expuestas. */
+  for (const table of ["alliance_meta", "alliance_members", "alliance_tech",
+                       "alliance_duel", "alliance_honor", "alliance_active",
+                       "options_code", "visitors"]) {
+    assert.match(sql, new RegExp("alter table public\\." + table + "\\s+enable row level security"),
+      "debe activarse RLS en " + table);
+    assert.match(sql, new RegExp("revoke all on table public\\." + table + "\\s+from anon, authenticated"),
+      "debe revocarse el acceso directo a " + table);
+  }
+
+  /* La funcion es la unica superficie de lectura. Vive en `public`, que ya
+     esta expuesto en Data API: no requiere tocar el panel. */
+  assert.match(sql, /create or replace function public\.get_uxm_alliance_page\(\)/);
+  assert.match(sql, /security definer/);
+  assert.match(sql, /set search_path = ''/);
+
+  /* El permiso de ejecucion queda restringido a anon. */
+  assert.match(sql, /revoke all on function public\.get_uxm_alliance_page\(\) from public/);
+  assert.match(sql, /grant execute on function public\.get_uxm_alliance_page\(\) to anon/);
+
+  /* Y las semanas se calculan en la base de datos. */
+  assert.match(sql, /duel_week_code/);
+  assert.match(sql, /activity_week_code/);
+});
+
+test("la pagina no depende de exponer el esquema api en el panel", () => {
+  const js = read("js/alliance.js");
+
+  /* La peticion va al esquema por defecto (public), sin cabecera de perfil:
+     asi funciona aunque `api` no este entre los esquemas expuestos. */
+  assert.doesNotMatch(js, /Content-Profile/);
+});
+
+test("la base de datos decodifica el rango 100+R", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* `rank_code` llega como 101..105 (R1..R5). La funcion lo devuelve ya
+     decodificado, porque el sitio muestra la columna Clase como R1..R5. */
+  assert.match(sql, /when m\.rank_code between 101 and 105 then m\.rank_code - 100/);
+  assert.match(sql, /'rank',\s*m\.rank,/);
+
+  /* Y el rango nulo se conserva como nulo, no como 0. */
+  assert.match(sql, /else null/);
+});
+
+test("la Diosa se reconoce con su nombre actual y el anterior", () => {
+  const js = read("js/alliance.js");
+
+  /* El nombre en la base de datos es «ʍìʍì» (Mini Boss). El anterior
+     «-ɯıɯı-» se conserva por si el jugador lo recupera. */
+  assert.match(js, /var GODDESS_NAMES = \["ʍìʍì", "-ɯıɯı-"\];/);
+  assert.match(js, /isGoddess: GODDESS_NAMES\.indexOf\(name\) >= 0/);
+});
+
+/* ---------- Clase desde rank_label ---------- */
+
+test("la columna Clase muestra la etiqueta que llega de la base de datos", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  /* `drminimouse` llega con rank_label "R5+": se muestra tal cual, sin
+     anteponer la letra ni recalcularla desde el rango numerico. */
+  const drminimouse = rows.find((row) => plainName(row) === "drminimouse");
+  assert.equal(drminimouse[1], "R5+");
+
+  /* El resto conserva su etiqueta. */
+  const leader = rows.find((row) => plainName(row) === "VıиceитÐGяey");
+  assert.equal(leader[1], "R5");
+});
+
+test("la clase nunca antepone una segunda letra R", async () => {
+  const { registry } = await runScenario({});
+  const rows = readRows(registry);
+
+  /* Ninguna celda de Clase puede mostrar "RR4" ni "R R4". */
+  for (const row of rows) {
+    assert.doesNotMatch(row[1], /RR/, "la clase no debe duplicar la letra: " + row[1]);
+  }
+});
+
+test("sin etiqueta de clase la celda queda vacia", async () => {
+  const { registry } = await runScenario({ emptyRankLabel: true });
+  const rows = readRows(registry);
+
+  /* No se reconstruye la etiqueta desde el rango numerico. */
+  assert.ok(rows.every((row) => row[1] === ""), "la columna Clase queda vacia");
+});
+
+test("la etiqueta de clase no rompe la logica del lider R5", async () => {
+  const { registry } = await runScenario({});
+
+  /* El R5 sigue siendo el unico lider marcado, aunque su presentacion
+     venga de rank_label. */
+  const leaders = readLeaderRows(registry);
+  assert.equal(leaders.length, 1);
+  assert.equal(plainName(leaders[0]), "VıиceитÐGяey");
+
+  /* Y sigue excluido de Grandes Guerreros. */
+  const warriors = readWarriorRows(registry);
+  assert.ok(warriors.every((row) => row[2] !== "R5"), "ningun grande guerrero es R5");
+});
+
+test("la clase de Grandes Guerreros y su pie usan la etiqueta", async () => {
+  const { registry } = await runScenario({});
+
+  /* La mini tabla toma la etiqueta del miembro. */
+  const rows = readWarriorRows(registry);
+  assert.ok(rows.every((row) => row[6] === "" || /^R\d/.test(row[6])),
+    "la columna Class usa la etiqueta de la base de datos");
+
+  /* Y el pie de lideres tambien. */
+  const foot = readWarriorFootRows(registry)
+    .filter((row) => row.className === "alliance-warriors-leader");
+  assert.ok(foot.length > 0, "debe haber lideres en el pie");
+  for (const row of foot) {
+    assert.match(row.cells[6], /^R\d/, "el pie usa la etiqueta: " + row.cells[6]);
+  }
+});
+
+/* ---------- Valores cero o negativos ---------- */
+
+test("las celdas con valor cero o negativo se atenuan", async () => {
+  const { registry } = await runScenario({});
+  const classes = readMemberCellClasses(registry);
+
+  const ZERO = "alliance-value-zero";
+  const rows = readRows(registry);
+
+  classes.forEach((rowClasses, index) => {
+    const row = rows[index];
+    const name = plainName(row);
+
+    /* Duelo Alianza: cero atenuado. */
+    if (row[3] === "0.00M") {
+      assert.ok(rowClasses[3].includes(ZERO), name + ": duelo cero debe atenuarse");
+    }
+
+    /* Bajas: cero atenuado. */
+    if (row[5] === "0") {
+      assert.ok(rowClasses[5].includes(ZERO), name + ": bajas cero deben atenuarse");
+    }
+
+    /* Actividad: cero atenuado, pero vacio sin atenuar. */
+    if (row[6] === "0") {
+      assert.ok(rowClasses[6].includes(ZERO), name + ": actividad cero debe atenuarse");
+    } else if (row[6] === "") {
+      assert.ok(!rowClasses[6].includes(ZERO), name + ": actividad vacia no se atenua");
+    }
+  });
+});
+
+test("la donacion se atenua por lo donado, no por lo acumulado", async () => {
+  const { registry } = await runScenario({});
+  const classes = readMemberCellClasses(registry);
+  const rows = readRows(registry);
+
+  const ZERO = "alliance-value-zero";
+  const blin = rows.findIndex((row) => plainName(row) === "blin1980");
+
+  /* Donado 0 y acumulado 5000: la celda se atenua igualmente. */
+  assert.equal(rows[blin][4], "0.00K / 0.01M");
+  assert.ok(classes[blin][4].includes(ZERO),
+    "la donacion se atenua por el donado aunque el acumulado sea positivo");
+
+  /* Un miembro con donacion y acumulado positivos no se atenua. */
+  const rocha = rows.findIndex((row) => plainName(row) === "ROCHA67");
+  assert.ok(!classes[rocha][4].includes(ZERO), "una donacion positiva no se atenua");
+});
+
+test("la celda de donacion vacia no se atenua", async () => {
+  const { registry } = await runScenario({ emptyDonation: true });
+  const classes = readMemberCellClasses(registry);
+
+  const ZERO = "alliance-value-zero";
+  classes.forEach((rowClasses) => {
+    assert.ok(!rowClasses[4].includes(ZERO), "una donacion ausente no se atenua");
+  });
+});
+
+test("los valores positivos no se atenuan", async () => {
+  const { registry } = await runScenario({});
+  const classes = readMemberCellClasses(registry);
+  const rows = readRows(registry);
+
+  const ZERO = "alliance-value-zero";
+  const rocha = rows.findIndex((row) => plainName(row) === "ROCHA67");
+
+  assert.ok(!classes[rocha][3].includes(ZERO), "unos puntos positivos no se atenuan");
+  assert.ok(!classes[rocha][4].includes(ZERO), "una donacion positiva no se atenua");
+  assert.ok(!classes[rocha][5].includes(ZERO), "unas bajas positivas no se atenuan");
+  assert.ok(!classes[rocha][6].includes(ZERO), "una actividad positiva no se atenua");
+});
+
+test("la regla de atenuado usa el gris claro pedido", () => {
+  const css = read("css/alliance.css");
+
+  assert.match(css, /\.alliance-table tbody td\.alliance-value-zero\s*\{[^}]*color:\s*#ddd/s);
+
+  /* Tambien debe imponerse al escarlata de la fila del lider R5, que tiene
+     mas especificidad que una regla suelta. */
+  assert.match(css,
+    /\.alliance-members-table tbody tr\.alliance-member-leader > td\.alliance-value-zero\s*\{[^}]*color:\s*#ddd/s);
+});
+
+test("las celdas atenuadas de Grandes Guerreros tambien se marcan", async () => {
+  const { registry } = await runScenario({});
+  const classes = readWarriorCellClasses(registry);
+
+  /* Los grandes guerreros tienen puntos positivos: ninguno se atenua. */
+  classes.forEach((rowClasses) => {
+    assert.ok(!rowClasses[3].includes("alliance-value-zero"),
+      "unos puntos positivos no se atenuan");
+  });
+});
+
+/* ---------- Seguridad de la conexion ---------- */
+
+test("la peticion no sigue redirecciones", () => {
+  const js = read("js/alliance.js");
+
+  /* Sin `redirect: "error"`, la cabecera apikey podria viajar a otro
+     origen tras una redireccion. */
+  assert.match(js, /redirect:\s*"error"/);
+});
+
+test("la respuesta se valida antes de renderizar", async () => {
+  const { registry } = await runScenario({ badTypes: true });
+
+  /* Un numero con tipo incorrecto invalida la respuesta completa: se
+     muestra el error, no una tabla a medias. */
+  assert.equal(registry.allianceMembersEmpty.hidden, false);
+  assert.equal(registry.allianceMembersEmpty.textContent, "No se pudieron cargar los datos de la Alianza.");
+  assert.equal(readRows(registry).length, 0);
+});
+
+test("la consulta en la base de datos tiene limite de tiempo", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* El timeout del navegador cancela la espera; este cancela el trabajo
+     en PostgreSQL. */
+  assert.match(sql, /set statement_timeout = '5s'/);
+});
+
+test("la funcion pertenece a un rol de minimo privilegio", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* El rol no puede iniciar sesion ni ignorar RLS. */
+  assert.match(sql, /create role uxm_rpc_owner nologin noinherit nobypassrls/);
+  assert.match(sql, /alter function public\.get_uxm_alliance_page\(\) owner to uxm_rpc_owner/);
+
+  /* Y solo recibe SELECT sobre las columnas publicas. */
+  assert.match(sql, /grant select \(player_id, name, rank_label, rank_code/);
+  assert.match(sql, /create policy uxm_rpc_read_members on public\.alliance_members/);
+});
+
+test("no queda una variante de la funcion en otro esquema", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* Un esquema propio solo amplia superficie si se expone en el panel. */
+  assert.doesNotMatch(sql, /create or replace function api\./);
+  assert.doesNotMatch(sql, /create schema if not exists api/);
+});
+
+test("el workflow anula el rol y los rangos al retirar a un miembro", () => {
+  const workflow = read(".github/workflows/sync-alliance-members.yml");
+
+  /* El PATCH de desaparecidos limpia leader, rank_label y rank_code. */
+  assert.match(workflow, /'retired':True,'updated_at':'\$NOW_TS','leader':None,'rank_label':None,'rank_code':None/);
+
+  /* Y sigue sin tocar la fecha de entrada. */
+  assert.doesNotMatch(workflow, /'joined':[^\n]*\$NOW_TS[^\n]*'retired':True/);
 });
