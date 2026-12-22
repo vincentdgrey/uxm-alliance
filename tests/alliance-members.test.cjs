@@ -1430,8 +1430,10 @@ test("la funcion se crea bajo el rol limitado, sin transferir el propietario", (
   assert.doesNotMatch(sql, /alter function public\.get_uxm_alliance_page\(\) owner to/);
   assert.match(sql, /set role uxm_rpc_owner;/);
 
-  /* El despliegue concede temporalmente lo necesario y lo retira al final. */
-  assert.match(sql, /grant uxm_rpc_owner to postgres with set true, inherit false/);
+  /* El despliegue concede temporalmente lo necesario y lo retira al final.
+     `inherit true` es obligatorio: `ALTER DEFAULT PRIVILEGES FOR ROLE x`
+     exige que la sesion tenga los privilegios de `x`. */
+  assert.match(sql, /grant uxm_rpc_owner to postgres with set true, inherit true/);
   assert.match(sql, /grant create on schema public to uxm_rpc_owner/);
   assert.match(sql, /reset role;/);
   assert.match(sql, /revoke create on schema public from uxm_rpc_owner/);
@@ -1445,6 +1447,20 @@ test("la funcion se crea bajo el rol limitado, sin transferir el propietario", (
 
   assert.ok(setRole < createFn, "el rol se asume antes de crear la funcion");
   assert.ok(createFn < resetRole, "la sesion vuelve a postgres despues de crearla");
+});
+
+test("los permisos por defecto del rol se revocan despues de concederle la membresia", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` falla con 42501 si la
+     membresia todavia no tiene `inherit true`. */
+  const grant = sql.indexOf("grant uxm_rpc_owner to postgres with set true, inherit true");
+  const defaults = sql.indexOf("alter default privileges for role uxm_rpc_owner in schema public");
+
+  assert.ok(grant >= 0, "debe concederse la membresia con inherit true");
+  assert.ok(defaults >= 0, "deben revocarse los permisos por defecto del rol");
+  assert.ok(grant < defaults,
+    "la membresia con inherit true debe preceder a ALTER DEFAULT PRIVILEGES");
 });
 
 test("no queda una variante de la funcion en otro esquema", () => {
