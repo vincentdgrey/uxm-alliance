@@ -34,7 +34,7 @@
         DYWOOD: { objective: "Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]", resource: "Aserradero" },
         WOOD: { objective: "Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10", resource: "Aserradero" },
 
-        DYFARMS: { objective: "Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]", resource: "Aserradero/Granja" },
+        DYFARMS: { objective: "Oportunidad, Inicia la Recolección de Madera / Grano Lv.10 [6.5H 2.2M]", resource: "Aserradero / Granja" },
 
         EPIUR: { objective: "Obtén Fragmentos de Epígrafe UR, usar toda clase de cofre Epígrafe", resource: "Cofres de Epígrafes" },
         RAVESS: { objective: "Consume Esencia de Cuervo, Prioridad Nido de Cuervo", resource: "Esencia de Cuervo" },
@@ -65,15 +65,15 @@
         SKILLB: { objective: "Usa Insignia de Habilidad, Prioridad Aumentar Habilidad Héroe UR", resource: "Insignia de Habilidad" },
 
         WEAPON: { objective: "Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Exclusiva" },
-        WAKEUP: { objective: "Consume Fragmento Despertar Héroe u Omnifragmento de Despertar", resource: "Despertar Héroe" },
+        WAKEUP: { objective: "Consume Fragmento Despertar de Héroe u Omnifragmento de Despertar", resource: "Despertar Héroe" },
 
-        SOLD1TRN: { objective: "Usa Aceleración de Entrenamiento, Activa Ministerio de Guerra", resource: "Acelerador Entrenamiento" },
-        SOLDT10: { objective: "Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover", resource: "Soldado T10" },
+        SOLD1TRN: { objective: "Usa Aceleración de Entrenamiento, Promover a T9/T10, Activa Ministerio de Guerra", resource: "Acelerador Entrenamiento" },
+        SOLDT10: { objective: "Entrenar Soldados, Prioridad PROMOVER a Nivel Máximo T9/T10 (menor tiempo aceleración)", resource: "Soldado T10" },
         SOLDDFT: { objective: "Derrota Soldados, Duelo de Alianzas", resource: "Atacando" },
         SOLDLST: { objective: "Pierde Soldados, Duelo de Alianzas", resource: "Defensa" },
         SOLDMTC: { objective: "Derrota Soldados (partida específica)", resource: "T8 vs T8" },
         DYSOLDIER: {
-          objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo (Batalla Supervivencia {countdown-end}); Promover T6/T7 en Preparación de Guerra",
+          objective: "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 [ Próxima Batalla de Supervivencia {countdown-end} ]",
           staticObjective: "Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra",
           resource: "Soldado T7"
         },
@@ -82,16 +82,16 @@
         HEA1SP: { objective: "Usa Aceleración de Curación, Buff de Curación +150%", resource: "Acelerador Curación" },
         DYHOSPITAL: { objective: "NO Cures Soldados; Mantener en el Hospital, para usar aceleradores curación el día de Guerra", resource: "Hospital" },
 
-        DYELITE: { objective: "Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera, ", resource: "Monstruos" },
+        DYELITE: { objective: "Prefiere gastar Resistencia en el Evento de Monstruos del Día, Recompensas Especiales Ladron de Oro / Condesa / Enfermera / Elite, ", resource: "Monstruos" },
 
-        EQGEAR: { objective: "Usa Piedra de Equipo, Prioridad en Equipo UR", resource: "Piedra de Equipo" },
-        EQBPRN: { objective: "Usa Plano de Equipo, Promueve Estadísticas Adicionales UR", resource: "Plano el Equipo" },
+        EQGEAR: { objective: "Usa Piedra de Equipo para Mejorar Espadas > Botas > Guanteletes > Armadura, Prioridad en Equipo UR", resource: "Piedra de Equipo" },
+        EQBPRN: { objective: "Usa Plano de Equipo Espadas > Botas, Promueve para Desbloquear Niveles y Estadísticas Adicionales UR", resource: "Plano el Equipo" },
 
         SHIELD: { objective: "Activa Escudos!, 5 Escudos Gratis 8H, Tienda de la Alianza Compra 24H", resource: "Escudo" },
-        ELIXIR: { objective: "Capturar Taller de Alquimia → (+10%) Puesto de Observación → (minuto 10) Castillo del Elixir + Reliquia de Guerra / Altar Maldito", resource: "Castillo del Elixir" },
-        SCRAMBLE: { objective: "100K Puntos de Honor, Captura/Defiende una Granja en el lodo", resource: "Granjas de la Ciudad Real" },
-        KWAR: { objective: "1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados", resource: "Guerra de Reinos (KvK)" },
-        CUMULUS: { objective: "150K Cristales Purificados en Evento, 30min duración", resource: "Cúmulos de Cristal" },
+        ELIXIR: { objective: "200K Pts Personales, recibe 30K Medallas de Fama, Capturar Taller de Alquimia → Puesto de Observación → Castillo del Elixir + Reliquia de Guerra / Altar Maldito", resource: "Castillo del Elixir" },
+        SCRAMBLE: { objective: "100K Puntos de Honor, Captura/Defiende una Granja en el lodo, recibe 10K Medallas de Fama", resource: "Granjas de la Ciudad Real" },
+        KWAR: { objective: "1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados en Guerra, recibe 20K Medallas de Fama", resource: "Guerra de Reinos (KvK)" },
+        CUMULUS: { objective: "150K Cristales Purificados Minando, recibe 10K Medallas de Fama, 30min duración", resource: "Cúmulos de Cristal" },
 
         CHEESE7: { objective: "350M de Daño al Ladrón del Queso Lv.7, 30min duración, 1.4B de daño para el MVP1", resource: "Trampa del Queso" },
         UNDEAD: { objective: "Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado", resource: "Murallas" },
@@ -99,11 +99,11 @@
         DEMONR: { objective: "Rey Demonio Montaraz [x10 Golpes], Daño Héroe Brujo +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
         DEMONZ: { objective: "Rey Demonio Brujo [x10 Golpes], Daño Héroe Guerrero +50%, 4 DPS + 1 Soporte", resource: "Rey Demonio" },
 
-        BSBUILD: { objective: "★ Insignias de Habilidad, Oportunidad al Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H]", resource: "Edificios" },
-        BSHERO: { objective: "★ Insignias de Habilidad, Oportunidad al Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe", resource: "Heroes" },
-        BSRAVEN: { objective: "★ Insignias de Habilidad, Oportunidad de usar Stamina/Energía en [15] Rallys ó Fruta de Cuervo", resource: "Cuervo" },
-        BSSOLDIER: { objective: "★ Insignias de Habilidad, Oportunidad de entrenar [2.800] Soldados ó Acelerar [17H] Entrenamiento", resource: "Soldados" },
-        BSTECH: { objective: "★ Insignias de Habilidad, Oportunidad al Terminar Investigación [subir 30.000 poder] ó Acelerar [50H]", resource: "Investigación" },
+        BSBUILD: { objective: "★ 800 Insignias de Habilidad, Oportunidad al Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H]", resource: "Edificios" },
+        BSHERO: { objective: "★ 800 Insignias de Habilidad, Oportunidad al Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe", resource: "Heroes" },
+        BSRAVEN: { objective: "★ 800 Insignias de Habilidad, Oportunidad de usar Stamina/Energía en [15] Rallys ó Fruta de Cuervo", resource: "Cuervo" },
+        BSSOLDIER: { objective: "★ 800 Insignias de Habilidad, Oportunidad de entrenar [2.800] Soldados ó Acelerar [17H] Entrenamiento", resource: "Soldados" },
+        BSTECH: { objective: "★ 800 Insignias de Habilidad, Oportunidad al Terminar Investigación [subir 30.000 poder] ó Acelerar [50H]", resource: "Investigación" },
         BSTRAIN: { objective: "Consejo: Tiempo de Entrenamiento Optimo {time}, hasta la proxima Batalla de Supervivencia de Soldados", resource: "Soldados" },
 
         OFFBUILD: { objective: "Próxima Batalla Supervivencia, Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H] Construcción", resource: "Edificios" },
@@ -165,7 +165,7 @@
         DYWOOD: { objective: "Opportunity, Start Gathering Timber Lv.10 [6.5H 2.2M]", resource: "Lumberyard" },
         WOOD: { objective: "Gather x100 Timber in Lumberyard [6.5H 2.2M], High Priority Lv.10", resource: "Lumberyard" },
 
-        DYFARMS: { objective: "Opportunity, Start Gathering Timber/Grain Lv.10 [6.5H 2.2M]", resource: "Lumberyard/Farm" },
+        DYFARMS: { objective: "Opportunity, Start Gathering Timber / Grain Lv.10 [6.5H 2.2M]", resource: "Lumberyard / Farm" },
 
         EPIUR: { objective: "Get UR Epigraph Shards, use every kind of Epigraph Chest", resource: "Epigraph Chests" },
         RAVESS: { objective: "Consume Raven Essence, Priority Raven Nest", resource: "Raven Essence" },
@@ -198,37 +198,37 @@
         WEAPON: { objective: "Consume Exclusive Weapon Shard: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Exclusive Weapon" },
         WAKEUP: { objective: "Consume Hero Awakening Shard or Omni-Awakening Shard", resource: "Hero Awakening" },
 
-        SOLD1TRN: { objective: "Use Training Boost, Activate Ministry of War", resource: "Training Boost" },
-        SOLDT10: { objective: "Priority PROMOTE to Maximum Level (less speedup time), Train Soldiers to Promote", resource: "T10 Soldier" },
+        SOLD1TRN: { objective: "Use Training Boost, Promote to T9/T10, Activate Ministry of War", resource: "Training Boost" },
+        SOLDT10: { objective: "Train Soldiers, Priority PROMOTE to Maximum Level T9/T10 (less speedup time)", resource: "T10 Soldier" },
         SOLDDFT: { objective: "Defeating Soldiers, Alliance Duel", resource: "Attacking" },
         SOLDLST: { objective: "Losing Soldiers, Alliance Duel", resource: "Defense" },
         SOLDMTC: { objective: "Defeating Soldiers (specific match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs is the Optimal Training Time (Battle Survival {countdown-end}); Promote T6/T7 in War Preparation", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs is the Optimal Training Time T6/T7 [ Next Battle Survival {countdown-end} ]", staticObjective: "Train T6 or T7 Soldiers; Promote on the War Preparation Day", resource: "Soldier T7" },
         DYWALL: { objective: "Withdraw your soldiers from the Wall; War Day", resource: "Sanctuary Wall" },
 
         HEA1SP: { objective: "Use Healing Speedup, Healing Buff +150%", resource: "Healing Speedup" },
         DYHOSPITAL: { objective: "Do NOT cure Soldiers; Keep them in the Hospital to use healing speedups on the War Day", resource: "Hospital" },
 
-        DYELITE: { objective: "Use Endurance on Event Monsters, Special Rewards gold thief/countess/nurse", resource: "Monsters" },
+        DYELITE: { objective: "Prefer spending Endurance on the Event Monsters of the Day, Special Rewards Gold Thief / Countess / Nurse / Elite, ", resource: "Monsters" },
 
-        EQGEAR: { objective: "Use Gearstone, Priority at UR Equipment", resource: "Gearstone" },
-        EQBPRN: { objective: "Use Gear Blueprint, Promote Additional Stats UR", resource: "Gear Blueprint" },
+        EQGEAR: { objective: "Use Gearstone to improve Swords > Boots > Gauntlets > Armor, Priority at UR Equipment", resource: "Gearstone" },
+        EQBPRN: { objective: "Use Gear Blueprint for Swords > Boots, Promote to unlock Levels and Additional Stats UR", resource: "Gear Blueprint" },
 
         SHIELD: { objective: "Activate Shields!, 5 Free 8H Shields, Buy 24H Shields in the Alliance Shop", resource: "Shield" },
-        ELIXIR: { objective: "Capture Alchemy Workshop → (+10%) Observation Post → (minute 10) Elixir Castle + War Relic / Cursed Altar", resource: "Elixir Castle" },
-        SCRAMBLE: { objective: "100K Honor Points, Capture/Defend a Farm in the mud", resource: "Royal City Farms" },
-        KWAR: { objective: "1.5M Honor Points, Defeat/Lose/Heal Soldiers", resource: "Kingdom War (KvK)" },
-        CUMULUS: { objective: "150K Purified Crystals in the Event, 30min duration", resource: "Cumulus Crystal" },
+        ELIXIR: { objective: "200K Personal Points, receive 30K Fame Medals, Capture Alchemy Workshop → Observation Post → Elixir Castle + War Relic / Cursed Altar", resource: "Elixir Castle" },
+        SCRAMBLE: { objective: "100K Honor Points, Capture/Defend a Farm in the mud, receive 10K Fame Medals", resource: "Royal City Farms" },
+        KWAR: { objective: "1.5M Honor Points, Defeat/Lose/Heal Soldiers in the War, receive 20K Fame Medals", resource: "Kingdom War (KvK)" },
+        CUMULUS: { objective: "150K Purified Crystals while Mining, receive 10K Fame Medals, 30min duration", resource: "Cumulus Crystal" },
         CHEESE7: { objective: "350M Damage to the Cheese Thief Lv.7, 30min duration, 1.4B damage for MVP1", resource: "Cheese Trap" },
         UNDEAD: { objective: "Withstand 20 Waves of the Undead, Place/Reinforce soldiers on the Wall, Scheduled Event", resource: "Walls" },
         DEMONW: { objective: "Demon King Warrior [x10 Hits], Ranger Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
         DEMONR: { objective: "Demon King Ranger [x10 Hits], Wizard Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
         DEMONZ: { objective: "Demon King Wizard [x10 Hits], Warrior Hero Damage +50%, 4 DPS + 1 Support", resource: "Demon King" },
-        BSBUILD: { objective: "★ Skill Badges, Opportunity when finishing Constructions [raise 30.000 might] or Speed up [50H]", resource: "Buildings" },
-        BSHERO: { objective: "★ Skill Badges, Opportunity when using [23.4M] Antitoxins or [30] Hero Tickets", resource: "Heroes" },
-        BSRAVEN: { objective: "★ Skill Badges, Opportunity to use Stamina/Energy in [15] Rallys or Raven Fruit", resource: "Raven" },
-        BSSOLDIER: { objective: "★ Skill Badges, Opportunity to train [2.800] Soldiers or Speed up [17H] Training", resource: "Soldiers" },
-        BSTECH: { objective: "★ Skill Badges, Opportunity when finishing Research [raise 30.000 might] or Speed up [50H]", resource: "Research" },
+        BSBUILD: { objective: "★ 800 Skill Badges, Opportunity when finishing Constructions [raise 30.000 might] or Speed up [50H]", resource: "Buildings" },
+        BSHERO: { objective: "★ 800 Skill Badges, Opportunity when using [23.4M] Antitoxins or [30] Hero Tickets", resource: "Heroes" },
+        BSRAVEN: { objective: "★ 800 Skill Badges, Opportunity to use Stamina/Energy in [15] Rallys or Raven Fruit", resource: "Raven" },
+        BSSOLDIER: { objective: "★ 800 Skill Badges, Opportunity to train [2.800] Soldiers or Speed up [17H] Training", resource: "Soldiers" },
+        BSTECH: { objective: "★ 800 Skill Badges, Opportunity when finishing Research [raise 30.000 might] or Speed up [50H]", resource: "Research" },
         BSTRAIN: { objective: "Tip: Optimal Training Time {time}, until the next Soldiers Battle Survival", resource: "Soldiers" },
 
         OFFBUILD: { objective: "Next Battle Survival, Finish Constructions [raise 30.000 might] or Speed up [50H] Construction", resource: "Buildings" },
@@ -271,7 +271,7 @@
         DYWOOD: { objective: "Oportunidade, Comece a Coletar Madeira Nv.10 [6.5H 2.2M]", resource: "Serraria" },
         WOOD: { objective: "Colete x100 Madeira na Serraria [6.5H 2.2M], Prioridade Alta Nv.10", resource: "Serraria" },
 
-        DYFARMS: { objective: "Oportunidade, Comece a Coletar Madeira/Grão Nv.10 [6.5H 2.2M]", resource: "Serraria/Fazenda" },
+        DYFARMS: { objective: "Oportunidade, Comece a Coletar Madeira / Grão Nv.10 [6.5H 2.2M]", resource: "Serraria / Fazenda" },
 
         EPIUR: { objective: "Obtenha Fragmentos de Epígrafe UR, use todos os tipos de Cofre de Epígrafe", resource: "Cofres de Epígrafes" },
         RAVESS: { objective: "Consuma Essência de Corvo, Prioridade Ninho de Corvo", resource: "Essência de Corvo" },
@@ -304,38 +304,38 @@
         WEAPON: { objective: "Consuma Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Exclusiva" },
         WAKEUP: { objective: "Consuma Fragmento de Despertar de Herói ou Omnifragmente de Despertar", resource: "Despertar de Herói" },
 
-        SOLD1TRN: { objective: "Use Aceleração de Treinamento, Ative Ministério da Guerra", resource: "Aceleração de Treinamento" },
-        SOLDT10: { objective: "Prioridade PROMOVER ao Nível Máximo (menor tempo de aceleração), Treine Soldados para Promover", resource: "Soldado T10" },
+        SOLD1TRN: { objective: "Use Aceleração de Treinamento, Promova a T9/T10, Ative Ministério da Guerra", resource: "Aceleração de Treinamento" },
+        SOLDT10: { objective: "Treine Soldados, Prioridade PROMOVER ao Nível Máximo T9/T10 (menor tempo de aceleração)", resource: "Soldado T10" },
         SOLDDFT: { objective: "Derrote Soldados, Duelo de Alianças", resource: "Atacando" },
         SOLDLST: { objective: "Perca Soldados, Duelo de Alianças", resource: "Defesa" },
         SOLDMTC: { objective: "Derrote Soldados (partida específica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs é o Tempo Ótimo de Treinamento (Battle Survival {countdown-end}); Promova T6/T7 na Preparação para a Guerra", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs é o Tempo Ótimo de Treinamento T6/T7 [ Próxima Battle Survival {countdown-end} ]", staticObjective: "Treine Soldados T6 ou T7; Promova no Dia de Preparação para a Guerra", resource: "Soldado T7" },
         DYWALL: { objective: "Retire seus soldados do Muro; Dia de Guerra", resource: "Muro do Santuário" },
 
         HEA1SP: { objective: "Use Aceleração de Cura, Bônus de Cura +150%", resource: "Aceleração de Cura" },
         DYHOSPITAL: { objective: "NÃO cure Soldados; Mantenha-os no Hospital para usar aceleradores de cura no dia de Guerra", resource: "Hospital" },
 
-        DYELITE: { objective: "Use Resistência nos Monstros de Evento, Recompensas Especiais ladrão de ouro/condesa/enfermeira", resource: "Monstros" },
+        DYELITE: { objective: "Prefira gastar Resistência nos Monstros de Evento do Dia, Recompensas Especiais Ladraão de Ouro / Condessa / Enfermeira / Elite, ", resource: "Monstros" },
 
-        EQGEAR: { objective: "Use Pedra de Equipamento, Prioridade em Equipamento UR", resource: "Pedra de Equipamento" },
-        EQBPRN: { objective: "Use Planta de Equipamento, Promova Estatísticas Adicionais UR", resource: "Planta de Equipamento" },
+        EQGEAR: { objective: "Use Pedra de Equipamento para Melhorar Espadas > Botas > Manoplas > Armadura, Prioridade em Equipamento UR", resource: "Pedra de Equipamento" },
+        EQBPRN: { objective: "Use Planta de Equipamento para Espadas > Botas, Promova para desbloquear Níveis e Estatísticas Adicionais UR", resource: "Planta de Equipamento" },
 
         SHIELD: { objective: "Ative Escudos!, 5 Escudos Grátis 8H, Compre Escudos 24H na Loja da Aliança", resource: "Escudo" },
-        ELIXIR: { objective: "Capture a Oficina de Alquimia → (+10%) Posto de Observação → (minuto 10) Castelo do Elixir + Relíquia de Guerra / Altar Maldito", resource: "Castelo do Elixir" },
-        SCRAMBLE: { objective: "100K Pontos de Honra, Capture/Defenda uma Fazenda na Lama", resource: "Fazendas da Cidade Real" },
-        KWAR: { objective: "1.5M Pontos de Honra, Derrote/Perca/Cure Soldados", resource: "Guerra de Reinos (KvK)" },
-        CUMULUS: { objective: "150K Cristais Purificados no Evento, 30min de duração", resource: "Cúmulos de Cristal" },
+        ELIXIR: { objective: "200K Pontos Pessoais, receba 30K Medalhas de Fama, Capture a Oficina de Alquimia → Posto de Observação → Castelo do Elixir + Relíquia de Guerra / Altar Maldito", resource: "Castelo do Elixir" },
+        SCRAMBLE: { objective: "100K Pontos de Honra, Capture/Defenda uma Fazenda na Lama, receba 10K Medalhas de Fama", resource: "Fazendas da Cidade Real" },
+        KWAR: { objective: "1.5M Pontos de Honra, Derrote/Perca/Cure Soldados na Guerra, receba 20K Medalhas de Fama", resource: "Guerra de Reinos (KvK)" },
+        CUMULUS: { objective: "150K Cristais Purificados ao Minerar, receba 10K Medalhas de Fama, 30min de duração", resource: "Cúmulos de Cristal" },
         CHEESE7: { objective: "350M de Dano ao Ladrão de Queijo Lv.7, 30min de duração, 1.4B de dano para o MVP1", resource: "Armadilha de Queijo" },
         UNDEAD: { objective: "Resista a 20 Ondas dos Mortos-Vivos, Coloque/Reforce soldados no Muro, Evento Programado", resource: "Muralhas" },
         DEMONW: { objective: "Rei Demônio Guerreiro [x10 Golpes], Dano do Herói Montaraz +50%, 4 DPS + 1 Suporte", resource: "Rei Demônio" },
         DEMONR: { objective: "Rei Demônio Montaraz [x10 Golpes], Dano do Herói Bruxo +50%, 4 DPS + 1 Suporte", resource: "Rei Demônio" },
         DEMONZ: { objective: "Rei Demônio Bruxo [x10 Golpes], Dano do Herói Guerreiro +50%, 4 DPS + 1 Suporte", resource: "Rei Demônio" },
 
-        BSBUILD: { objective: "★ Emblemas de Habilidade, Oportunidade ao Terminar Construções [aumentar 30.000 poder] ou Acelerar [50H]", resource: "Edifícios" },
-        BSHERO: { objective: "★ Emblemas de Habilidade, Oportunidade ao Usar [23.4M] Antitoxinas ou [30] Tickets de Herói", resource: "Heróis" },
-        BSRAVEN: { objective: "★ Emblemas de Habilidade, Oportunidade de usar Stamina/Energia em [15] Rallys ou Fruta de Corvo", resource: "Corvo" },
-        BSSOLDIER: { objective: "★ Emblemas de Habilidade, Oportunidade de treinar [2.800] Soldados ou Acelerar [17H] Treinamento", resource: "Soldados" },
-        BSTECH: { objective: "★ Emblemas de Habilidade, Oportunidade ao Terminar Pesquisa [aumentar 30.000 poder] ou Acelerar [50H]", resource: "Pesquisa" },
+        BSBUILD: { objective: "★ 800 Emblemas de Habilidade, Oportunidade ao Terminar Construções [aumentar 30.000 poder] ou Acelerar [50H]", resource: "Edifícios" },
+        BSHERO: { objective: "★ 800 Emblemas de Habilidade, Oportunidade ao Usar [23.4M] Antitoxinas ou [30] Tickets de Herói", resource: "Heróis" },
+        BSRAVEN: { objective: "★ 800 Emblemas de Habilidade, Oportunidade de usar Stamina/Energia em [15] Rallys ou Fruta de Corvo", resource: "Corvo" },
+        BSSOLDIER: { objective: "★ 800 Emblemas de Habilidade, Oportunidade de treinar [2.800] Soldados ou Acelerar [17H] Treinamento", resource: "Soldados" },
+        BSTECH: { objective: "★ 800 Emblemas de Habilidade, Oportunidade ao Terminar Pesquisa [aumentar 30.000 poder] ou Acelerar [50H]", resource: "Pesquisa" },
         BSTRAIN: { objective: "Dica: Tempo Ótimo de Treinamento {time}, até a próxima Battle Survival de Soldados", resource: "Soldados" },
 
         OFFBUILD: { objective: "Próxima Battle Survival, Terminar Construções [aumentar 30.000 poder] ou Acelerar [50H] Construção", resource: "Edifícios" },
@@ -378,7 +378,7 @@
         DYWOOD: { objective: "Occasione, Inizia a Raccogliere Legno Lv.10 [6.5H 2.2M]", resource: "Segheria" },
         WOOD: { objective: "Raccogli x100 Legno nella Segheria [6.5H 2.2M], Priorità Alta Lv.10", resource: "Segheria" },
 
-        DYFARMS: { objective: "Occasione, Inizia a Raccogliere Legno/Grano Lv.10 [6.5H 2.2M]", resource: "Segheria/Fattoria" },
+        DYFARMS: { objective: "Occasione, Inizia a Raccogliere Legno / Grano Lv.10 [6.5H 2.2M]", resource: "Segheria / Fattoria" },
 
         EPIUR: { objective: "Ottieni Frammenti di Epigrafe UR, usa ogni tipo di Cofano Epigrafe", resource: "Cofani di Epigrafi" },
         RAVESS: { objective: "Consuma Essenza di Corvo, Priorità Nido di Corvo", resource: "Essenza di Corvo" },
@@ -411,38 +411,38 @@
         WEAPON: { objective: "Consuma Frammento di Arma Esclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arma Esclusiva" },
         WAKEUP: { objective: "Consuma Frammento di Risveglio dell'Eroe o Omniframmento di Risveglio", resource: "Risveglio dell'Eroe" },
 
-        SOLD1TRN: { objective: "Usa Accelerazione di Addestramento, Attiva il Ministero della Guerra", resource: "Accelerazione di Addestramento" },
-        SOLDT10: { objective: "Priorità PROMOZIONE al Livello Massimo (tempo di accelerazione minore), Addestra Soldati per Promuovere", resource: "Soldato T10" },
+        SOLD1TRN: { objective: "Usa Accelerazione di Addestramento, Promuovi a T9/T10, Attiva il Ministero della Guerra", resource: "Accelerazione di Addestramento" },
+        SOLDT10: { objective: "Addestra Soldati, Priorità PROMOZIONE al Livello Massimo T9/T10 (tempo di accelerazione minore)", resource: "Soldato T10" },
         SOLDDFT: { objective: "Sconfiggi Soldati, Duelo delle Alleanze", resource: "Attacco" },
         SOLDLST: { objective: "Perdi Soldati, Duelo delle Alleanze", resource: "Difesa" },
         SOLDMTC: { objective: "Sconfiggi Soldati (partita specifica)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Hrs è il Tempo di Addestramento Ottimale (Battle Survival {countdown-end}); Promuovi T6/T7 nella Preparazione alla Guerra", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
+        DYSOLDIER: { objective: "{train-time} Hrs è il Tempo di Addestramento Ottimale T6/T7 [ Prossima Battle Survival {countdown-end} ]", staticObjective: "Addestra Soldati T6 o T7; Promuovi il Giorno di Preparazione alla Guerra", resource: "Soldato T7" },
         DYWALL: { objective: "Ritira i tuoi soldati dal Muro; Giorno di Guerra", resource: "Muro del Santuario" },
 
         HEA1SP: { objective: "Usa Accelerazione di Cura, Bonus di Cura +150%", resource: "Accelerazione di Cura" },
         DYHOSPITAL: { objective: "Non curare i Soldati; Tienili in Ospedale per usare acceleratori di guarigione il giorno della Guerra", resource: "Ospedale" },
 
-        DYELITE: { objective: "Usa la Resistenza sui Mostri degli Eventi, Ricompense Speciali ladro d'oro/contessa/infermiera", resource: "Mostri" },
+        DYELITE: { objective: "Preferisci spendere Resistenza sui Mostri degli Eventi del Giorno, Ricompense Speciali ladro d'oro/contessa/infermiera/Elite, ", resource: "Mostri" },
 
-        EQGEAR: { objective: "Usa Pietra dell'Equipaggiamento, Priorità su Equipaggiamento UR", resource: "Pietra dell'Equipaggiamento" },
-        EQBPRN: { objective: "Usa Piano dell'Equipaggiamento, Promuovi Statistiche Aggiuntive UR", resource: "Piano dell'Equipaggiamento" },
+        EQGEAR: { objective: "Usa Pietra dell'Equipaggiamento per Migliorare Spade > Stivali > Guanti > Armatura, Priorità su Equipaggiamento UR", resource: "Pietra dell'Equipaggiamento" },
+        EQBPRN: { objective: "Usa Piano dell'Equipaggiamento per Spade > Stivali, Promuovi per sbloccare Livelli e Statistiche Aggiuntive UR", resource: "Piano dell'Equipaggiamento" },
 
         SHIELD: { objective: "Attiva Scudi!, 5 Scudi Gratuiti 8H, Compra Scudi 24H nel Negozio dell'Alleanza", resource: "Scudo" },
-        ELIXIR: { objective: "Cattura l'Officina Alchimica → (+10%) Posto di Osservazione → (minuto 10) Castello dell'Elisir + Reliquia di Guerra / Altare Maledetto", resource: "Castello dell'Elisir" },
-        SCRAMBLE: { objective: "100K Punti di Onore, Cattura/Defendi una Fattoria nel Fango", resource: "Fattorie della Città Reale" },
-        KWAR: { objective: "1.5M Punti di Onore, Sconfiggi/Perdi/Cura Soldati", resource: "Guerra dei Regni (KvK)" },
-        CUMULUS: { objective: "150K Cristallo Purificato nell'Evento, 30min di durata", resource: "Cumuli di Cristallo" },
+        ELIXIR: { objective: "200K Punti Personali, ricevi 30K Medaglie della Fama, cattura l'Officina Alchimica → Posto di Osservazione → Castello dell'Elisir + Reliquia di Guerra / Altare Maledetto", resource: "Castello dell'Elisir" },
+        SCRAMBLE: { objective: "100K Punti di Onore, cattura/difendi una Fattoria nel Fango, ricevi 10K Medaglie della Fama", resource: "Fattorie della Città Reale" },
+        KWAR: { objective: "1.5M Punti di Onore, Sconfiggi/Perdi/Cura Soldati in Guerra, ricevi 20K Medaglie della Fama", resource: "Guerra dei Regni (KvK)" },
+        CUMULUS: { objective: "150K Cristallo Purificato mentre mineri, ricevi 10K Medaglie della Fama, 30min di durata", resource: "Cumuli di Cristallo" },
         CHEESE7: { objective: "350M di Danno al Ladro di Formaggio Lv.7, 30min di durata, 1.4B di danno per l'MVP1", resource: "Trappola del Formaggio" },
         UNDEAD: { objective: "Resisti a 20 Ondate dei Non Morti, Colloca/Rinforza soldati sul Muro, Evento Programmato", resource: "Mura" },
         DEMONW: { objective: "Re Demone Guerriero [x10 Colpi], Danno Eroe Montaraz +50%, 4 DPS + 1 Supporto", resource: "Re Demone" },
         DEMONR: { objective: "Re Demone Montaraz [x10 Colpi], Danno Eroe Mago +50%, 4 DPS + 1 Supporto", resource: "Re Demone" },
         DEMONZ: { objective: "Re Demone Mago [x10 Colpi], Danno Eroe Guerriero +50%, 4 DPS + 1 Supporto", resource: "Re Demone" },
 
-        BSBUILD: { objective: "★ Distintivi di Abilità, Opportunità al Termine delle Costruzioni [aumentare 30.000 potenza] o Accelerare [50H]", resource: "Edifici" },
-        BSHERO: { objective: "★ Distintivi di Abilità, Opportunità all'Uso [23.4M] Antitossine o [30] Ticket dell'Eroe", resource: "Eroi" },
-        BSRAVEN: { objective: "★ Distintivi di Abilità, Opportunità di usare Stamina/Energia in [15] Rally o Frutto di Corvo", resource: "Corvo" },
-        BSSOLDIER: { objective: "★ Distintivi di Abilità, Opportunità di addestrare [2.800] Soldati o Accelerare [17H] Addestramento", resource: "Soldati" },
-        BSTECH: { objective: "★ Distintivi di Abilità, Opportunità al Termine della Ricerca [aumentare 30.000 potenza] o Accelerare [50H]", resource: "Ricerca" },
+        BSBUILD: { objective: "★ 800 Distintivi di Abilità, Opportunità al Termine delle Costruzioni [aumentare 30.000 potenza] o Accelerare [50H]", resource: "Edifici" },
+        BSHERO: { objective: "★ 800 Distintivi di Abilità, Opportunità all'Uso [23.4M] Antitossine o [30] Ticket dell'Eroe", resource: "Eroi" },
+        BSRAVEN: { objective: "★ 800 Distintivi di Abilità, Opportunità di usare Stamina/Energia in [15] Rally o Frutto di Corvo", resource: "Corvo" },
+        BSSOLDIER: { objective: "★ 800 Distintivi di Abilità, Opportunità di addestrare [2.800] Soldati o Accelerare [17H] Addestramento", resource: "Soldati" },
+        BSTECH: { objective: "★ 800 Distintivi di Abilità, Opportunità al Termine della Ricerca [aumentare 30.000 potenza] o Accelerare [50H]", resource: "Ricerca" },
         BSTRAIN: { objective: "Consiglio: Tempo di Addestramento Ottimale {time}, fino alla prossima Battle Survival a Tema Soldati", resource: "Soldati" },
 
         OFFBUILD: { objective: "Prossima Battle Survival, Termina le Costruzioni [aumenta 30.000 potenza] o Accelera [50H] Costruzione", resource: "Edifici" },
@@ -485,7 +485,7 @@
         DYWOOD: { objective: "Gelegenheit, Beginne Holz zu sammeln Lv.10 [6.5H 2.2M]", resource: "Holzhof" },
         WOOD: { objective: "Sammle x100 Holz auf dem Holzhof [6.5H 2.2M], Hohe Priorität Lv.10", resource: "Holzhof" },
 
-        DYFARMS: { objective: "Gelegenheit, Beginne Holz/Getreide zu sammeln Lv.10 [6.5H 2.2M]", resource: "Holzhof/Farm" },
+        DYFARMS: { objective: "Gelegenheit, Beginne Holz / Getreide zu sammeln Lv.10 [6.5H 2.2M]", resource: "Holzhof / Farm" },
 
         EPIUR: { objective: "Erhalte UR-Inschrift-Fragmente, nutze jede Art von Inschriftentruhe", resource: "Inschriftentruhen" },
         RAVESS: { objective: "Verbrauche Rabenessenz, Priorität Rabennest", resource: "Rabenessenz" },
@@ -518,38 +518,38 @@
         WEAPON: { objective: "Verbrauche Exklusive Waffen-Fragmente: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Exklusive Waffe" },
         WAKEUP: { objective: "Verbrauche Helden-Erweckungs-Fragment oder Omni-Erweckungs-Fragment", resource: "Helden-Erweckung" },
 
-        SOLD1TRN: { objective: "Nutze Trainingsbeschleunigung, aktiviere Kriegsministerium", resource: "Trainingsbeschleunigung" },
-        SOLDT10: { objective: "Priorität, auf die Höchste Stufe zu BEFÖRDERN (kürzere Beschleunigungszeit), Soldaten zum Befördern trainieren", resource: "Soldat T10" },
+        SOLD1TRN: { objective: "Nutze Trainingsbeschleunigung, Befördere auf T9/T10, aktiviere Kriegsministerium", resource: "Trainingsbeschleunigung" },
+        SOLDT10: { objective: "Soldaten trainieren, Priorität, auf die Höchste Stufe T9/T10 zu BEFÖRDERN (kürzere Beschleunigungszeit)", resource: "Soldat T10" },
         SOLDDFT: { objective: "Besiege Soldaten, Allianz-Duell", resource: "Angriff" },
         SOLDLST: { objective: "Verliere Soldaten, Allianz-Duell", resource: "Verteidigung" },
         SOLDMTC: { objective: "Besiege Soldaten (bestimmtes Match)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} Std ist die optimale Trainingszeit (Battle Survival {countdown-end}); in der Kriegsvorbereitung T6/T7 befördern", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} Std ist die optimale Trainingszeit T6/T7 [ Nächste Battle Survival {countdown-end} ]", staticObjective: "Trainiere T6- oder T7-Soldaten; am Vorkriegstag befördern", resource: "Soldat T7" },
         DYWALL: { objective: "Ziehe deine Soldaten von der Mauer zurück; Kriegstag", resource: "Heiligtums-Mauer" },
 
         HEA1SP: { objective: "Nutze Heilungsbeschleunigung, Heilungsbuff +150%", resource: "Heilungsbeschleunigung" },
         DYHOSPITAL: { objective: "Heile KEINE Soldaten; im Krankenhaus lassen, um am Kriegstag Heilungsbeschleuniger zu nutzen", resource: "Krankenhaus" },
 
-        DYELITE: { objective: "Ausdauer bei Event-Monstern einsetzen, Spezielle Belohnungen Golddieb/Gräfin/Krankenpfleger", resource: "Monster" },
+        DYELITE: { objective: "Bevorzugt Ausdauer bei den Event-Monstern des Tages einsetzen, Spezielle Belohnungen Golddieb/Gräfin/Krankenpfleger/Elite, ", resource: "Monster" },
 
-        EQGEAR: { objective: "Nutze Ausrüstungsstein, Priorität bei UR-Ausrüstung", resource: "Ausrüstungsstein" },
-        EQBPRN: { objective: "Nutze Ausrüstungsbauplan, befördere UR-Zusatzwerte", resource: "Ausrüstungsbauplan" },
+        EQGEAR: { objective: "Nutze Ausrüstungsstein, um Schwerter > Stiefel > Handschuhe > Rüstung zu verbessern, Priorität bei UR-Ausrüstung", resource: "Ausrüstungsstein" },
+        EQBPRN: { objective: "Nutze Ausrüstungsbauplan für Schwerter > Stiefel, befördere, um Stufen und UR-Zusatzwerte freizuschalten", resource: "Ausrüstungsbauplan" },
 
         SHIELD: { objective: "Aktiviere Schilde!, 5 Kostenlose 8H-Schilde, Kaufe 24H-Schilde im Allianz-Shop", resource: "Schild" },
-        ELIXIR: { objective: "Erobere die Alchemie-Werkstatt → (+10%) Beobachtungsposten → (Minute 10) Elixierburg + Kriegsrelikt / Verfluchter Altar", resource: "Elixierburg" },
-        SCRAMBLE: { objective: "100K Ehrenpunkte, eroberte/verteidige eine Farm im Schlamm", resource: "Farmen der Königsstadt" },
-        KWAR: { objective: "1.5M Ehrenpunkte, Soldaten besiegen/verlieren/heilen", resource: "Königreichskrieg (KvK)" },
-        CUMULUS: { objective: "150K gereinigte Kristalle im Event, 30min Dauer", resource: "Kristallhaufen" },
+        ELIXIR: { objective: "200K Persönliche Punkte, erhalte 30K Ruhmmedaillen, erober die Alchemie-Werkstatt → Beobachtungsposten → Elixierburg + Kriegsrelikt / Verfluchter Altar", resource: "Elixierburg" },
+        SCRAMBLE: { objective: "100K Ehrenpunkte, eroberte/verteidige eine Farm im Schlamm, erhalte 10K Ruhmmedaillen", resource: "Farmen der Königsstadt" },
+        KWAR: { objective: "1.5M Ehrenpunkte, Soldaten im Krieg besiegen/verlieren/heilen, erhalte 20K Ruhmmedaillen", resource: "Königreichskrieg (KvK)" },
+        CUMULUS: { objective: "150K gereinigte Kristalle beim Abbau, erhalte 10K Ruhmmedaillen, 30min Dauer", resource: "Kristallhaufen" },
         CHEESE7: { objective: "350M Schaden am Käse-Dieb Lv.7, 30min Dauer, 1.4B Schaden für den MVP1", resource: "Käsefalle" },
         UNDEAD: { objective: "Halte 20 Wellen der Untoten stand, Stelle/Verstärke Soldaten auf der Mauer, Geplantes Event", resource: "Mauern" },
         DEMONW: { objective: "Dämonenkönig Krieger [x10 Schläge], Schaden des Helden Montaraz +50%, 4 DPS + 1 Support", resource: "Dämonenkönig" },
         DEMONR: { objective: "Dämonenkönig Montaraz [x10 Schläge], Schaden des Helden Magier +50%, 4 DPS + 1 Support", resource: "Dämonenkönig" },
         DEMONZ: { objective: "Dämonenkönig Magier [x10 Schläge], Schaden des Helden Krieger +50%, 4 DPS + 1 Support", resource: "Dämonenkönig" },
 
-        BSBUILD: { objective: "★ Fähigkeitsabzeichen, Gelegenheit beim Fertigstellen von Bauten [Stärke um 30.000 erhöhen] oder Beschleunigen [50H]", resource: "Gebäude" },
-        BSHERO: { objective: "★ Fähigkeitsabzeichen, Gelegenheit beim Verwenden [23.4M] Antitoxinen oder [30] Helden-Tickets", resource: "Helden" },
-        BSRAVEN: { objective: "★ Fähigkeitsabzeichen, Gelegenheit, Ausdauer/Energie in [15] Rallys oder Rabenfrucht zu nutzen", resource: "Rabe" },
-        BSSOLDIER: { objective: "★ Fähigkeitsabzeichen, Gelegenheit, [2.800] Soldaten zu trainieren oder [17H] Training zu beschleunigen", resource: "Soldaten" },
-        BSTECH: { objective: "★ Fähigkeitsabzeichen, Gelegenheit beim Fertigstellen der Forschung [Stärke um 30.000 erhöhen] oder Beschleunigen [50H]", resource: "Forschung" },
+        BSBUILD: { objective: "★ 800 Fähigkeitsabzeichen, Gelegenheit beim Fertigstellen von Bauten [Stärke um 30.000 erhöhen] oder Beschleunigen [50H]", resource: "Gebäude" },
+        BSHERO: { objective: "★ 800 Fähigkeitsabzeichen, Gelegenheit beim Verwenden [23.4M] Antitoxinen oder [30] Helden-Tickets", resource: "Helden" },
+        BSRAVEN: { objective: "★ 800 Fähigkeitsabzeichen, Gelegenheit, Ausdauer/Energie in [15] Rallys oder Rabenfrucht zu nutzen", resource: "Rabe" },
+        BSSOLDIER: { objective: "★ 800 Fähigkeitsabzeichen, Gelegenheit, [2.800] Soldaten zu trainieren oder [17H] Training zu beschleunigen", resource: "Soldaten" },
+        BSTECH: { objective: "★ 800 Fähigkeitsabzeichen, Gelegenheit beim Fertigstellen der Forschung [Stärke um 30.000 erhöhen] oder Beschleunigen [50H]", resource: "Forschung" },
         BSTRAIN: { objective: "Hinweis: Optimale Trainingszeit {time}, bis zur nächsten Battle Survival der Soldaten", resource: "Soldaten" },
 
         OFFBUILD: { objective: "Nächste Battle Survival, Bauen abschließen [Stärke um 30.000 erhöhen] oder [50H] Construction beschleunigen", resource: "Gebäude" },
@@ -611,7 +611,7 @@
         DYWOOD: { objective: "Occasion, Commencez à Récolter du Bois Nv.10 [6.5H 2.2M]", resource: "Scierie" },
         WOOD: { objective: "Récoltez x100 Bois à la Scierie [6.5H 2.2M], Priorité Haute Nv.10", resource: "Scierie" },
 
-        DYFARMS: { objective: "Occasion, Commencez à Récolter du Bois/Blé Nv.10 [6.5H 2.2M]", resource: "Scierie/Ferme" },
+        DYFARMS: { objective: "Occasion, Commencez à Récolter du Bois / Blé Nv.10 [6.5H 2.2M]", resource: "Scierie / Ferme" },
 
         EPIUR: { objective: "Obtenez des Fragments d'Épigraphe UR, utilisez tous les types de Coffret d'Épigraphe", resource: "Coffrets d'Épigraphes" },
         RAVESS: { objective: "Consommez de l'Essence de Corbeau, Priorité Nid de Corbeau", resource: "Essence de Corbeau" },
@@ -644,27 +644,27 @@
         WEAPON: { objective: "Consommez un Fragment d'Arme Exclusive : Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Arme Exclusive" },
         WAKEUP: { objective: "Consommez un Fragment d'Éveil de Héros ou un Omni-Fragment d'Éveil", resource: "Éveil de Héros" },
 
-        SOLD1TRN: { objective: "Utilisez une Accélération d'Entraînement, Activez le Ministère de la Guerre", resource: "Accélération d'Entraînement" },
-        SOLDT10: { objective: "Priorité PROMOTION au Niveau Maximum (temps d'accélération réduit), Entraînez des Soldats à Promouvoir", resource: "Soldat T10" },
+        SOLD1TRN: { objective: "Utilisez une Accélération d'Entraînement, Promouvez à T9/T10, Activez le Ministère de la Guerre", resource: "Accélération d'Entraînement" },
+        SOLDT10: { objective: "Entraînez des Soldats, Priorité PROMOTION au Niveau Maximum T9/T10 (temps d'accélération réduit)", resource: "Soldat T10" },
         SOLDDFT: { objective: "Vaincre des Soldats, Duel d'Alliance", resource: "Attaque" },
         SOLDLST: { objective: "Perdre des Soldats, Duel d'Alliance", resource: "Défense" },
         SOLDMTC: { objective: "Vaincre des Soldats (match spécifique)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} h correspond au Temps d'Entraînement Optimal (Battle Survival {countdown-end}) ; promouvez T6/T7 en Préparation à la Guerre", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
+        DYSOLDIER: { objective: "{train-time} h correspond au Temps d'Entraînement Optimal T6/T7 [ Prochaine Battle Survival {countdown-end} ]", staticObjective: "Entraînez des Soldats T6 ou T7 ; promouvez-les le Jour de Préparation à la Guerre", resource: "Soldat T7" },
         DYWALL: { objective: "Retirez vos soldats du Mur ; Jour de Guerre", resource: "Mur du Sanctuaire" },
 
         HEA1SP: { objective: "Utilisez une Accélération de Soin, Bonus de Soin +150%", resource: "Accélération de Soin" },
         DYHOSPITAL: { objective: "Ne soignez PAS les Soldats ; gardez-les à l'Hôpital pour utiliser des accélérateurs de soin le Jour de Guerre", resource: "Hôpital" },
 
-        DYELITE: { objective: "Utilisez l'Endurance sur les Monstres d'Événement, Récompenses Spéciales voleur d'or/comtesse/infirmière", resource: "Monstres" },
+        DYELITE: { objective: "Préférez dépenser votre Endurance sur les Monstres d'Événement du Jour, Récompenses Spéciales voleur d'or/comtesse/infirmière/Elite, ", resource: "Monstres" },
 
-        EQGEAR: { objective: "Utilisez une Pierre d'Équipement, Priorité sur l'Équipement UR", resource: "Pierre d'Équipement" },
-        EQBPRN: { objective: "Utilisez un Plan d'Équipement, promouvez les Statistiques Additionnelles UR", resource: "Plan d'Équipement" },
+        EQGEAR: { objective: "Utilisez une Pierre d'Équipement pour améliorer Épées > Bottes > Gantelets > Armure, Priorité sur l'Équipement UR", resource: "Pierre d'Équipement" },
+        EQBPRN: { objective: "Utilisez un Plan d'Équipement pour Épées > Bottes, promouvez pour débloquer des Niveaux et les Statistiques Additionnelles UR", resource: "Plan d'Équipement" },
 
         SHIELD: { objective: "Activez les Boucliers !, 5 Boucliers Gratuits 8H, Achetez des Boucliers 24H dans la Boutique de l'Alliance", resource: "Bouclier" },
         ELIXIR: { objective: "Capturez l'Atelier d'Alchimie → (+10%) Poste d'Observation → (minute 10) Château de l'Élixir + Relique de Guerre / Autel Maudit", resource: "Château de l'Élixir" },
         SCRAMBLE: { objective: "100K Points d'Honneur, Capturez/Défendez une Ferme dans la Boue", resource: "Fermes de la Cité Royale" },
         KWAR: { objective: "1.5M Points d'Honneur, Vaincre/Perdre/Soigner des Soldats", resource: "Guerre des Royaumes (KvK)" },
-        CUMULUS: { objective: "150K Cristaux Purifiés dans l'Evénement, 30min de durée", resource: "Cumuls de Cristal" },
+        CUMULUS: { objective: "150K Cristaux Purifiés en minedant, recevez 10K Médailles de Gloire, 30min de durée", resource: "Cumuls de Cristal" },
         CHEESE7: { objective: "350M de Dégâts au Voleur de Fromage Nv.7, 30min de durée, 1.4B de dégâts pour le MVP1", resource: "Piège à Fromage" },
         UNDEAD: { objective: "Résistez à 20 Vagues des Morts-Vivants, Placez/Renforcez des soldats sur le Mur, Événement Programmé", resource: "Murs" },
         DEMONW: { objective: "Roi Démon Guerrier [x10 Coups], Dégâts du Héros Montaraz +50%, 4 DPS + 1 Support", resource: "Roi Démon" },
@@ -718,7 +718,7 @@
         DYWOOD: { objective: "機会、木材採取を開始する Lv.10 [6.5H 2.2M]", resource: "製材場" },
         WOOD: { objective: "製材場でx100木材採取 [6.5H 2.2M]、優先度高 Lv.10", resource: "製材場" },
 
-        DYFARMS: { objective: "機会、木材/穀物採取を開始する Lv.10 [6.5H 2.2M]", resource: "製材場/農園" },
+        DYFARMS: { objective: "機会、木材 / 穀物採取を開始する Lv.10 [6.5H 2.2M]", resource: "製材場 / 農園" },
 
         EPIUR: { objective: "UR碑片を獲得する、すべての種類の碑の宝箱を使う", resource: "碑の宝箱" },
         RAVESS: { objective: "レイベンのエッセンスを消費する、優先度レイベンの巣", resource: "レイベンのエッセンス" },
@@ -751,27 +751,27 @@
         WEAPON: { objective: "専用武器の欠片を消費する：Crimson Greatsword、Forest Blade、Thorn Shackles、Crimson Edge、Puppet Frame、Wolven Claw", resource: "専用武器" },
         WAKEUP: { objective: "英雄覚醒の欠片または Awakening オムニ欠片を消費する", resource: "英雄覚醒" },
 
-        SOLD1TRN: { objective: "訓練速度アップを使う、戦争大臣の役職を発動", resource: "訓練速度アップ" },
-        SOLDT10: { objective: "最優先で最大レベルまで昇格させる（加速時間の短縮）、昇格用の兵士を訓練する", resource: "兵士 T10" },
+        SOLD1TRN: { objective: "訓練速度アップを使う、T9/T10に昇格させる、戦争大臣の役職を発動", resource: "訓練速度アップ" },
+        SOLDT10: { objective: "兵士を訓練する、最優先で最大レベルT9/T10まで昇格させる（加速時間の短縮）", resource: "兵士 T10" },
         SOLDDFT: { objective: "兵士を撃破する、同盟対決", resource: "攻撃" },
         SOLDLST: { objective: "兵士を失う、同盟対決", resource: "防御" },
         SOLDMTC: { objective: "兵士を撃破する（特定の戦闘）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time}時間は最適な訓練時間です（Battle Survival {countdown-end}）。戦争準備でT6/T7を昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
+        DYSOLDIER: { objective: "{train-time}時間は最適な訓練時間です T6/T7 [ 次の Battle Survival {countdown-end} ]。戦争準備でT6/T7を昇格させる", staticObjective: "T6またはT7兵士を訓練し、戦争準備日に昇格させる", resource: "兵士 T7" },
         DYWALL: { objective: "壁から兵士を撤退させる、戦争当日", resource: "聖域の壁" },
 
         HEA1SP: { objective: "治療速度アップを使う、治療バフ +150%", resource: "治療速度アップ" },
         DYHOSPITAL: { objective: "兵士を治療しない。戦争当日に治療加速剤を使えるよう病院に保管する", resource: "病院" },
 
-        DYELITE: { objective: "イベントモンスターにスタミナを使用、特別な報酬 金泥棒/伯爵夫人/看護師", resource: "モンスター" },
+        DYELITE: { objective: "イベントモンスターにスタミナを使う、当日のイベントモンスターを優先する、特別な報酬 金泥棒/伯爵夫人/看護師/エリート, ", resource: "モンスター" },
 
-        EQGEAR: { objective: "装備石を使う、優先してUR装備へ", resource: "装備石" },
-        EQBPRN: { objective: "装備設計図を使い、URの追加ステータスを昇格", resource: "装備設計図" },
+        EQGEAR: { objective: "装備石を使って剣 > 靴 > 手袋 > 鎧を強化する、優先してUR装備へ", resource: "装備石" },
+        EQBPRN: { objective: "剣 > 靴の装備設計図を使い、レベルとURの追加ステータスを解放するために昇格させる", resource: "装備設計図" },
 
         SHIELD: { objective: "シールドを有効化！無料の8Hシールド5個、同盟ショップで24Hシールドを購入", resource: "シールド" },
         ELIXIR: { objective: "錬金工場を占領する → (+10%) 観測所 → (10分目) エリキールの城 + 戦争遺物 / 呪われた祭壇", resource: "エリキールの城" },
         SCRAMBLE: { objective: "100K Honorポイント、泥の農園を占領/防衛", resource: "王都農園" },
         KWAR: { objective: "1.5M Honorポイント、兵士を撃破/失う/回復", resource: "王国戦争 (KvK)" },
-        CUMULUS: { objective: "イベントで150K精製クリスタルを採取する、30分間", resource: "クリスタルの山" },
+        CUMULUS: { objective: "採掘しながら150K精製クリスタルを採取する、10K荣耀勲章を受け取る、30分間", resource: "クリスタルの山" },
         CHEESE7: { objective: "チーズ泥棒 Lv.7 に350Mダメージ、30分間、1.4BダメージでMVP1", resource: "チーズの罠" },
         UNDEAD: { objective: "アンデッドの20波に耐える、壁に兵士を配置/増援する、開催予定イベント", resource: "城壁" },
         DEMONW: { objective: "デーモンキング ウォリアー [x10 攻撃], モンタラーズ英雄のダメージ +50%、4 DPS + 1 Support", resource: "デーモンキング" },
@@ -825,7 +825,7 @@
         DYWOOD: { objective: "Возможность, Начать собирать Древесину Ур.10 [6.5H 2.2M]", resource: "Лесопилка" },
         WOOD: { objective: "Собрать x100 Древесины на Лесопилке [6.5H 2.2M], Высокий Приоритет Ур.10", resource: "Лесопилка" },
 
-        DYFARMS: { objective: "Возможность, Начать собирать Древесину/Зерно Ур.10 [6.5H 2.2M]", resource: "Лесопилка/Ферма" },
+        DYFARMS: { objective: "Возможность, Начать собирать Древесину / Зерно Ур.10 [6.5H 2.2M]", resource: "Лесопилка / Ферма" },
 
         EPIUR: { objective: "Получить Осколки Эпиграфа UR, используйте все виды Сундуков Эпиграфов", resource: "Сундуки Эпиграфов" },
         RAVESS: { objective: "Потребить Эссенцию Ворона, Приоритет Гнездо Ворона", resource: "Эссенция Ворона" },
@@ -858,38 +858,38 @@
         WEAPON: { objective: "Потребить Осколок Эксклюзивного Оружия: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Эксклюзивное Оружие" },
         WAKEUP: { objective: "Потребить Осколок Пробуждения Героя или Омни-Осколок Пробуждения", resource: "Пробуждение Героя" },
 
-        SOLD1TRN: { objective: "Использовать Ускорение Обучения, Активировать Министерство Обучения", resource: "Ускорение Обучения" },
-        SOLDT10: { objective: "Приоритет — повышение до Максимального уровня (меньше время ускорения), Обучайте Солдат для повышения", resource: "Солдат T10" },
+        SOLD1TRN: { objective: "Использовать Ускорение Обучения, повысить до T9/T10, Активировать Министерство Обучения", resource: "Ускорение Обучения" },
+        SOLDT10: { objective: "Обучать Солдат, Приоритет — повышение до Максимального уровня T9/T10 (меньше время ускорения)", resource: "Солдат T10" },
         SOLDDFT: { objective: "Победить Солдат, Дуэль Альянсов", resource: "Атака" },
         SOLDLST: { objective: "Потерять Солдат, Дуэль Альянсов", resource: "Оборона" },
         SOLDMTC: { objective: "Победить Солдат (конкретный матч)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} ч. — это оптимальное время тренировки (Battle Survival {countdown-end}); повысить T6/T7 в подготовке к войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
+        DYSOLDIER: { objective: "{train-time} ч. — это оптимальное время тренировки T6/T7 [ Следующая Battle Survival {countdown-end} ]; повысить T6/T7 в подготовке к войне", staticObjective: "Обучить Солдат T6 или T7; повысить их в День Подготовки к Войне", resource: "Солдат T7" },
         DYWALL: { objective: "Отозвать солдат со Стены; День Войны", resource: "Стена Святилища" },
 
         HEA1SP: { objective: "Использовать Ускорение Лечения, Бонус Лечения +150%", resource: "Ускорение Лечения" },
         DYHOSPITAL: { objective: "Не лечить Солдат; держите их в Госпитале для ускорителей лечения в День Войны", resource: "Госпиталь" },
 
-        DYELITE: { objective: "Использовать Выносливость на Монстрах Событий, Особые награды вор золота/графиня/медсестра", resource: "Монстры" },
+        DYELITE: { objective: "Предпочтительно тратить Выносливость на Монстрах Событий текущего дня, Особые награды вор золота/графиня/медсестра/Элита, ", resource: "Монстры" },
 
-        EQGEAR: { objective: "Использовать Камень Снаряжения, Приоритет на Снаряжении UR", resource: "Камень Снаряжения" },
-        EQBPRN: { objective: "Использовать Чертёж Снаряжения, повысить Доп. характеристики UR", resource: "Чертёж Снаряжения" },
+        EQGEAR: { objective: "Использовать Камень Снаряжения для улучшения Мечей > Сапог > Перчаток > Брони, Приоритет на Снаряжении UR", resource: "Камень Снаряжения" },
+        EQBPRN: { objective: "Использовать Чертёж Снаряжения для Мечей > Сапог, повысить, чтобы открыть Уровни и Доп. характеристики UR", resource: "Чертёж Снаряжения" },
 
         SHIELD: { objective: "Активируйте щиты! 5 бесплатных щитов на 8H, щиты на 24H покупайте в магазине альянса", resource: "Щит" },
-        ELIXIR: { objective: "Захватить Алхимическую мастерскую → (+10%) Наблюдательный пост → (10-я минута) Замок Эликсира + Реликвия Войны / Проклятый Алтарь", resource: "Замок Эликсира" },
-        SCRAMBLE: { objective: "100K Очков Чести, Захватить/Защитить Ферму в Грязи", resource: "Фермы Королевского Города" },
-        KWAR: { objective: "1.5M Очков Чести, Победить/Потерять/Вылечить Солдат", resource: "Война Королевств (KvK)" },
-        CUMULUS: { objective: "Собрать 150K Очищенного Кристалла в Событии, 30мин", resource: "Кристальные Холмы" },
+        ELIXIR: { objective: "200K личных очков, получи 30K медалей Славы, захвати Алхимическую мастерскую → Наблюдательный пост → Замок Эликсира + Реликвия Войны / Проклятый Алтарь", resource: "Замок Эликсира" },
+        SCRAMBLE: { objective: "100K Очков Чести, Захватить/Защитить Ферму в Грязи, получи 10K медалей Славы", resource: "Фермы Королевского Города" },
+        KWAR: { objective: "1.5M Очков Чести, Победить/Потерять/Вылечить Солдат в войне, получи 20K медалей Славы", resource: "Война Королевств (KvK)" },
+        CUMULUS: { objective: "Собрать 150K Очищенного Кристалла при добыче, получи 10K медалей Славы, 30мин", resource: "Кристальные Холмы" },
         CHEESE7: { objective: "Нанести 350M урона Вору Сыра Ур.7, 30мин, 1.4B урона для MVP1", resource: "Сырная Ловушка" },
         UNDEAD: { objective: "Выдержать 20 волн Нежити, Разместить/Усилить солдат на Стене, Запланированное событие", resource: "Стены" },
         DEMONW: { objective: "Король Демон Воин [x10 ударов], Урон Героя Монтараза +50%, 4 DPS + 1 Support", resource: "Король Демон" },
         DEMONR: { objective: "Король Демон Монтараз [x10 ударов], Урон Героя Волшебника +50%, 4 DPS + 1 Support", resource: "Король Демон" },
         DEMONZ: { objective: "Король Демон Волшебник [x10 ударов], Урон Героя Воина +50%, 4 DPS + 1 Support", resource: "Король Демон" },
 
-        BSBUILD: { objective: "★ Значки Навыка, Возможность при завершении Строительств [повысить Мощь на 30.000] или Ускорить [50H]", resource: "Здания" },
-        BSHERO: { objective: "★ Значки Навыка, Возможность при Использовании [23.4M] Антитоксинов или [30] Билетов Героя", resource: "Герои" },
-        BSRAVEN: { objective: "★ Значки Навыка, Возможность использовать Энергию/Стамину в [15] Ралли или Плод Ворона", resource: "Ворона" },
-        BSSOLDIER: { objective: "★ Значки Навыка, Возможность обучить [2.800] Солдат или Ускорить Обучение [17H]", resource: "Солдаты" },
-        BSTECH: { objective: "★ Значки Навыка, Возможность при завершении Исследований [повысить Мощь на 30.000] или Ускорить [50H]", resource: "Исследования" },
+        BSBUILD: { objective: "★ 800 Значки Навыка, Возможность при завершении Строительств [повысить Мощь на 30.000] или Ускорить [50H]", resource: "Здания" },
+        BSHERO: { objective: "★ 800 Значки Навыка, Возможность при Использовании [23.4M] Антитоксинов или [30] Билетов Героя", resource: "Герои" },
+        BSRAVEN: { objective: "★ 800 Значки Навыка, Возможность использовать Энергию/Стамину в [15] Ралли или Плод Ворона", resource: "Ворона" },
+        BSSOLDIER: { objective: "★ 800 Значки Навыка, Возможность обучить [2.800] Солдат или Ускорить Обучение [17H]", resource: "Солдаты" },
+        BSTECH: { objective: "★ 800 Значки Навыка, Возможность при завершении Исследований [повысить Мощь на 30.000] или Ускорить [50H]", resource: "Исследования" },
         BSTRAIN: { objective: "Совет: Оптимальное время тренировки {time}, до следующей Battle Survival с темой Солдат", resource: "Солдаты" },
         OFFBUILD: { objective: "Следующая Battle Survival, Завершить Постройки [повысить Мощь на 30.000] или Ускорить [50H] Строительство", resource: "Здания" },
         OFFHERO: { objective: "Следующая Battle Survival, Использовать [23.4M] Антитоксины или [30] Билетов Героя", resource: "Герои" },
@@ -931,7 +931,7 @@
         DYWOOD: { objective: "机会，开始采集木材 10 级 [6.5H 2.2M]", resource: "伐木场" },
         WOOD: { objective: "在伐木场采集 x100 木材 [6.5H 2.2M]，高优先级 10 级", resource: "伐木场" },
 
-        DYFARMS: { objective: "机会，开始采集木材/谷物 10 级 [6.5H 2.2M]", resource: "伐木场/农场" },
+        DYFARMS: { objective: "机会，开始采集木材 / 谷物 10 级 [6.5H 2.2M]", resource: "伐木场 / 农场" },
 
         EPIUR: { objective: "获取UR碑文碎片，使用所有种类的碑文宝箱", resource: "碑文宝箱" },
         RAVESS: { objective: "消耗渡鸦精华，优先渡鸦巢", resource: "渡鸦精华" },
@@ -964,38 +964,38 @@
         WEAPON: { objective: "消耗专属武器碎片：Crimson Greatsword、Forest Blade、Thorn Shackles、Crimson Edge、Puppet Frame、Wolven Claw", resource: "专属武器" },
         WAKEUP: { objective: "消耗英雄觉醒碎片或觉醒万能碎片", resource: "英雄觉醒" },
 
-        SOLD1TRN: { objective: "使用训练加速，激活战争大臣", resource: "训练加速" },
-        SOLDT10: { objective: "优先晋升至最高等级（减少加速时间），训练士兵以进行晋升", resource: "士兵 T10" },
+        SOLD1TRN: { objective: "使用训练加速，晋升至T9/T10，激活战争大臣", resource: "训练加速" },
+        SOLDT10: { objective: "训练士兵，优先晋升至最高等级T9/T10（减少加速时间）", resource: "士兵 T10" },
         SOLDDFT: { objective: "击败士兵，联盟对决", resource: "攻击" },
         SOLDLST: { objective: "损失士兵，联盟对决", resource: "防御" },
         SOLDMTC: { objective: "击败士兵（指定战斗）", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time}小时是最佳的训练时间 (Battle Survival {countdown-end})，在战争准备中晋升T6/T7", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
+        DYSOLDIER: { objective: "{train-time}小时是最佳的训练时间 T6/T7 [ 下次 Battle Survival {countdown-end} ]，在战争准备中晋升T6/T7", staticObjective: "训练T6或T7士兵，并在战争准备日晋升他们", resource: "士兵 T7" },
         DYWALL: { objective: "将士兵从城墙撤回；战争日", resource: "圣所城墙" },
 
         HEA1SP: { objective: "使用治疗加速，治疗增益 +150%", resource: "治疗加速" },
         DYHOSPITAL: { objective: "不要治疗士兵；将他们保存在医院，以便在战争当天使用治疗加速器", resource: "医院" },
 
-        DYELITE: { objective: "在活动怪物上使用体力，特别奖励金偷/伯爵夫人/护士", resource: "怪物" },
+        DYELITE: { objective: "优先在当天的活动怪物上使用体力，特别奖励金偷/伯爵夫人/护士/精英, ", resource: "怪物" },
 
-        EQGEAR: { objective: "在UR装备上使用装备石，优先", resource: "装备石" },
-        EQBPRN: { objective: "使用装备图纸，晋升UR附加属性", resource: "装备图纸" },
+        EQGEAR: { objective: "使用装备石强化剑 > 靴 > 手套 > 护甲，优先UR装备", resource: "装备石" },
+        EQBPRN: { objective: "使用剑 > 靴的装备图纸，晋升以解锁等级和UR附加属性", resource: "装备图纸" },
 
         SHIELD: { objective: "激活护盾！5 个免费 8H 护盾，在联盟商店购买 24H 护盾", resource: "护盾" },
-        ELIXIR: { objective: "占领炼金工坊 → (+10%) 观测哨 → (第10分钟) 魔力城堡 + 战争遗物 / 诅咒祭坛", resource: "魔力城堡" },
-        SCRAMBLE: { objective: "100K 荣誉点数，占领/防守泥泞中的农场", resource: "王都农场" },
-        KWAR: { objective: "1.5M 荣誉点数，击败/失去/治疗士兵", resource: "王国战争 (KvK)" },
-        CUMULUS: { objective: "在活动中采集30分钟150K纯化水晶", resource: "水晶堆" },
+        ELIXIR: { objective: "200K 个人点数，获得30K荣耀勋章，占领炼金工坊 → 观测哨 → 魔力城堡 + 战争遗物 / 诅咒祭坛", resource: "魔力城堡" },
+        SCRAMBLE: { objective: "100K 荣誉点数，占领/防守泥泞中的农场，获得10K荣耀勋章", resource: "王都农场" },
+        KWAR: { objective: "1.5M 荣誉点数，在战争中击败/失去/治疗士兵，获得20K荣耀勋章", resource: "王国战争 (KvK)" },
+        CUMULUS: { objective: "挖掘时采集150K纯化水晶，获得10K荣耀勋章，持续30分钟", resource: "水晶堆" },
         CHEESE7: { objective: "对奶酪小偷 7 级造成350M伤害，持续30分钟，1.4B伤害达成MVP1", resource: "奶酪陷阱" },
         UNDEAD: { objective: "抵挡亡灵的20波，在城墙上布置/增援士兵，预定活动", resource: "城墙" },
         DEMONW: { objective: "恶魔王 战士 [x10 次攻击]，山地人英雄伤害 +50%，4 伤害输出 + 1 辅助", resource: "恶魔王" },
         DEMONR: { objective: "恶魔王 山地人 [x10 次攻击]，巫师英雄伤害 +50%，4 伤害输出 + 1 辅助", resource: "恶魔王" },
         DEMONZ: { objective: "恶魔王 巫师 [x10 次攻击]，战士英雄伤害 +50%，4 伤害输出 + 1 辅助", resource: "恶魔王" },
 
-        BSBUILD: { objective: "技能徽章 ★，完成建造时的机会 [提升 30.000 战力] 或加速 [50H]", resource: "建筑" },
-        BSHERO: { objective: "技能徽章 ★，使用时的机会 [23.4M] 解毒剂 或 [30] 英雄票券", resource: "英雄" },
-        BSRAVEN: { objective: "技能徽章 ★，在 [15] 次集结中使用体力/能量 或 渡鸦果实 的机会", resource: "渡鸦" },
-        BSSOLDIER: { objective: "技能徽章 ★，训练 [2.800] 名士兵 或 加速 [17H] 训练 的机会", resource: "士兵" },
-        BSTECH: { objective: "技能徽章 ★，完成研究时的机会 [提升 30.000 战力] 或加速 [50H]", resource: "研究" },
+        BSBUILD: { objective: "技能徽章 ★ 800，完成建造时的机会 [提升 30.000 战力] 或加速 [50H]", resource: "建筑" },
+        BSHERO: { objective: "技能徽章 ★ 800，使用时的机会 [23.4M] 解毒剂 或 [30] 英雄票券", resource: "英雄" },
+        BSRAVEN: { objective: "技能徽章 ★ 800，在 [15] 次集结中使用体力/能量 或 渡鸦果实 的机会", resource: "渡鸦" },
+        BSSOLDIER: { objective: "技能徽章 ★ 800，训练 [2.800] 名士兵 或 加速 [17H] 训练 的机会", resource: "士兵" },
+        BSTECH: { objective: "技能徽章 ★ 800，完成研究时的机会 [提升 30.000 战力] 或加速 [50H]", resource: "研究" },
         BSTRAIN: { objective: "提示：最佳训练时间 {time}，直到下一次士兵主题的 Battle Survival", resource: "士兵" },
         OFFBUILD: { objective: "下次 Battle Survival，完成建造 [提升 30.000 战力] 或加速 [50H] 建造", resource: "建筑" },
         OFFHERO: { objective: "下次 Battle Survival，使用 [23.4M] 解毒剂 或 [30] 英雄券", resource: "英雄" },
@@ -1091,8 +1091,8 @@
         },
 
         DYFARMS: {
-          objective: "Fırsat, Odun/Tahıl Toplamaya Başla Sv.10 [6.5S 2.2M]",
-          resource: "Kerestehane/Çiftlik"
+          objective: "Fırsat, Odun / Tahıl Toplamaya Başla Sv.10 [6.5S 2.2M]",
+          resource: "Kerestehane / Çiftlik"
         },
 
         EPIUR: {
@@ -1196,11 +1196,11 @@
         },
 
         SOLD1TRN: {
-          objective: "Eğitim Hızlandırması Kullan, Savaş Bakanlığını Etkinleştir",
+          objective: "Eğitim Hızlandırması Kullan, T9/T10 Seviyeye Yükselt, Savaş Bakanlığını Etkinleştir",
           resource: "Eğitim Hızlandırması"
         },
         SOLDT10: {
-          objective: "Öncelik EN YÜKSEK Seviyeye Yükselt (daha kısa hızlandırma süresi), Yükseltmek için Asker Eğit",
+          objective: "Asker Eğit, Öncelik EN YÜKSEK Seviyeye T9/T10 Yükselt (daha kısa hızlandırma süresi)",
           resource: "Asker T10"
         },
         SOLDDFT: {
@@ -1216,7 +1216,7 @@
           resource: "T8 vs T8"
         },
         DYSOLDIER: {
-          objective: "{train-time} saat, Optimal Eğitim Süresi (Battle Survival {countdown-end}); Savaş Hazırlığı sırasında T6/T7 Yükselt",
+          objective: "{train-time} saat, Optimal Eğitim Süresi T6/T7 [ Sıradaki Battle Survival {countdown-end} ]; Savaş Hazırlığı sırasında T6/T7 Yükselt",
           staticObjective: "T6 veya T7 Askerleri Eğit, Savaş Hazırlık Gününde Yükselt",
           resource: "Asker T7"
         },
@@ -1235,16 +1235,16 @@
         },
 
         DYELITE: {
-          objective: "Etkinlik Canavarlarında Dayanıklılık Kullan, Özel Ödüller altın hırsızı/kontes/hemşire",
+          objective: "Günün Etkinlik Canavarlarında Dayanıklılık Harcamayı Tercih Et, Özel Ödüller altın hırsızı/kontes/hemşire/elit, ",
           resource: "Canavarlar"
         },
 
         EQGEAR: {
-          objective: "Ekipman Taşı Kullan, Öncelik UR Ekipmanda",
+          objective: "Kılıç > Bot > Eldiven > Zırh geliştirmek için Ekipman Taşı Kullan, Öncelik UR Ekipmanda",
           resource: "Ekipman Taşı"
         },
         EQBPRN: {
-          objective: "Ekipman Planını Kullan, UR Ek İstatistiklerini Yükselt",
+          objective: "Kılıç > Bot için Ekipman Planını Kullan, Seviyeleri ve Ek İstatistikleri UR açmak için Yükselt",
           resource: "Ekipman Planı"
         },
 
@@ -1253,19 +1253,19 @@
           resource: "Kalkan"
         },
         ELIXIR: {
-          objective: "Simya Atölyesini Fethet → (+10%) Gözetleme Noktası → (10. dakika) Elixir Kalesi + Savaş Reliği / Lanetli Altar",
+          objective: "Simya Atölyesini Fethet → Gözetleme Noktası → Elixir Kalesi + Savaş Reliği / Lanetli Altar, 200K Kişisel Puan al, 30K Şöhret Madalyası kazan",
           resource: "Elixir Kalesi"
         },
         SCRAMBLE: {
-          objective: "100K Onur Puanı, Çamurdaki Çiftliği Fethet/Koru",
+          objective: "100K Onur Puanı, Çamurdaki Çiftliği Fethet/Koru, 10K Şöhret Madalyası al",
           resource: "Kral Şehri Çiftlikleri"
         },
         KWAR: {
-          objective: "1.5M Onur Puanı, Askerleri Yen/Kaybet/İyileştir",
+          objective: "1.5M Onur Puanı, Askerleri Savaşta Yen/Kaybet/İyileştir, 20K Şöhret Madalyası al",
           resource: "Krallıklar Savaşı (KvK)"
         },
         CUMULUS: {
-          objective: "Etkinlikte 150K Saf Kristal Topla, 30 dakika süre",
+          objective: "Maden Çıkarırken 150K Saf Kristal Topla, 10K Şöhret Madalyası al, 30 dakika süre",
           resource: "Kristal Yığınları"
         },
         CHEESE7: {
@@ -1290,23 +1290,23 @@
         },
 
         BSBUILD: {
-          objective: "★ Yetenek Rozeti, İnşaatları Bitirdiğinizde Fırsat [30.000 güç artır] veya Hızlandır [50H]",
+          objective: "★ 800 Yetenek Rozeti, İnşaatları Bitirdiğinizde Fırsat [30.000 güç artır] veya Hızlandır [50H]",
           resource: "Binalar"
         },
         BSHERO: {
-          objective: "★ Yetenek Rozeti, Kullanma Fırsatı [23.4M] Antitoksin veya [30] Kahraman Bileti",
+          objective: "★ 800 Yetenek Rozeti, Kullanma Fırsatı [23.4M] Antitoksin veya [30] Kahraman Bileti",
           resource: "Kahramanlar"
         },
         BSRAVEN: {
-          objective: "★ Yetenek Rozeti, Enerji/Dayanıklılığı [15] Rally'de Kullanma veya Karga Meyvesi Fırsatı",
+          objective: "★ 800 Yetenek Rozeti, Enerji/Dayanıklılığı [15] Rally'de Kullanma veya Karga Meyvesi Fırsatı",
           resource: "Karga"
         },
         BSSOLDIER: {
-          objective: "★ Yetenek Rozeti, [2.800] Asker Eğitme veya [17H] Eğitimi Hızlandırma Fırsatı",
+          objective: "★ 800 Yetenek Rozeti, [2.800] Asker Eğitme veya [17H] Eğitimi Hızlandırma Fırsatı",
           resource: "Askerler"
         },
         BSTECH: {
-          objective: "★ Yetenek Rozeti, Araştırmayı Bitirdiğinizde Fırsat [30.000 güç artır] veya Hızlandır [50H]",
+          objective: "★ 800 Yetenek Rozeti, Araştırmayı Bitirdiğinizde Fırsat [30.000 güç artır] veya Hızlandır [50H]",
           resource: "Araştırma"
         },
         BSTRAIN: {
@@ -1377,7 +1377,7 @@
         DYWOOD: { objective: "Szansa, Rozpocznij Zbieranie Drewna Lv.10 [6.5H 2.2M]", resource: "Tartak" },
         WOOD: { objective: "Zbierz x100 Drewna w Tartaku [6.5H 2.2M], Wysoki Priorytet Lv.10", resource: "Tartak" },
 
-        DYFARMS: { objective: "Szansa, Rozpocznij Zbieranie Drewna/Zboża Lv.10 [6.5H 2.2M]", resource: "Tartak/Farma" },
+        DYFARMS: { objective: "Szansa, Rozpocznij Zbieranie Drewna / Zboża Lv.10 [6.5H 2.2M]", resource: "Tartak / Farma" },
 
         EPIUR: { objective: "Zdobądź Fragmenty Epigrafu UR, użyj każdego rodzaju Skrzyni Epigrafu", resource: "Skrzynie Epigrafów" },
         RAVESS: { objective: "Zużyj Esencję Kruka, Priorytet Gniazdo Kruka", resource: "Esencja Kruka" },
@@ -1410,38 +1410,38 @@
         WEAPON: { objective: "Zużyj Fragmentu Ekskluzywnej Broni: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw", resource: "Ekskluzywna Broń" },
         WAKEUP: { objective: "Zużyj Fragmentu Przebudzenia Bohatera lub Omni-Fragmentu Przebudzenia", resource: "Przebudzenie Bohatera" },
 
-        SOLD1TRN: { objective: "Użyj Przyspieszenia Szkolenia, aktywuj Ministerstwo Wojny", resource: "Przyspieszenie Szkolenia" },
-        SOLDT10: { objective: "Priorytet: Awansuj do Najwyższego Poziomu (krótszy czas przyspieszenia), Szkol Żołnierzy do awansu", resource: "Żołnierz T10" },
+        SOLD1TRN: { objective: "Użyj Przyspieszenia Szkolenia, awansuj do T9/T10, aktywuj Ministerstwo Wojny", resource: "Przyspieszenie Szkolenia" },
+        SOLDT10: { objective: "Szkol Żołnierzy, Priorytet: awansuj do Najwyższego Poziomu T9/T10 (krótszy czas przyspieszenia)", resource: "Żołnierz T10" },
         SOLDDFT: { objective: "Pokonaj Żołnierzy, Pojedynek Sojuszy", resource: "Atak" },
         SOLDLST: { objective: "Strac żołnierzy, Pojedynek Sojuszy", resource: "Obrona" },
         SOLDMTC: { objective: "Pokonaj Żołnierzy (wybrane starcie)", resource: "T8 vs T8" },
-        DYSOLDIER: { objective: "{train-time} godz. to Optymalny Czas Szkolenia (Battle Survival {countdown-end}); awansuj T6/T7 w Przygotowaniu do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
+        DYSOLDIER: { objective: "{train-time} godz. to Optymalny Czas Szkolenia T6/T7 [ Następna Battle Survival {countdown-end} ]; awansuj T6/T7 w Przygotowaniu do Wojny", staticObjective: "Wyszkol żołnierzy T6 lub T7; awansuj w Dniu Przygotowania do Wojny", resource: "Żołnierz T7" },
         DYWALL: { objective: "Wycofaj swoich żołnierzy z Muru; Dzień Wojny", resource: "Mur Sanktuarium" },
 
         HEA1SP: { objective: "Użyj Przyspieszenia Leczenia, Bonus Leczenia +150%", resource: "Przyspieszenie Leczenia" },
         DYHOSPITAL: { objective: "NIE lecz żołnierzy; zostaw ich w Szpitalu, aby użyć przyspieszeń leczenia w Dniu Wojny", resource: "Szpital" },
 
-        DYELITE: { objective: "Użyj Wytrzymałości na Potworach Wydarzeń, Specjalne Nagrody złodziej złota/hrabina/pielęgniarka", resource: "Potwory" },
+        DYELITE: { objective: "Woląc wykorzystuj Wytrzymałość na Potworach Wydarzeń Dnia, Specjalne Nagrody złodziej złota/hrabina/pielęgniarka/elita, ", resource: "Potwory" },
 
-        EQGEAR: { objective: "Użyj Kamienia Ekwipunku, Priorytet: Ekwipunek UR", resource: "Kamień Ekwipunku" },
-        EQBPRN: { objective: "Użyj Planu Ekwipunku, awansuj dodatkowe statystyki UR", resource: "Plan Ekwipunku" },
+        EQGEAR: { objective: "Użyj Kamienia Ekwipunku, aby ulepszyć Miecze > Buty > Rękawice > Zbroję, Priorytet: Ekwipunek UR", resource: "Kamień Ekwipunku" },
+        EQBPRN: { objective: "Użyj Planu Ekwipunku dla Mieczów > Butów, awansuj, aby odblokować Poziomy i dodatkowe statystyki UR", resource: "Plan Ekwipunku" },
 
         SHIELD: { objective: "Aktywuj Osłony!, 5 Darmowych Osłon 8H, Kup Osłony 24H w Sklepie Sojuszu", resource: "Osłona" },
-        ELIXIR: { objective: "Zajmij Warsztat Alchemiczny → (+10%) Punkt Obserwacyjny → (10. minuta) Zamek Eliksiru + Relikwia Wojenna / Przeklęty Ołtarz", resource: "Zamek Eliksiru" },
-        SCRAMBLE: { objective: "100K Punktów Honoru, zajmij/obroń farmę w błocie", resource: "Farmy Królewskiego Miasta" },
-        KWAR: { objective: "1.5M Punktów Honoru, pokonaj/strac/ulecz żołnierzy", resource: "Wojna Królestw (KvK)" },
-        CUMULUS: { objective: "Zbieraj 150K oczyszczony Kryształ w Wydarzeniu, 30min czasu", resource: "Kryształowe Skały" },
+        ELIXIR: { objective: "200K Osobistych Punktów, otrzymaj 30K Medali Sławy, zajmij Warsztat Alchemiczny → Punkt Obserwacyjny → Zamek Eliksiru + Relikwia Wojenna / Przeklęty Ołtarz", resource: "Zamek Eliksiru" },
+        SCRAMBLE: { objective: "100K Punktów Honoru, zajmij/obroń farmę w błocie, otrzymaj 10K Medali Sławy", resource: "Farmy Królewskiego Miasta" },
+        KWAR: { objective: "1.5M Punktów Honoru, pokonaj/strac/ulecz żołnierzy w wojnie, otrzymaj 20K Medali Sławy", resource: "Wojna Królestw (KvK)" },
+        CUMULUS: { objective: "Zbieraj 150K oczyszczony Kryształ podczas wydobycia, otrzymaj 10K Medali Sławy, 30min czasu", resource: "Kryształowe Skały" },
         CHEESE7: { objective: "Zadaj 350M obrażeń Złodziejowi Ser Lv.7, 30min czasu, 1.4B obrażeń dla MVP1", resource: "Pułapka na Ser" },
         UNDEAD: { objective: "Wytrzymaj 20 Fal Nieumarłych, Postaw/Wzmocnij żołnierzy na Murze, Zaplanowane wydarzenie", resource: "Mury" },
         DEMONW: { objective: "Król Demonów Wojownik [x10 Ciosów], obrażenia Bohatera Montaraza +50%, 4 DPS + 1 Support", resource: "Król Demonów" },
         DEMONR: { objective: "Król Demonów Montaraz [x10 Ciosów], obrażenia Bohatera Czarodzieja +50%, 4 DPS + 1 Support", resource: "Król Demonów" },
         DEMONZ: { objective: "Król Demonów Czarodziej [x10 Ciosów], obrażenia Bohatera Wojownika +50%, 4 DPS + 1 Support", resource: "Król Demonów" },
 
-        BSBUILD: { objective: "★ Odznaka Umiejętności, okazja po zakończeniu budowy [zwiększ moc o 30.000] lub przyspiesz [50H]", resource: "Budynki" },
-        BSHERO: { objective: "★ Odznaka Umiejętności, okazja przy użyciu [23.4M] Antydotów lub [30] Biletów Bohatera", resource: "Bohaterowie" },
-        BSRAVEN: { objective: "★ Odznaka Umiejętności, okazja na zużycie energii/wytrzymałości w [15] Rajdach lub Owocu Kruka", resource: "Kruk" },
-        BSSOLDIER: { objective: "★ Odznaka Umiejętności, okazja na wyszkolenie [2.800] Żołnierzy lub przyspieszenie [17H] szkolenia", resource: "Żołnierze" },
-        BSTECH: { objective: "★ Odznaka Umiejętności, okazja po zakończeniu badań [zwiększ moc o 30.000] lub przyspiesz [50H]", resource: "Badania" },
+        BSBUILD: { objective: "★ 800 Odznaka Umiejętności, okazja po zakończeniu budowy [zwiększ moc o 30.000] lub przyspiesz [50H]", resource: "Budynki" },
+        BSHERO: { objective: "★ 800 Odznaka Umiejętności, okazja przy użyciu [23.4M] Antydotów lub [30] Biletów Bohatera", resource: "Bohaterowie" },
+        BSRAVEN: { objective: "★ 800 Odznaka Umiejętności, okazja na zużycie energii/wytrzymałości w [15] Rajdach lub Owocu Kruka", resource: "Kruk" },
+        BSSOLDIER: { objective: "★ 800 Odznaka Umiejętności, okazja na wyszkolenie [2.800] Żołnierzy lub przyspieszenie [17H] szkolenia", resource: "Żołnierze" },
+        BSTECH: { objective: "★ 800 Odznaka Umiejętności, okazja po zakończeniu badań [zwiększ moc o 30.000] lub przyspiesz [50H]", resource: "Badania" },
         BSTRAIN: { objective: "Wskazówka: Optymalny Czas Szkolenia {time}, do następnej Battle Survival tematem Żołnierze", resource: "Żołnierze" },
 
         OFFBUILD: { objective: "Następna Battle Survival, Zakończ budowy [zwiększ moc o 30.000] lub przyspiesz [50H] budowy", resource: "Budynki" },
