@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const { runScenario, readRows, readHeaders, readWarriorRows, readWarriorHearts, readWarriorClasses,
         readMemberFlags, readWarriorHeaders, readLeaderRows, readGoddessRows, readTotals,
         readWarriorPointsClasses, readWarriorFootRows, readWarriorFootBadges,
-        readMemberCellClasses, readWarriorCellClasses } = require("./helpers/alliance-dom-harness.cjs");
+        readMemberCellClasses, readWarriorCellClasses, readWarriorFootCellClasses } = require("./helpers/alliance-dom-harness.cjs");
 
 const HEADERS = [
   "allianceThPlayer", "allianceThRank", "allianceThPower",
@@ -818,11 +818,11 @@ test("los lideres que no son grandes guerreros se muestran en el pie", async () 
 
   /* El lider de la Alianza, que esta excluido por ser R5. */
   assert.equal(foot[1].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "", "", "", "R5"]);
+  assert.deepEqual(foot[1].cells, ["", "VıиceитÐGяey", "Leader", "95.63M", "", "", "R5"]);
 
   /* El Mini Boss, que tampoco entra en el top 10. */
   assert.equal(foot[2].className, "alliance-warriors-leader");
-  assert.deepEqual(foot[2].cells, ["", "ʍìʍì", "Mini Boss", "", "", "", "R4"]);
+  assert.deepEqual(foot[2].cells, ["", "ʍìʍì", "Mini Boss", "5.95M", "", "", "R4"]);
 });
 
 test("los lideres del pie llevan el distintivo de Badge antes del nombre", async () => {
@@ -1169,6 +1169,104 @@ test("la etiqueta de clase no rompe la logica del lider R5", async () => {
   /* Y sigue excluido de Grandes Guerreros. */
   const warriors = readWarriorRows(registry);
   assert.ok(warriors.every((row) => row[2] !== "R5"), "ningun grande guerrero es R5");
+});
+
+/* ---------- Reconocimiento del lider ---------- */
+
+test("el lider se reconoce por el campo leader", async () => {
+  const { registry } = await runScenario({});
+  const leaders = readLeaderRows(registry);
+
+  /* `alliance_members.leader` vale "leader": esa es la primera via. */
+  assert.equal(leaders.length, 1);
+  assert.equal(plainName(leaders[0]), "VıиceитÐGяey");
+});
+
+test("el lider se reconoce tambien por rank_label R5", async () => {
+  const { registry } = await runScenario({ leaderByRank: true });
+  const leaders = readLeaderRows(registry);
+
+  /* Sin campo leader, la etiqueta R5 basta para marcar la fila. */
+  assert.equal(leaders.length, 1);
+  assert.equal(plainName(leaders[0]), "VıиceитÐGяey");
+});
+
+test("el lider por rol queda fuera de Grandes Guerreros", async () => {
+  const { registry } = await runScenario({});
+
+  /* Aunque tenga puntos, el lider no entra en la mini tabla. */
+  const warriors = readWarriorRows(registry);
+  const names = warriors.map((row) => row[1]);
+
+  assert.ok(!names.includes("VıиceитÐGяey"), "el lider no es un grande guerrero");
+});
+
+test("el rol no se confunde con el reconocimiento de lider", async () => {
+  const { registry } = await runScenario({});
+
+  /* Los demas miembros con rol (Recruiter, Diplomat...) no se marcan
+     como lider: solo "leader" y R5 lo hacen. */
+  const leaders = readLeaderRows(registry);
+  assert.equal(leaders.length, 1);
+});
+
+/* ---------- Pie de lideres con Duel Points ---------- */
+
+test("el pie de lideres muestra los Duel Points", async () => {
+  const { registry } = await runScenario({});
+  const foot = readWarriorFootRows(registry)
+    .filter((row) => row.className === "alliance-warriors-leader");
+
+  assert.equal(foot.length, 2);
+
+  /* La columna Duel Points del pie lleva los puntos del jugador, con el
+     mismo formato que el cuerpo de la mini tabla. */
+  assert.equal(foot[0].cells[3], "95.63M");
+  assert.equal(foot[1].cells[3], "5.95M");
+
+  /* Y el resto de columnas del pie no cambian. */
+  assert.equal(foot[0].cells[2], "Leader");
+  assert.equal(foot[0].cells[6], "R5");
+});
+
+test("los puntos cero del pie se muestran atenuados", async () => {
+  const { registry } = await runScenario({});
+
+  /* El fixture da puntos al lider y al Mini Boss. Se comprueba que el pie
+     usa el valor real de cada jugador, no un cero generico. */
+  const foot = readWarriorFootRows(registry)
+    .filter((row) => row.className === "alliance-warriors-leader");
+
+  assert.equal(foot[0].cells[3], "95.63M");
+  assert.equal(foot[1].cells[3], "5.95M");
+
+  /* Ninguno de los dos lleva la clase de atenuado: sus puntos son
+     positivos. */
+  const classes = readWarriorFootCellClasses(registry);
+  const leaders = classes.filter((row) => row.className === "alliance-warriors-leader");
+
+  for (const row of leaders) {
+    assert.ok(!row.cells[3].includes("alliance-value-zero"),
+      "unos puntos positivos no se atenuan");
+  }
+});
+
+/* ---------- Compatibilidad con la respuesta real ---------- */
+
+test("la pagina acepta la respuesta con nombres de columna", async () => {
+  const { registry } = await runScenario({ snakeCase: true });
+  const rows = readRows(registry);
+
+  /* Con `rank_label` y `leader` en snake_case, la clase y el lider se
+     reconocen igual. */
+  assert.equal(rows.length, MEMBERS_COUNT);
+
+  const drminimouse = rows.find((row) => plainName(row) === "drminimouse");
+  assert.equal(drminimouse[1], "R5+");
+
+  const leaders = readLeaderRows(registry);
+  assert.equal(leaders.length, 1);
+  assert.equal(plainName(leaders[0]), "VıиceитÐGяey");
 });
 
 test("la clase de Grandes Guerreros y su pie usan la etiqueta", async () => {

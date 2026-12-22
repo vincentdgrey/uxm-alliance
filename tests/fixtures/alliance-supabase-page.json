@@ -19,7 +19,7 @@
       "donated": 12350,
       "accumulated": 14200,
       "role": "Leader",
-      "leaderCode": "1",
+      "leaderCode": "leader",
       "rankLabel": "R5"
     },
     {
@@ -51,7 +51,7 @@
       "donated": 13450,
       "accumulated": 16050,
       "role": "Recruiter",
-      "leaderCode": "4",
+      "leaderCode": "recruiter",
       "rankLabel": "R4"
     },
     {
@@ -83,7 +83,7 @@
       "donated": 11200,
       "accumulated": 13400,
       "role": "Diplomat",
-      "leaderCode": "2",
+      "leaderCode": "diplomatic",
       "rankLabel": "R4"
     },
     {
@@ -131,7 +131,7 @@
       "donated": 14050,
       "accumulated": 17100,
       "role": "God of War",
-      "leaderCode": "3",
+      "leaderCode": "gow",
       "rankLabel": "R4"
     },
     {
@@ -195,7 +195,7 @@
       "donated": 13600,
       "accumulated": 15900,
       "role": "Mini Boss",
-      "leaderCode": "5",
+      "leaderCode": "mimi",
       "rankLabel": "R4"
     },
     {

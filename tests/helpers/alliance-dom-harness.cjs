@@ -175,7 +175,9 @@ function buildDom() {
      badTypes    : la API responde con valores de tipo incorrecto.
      emptyDonation : los miembros llegan sin datos de donacion.
      emptyRole   : los miembros llegan sin rol (options_code sin vinculo).
-     emptyRankLabel : los miembros llegan sin etiqueta de clase. */
+     emptyRankLabel : los miembros llegan sin etiqueta de clase.
+     leaderByRank : el lider se declara solo con rank_label R5.
+     snakeCase   : la respuesta usa los nombres de columna en snake_case. */
 function runScenario({
   lang = "es",
   fail = false,
@@ -186,7 +188,9 @@ function runScenario({
   badTypes = false,
   emptyDonation = false,
   emptyRole = false,
-  emptyRankLabel = false
+  emptyRankLabel = false,
+  leaderByRank = false,
+  snakeCase = false
 } = {}) {
   const { doc, registry } = buildDom();
 
@@ -250,6 +254,28 @@ function runScenario({
 
       if (emptyRankLabel) {
         payload.members = payload.members.map((row) => ({ ...row, rankLabel: null }));
+      }
+
+      if (leaderByRank) {
+        /* El lider se declara unicamente por rank_label R5: el campo
+           leader llega vacio. */
+        payload.members = payload.members.map((row) => (
+          row.name === "VıиceитÐGяey"
+            ? { ...row, leaderCode: "", rankLabel: "R5" }
+            : row
+        ));
+      }
+
+      if (snakeCase) {
+        /* La respuesta usa los nombres de columna, no los de la funcion. */
+        payload.members = payload.members.map((row) => {
+          const copia = { ...row };
+          copia.rank_label = copia.rankLabel;
+          copia.leader = copia.leaderCode;
+          delete copia.rankLabel;
+          delete copia.leaderCode;
+          return copia;
+        });
       }
 
       return Promise.resolve({
@@ -382,11 +408,19 @@ function readWarriorCellClasses(registry) {
   return registry.allianceWarriorsBody.children.map((tr) => tr.children.map((td) => td.className));
 }
 
+/* Clases de las celdas del pie de la mini tabla (lideres adicionales). */
+function readWarriorFootCellClasses(registry) {
+  return registry.allianceWarriorsFoot.children.map((tr) => ({
+    className: tr.className,
+    cells: tr.children.map((cell) => cell.className)
+  }));
+}
+
 module.exports = {
   runScenario, readRows, readHeaders,
   readWarriorRows, readWarriorHearts, readWarriorClasses, readMemberFlags, readWarriorHeaders,
   readLeaderRows, readGoddessRows, readTotals, readWarriorPointsClasses, readWarriorFootRows,
-  readWarriorFootBadges, readMemberCellClasses, readWarriorCellClasses
+  readWarriorFootBadges, readMemberCellClasses, readWarriorCellClasses, readWarriorFootCellClasses
 };
 
 if (require.main === module) {
