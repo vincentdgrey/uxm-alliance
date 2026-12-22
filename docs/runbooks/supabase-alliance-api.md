@@ -41,7 +41,26 @@ con `search_path=""` y `statement_timeout="5s"`.
 ### El propietario de la función
 
 La función es `SECURITY DEFINER`: se ejecuta con los privilegios de su propietario.
-El script la asigna al rol `uxm_rpc_owner`, que no puede iniciar sesión ni ignorar RLS:
+El script la crea **directamente bajo el rol `uxm_rpc_owner`**, que no puede iniciar
+sesión ni ignorar RLS.
+
+No se usa `ALTER FUNCTION ... OWNER TO`: PostgreSQL exige poder hacer `SET ROLE` al
+nuevo propietario y, desde la versión 16, el rol creado por `postgres` se le devuelve
+con `SET FALSE`, por lo que esa sentencia falla con
+`42501: must be able to SET ROLE "uxm_rpc_owner"`.
+
+En su lugar, el despliegue:
+
+1. concede temporalmente `uxm_rpc_owner` a `postgres` con `set true, inherit false`,
+2. concede `create on schema public` al rol,
+3. hace `set role uxm_rpc_owner` y crea o reemplaza la función,
+4. aplica los permisos de ejecución como propietario,
+5. hace `reset role` y retira los dos permisos temporales.
+
+El flujo es idempotente: al reaplicar el script, los permisos temporales se conceden
+de nuevo antes del `SET ROLE`.
+
+Para comprobar el resultado:
 
 ```sql
 select p.proname, r.rolname, r.rolbypassrls, r.rolcanlogin
@@ -52,6 +71,18 @@ where p.proname = 'get_uxm_alliance_page';
 ```
 
 Debe devolver `rolname = uxm_rpc_owner`, `rolbypassrls = false` y `rolcanlogin = false`.
+
+Y que la sesión haya vuelto al rol inicial y el rol no pueda crear objetos:
+
+```sql
+select current_user;
+select has_schema_privilege('uxm_rpc_owner', 'public', 'CREATE');
+```
+
+Debe devolver `postgres` y `false`.
+
+> Si una ejecución anterior quedara con el rol asumido, `reset role;` devuelve la
+> sesión a `postgres`.
 
 ### Sin cambios en el panel
 
@@ -141,6 +172,8 @@ Debe responder `401` o `403`.
 
 | Error | Causa | Solución |
 |---|---|---|
+| `42501: must be able to SET ROLE "uxm_rpc_owner"` | El script intentaba cambiar el propietario con `ALTER FUNCTION ... OWNER TO`. PostgreSQL 16+ devuelve al creador el rol con `SET FALSE`, así que `postgres` no puede asumirlo. | La versión vigente **crea la función directamente bajo el rol** con `SET ROLE uxm_rpc_owner`, y retira los permisos temporales al terminar. No hace falta ninguna transferencia de propietario. |
+| `42501: permission denied for schema public` | El rol no tenía `CREATE` en el esquema donde vive la función. | El script concede `create on schema public` a `uxm_rpc_owner` antes del `SET ROLE` y lo revoca después. |
 | `PGRST106` · *Invalid schema: api* | Se envía `Content-Profile: api` pero `api` no está entre los esquemas expuestos. | Elimina la cabecera `Content-Profile` del código (usa el esquema `public`) **o** añade `api` a *Settings → API → Exposed schemas*. |
 | `PGRST202` · *Could not find the function* | La función no existe en el esquema consultado. | Ejecuta `db/supabase/alliance-public-api.sql` en el SQL Editor. |
 | `401` · *Invalid API key* | La Publishable Key no está configurada o es incorrecta. | Sustituye el marcador en `js/alliance.js` y comprueba que empieza por `sb_publishable_`. |

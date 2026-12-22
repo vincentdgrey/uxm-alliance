@@ -1,5 +1,14 @@
 # Changelog
 
+## [261222b] - 2026-12-22
+
+### Fixed (error 42501 al desplegar la API)
+- `ALTER FUNCTION ... OWNER TO uxm_rpc_owner` fallaba con `42501: must be able to SET ROLE "uxm_rpc_owner"`: PostgreSQL 16+ devuelve al creador el rol con `SET FALSE`, de modo que `postgres` no puede asumirlo aunque tenga `ADMIN OPTION`.
+- La funcion se crea ahora **directamente bajo el rol limitado** con `SET ROLE uxm_rpc_owner`, sin transferencia posterior de propietario. El despliegue concede temporalmente la membresia con `set true` y el permiso `create` sobre el esquema, y los retira al terminar con `reset role`.
+- El flujo sigue siendo idempotente: al reaplicar el script, los permisos temporales se conceden de nuevo antes del `SET ROLE` y la funcion se puede reemplazar.
+- Los permisos por defecto de las funciones se revocan tambien para el rol `uxm_rpc_owner`, que es quien las crea: sin eso, las funciones nuevas de ese rol serian ejecutables por `anon` sin GRANT explicito.
+- El runbook documenta el error, su causa y la comprobacion de que la sesion vuelve a `postgres` y el rol pierde `CREATE` sobre el esquema.
+
 ## [261222a] - 2026-12-22
 
 ### Fixed (Clase vacia, Class vacia y fila del lider)
