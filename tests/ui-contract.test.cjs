@@ -411,7 +411,7 @@ test("los estilos del calendario viven en su propia hoja y no se inyectan", () =
   assert.match(css, /\.ad-wrap \{[^}]*overflow-x:\s*auto/s);
   assert.match(css, /\.ad-item\.ad-open \.ad-item-body \{[^}]*display:\s*block/s);
   assert.match(css, /tr\.bs-current td \{[^}]*background:\s*#069726/s);
-  assert.match(css, /\.ad-item\.ad-today \.ad-item-title \{[^}]*background:\s*#009922/s);
+  assert.match(css, /\.ad-item\.ad-today\.ad-open \.ad-item-title \{[^}]*background:\s*#009922/s);
 });
 
 test("el calendario no declara subtitulo propio", () => {
@@ -560,7 +560,7 @@ test("actividades diarias incluye el calendario de duelo de alianzas sin informa
   const js = read("js/activities-daily.js");
   const css = read("css/activities-daily.css");
 
-  assert.match(html, /<div class="duel-alliance-content">[\s\S]*?<div id="ad-lists"><\/div>[\s\S]*?<\/div>/);
+  assert.match(html, /<div class="duel-alliance-content">[\s\S]*?<div id="ad-lists" class="duel-alliance-table"><\/div>[\s\S]*?<\/div>/);
   assert.doesNotMatch(html, /id="ad-tzinfo"/);
   assert.doesNotMatch(js, /ad-tzinfo/);
   assert.doesNotMatch(css, /#ad-tzinfo/);
@@ -652,17 +652,28 @@ test("las variables de datos son la fuente de verdad y estan completas", () => {
   assert.ok(activityCode.every((a) => !("resource" in a)));
 
   /* La programacion diaria se agrupa por dia: cada dia declara su fase
-     y la lista de tareas, sin repetir el dia ni la fase en cada tarea. */
+     y la lista de eventos, sin repetir el dia ni la fase en cada tarea.
+     Cada evento declara su codigo y la lista de tareas que le pertenecen,
+     de modo que el evento tampoco se repite en cada tarea. */
   for (const day of daily) {
     assert.ok(Number.isInteger(day.noday), "cada dia debe declarar noday");
     assert.ok(day.noday >= 0 && day.noday <= 6, "noday " + day.noday + " debe ser un dia valido");
     assert.equal(typeof day.phase, "string", "cada dia debe declarar phase");
-    assert.ok(Array.isArray(day.tasks), "cada dia debe declarar tasks");
-    assert.ok(day.tasks.length > 0, "el dia " + day.noday + " debe tener tareas");
-    for (const task of day.tasks) {
-      assert.ok(!("noday" in task), "las tareas no repiten noday");
-      assert.ok(!("day" in task), "las tareas no repiten day");
-      assert.ok(!("phase" in task), "las tareas no repiten phase");
+    assert.ok(Array.isArray(day.events), "cada dia debe declarar events");
+    assert.ok(day.events.length > 0, "el dia " + day.noday + " debe tener eventos");
+    const dayEvents = new Set();
+    for (const event of day.events) {
+      assert.equal(typeof event.event, "string", "cada evento debe declarar event");
+      assert.ok(!dayEvents.has(event.event), "el dia " + day.noday + " no debe repetir el evento " + event.event);
+      dayEvents.add(event.event);
+      assert.ok(Array.isArray(event.tasks), "cada evento debe declarar tasks");
+      assert.ok(event.tasks.length > 0, "el evento " + event.event + " debe tener tareas");
+      for (const task of event.tasks) {
+        assert.ok(!("noday" in task), "las tareas no repiten noday");
+        assert.ok(!("day" in task), "las tareas no repiten day");
+        assert.ok(!("phase" in task), "las tareas no repiten phase");
+        assert.ok(!("event" in task), "las tareas no repiten event");
+      }
     }
   }
 
@@ -691,8 +702,10 @@ test("los datos de los cronogramas mantienen su integridad referencial", () => {
   /* Aplana la programacion diaria con la misma forma que usa el render. */
   const dailyRows = [];
   for (const day of daily) {
-    for (const task of day.tasks) {
-      dailyRows.push({ noday: day.noday, phase: day.phase, ...task });
+    for (const event of day.events) {
+      for (const task of event.tasks) {
+        dailyRows.push({ noday: day.noday, phase: day.phase, event: event.event, ...task });
+      }
     }
   }
 
@@ -882,12 +895,13 @@ test("los puntos se integran en la columna Tarea con la nota minima", () => {
   /* El dato fuente ya no lleva separador de miles ni signo. */
   assert.doesNotMatch(js, new RegExp("raw\\.replace\\(/'/g"));
 
-  /* El punto se anade al final de la celda de Tarea, en posicion absoluta. */
+  /* El punto se anade al final de la celda de Tarea y ocupa su propio
+     bloque, alineado a la derecha. */
   assert.match(js, /pointEl\.className = "ad-task-point"/);
   assert.match(js, /taskCell\.appendChild\(pointEl\)/);
   assert.match(js, /taskCell\.classList\.add\("ad-has-point"\)/);
   assert.match(css, /\.ad-objective \{[^}]*position:\s*relative/s);
-  assert.match(css, /\.ad-task-point \{[^}]*position:\s*absolute[^}]*right:\s*5px[^}]*bottom:\s*1px/s);
+  assert.match(css, /\.ad-task-point \{[^}]*position:\s*relative[^}]*width:\s*100%[^}]*text-align:\s*right/s);
   assert.match(css, /\.ad-task-point \{[^}]*color:\s*#4d7799[^}]*font-weight:\s*100[^}]*font-size:\s*0\.6rem/s);
 
   /* La nota referencial se muestra una sola vez, bajo las tablas. */
@@ -995,7 +1009,7 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
   /* La redaccion canonica en español es la acordada. */
   assert.equal(
     i18n.es.adActivities.DYSOLDIER.objective,
-    "{train-time} Hrs es el Tiempo de Entrenamiento Optimo (Batalla Supervivencia {countdown-end}); Promover T6/T7 en Preparación de Guerra"
+    "{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 [ Próxima Batalla de Supervivencia {countdown-end} ]"
   );
   assert.equal(
     i18n.es.adActivities.DYSOLDIER.staticObjective,
@@ -1028,9 +1042,12 @@ test("el encabezado y el separador del dia actual usan el verde de batalla", () 
   assert.match(css, /\.ad-schedule th \{[^}]*background:\s*var\(--table-header-bg\)/s);
   assert.match(css, /\.ad-schedule tbody tr\.ad-event-separator td \{[^}]*border-bottom:\s*2px solid #4d7799/s);
 
-  /* El color de fondo del encabezado es el compartido por todas las tablas. */
+  /* El color de fondo del encabezado es el compartido por todas las tablas.
+     La variable --table-header-bg referencia --steel-blue-500, cuyo valor
+     literal es #4d7799. */
   const styleCss = read("css/style.css");
-  assert.match(styleCss, /--table-header-bg:\s*#4d7799/);
+  assert.match(styleCss, /--steel-blue-500:\s*#4d7799/);
+  assert.match(styleCss, /--table-header-bg:\s*var\(--steel-blue-500\)/);
 });
 
 test("el grupo Battle Survival se separa con la clase de separador de eventos", () => {
@@ -1065,10 +1082,12 @@ test("el contador BS muestra la hora de termino y el restante en la columna Recu
   /* El restante se anade a la celda del recurso, no a la del contador. */
   assert.match(js, /if \(bsRemainingEl\) resourceCell\.appendChild\(bsRemainingEl\)/);
 
-  /* Estilo del tiempo restante, con la animacion del rojo oscuro al
-     rojo escarlata. */
-  assert.match(css, /\.ad-bs-remaining \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#8a0000[^}]*animation:\s*uxm-ad-bs-remaining/s);
-  assert.match(css, /@keyframes uxm-ad-bs-remaining \{[^}]*color:\s*#8a0000[^}]*\}[^}]*50% \{[^}]*color:\s*#ff2400/s);
+  /* Estilo del tiempo restante. La animacion vive en una regla aparte,
+     .ad-bs-remaining:not(:empty), para que solo se anime cuando el
+     contador tiene valor. */
+  assert.match(css, /\.ad-bs-remaining \{[^}]*display:\s*block[^}]*font-size:\s*10px[^}]*color:\s*#8a0000/s);
+  assert.match(css, /\.ad-bs-remaining:not\(:empty\) \{[^}]*animation:\s*uxm-ad-bs-remaining/s);
+  assert.match(css, /@keyframes uxm-ad-bs-remaining \{[^}]*background-color:\s*#fff[^}]*\}[^}]*50% \{[^}]*background-color:\s*#ff220030/s);
 
   /* La animacion se desactiva con movimiento reducido. */
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.ad-bs-remaining \{[^}]*animation:\s*none/s);
@@ -1246,8 +1265,8 @@ test("los estilos manuales del titulo del duelo de alianzas se conservan", () =>
   assert.match(css, /\.ad-item-title \{[^}]*background:\s*#9b9b9b36/s);
   assert.match(css, /\.ad-item-title \{[^}]*padding:\s*2px 10px 2px 10px/s);
   assert.match(css, /\.ad-item-title \{[^}]*box-shadow:\s*0 3px 5px rgba\(8, 47, 58, \.9\)/s);
-  assert.match(css, /\.ad-item\.ad-today \.ad-item-title \{[^}]*background:\s*#009922/s);
-  assert.match(css, /\.ad-item\.ad-today \.ad-item-title \{[^}]*border:\s*2px solid #009922/s);
+  assert.match(css, /\.ad-item\.ad-today\.ad-open \.ad-item-title \{[^}]*background:\s*#009922/s);
+  assert.match(css, /\.ad-item\.ad-today\.ad-open \.ad-item-title \{[^}]*border:\s*2px solid #009922/s);
 });
 
 test("el texto introductorio de actividades diarias explica el contenido de la pagina", () => {
@@ -2143,7 +2162,7 @@ test("las traducciones japonesas no contienen textos corruptos", () => {
   assert.equal(ja.bsEvents.SOLDIER, "兵士の訓練");
   assert.match(ja.rulesRoleDiplomatText, /^良好な雰囲気と同盟内のコミュニケーションを守ります。/);
   assert.match(ja.rulesPositionR2, /^時折参加するプレイヤー/);
-  assert.match(ja.rulesPositionR4, /^リーダーチーム：同盟を支援し、メンバーを励ます/);
+  assert.match(ja.rulesPositionR4, /^リーダーチーム：同盟に重要な貢献をし、動機付けを行う/);
   assert.match(ja.rulesPositionR5, /判断して追放します/);
   assert.equal(ja.adActivities.RAVESS.objective, "レイベンのエッセンスを消費する、優先度レイベンの巣");
   assert.equal(ja.adActivities.RAVESS.resource, "レイベンのエッセンス");

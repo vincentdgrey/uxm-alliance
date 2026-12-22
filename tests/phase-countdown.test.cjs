@@ -124,16 +124,22 @@ test("la fase actual muestra el tiempo restante hasta el reset de las 00:00:00 U
     { time: "2026-11-11T01:59:59Z", expected: "T-00:00:01" }
   ];
 
+  /* El contador vive en su propio nodo .ad-countdown, con el formato
+     T-HH:MM:SS sin espacio. El texto del titulo solo lo contiene como
+     texto propio del nodo hijo, no como parte de la cadena del titulo. */
   for (const item of cases) {
     const result = render(Date.parse(item.time));
-    const titles = phaseTitles(result);
-    assert.match(titles[0], new RegExp("\\s" + item.expected + "$"), item.time);
+    const counters = phaseCounters(result);
+    assert.equal(counters.length, 1, item.time);
+    assert.equal(counters[0].textContent, item.expected, item.time);
   }
 });
 
 test("la cuenta atras comienza en 24 horas al iniciar la fase", () => {
   const result = render(Date.parse("2026-11-10T02:00:00Z"));
-  assert.match(phaseTitles(result)[0], /T-24:00:00$/);
+  const counters = phaseCounters(result);
+  assert.equal(counters.length, 1);
+  assert.equal(counters[0].textContent, "T-24:00:00");
 });
 
 test("los paneles futuros no muestran contador de final de fase", () => {
@@ -149,23 +155,23 @@ test("los paneles futuros no muestran contador de final de fase", () => {
 test("el contador de fase se actualiza cada segundo con el temporizador compartido", () => {
   let nowMs = Date.parse("2026-11-10T12:00:00Z");
   const result = render(nowMs);
-  assert.match(phaseTitles(result)[0], /T-14:00:00$/);
+  assert.equal(phaseCounters(result)[0].textContent, "T-14:00:00");
 
   nowMs += 1000;
   result.update(nowMs);
-  assert.match(phaseTitles(result)[0], /T-13:59:59$/);
+  assert.equal(phaseCounters(result)[0].textContent, "T-13:59:59");
 });
 
 test("al cruzar el reset se reconstruye el calendario con la nueva fase", () => {
   let nowMs = Date.parse("2026-11-11T01:59:59Z");
   const result = render(nowMs);
-  assert.match(phaseTitles(result)[0], /T-00:00:01$/);
+  assert.equal(phaseCounters(result)[0].textContent, "T-00:00:01");
 
   nowMs += 1000;
   result.update(nowMs);
   const titlesAfterReset = phaseTitles(result);
   assert.ok(titlesAfterReset.length >= 1);
-  assert.match(titlesAfterReset[0], /T-00:00:01$/);
+  assert.equal(phaseCounters(result)[0].textContent, "T-00:00:01");
 });
 
 test("solo la fase actual monta un nodo de contador propio", () => {
