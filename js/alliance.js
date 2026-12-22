@@ -51,6 +51,12 @@
   /* El rango R5 dirige la alianza: su fila se marca completa. */
   var LEADER_RANK = 5;
 
+  /* El valor de `alliance_members.leader` que identifica al lider. */
+  var LEADER_TOKEN = "leader";
+
+  /* La etiqueta de rango que identifica al lider por su segunda via. */
+  var LEADER_RANK_LABEL = "R5";
+
   /* La Diosa de la Alianza recibe su propio corazon escarlata.
      Su nombre en la base de datos es «ʍìʍì» (U+028D, U+00EC). El nombre
      anterior era «-ɯıɯı-», con otros caracteres: se conservan ambos por si
@@ -156,8 +162,18 @@
       if (row.role !== null && row.role !== undefined &&
           !isRemoteText(row.role, MAX_ROLE_LENGTH)) return false;
 
-      if (row.rankLabel !== null && row.rankLabel !== undefined &&
-          !isRemoteText(row.rankLabel, MAX_NAME_LENGTH)) return false;
+      /* La etiqueta de clase puede llegar como `rankLabel` (nombre de la
+         funcion) o como `rank_label` (nombre de la columna). */
+      var label = row.rankLabel !== undefined ? row.rankLabel : row.rank_label;
+
+      if (label !== null && label !== undefined &&
+          !isRemoteText(label, MAX_NAME_LENGTH)) return false;
+
+      /* El rol puede llegar como `leaderCode` o como `leader`. */
+      var leader = row.leaderCode !== undefined ? row.leaderCode : row.leader;
+
+      if (leader !== null && leader !== undefined &&
+          !isRemoteText(leader, MAX_ROLE_LENGTH)) return false;
 
       /* Los campos numericos pueden venir nulos, pero nunca de otro tipo. */
       var numbers = ["rank", "power", "kills", "castle", "activity",
@@ -243,6 +259,26 @@
     });
   }
 
+  /* ---------- Reconocimiento del lider ---------- */
+
+  /* Normaliza un texto para compararlo sin que importen los espacios
+     sobrantes ni las mayusculas. */
+  function normalizeToken(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .trim()
+      .toLowerCase();
+  }
+
+  /* El lider de la Alianza se reconoce por dos vias, en este orden:
+       1. `alliance_members.leader` vale "leader".
+       2. `alliance_members.rank_label` es "R5".
+     No depende de `rank_code`: ese dato solo se usa para ordenar. */
+  function isLeaderMember(row, rawLeader, rawLabel) {
+    if (normalizeToken(rawLeader) === LEADER_TOKEN) return true;
+    if (normalizeToken(rawLabel).toUpperCase() === LEADER_RANK_LABEL) return true;
+    return false;
+  }
+
   /* Normaliza las filas del listado de miembros.
      La respuesta llega con un solo array: cada registro declara si el jugador
      esta activo y los valores de Duelo, donacion y actividad. */
@@ -264,14 +300,21 @@
       var name = stripInvisible(row.name);
       var rank = toNullableNumber(row.rank);
 
+      /* La etiqueta de clase llega ya formateada ("R1".."R5"): el sitio
+         no antepone la letra. Se admite el nombre de la columna
+         (`rank_label`) por si la funcion no esta actualizada. */
+      var rawLabel = row.rankLabel !== undefined ? row.rankLabel : row.rank_label;
+
+      /* El rol crudo permite reconocer al lider aunque `options_code` no
+         tenga la fila correspondiente. */
+      var rawLeader = row.leaderCode !== undefined ? row.leaderCode : row.leader;
+
       return {
         order: index,
         id: String(row.id || ""),
         name: name,
         rank: rank,
-        /* La etiqueta de clase llega ya formateada ("R1".."R5"): el sitio
-           no antepone la letra. Si falta, la celda queda vacia. */
-        rankLabel: String(row.rankLabel || ""),
+        rankLabel: String(rawLabel || ""),
         power: toNumber(row.power),
         kills: toNumber(row.kills),
         castle: toNullableNumber(row.castle),
@@ -286,11 +329,11 @@
         active: Boolean(row.active),
         /* El rol llega como descripcion legible desde options_code. */
         role: String(row.role || ""),
-        leaderCode: row.leaderCode === null || row.leaderCode === undefined
+        leaderCode: rawLeader === null || rawLeader === undefined
           ? ""
-          : String(row.leaderCode),
+          : String(rawLeader),
         /* El rango R5 dirige la Alianza y la Diosa tiene su propio distintivo. */
-        isLeader: rank === LEADER_RANK,
+        isLeader: isLeaderMember(row, rawLeader, rawLabel),
         isGoddess: GODDESS_NAMES.indexOf(name) >= 0,
         isWarrior: false
       };
@@ -306,6 +349,8 @@
 
   /* Un jugador excluido no aparece en la mini tabla, aunque tenga mas puntos. */
   function isWarriorExcluded(member) {
+    /* El lider queda fuera por su rol, no por su rango numerico. */
+    if (member.isLeader) return true;
     if (member.rank === WARRIORS_EXCLUDED_RANK) return true;
     return WARRIORS_EXCLUDED_NAMES.indexOf(member.name) >= 0;
   }
@@ -372,7 +417,9 @@
         name: member.name,
         role: member.role,
         class: member.rank,
-        classLabel: member.rankLabel
+        classLabel: member.rankLabel,
+        /* Los puntos del Duelo se muestran tambien en el pie. */
+        points: member.duelPoints
       });
     });
 
@@ -870,6 +917,14 @@
 
         if (column.key === "class") {
           appendCell(tr, formatRankLabel(leader.classLabel), column.cell);
+          return;
+        }
+
+        /* Los puntos del Duelo del pie: mismo origen y mismo formato que
+           en el cuerpo de la mini tabla. */
+        if (column.key === "points") {
+          appendMutedCell(tr, formatDuelPoints(leader.points), column.cell,
+            isNonPositive(leader.points));
           return;
         }
 
