@@ -627,9 +627,9 @@ Reglas:
   - Una tarea sin `flag` ni `ani` no recibe ninguna clase de indicador, pero sí su clase de estado.
 - La fuente de verdad declara los indicadores por letra en minúsculas (`flag`: `A`, `I`, `W`, `S`; `ani`: `A`, `I`, `S`). El CSS usa la misma nomenclatura en `ad-task-flag-<indicador>` y `ad-counter-ani-<indicador>`. La numeración histórica `ad-flag-1` a `ad-flag-5` quedó obsoleta y fue eliminada junto con sus `@keyframes`. El indicador `X` se retiró: las actividades `OFF...` ya no lo usan y se distinguen por la clase de fila `ad-off-task`.
 - Los estilos de los indicadores viven en `css/activities-daily.css`:
-  - Columna Tarea (`flag`): `A` usa fondo `#8a000050` y texto `#ffee00`; `W` usa fondo `#ffee0050` y texto `#115a96`; `I` usa fondo `#80808050` y texto `#115a96`; `S` usa fondo `#006d0050` y texto `#fff`. Todos llevan `border-radius: 4px`. El indicador `X` ya no existe.
+  - Columna Tarea (`flag`): `A` usa fondo `#8a000030` y texto `#7e0000`; `W` usa fondo `#ffee0030` y texto `#115a96`; `I` usa fondo `#80808030` y texto `#115a96`; `S` usa fondo `#006d0030` y texto `#015c01`. Todos llevan `border-radius: 4px`. Los fondos usan opacidad 30 (sufijo `30`) para que el texto de la tarea siga legible. El indicador `X` ya no existe.
   - Fila de actividad próxima (`ad-off-task`): fondo `#aaa` y texto `#fff` en las celdas Tarea, Recurso y Evento. No afecta al Contador ni al Icono.
-  - Columna Contador (`ani`): `A` en cuenta atrás alterna `#ffee00` y `#ffee002f` con texto `#9b0000`; `A` en progreso usa fondo `#8a0000` → `#ff0000` con texto `#fffb00`; `I` usa base `#00578a` con texto `#00415f` y, en progreso, alterna el fondo con `#00aeff`; `S` en progreso usa negrita y un texto verde `#009400` ↔ `#333` intermitente.
+  - Columna Contador (`ani`): `A` en cuenta atrás alterna `#ffee00` y `#ffee002f` con texto `#9b0000`; `A` en progreso usa fondo `#8a0000` → `#ff0000` con texto `#fffb00`; `I` usa base `#00578a` con texto `#fff` y, en progreso, alterna el fondo con `#00aeff`; `S` en progreso usa negrita y un texto verde `#00b100` ↔ `#333` intermitente.
   - Todas las animaciones usan `1.8s ease-in-out infinite` y se desactivan con `prefers-reduced-motion: reduce`.
   - La columna Contador conserva el `padding: 6px 4px` definido por el usuario.
 - El calendario presenta los siete días desde el día actual en UTC-2, con el día actual destacado, los dos primeros paneles abiertos y conversión de horarios a la zona local del visitante.
@@ -661,9 +661,9 @@ Reglas:
 ### Redacción manual de `ELIXIR`
 
 - La redacción manual del español en `texts.es.adActivities` es la fuente de verdad y prevalece sobre cualquier traducción previa:
-  - `ELIXIR` → objetivo «Capturar Taller de Alquimia → (+10%) Puesto de Observación → (minuto 10) Castillo del Elixir + Reliquia de Guerra / Altar Maldito», recurso «Castillo del Elixir».
-- Este texto se propaga a los diez idiomas con el español como fuente, sin sobrescribir el texto español. Los valores `+10%` y `10` deben conservarse en las traducciones, así como el orden de la secuencia de captura y la separación `+` entre el castillo y los edificios opcionales.
-- La redacción anterior («Generar Puntos por Capturar Edificios») queda obsoleta: no debe reintroducirse.
+  - `ELIXIR` → objetivo «200K Pts Personales, recibe 30K Medallas de Fama, Capturar Taller de Alquimia → Puesto de Observación → Castillo del Elixir + Reliquia de Guerra / Altar Maldito», recurso «Castillo del Elixir».
+- Este texto se propaga a los diez idiomas con el español como fuente, sin sobrescribir el texto español. Los valores `200K`, `30K` y el orden de la secuencia de captura deben conservarse en las traducciones, así como la separación `+` entre el castillo y los edificios opcionales.
+- La redacción anterior («Generar Puntos por Capturar Edificios») y la variante con `(+10%)` y «(minuto 10)» quedan obsoletas: no deben reintroducirse.
 
 ### Redacción manual de `SHIELD`
 
@@ -795,36 +795,44 @@ Reglas:
 
 ### Grandes Guerreros
 
-- La mini tabla se construye a partir de los mismos datos de la tabla de Miembros: no vuelve a leer los JSON ni duplica la vinculación de nombres.
+- La mini tabla se construye a partir de los mismos datos de la tabla de Miembros: no vuelve a pedir los datos ni duplica la vinculación.
 - La tabla declara `class="alliance-table alliance-warriors-table"`. Sus celdas usan el prefijo `alliance-warriors-cell-*`, propio de esta tabla.
 - Las tres ultimas columnas, **Duel Points**, **Activity** y **Class**, se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas. `Rank` queda centrado y `Player` y `Rol` a la izquierda.
 - La selección descarta, en este orden:
-  1. Los miembros con `roster.rank === 5` (constante `WARRIORS_EXCLUDED_RANK`).
+  1. Los miembros con `rank === 5` (constante `WARRIORS_EXCLUDED_RANK`).
   2. Los jugadores reservados de `WARRIORS_EXCLUDED_NAMES`: `VıиceитÐGяey`, `ShardExchangeBank`, `NathanianFlintt` y `HiCortana`.
-  3. Los miembros sin puntos del Duelo de Alianza.
-- Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del `roster`.
-- El listado vigente de `db/alliance/alliance-50358851.json` contiene **78 registros**: 30 en `roster` y 48 en `inactive`.
-- La columna **Rank** de la mini tabla es la posición recalculada dentro de Grandes Guerreros, **no** `clasification.position` del evento original.
-- Las columnas son, en este orden, `Rank`, `Player`, **`Role`**, `Duel Points`, `Activity` y `Class`. La columna **Class** muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
+  3. Los miembros sin puntos del Duelo de Alianza (`duelPoints > 0`).
+- Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del listado.
+- La columna **Rank** de la mini tabla es la posición recalculada dentro de Grandes Guerreros, **no** la posición original del evento.
+- Las columnas son, en este orden, `Rank`, `Player`, **`Role`**, `Duel Points`, `Donación`, `Activity` y `Class`. La columna **Class** muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
 - **El orden de las columnas se define una sola vez**, en `WARRIORS_COLUMNS` de `js/alliance.js`. Esa lista declara, para cada columna, su clave, su encabezado y su clase de celda; los encabezados se colocan por posición y las celdas se generan recorriendo la misma lista. Así el encabezado y su dato **no pueden quedar desalineados**, aunque el HTML se actualice por separado.
 - Ese orden se mantiene en el cuerpo y en el pie de líderes adicionales, de modo que las filas del pie queden alineadas con las columnas.
-- La columna **Rol** muestra el papel del jugador en la Alianza, tomado de `db/alliance/alliance-leaders.json` y vinculado por `leaders.player`. Los valores se muestran tal como vienen en el archivo, sin traducir.
+- La columna **Rol** muestra el papel del jugador en la Alianza, tomado de `options_code.description` a través de `alliance_members.leader`. Los valores se muestran tal como vienen, sin traducir.
 - La mini tabla es estática: no ofrece controles de ordenación y conserva siempre el orden por puntos descendentes.
-- El archivo de líderes es **opcional**: si no se puede cargar, la tabla y el resto de la página siguen funcionando, con la columna Rol y el pie de líderes vacíos.
+- El rol es **opcional**: si la base de datos no devuelve descripción, la tabla y el resto de la página siguen funcionando, con la columna Rol y el pie de líderes vacíos.
 - Los diez jugadores de la mini tabla **no llevan bandera**. Los seis primeros (`WARRIORS_HIGHLIGHT_COUNT`) se destacan con el **corazón escarlata ♥** (`U+2665`, equivalente a `&#9829;`, `&#x2665;` y `&heartsuit;`) delante de su nombre.
 - La celda de esos seis primeros recibe la clase `alliance-warrior-chosen`, y también la celda de **Duel Points** de esas mismas filas: el corazón, el nombre y los puntos usan `var(--hot)` (`#df1b1b`) y comparten una sombra `text-shadow` que les da relieve.
 - La regla del destacado se limita a `.alliance-warriors-table tbody td.alliance-warrior-chosen` para no alcanzar a la tabla de Miembros.
 - El selector debe mantener la especificidad frente al color base de la celda: `.alliance-table tbody td.alliance-warrior-chosen`. Una regla suelta `.alliance-warrior-chosen` perdería contra `.alliance-table tbody td` y el texto se vería negro.
 - El icono del corazón tiene su propia clase `alliance-warrior-heart` y se muestra como la **imagen SVG local** `media/icon/heart-scarlet.svg`, aplicada como fondo del `span`. Por eso el icono lleva `filter: drop-shadow` en lugar de `text-shadow`: el SVG se dibuja como imagen y no admite sombra de texto.
-- El corazón es decorativo (`aria-hidden="true"`) y no altera el nombre almacenado ni la vinculación de nombres. Los puestos 8 a 10 conservan el texto normal, sin icono ni sombra.
-- Con los datos vigentes el resultado es: `PlagueSurvivor1` (62.79M), `Gadget1nz` (33.39M), `GabiAvan` (33.23M), `DeadReckoningg` (25.18M), `QueenReckoningg` (18.63M), `Dani306` (17.14M), `ROCHA67` (13.53M), `-Atis-` (10.98M), `Queenie98` (10.21M) y `drminimouse` (9.81M). Los dos últimos son inactivos y muestran su actividad vacía. Los seis primeros son los que reciben el corazón escarlata.
+- El corazón es decorativo (`aria-hidden="true"`) y no altera el nombre almacenado. Los puestos 8 a 10 conservan el texto normal, sin icono ni sombra.
+- El resultado concreto depende de los datos de la semana consultada en Supabase y no se fija en la documentación: el orden es por puntos del Duelo de la semana ISO anterior.
 
 ### Roles destacados de la tabla de miembros
 
-- **El líder (R5)**: todo miembro con `roster.rank === 5` dirige la Alianza. Su fila completa recibe la clase `alliance-member-leader` y se muestra en escarlata oscuro `#a31313` con texto blanco `#fff` en todas sus celdas. Con los datos vigentes es `VıиceитÐGяey`.
+- **El líder**: se reconoce por dos vías, en este orden:
+  1. `alliance_members.leader` vale `leader` (constante `LEADER_TOKEN`).
+  2. `alliance_members.rank_label` es `R5` (constante `LEADER_RANK_LABEL`).
+- La comparación normaliza espacios y mayúsculas: `"Leader"` y `"leader"` son el mismo valor.
+- **No depende de `rank_code`**: ese dato se conserva únicamente como apoyo para ordenar por Clase.
+- La descripción de `options_code` **no** interviene en el reconocimiento: solo sirve para mostrar el texto de la columna **Rol**.
+- La fila del líder recibe la clase `alliance-member-leader` y se muestra en escarlata oscuro `#a31313` con texto blanco `#fff` en todas sus celdas.
+- El líder queda **excluido de Grandes Guerreros** por su condición de líder.
 - El estilo se aplica al `tr` y a sus `td` para que no queden huecos de color, y debe conservar la especificidad frente al color base de la celda.
-- El líder **no** recibe bandera verde: los R5 están excluidos de Grandes Guerreros.
-- **La Diosa**: `-ɯıɯı-` recibe un corazón escarlata propio en la celda de jugadora, con la clase `alliance-goddess-heart` y el color `var(--hot)`. El icono lleva `role="img"` y una identificación accesible traducida (`allianceGoddessLabel`).
+- El líder **no** recibe bandera verde: los líderes están excluidos de Grandes Guerreros.
+- **La Diosa**: recibe un corazón escarlata propio en la celda de jugadora, con la clase `alliance-goddess-heart` y el color `var(--hot)`. El icono lleva `role="img"` y una identificación accesible traducida (`allianceGoddessLabel`).
+  - Su nombre en la base de datos es `ʍìʍì` (U+028D, U+00EC). El nombre anterior era `-ɯıɯı-`, con otros caracteres: **ambos** se conservan en `GODDESS_NAMES` por si la cuenta recupera el anterior.
+  - El dato estable es su rol **Mini Boss**, no el nombre de la cuenta.
 - Las marcas se guardan en el propio miembro (`member.isLeader`, `member.isGoddess`), de modo que viajan con su jugador al reordenar la tabla. Bandera y corazón pueden coexistir.
 
 ### Fila de totales
@@ -833,82 +841,168 @@ Reglas:
 
 | Fila | Jugador | Clase | Poder | Bajas | Santuario | Actividad | Duelo Alianza |
 |---|---|---|---|---|---|---|---|
-| Fuerza Total | `Fuerza Total 78` | Vacío | Poder de los 78 | Bajas de los 78 | Vacío | Vacío | Vacío |
-| Guerreros de Duelo | `48 Guerreros de Duelo` | Vacío | Poder de los que participan en el duelo | Vacío | Vacío | Vacío | Suma de los puntos |
-| Centinelas Activos | `39 Centinelas Activos` | Vacío | Poder de los activos | Vacío | Vacío | Actividad de los activos | Vacío |
+| Fuerza Total | `Fuerza Total <n>` | Vacío | Poder de todos los no retirados | Bajas de todos | Vacío | Vacío | Vacío |
+| Guerreros de Duelo | `<n> Guerreros de Duelo` | Vacío | Poder de los que participan en el duelo | Vacío | Vacío | Vacío | Suma de los puntos |
+| Centinelas Activos | `<n> Centinelas Activos` | Vacío | Poder de los activos | Vacío | Vacío | Actividad de los activos | Vacío |
 
 - Las etiquetas se traducen en los once idiomas: `allianceMembersTotalPlayers`, `allianceMembersTotalActive` y `allianceMembersTotalWarriors`.
 - El **orden de las filas** es: fuerza total de la Alianza, guerreros de Duelo y centinelas activos.
-- Los **guerreros de duelo** son los registros de `alliance-duel.json` con `points > 0`: el total se toma del archivo del evento, no de los diez destacados de Grandes Guerreros.
-- Los **centinelas activos** son los registros del array `roster`; los de `inactive` no cuentan como activos.
-- La fuerza total suma `roster` e `inactive`, por lo que coincide con el total de filas de la tabla.
+- Los recuentos son dinámicos: dependen de los datos de Supabase en el momento de la carga.
+- Los **guerreros de duelo** son los miembros con puntos del Duelo estrictamente positivos en la semana consultada: el total se toma de todos los participantes, no de los diez destacados de Grandes Guerreros.
+- Los **centinelas activos** son los miembros con `week_active > 0` en la semana ISO actual.
 - Los puntos se suman en bruto y se presentan en millones con dos decimales; la actividad ignora los valores nulos.
 - Los totales se calculan sobre el conjunto completo, por lo que **no cambian al reordenar** la tabla.
 
 ### Lideres fuera de la mini tabla
 
-- Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de seis celdas vacías.
-- Cada fila muestra el nombre del jugador, su rol y su clase; la actividad y los puntos quedan vacíos. Las celdas respetan el orden de columnas de la tabla.
+- Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías.
+- Cada fila muestra el nombre del jugador, su rol, sus **Duel Points** y su clase; la donación y la actividad quedan vacías.
+- Los **Duel Points** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla. Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
 - La celda del jugador lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`). Es decorativo y no altera el nombre.
-- El nombre se toma del listado de miembros cuando existe, de modo que `-шшш-` se muestra como `-ɯıɯı-`.
-- El orden sigue el del archivo de líderes. Con los datos vigentes son dos: `VıиceитÐGяey` (Leader, R5) y `-ɯıɯı-` (Mini Boss, R4).
+- El nombre se toma del listado de miembros, de modo que el jugador aparece con el nombre que declara `alliance_members.name`.
+- El orden sigue el del listado de miembros (poder descendente).
 - Un líder que ya está en el cuerpo de la tabla **no se repite** en el pie: solo se muestra su rol en la columna correspondiente.
 
 ### Tabla de miembros
 
-- La tabla se construye siempre desde `roster` **e `inactive`**: una fila por registro, en ese orden. `retired` queda fuera y los registros que solo existen en la clasificación del Duelo de Alianza **no** generan filas.
+- La tabla se construye desde la lista `members` de la respuesta de Supabase: una fila por miembro **no retirado**. Los registros que solo existen en la clasificación del Duelo de Alianza **no** generan filas.
 - La tabla declara `class="alliance-table alliance-members-table"`. Las clases de celda usan el prefijo `alliance-member-cell-*` y **no se comparten** con la mini tabla de Grandes Guerreros, que usa `alliance-warriors-cell-*`.
-- Con los datos vigentes la tabla muestra **78 registros**: 30 activos y 48 inactivos. El campo `members` del archivo declara 77, pero **prevalece el contenido de los arrays**.
-- Las columnas son: Jugador, **Clase**, Poder, Bajas, **Santuario**, Actividad y Duelo Alianza. El campo `id` se conserva solo como identificador interno y `joined` no se muestra porque todos sus valores son `null`.
-- Las etiquetas de las columnas se traducen en los once idiomas: `allianceColumnRank` dice «Clase» y `allianceColumnCastle` dice «Santuario».
-- Las columnas numéricas (Poder, Bajas, Santuario, Actividad y Duelo Alianza) alinean **celdas y encabezados** a la derecha. Jugador y Clase permanecen a la izquierda.
-- Los valores `rank` y `activity` nulos se muestran vacíos, nunca como `0`. El rango se presenta como `R1` a `R5`.
+- Las **columnas** son: Jugador, **Clase**, Poder, Duelo Alianza, **Donación**, Bajas y Actividad. El campo `id` se conserva solo como identificador interno.
+- Las **etiquetas** de las columnas se traducen en los once idiomas: `allianceColumnRank` dice «Clase».
+- Las **columnas numéricas** (Poder, Bajas, Actividad y Duelo Alianza) alinean **celdas y encabezados** a la derecha. Jugador y Clase permanecen a la izquierda.
+- Los valores `rank` y `activity` nulos se muestran vacíos, nunca como `0`. La columna **Clase** presenta `rank_label` tal cual llega de la base de datos (`R1`…`R5`): el sitio no antepone ninguna letra ni la recalcula.
 - Los **grandes guerreros** (los mismos diez de la mini tabla) llevan delante de su nombre la **bandera negra ⚑** (`U+2691`) en verde `#009922`, mediante la clase `alliance-warrior-flag`. El icono es decorativo (`aria-hidden="true"`).
 - La marca se guarda en el propio miembro (`member.isWarrior`), de modo que la bandera sigue a su jugador cuando la tabla se ordena por cualquier columna. Los R5 y los jugadores reservados nunca reciben bandera.
 - Cada encabezado es un `<button>` dentro del `<th>`, con `aria-sort` en el `th` (`none`, `ascending` o `descending`). La primera pulsación ordena de menor a mayor y la segunda invierte el sentido.
 - El orden usa siempre el valor numérico original, nunca el texto formateado: los números se comparan en bruto y el jugador se ordena con `localeCompare` según el idioma activo.
 - Los valores vacíos quedan **siempre al final**, tanto en ascendente como en descendente. El sentido del orden se aplica dentro del comparador (`compareRows`) y **no** invirtiendo la tabla completa: una inversión global subiría las filas sin datos a la cabecera.
-- En el orden descendente por Duelo Alianza, la tabla muestra los puntos de `95.63M` a `0.00M` y a continuación las 30 filas sin clasificación.
-- Los empates se resuelven con el orden original del `roster`.
+- Los empates se resuelven con el orden original del listado.
 
 ### Puntos del Duelo de Alianza
 
-- La columna **Duelo Alianza** muestra `clasification.points` expresado en **millones con dos decimales** y el sufijo `M` (por ejemplo `95.63M`). No se usa separador de miles ni formato decimal regional en esta columna.
+- La columna **Duelo Alianza** muestra `alliance_duel.points` expresado en **millones con dos decimales** y el sufijo `M` (por ejemplo `95.63M`). No se usa separador de miles ni formato decimal regional en esta columna.
 - La ordenación de esta columna usa los puntos brutos, no los millones redondeados: el redondeo a dos decimales puede igualar valores distintos.
-- Los miembros sin clasificación dejan la celda **vacía**; nunca se rellenan con `0.00M`.
+- Los puntos provienen **solo** de la semana ISO anterior. Un jugador sin registro de esa semana muestra `0.00M`, nunca una celda vacía.
+- El total de guerreros de Duelo del pie de totales cuenta los miembros con puntos estrictamente positivos.
 
-### Vinculación de los nombres
+### Donación
 
-- La vinculación entre `roster.name` y `clasification.player` es **determinista y en cascada**:
-  1. Coincidencia exacta.
-  2. Normalización conservadora: sin caracteres invisibles, sin diacríticos y en minúsculas. La equivalencia `ı` → `i` resuelve `Yersınıa` / `Yersinia`. La coincidencia normalizada solo se acepta cuando identifica a **un único** jugador en cada archivo.
-  3. Equivalencias explícitas de nombre completo, declaradas en `NAME_ALIASES` de `js/alliance.js`:
-     - `-ɯıɯı-` ↔ `-шшш-`
-     - `Yersınıa` ↔ `Yersinia`
-     - `ℋèàlěř` ↔ `ᴎèàlëř`
-     - `Doctor4ZBBQYRh` ↔ `Doctor4ZBBQYRn`
-- **No se comparan prefijos ni se aplica distancia de edición automática.** Existen varios jugadores nuevos cuyo nombre empieza por «Doctor», por lo que una aproximación por prefijo asignaría los puntos al jugador equivocado.
-- Un grupo de la clasificación con más de un candidato para la misma clave se descarta: la ambigüedad no se resuelve por aproximación.
-- Con los datos vigentes el resultado es de 48 miembros, 44 con puntos y 4 sin clasificación.
+- La columna **Donación** muestra el formato `Donado / Acumulado`: lo donado en miles y lo acumulado en millones, por ejemplo `21.25K / 0.03M`.
+- **Donado** es el `daily_tech` del registro más reciente del jugador en `alliance_tech`.
+- **Acumulado** es la suma de los `daily_tech` de los **14 registros más recientes** del jugador. El workflow de sincronización conserva ese máximo de 14 filas por `player_id`.
+- Un jugador sin registros de tecnología deja la celda **vacía**; nunca se rellena con `0.00K / 0.00M`.
+- La ordenación por esta columna usa lo donado, no el acumulado.
+
+### Valores cero o negativos
+
+- Las celdas cuyo valor es **cero o negativo** se atenúan en gris claro `#ddd` con la clase `alliance-value-zero`.
+- Se atenúan estas columnas:
+
+| Columna | Condición |
+|---|---|
+| Duelo Alianza (y Duel Points) | `duelPoints <= 0` |
+| Donación | `contribution <= 0` |
+| Bajas | `kills <= 0` |
+| Actividad | `activity <= 0` |
+
+- **En Donación manda el Donado**: un acumulado positivo con donationsado cero atenúa la celda entera. La regla se apoya en `contribution`, nunca en `accumulate`.
+- Un valor **nulo** no se atenúa: la celda queda vacía, que es una cosa distinta que un cero.
+- La atenuación se aplica en **Miembros y Grandes Guerreros** (columnas Duel Points, Donación y Activity). El pie de líderes contiene celdas vacías y no cambia; el pie de totales conserva su estilo.
+- La ordenación sigue usando los valores brutos: la clase no altera el orden ni los vacíos al final.
+- La regla CSS usa el contexto de la celda (`.alliance-table tbody td.alliance-value-zero`) para imponerse al color base, y una regla específica para la fila del líder R5, que tiene más especificidad: el atenuado también se aplica allí.
 
 ### Fechas de actualización
 
-- Bajo la tabla se muestran **dos líneas discretas**, una por archivo, con la fecha de actualización de cada origen:
-  - `#allianceMembersUpdated`: `importedAt` de `db/alliance/alliance-50358851.json`.
-  - `#allianceDuelUpdated`: `importedAt` de `db/alliance/alliance-duel.json`.
+- Bajo la tabla se muestran **dos líneas discretas**, una por origen, con la fecha de actualización de cada uno:
+  - `#allianceMembersUpdated`: `membersUpdatedAt`, el `max(updated_at)` de los miembros no retirados.
+  - `#allianceDuelUpdated`: `duelUpdatedAt`, el `max(update)` de los registros del Duelo de la semana consultada.
 - Las líneas usan la clase `alliance-data-meta`: texto gris `var(--muted)`, tamaño de **8 px** y peso normal.
 - La hora se convierte a la **zona horaria del navegador** con `Intl.DateTimeFormat`, sin fijar `timeZone`. La fecha se formatea según el idioma activo.
+- Los `timestamp without time zone` de la base de datos están registrados en **UTC-2**, la zona base del proyecto. La función RPC los serializa con el desfase `-02:00` (`2026-12-21T01:30:00-02:00`) sin desplazarlos, de modo que el navegador los muestre en hora local sin mover la marca.
 - Si una fecha falta o no es válida, se oculta únicamente la línea correspondiente.
 
 ### Datos
 
-- `db/alliance/` es una excepción activa al carácter histórico del resto de `db/`. La subpágina carga dos archivos:
-  - `db/alliance/alliance-50358851.json`: array `roster` con `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity` y `joined`.
-  - `db/alliance/alliance-duel.json`: array `clasification` con `position`, `player` y `points`.
-- Los archivos se leen con `fetch` local y se parsean como texto para eliminar el BOM antes de `JSON.parse`, igual que hace `js/hero-upgrade.js` con los archivos de `db/research/`.
+- **La fuente de verdad de la Alianza es Supabase**, no los archivos JSON de `db/alliance/`. La subpágina hace una única llamada a la función pública `public.get_uxm_alliance_page()`.
+- La respuesta es un único JSON con:
+  - `allianceId`, `activityWeekCode`, `duelWeekCode`, `membersUpdatedAt` y `duelUpdatedAt`.
+  - `members`: array con `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity`, `active`, `duelPoints`, `donated`, `accumulated`, `role` y `leaderCode`.
+- Los archivos de `db/alliance/` quedan como **histórico**: el sitio ya no los carga. No se editan.
 - La hoja `css/alliance.css` y el script `js/alliance.js` se cargan con un parámetro de versión (`?v=YYYYMMDD`): sin él el navegador puede servir una copia antigua del script y los encabezados reordenados no coincidirían con los datos.
-- El resto de `db/alliance/` (`donation.json`, `kills.json` y `uxm.json`) es histórico y no lo carga el sitio.
-- El sitio nunca escribe en estos JSON.
+- El script SQL que crea la API y asegura las tablas base vive en `db/supabase/alliance-public-api.sql`.
+
+### Correspondencia de campos
+
+| Presentación | Origen | Regla |
+|---|---|---|
+| Jugador | `alliance_members.name` | Se eliminan los caracteres invisibles. |
+| Clase | `alliance_members.rank_label` | Etiqueta ya formateada (`R1`…`R5`). La función RPC la devuelve como `rankLabel` y el sitio la muestra tal cual, **sin anteponer la letra**. Si es nula, la celda queda vacía. |
+| Rango (interno) | `alliance_members.rank_code` | Viene codificado como **100 + R** (101 = R1 … 105 = R5). La función RPC lo decodifica a 1–5 y lo entrega como `rank`. Solo se usa para **ordenar** por Clase: nunca para reconocer al líder ni para presentar la etiqueta. |
+| Rol | `options_code.description` | Se une con `alliance_members.leader` por código. La unión se hace sobre el texto (`o.code::text = m.leader::text`) porque el código y el campo `leader` no siempre comparten tipo. Solo se usa para **mostrar** el rol. |
+| Poder | `alliance_members.power` | Millones con dos decimales, precedidos del nivel de Santuario. |
+| Bajas | `alliance_members.kills` | Separador de miles del idioma activo. |
+| Santuario | `alliance_members.level` | Se muestra entre corchetes delante del poder. |
+| Actividad | `alliance_active.week_active` | Solo de la semana ISO **actual** (calculada en UTC). Sin registro, la celda queda vacía. |
+| Rol | `options_code.description` | Se une por `alliance_members.leader` = `options_code.code`, filtrando `options = 'leaders'`. |
+| Duelo Alianza | `alliance_duel.points` | Solo de la semana ISO **anterior**. Sin registro, los puntos son **0**. |
+| Donación | `alliance_tech.daily_tech` | El registro más reciente es lo donado; la suma de los 14 más recientes es el acumulado. |
+
+- La vinculación de Duelo, tecnología y actividad se resuelve en la base de datos por `player_id`. **Ya no hay vinculación por nombre**: las equivalencias de nombres (`-ɯıɯı-` ↔ `-шшш-`, `Yersınıa` ↔ `Yersinia`, etc.) quedan obsoletas para esta subpágina.
+- La **semana ISO** se calcula en el servidor, en UTC, y no depende del reloj ni de la zona horaria del visitante. El código de semana tiene el formato `YYSS` (año ISO de dos dígitos + número de semana).
+- La semana consultada para el Duelo es la **anterior** a la actual. Si un jugador no tiene registro de esa semana, sus puntos son 0 aunque tenga registros de semanas anteriores: no hay respaldo a semanas previas.
+- Los Grandes Guerreros exigen `duelPoints > 0`. Una semana sin clasificación no llena la mini tabla con jugadores a cero.
+- Los miembros **retirados** (`retired = true`) quedan fuera de ambas tablas.
+
+### Members activos y totales
+
+- Un miembro es **Centinela Activo** cuando tiene `week_active > 0` en la semana ISO actual. Los demás no retirados son inactivos.
+- La tabla de Miembros muestra **primero los activos y después los inactivos**, conservando dentro de cada grupo el orden que entrega la base de datos (poder descendente).
+- El pie de totales (`allianceMembersFoot`) tiene tres filas, en este orden:
+  1. **Fuerza Total**: todos los miembros no retirados, con su poder y sus bajas.
+  2. **Guerreros de Duelo**: los miembros con puntos del Duelo estrictamente positivos, con su poder y la suma de sus puntos.
+  3. **Centinelas Activos**: los miembros activos, con su poder y la suma de su actividad.
+- Los totales se calculan sobre el conjunto completo, por lo que no cambian al reordenar la tabla.
+- Los valores nulos de actividad se ignoran en la suma. La actividad nula se muestra como celda vacía, nunca como `0`.
+
+### Roles de la Alianza
+
+- El rol de cada jugador llega como `options_code.description` a través de `alliance_members.leader`. Los valores se muestran tal como vienen, sin traducir.
+- Un jugador sin `leader` válido tiene la columna Rol vacía.
+- Los jugadores con rol que **no** aparecen entre los diez grandes guerreros se muestran en el `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías.
+- El pie sigue el orden del listado de miembros (poder descendente) y no repite a ningún líder que ya esté en el cuerpo de la mini tabla.
+- La celda del jugador del pie lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`).
+
+### API y seguridad
+
+- El navegador llama a `POST https://tcieolcwgisuftkyzuji.supabase.co/rest/v1/rpc/get_uxm_alliance_page` con las cabeceras `apikey`, `Content-Type: application/json` y `Accept: application/json`, y el cuerpo `{}`.
+- La función vive en el esquema `public`, que ya está expuesto en Data API: **no hace falta modificar *Settings → API → Exposed schemas*** ni enviar una cabecera `Content-Profile`. **No hay variante en otro esquema**: una sola superficie pública.
+- La clave usada es la **Publishable Key** (`sb_publishable_...`). Es pública por diseño: viaja en el código del sitio y solo alcanza lo que los permisos de la base de datos permiten. Se envía en la cabecera `apikey`, **no** como `Authorization: Bearer`, porque no es un JWT.
+- La **Secret Key** (`sb_secret_...`) nunca aparece en el repositorio: solo vive en GitHub Secrets para los workflows server-side que escriben en Supabase.
+- La petición se hace con `credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-store"` y `redirect: "error"`. No se envían cookies ni credenciales, y **no se siguen redirecciones**: la cabecera `apikey` no puede viajar a otro origen.
+- La petición se corta con `AbortController` a los 12 segundos (`ALLIANCE_API_TIMEOUT`). En el servidor, la función declara `statement_timeout = '5s'`: el timeout del navegador cancela la espera y este cancela el trabajo en PostgreSQL.
+- La respuesta se valida antes de renderizar: `members` debe ser un array acotado y cada fila debe tener los tipos esperados. Un dato malformado invalida la respuesta **completa**: se muestra el error, nunca una tabla a medias.
+- Una respuesta que no sea HTTP 200, o cuyo `content-type` no sea JSON, se trata como error: se muestra el mensaje i18n `allianceMembersError` y **no** se muestran datos obsoletos como si fueran actuales.
+- En consola se registra solo el código HTTP del fallo. Nunca el cuerpo de la respuesta, la clave ni trazas internas.
+- Los textos remotos (nombres, roles) se insertan con `textContent`, nunca con `innerHTML`: no hay superficie de XSS.
+- No hay copia local de respaldo. Si la API falla, la página muestra el estado de error y no muestra datos antiguos.
+
+### Aseguramiento de la base de datos
+
+- El script `db/supabase/alliance-public-api.sql` aplica las siguientes medidas:
+  - **RLS activo** en `alliance_meta`, `alliance_members`, `alliance_tech`, `alliance_duel`, `alliance_honor`, `alliance_active`, `options_code` y `visitors`.
+  - **Sin privilegios directos** para `anon` y `authenticated` sobre esas tablas: en proyectos existentes, las tablas nuevas de `public` reciben todos los privilegios para `anon` (incluidos `insert`, `update` y `delete`), y sin este `revoke` la Data API permite escribir en el proyecto.
+  - `service_role` conserva sus privilegios: los workflows de GitHub Actions necesitan escribir.
+  - Sin políticas para `anon`: el acceso a las tablas base queda cerrado por completo.
+  - Los permisos por defecto de `public` quedan revocados para que las tablas nuevas no se expongan solas.
+  - `public.get_uxm_alliance_page()` es `SECURITY DEFINER` con `SET search_path = ''`, `statement_timeout = '5s'` y todas las relaciones cualificadas (`public.alliance_members`, etc.). Es intencionado: permite leer sin conceder `SELECT` sobre las tablas base a los visitantes.
+  - **La función se crea bajo el rol `uxm_rpc_owner`**, creado como `nologin noinherit nobypassrls`: nadie puede iniciar sesión con él, no hereda privilegios y **no ignora RLS**. Si el propietario fuera `postgres`, una futura modificación insegura tendría acceso a todo el proyecto.
+  - Ese rol solo recibe `SELECT` sobre las **columnas públicas** de las tablas que la función necesita (`player_id`, `name`, `rank_label`, `rank_code`, `power`, `kills`, `level`, `updated_at`, `leader`, …), y las políticas RLS `uxm_rpc_read_*` lo acotan a la Alianza 50358851 y a la familia de roles `leaders`.
+  - **No se usa `ALTER FUNCTION ... OWNER TO`**: PostgreSQL 16+ devuelve al creador el rol con `SET FALSE`, y la transferencia falla con `42501: must be able to SET ROLE`. La función se crea directamente con `SET ROLE uxm_rpc_owner`.
+  - La membresía temporal es `with set true, inherit true`: el `inherit true` es indispensable porque `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` exige que la sesión tenga los privilegios de ese rol, y con `inherit false` falla con `42501: permission denied to change default privileges`. El rol sigue sin `login` ni `bypassrls`, y la membresía se retira al terminar el despliegue.
+  - El permiso de `EXECUTE` se revoca de `PUBLIC` y se concede **solo** a `anon`.
+- La función devuelve únicamente datos públicos. No expone `uuid`, coordenadas `ll_x`/`ll_y`, avatar, `joined`, `rejoin_count`, la tabla `visitors` ni los historiales de `alliance_honor`.
+- CORS está disponible en la Data API de Supabase, pero **no es un control de autorización**. La Publishable Key tampoco evita el scraping: si en el futuro hace falta limitar el abuso de lecturas, la opción es una Edge Function o un proxy con rate limiting, nunca un secreto incrustado en JavaScript.
+- Queda pendiente una auditoría puntual del resto del esquema `public` (otras tablas y funciones heredadas) y del Security Advisor del panel: el script solo endurece las tablas que la Alianza usa.
 
 ### Aviso de la próxima actividad
 - El calendario de Batalla de Supervivencia avisa cuando la **próxima actividad** está por comenzar, sin añadir texto al contador.

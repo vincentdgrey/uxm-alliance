@@ -553,9 +553,16 @@ jobs:
           # ---------- 4d) PATCH desaparecidos -> retired=true (NO toca joined) ----------
           VANISHED_N=$(python3 -c "import json;print(len(json.load(open('/tmp/sb/vanished.json'))))")
           if [ "$VANISHED_N" -gt 0 ]; then
-            # OJO: solo retired y updated_at. joined NO se envia.
+            # OJO: solo retired, updated_at y el borrado de rol y rango.
+            # joined NO se envia: la fecha de entrada se conserva.
+            #
+            # Al retirarse, un miembro pierde su rol especial (leader) y sus
+            # rangos (rank_label, rank_code): quedan a NULL. Si vuelve a
+            # entrar, los rangos se restauran solos desde la API, pero el
+            # rol especial NO: hay que reasignarlo a mano en Supabase.
+            #
             # El PATCH se aplica por uuid: nunca sobre la tabla completa.
-            python3 -c "import json;v=json.load(open('/tmp/sb/vanished.json'));json.dump({'retired':True,'updated_at':'$NOW_TS'},open('/tmp/sb/patch_body.json','w'));json.dump([x['uuid'] for x in v if x.get('uuid')],open('/tmp/sb/vanished_uuids.json','w'))"
+            python3 -c "import json;v=json.load(open('/tmp/sb/vanished.json'));json.dump({'retired':True,'updated_at':'$NOW_TS','leader':None,'rank_label':None,'rank_code':None},open('/tmp/sb/patch_body.json','w'));json.dump([x['uuid'] for x in v if x.get('uuid')],open('/tmp/sb/vanished_uuids.json','w'))"
             echo "→ PATCH retired=true para $VANISHED_N miembros"
 
             # PATCH por uuid: PostgREST no admite uuid=in.(...) sin filtro por columna única

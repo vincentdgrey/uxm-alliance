@@ -55,7 +55,8 @@ uxm-alliance/
 |   ├── kvk/           # ACTIVO: clasificación personal de Guerra de Reinos (eventos en JSON + índice manual)
 |   ├── research/      # ACTIVO: tecnologías de investigación por grupo (JSON + índice manual)
 |   ├── buildings/     # ACTIVO: niveles de edificios (JSON + índice manual)
-|   ├── alliance/      # ACTIVO: datos de la Alianza (listado de miembros y clasificación del Duelo)
+|   ├── alliance/      # HISTÓRICO: datos de la Alianza en JSON (el sitio ahora usa Supabase)
+|   ├── supabase/      # ACTIVO: script SQL de la API pública de la Alianza
 |   └── player/        # ACTIVO: niveles del jugador base (research.json, curio.json)
 ├── prompt/            # Instrucciones de sesión
 └── docs/              # Documentación del proyecto
@@ -76,7 +77,7 @@ uxm-alliance/
 - Para el sitio web, el código manual vigente en `index.html`, `pages/*.html`, `css/style.css`, `js/app.js`, `js/i18n.js` y `js/i18n/<página>/i18n.js` es la fuente de verdad.
 - Cuando el usuario informe que realizó cambios manuales en HTML, CSS, JavaScript o traducciones, revisar el diff, respetarlos sin revertirlos ni sobrescribirlos y actualizar `docs/core/project-rules.md` con el comportamiento resultante.
 - Si una regla anterior contradice al código manual, prevalece el código manual y la regla obsoleta debe corregirse.
-- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica, `db/kvk/` alimenta la clasificación de Guerra de Reinos, `db/research/` y `db/buildings/` alimentan la subpágina HERO UPGRADE, `db/player/research.json` aporta los niveles del jugador base y `db/alliance/` alimenta la subpágina Alianza (ver `docs/core/project-rules.md`).
+- `db/*.json` está obsoleto: se conserva como histórico y no lo carga el sitio. Excepciones activas: `db/library/` alimenta la Biblioteca Estratégica, `db/kvk/` alimenta la clasificación de Guerra de Reinos, `db/research/` y `db/buildings/` alimentan la subpágina HERO UPGRADE y `db/player/research.json` aporta los niveles del jugador base. La subpágina Alianza se alimenta de Supabase (ver `docs/core/project-rules.md`).
 - La fuente de verdad de los datos de actividades son las variables de `js/activities-daily.js`.
 - La fuente de verdad del plano 3D de la Ciudad Real son las constantes `TOWERS` y `SANCTUARIES` de `js/reino-castle.js`.
 - La fuente de verdad de los datos de los bonos de la Alianza es `window.ALLIANCE_BONUSES` en `js/alliance-bonuses.js`; sus textos traducibles siguen en `js/i18n/index/i18n.js`.
@@ -86,11 +87,20 @@ uxm-alliance/
 - La fuente de verdad de las tecnologías de investigación son los archivos `db/research/<grupo>.json`; el índice manual `db/research/index.json` los enumera. Cada archivo declara `category`, `group`, `summary` y `technologies`, y cada tecnología declara `Id`, `Name`, `After`, `MaxLevel` y `Levels`, con cada nivel declarando `Lv`, `Cost`, `Time`, `TimeSeconds`, `Requires` y `Power`.
 - La fuente de verdad de los niveles de edificios son los archivos `db/buildings/<edificio>.json`; el índice manual `db/buildings/index.json` los enumera. Cada archivo declara `category`, `name`, `summary` y `levels`.
 - La fuente de verdad de los niveles del jugador base es `db/player/research.json`, con la forma `{ "levels": { "<Id de tecnología>": <nivel actual> } }`. Un archivo vacío significa jugador sin niveles registrados: todas las tecnologías parten de Lv.0.
-- La fuente de verdad del listado de miembros de la Alianza es `db/alliance/alliance-50358851.json`, la de sus puntos del Duelo de Alianza es `db/alliance/alliance-duel.json` y la de los roles es `db/alliance/alliance-leaders.json`. Los tres declaran `importedAt` con la fecha de actualización. El resto de `db/alliance/` (`donation.json`, `kills.json`, `uxm.json`) es histórico y no lo carga el sitio.
-- `db/alliance/alliance-leaders.json` declara el array `leaders` con `role` y `player`. El `player` es la clave de vinculación: se une con el listado de miembros por el mismo criterio de nombres que el Duelo de Alianza.
-- El listado de la Alianza se reparte en dos arrays: `roster` (miembros activos) e `inactive` (miembros inactivos). **Ambos forman la tabla de Miembros**, en ese orden; `retired` queda fuera. Cada registro declara `id`, `name`, `rank`, `power`, `kills`, `castle`, `activity` y `joined`.
-- El campo `members` del archivo declara 78, y los arrays suman 78 registros (39 activos en `roster` y 39 inactivos en `inactive`). **Prevalece el contenido de los arrays**: la tabla muestra los 78 registros reales y el pie de totales declara ese recuento.
-- El pie de totales (`allianceMembersFoot`) tiene tres filas en este orden: **Fuerza Total** (`roster` + `inactive`), **Guerreros de Duelo** (registros de `alliance-duel.json` con `points > 0`) y **Centinelas Activos** (registros de `roster`).
+- La fuente de verdad de los datos de la Alianza es la base de datos **Supabase** (`https://tcieolcwgisuftkyzuji.supabase.co`), a través de la función pública de solo lectura `public.get_uxm_alliance_page()`. El script que la crea y asegura las tablas base vive en `db/supabase/alliance-public-api.sql`.
+- Tablas de origen: `alliance_members` (listado, `retired` marca los retirados), `alliance_duel` (puntos del Duelo por `week_code`), `alliance_tech` (`daily_tech` donado y acumulado), `alliance_active` (`week_active` de la semana) y `options_code` (`options = 'leaders'`, `description` es el rol).
+- `alliance_members.rank_label` es la etiqueta de clase que se muestra (`R1`…`R5`); el sitio la presenta tal cual, sin anteponer la letra. `alliance_members.rank_code` viene codificado como **100 + R** (101 = R1 … 105 = R5): la función RPC lo decodifica a 1–5 y solo se usa para **ordenar** por Clase.
+- El líder de la Alianza se reconoce por `alliance_members.leader` = `leader` o, como segunda vía, por `alliance_members.rank_label` = `R5`. **No depende de `rank_code`**. La descripción de `options_code` solo se usa para mostrar el texto de la columna Rol.
+- `alliance_members.leader` se une con `options_code.code` por código: el rol llega como descripción legible y la vinculación ya no depende del nombre. La unión se hace sobre el texto porque `code` y `leader` no siempre comparten tipo.
+- Al retirar a un miembro, el workflow pone `retired = true` y deja a NULL `leader`, `rank_label` y `rank_code`. Si vuelve, los rangos se restauran solos desde la API pero **el rol especial no**: hay que reasignarlo a mano.
+- `alliance_duel` **no** se rellena sola: la puebla `.github/workflows/sync-points-alliance-duel.yml`, que escribe `player_id`, `week_code`, `points` y `update`, y conserva 10 semanas por jugador.
+- El sitio **no** accede a ninguna tabla: solo invoca la RPC. Las tablas base tienen RLS activo y no conceden privilegios a `anon`.
+- La RPC se crea **bajo el rol `uxm_rpc_owner`** (`nologin noinherit nobypassrls`), que solo recibe `SELECT` sobre las columnas públicas: si el propietario fuera `postgres`, una modificación insegura tendría acceso a todo el proyecto. No se usa `ALTER FUNCTION ... OWNER TO` (falla con `42501: must be able to SET ROLE`): la función nace con ese propietario mediante `SET ROLE`. La membresía temporal del rol es `with set true, inherit true`, porque `ALTER DEFAULT PRIVILEGES FOR ROLE` exige que la sesión tenga sus privilegios; se revoca al terminar el despliegue.
+- El navegador usa la **Publishable Key** (`sb_publishable_...`), que es pública por diseño. Se envía en la cabecera `apikey`, nunca como `Authorization: Bearer`. La Secret Key (`sb_secret_...`) no aparece en el repositorio: solo vive en GitHub Secrets para los workflows server-side.
+- La petición no sigue redirecciones (`redirect: "error"`), no envía credenciales y la consulta en el servidor tiene `statement_timeout = '5s'`.
+- Las celdas de Duelo, Donación, Bajas y Actividad con valor cero o negativo se atenúan en `#ddd` con la clase `alliance-value-zero`. En Donación manda el Donado; un valor nulo no se atenúa.
+- Los archivos de `db/alliance/` quedan como histórico: el sitio ya no los carga.
+- El pie de totales (`allianceMembersFoot`) tiene tres filas en este orden: **Fuerza Total** (miembros no retirados), **Guerreros de Duelo** (miembros con `points > 0` en la semana consultada) y **Centinelas Activos** (miembros con `week_active > 0` en la semana ISO actual, calculada en UTC).
 
 ---
 

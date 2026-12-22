@@ -1,0 +1,411 @@
+name: Sync Points Alliance Duel
+
+# Sincroniza los puntos del Duelo de Alianza en public.alliance_duel.
+#
+# Migra el workflow historico `.legacy/workflow/sync-points-alliance-duel.yml`:
+#   - Escribe en `alliance_duel` (no en `alliance_points_aduel`).
+#   - Enlaza cada registro con `player_id` (clave foranea de alliance_members).
+#   - Declara `week_code` (YYSS, semana ISO en UTC) para que la pagina pueda
+#     leer los puntos de una semana concreta.
+#   - Conserva el maximo de 10 semanas por jugador.
+#
+# La lectura de imagenes (Gemini) y el merge son los del workflow original.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'db/img/duel/**'
+
+concurrency:
+  group: sync-points-alliance-duel-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  ALLIANCE_ID: "50358851"
+  GEMINI_MODEL: "gemini-3.8-flash"
+  MAX_ROWS_PER_PLAYER: "10"
+
+jobs:
+  sync-points-aduel:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout (develop)
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validar entorno
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${GEMINI_KEY:-}" ]   || { echo "::error::Falta secrets.GEMINI_API_KEY"; exit 1; }
+          [ -n "${SUPABASE_URL:-}" ] || { echo "::error::Falta vars.SUPABASE_URL"; exit 1; }
+          [ -n "${SUPABASE_KEY:-}" ] || { echo "::error::Falta secrets.SUPABASE_SERVICE_KEY"; exit 1; }
+          count=$(find db/img/duel -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)
+          echo "Imagenes encontradas: $count"
+
+      # -----------------------------------------------------------------
+      # 1) Semana ISO actual en UTC. El Duelo se registra por semana.
+      #    YYSS = dos digitos del anio ISO + numero de semana.
+      # -----------------------------------------------------------------
+      - name: Calcular week_code
+        id: week
+        run: |
+          set -euo pipefail
+          eval "$(python3 - <<'PY'
+          import datetime, shlex
+          utc_offset = datetime.timezone.utc
+          local_offset = datetime.timezone(datetime.timedelta(hours=-2))
+          now_utc = datetime.datetime.now(utc_offset)
+          now_local = now_utc.astimezone(local_offset)
+          iso_year, iso_week, _ = now_utc.date().isocalendar()
+          print(f"now_ts={shlex.quote(now_local.strftime('%Y-%m-%d %H:%M:%S'))}")
+          print(f"week_code={shlex.quote(str((iso_year % 100) * 100 + iso_week))}")
+          PY
+          )"
+          echo "now_ts   : $now_ts"
+          echo "week_code: $week_code"
+          echo "now_ts=$now_ts" >> "$GITHUB_OUTPUT"
+          echo "week_code=$week_code" >> "$GITHUB_OUTPUT"
+
+      # -----------------------------------------------------------------
+      # 2) Miembros de la Alianza con su player_id (clave foranea).
+      # -----------------------------------------------------------------
+      - name: Fetch alliance_members (nombres oficiales y player_id)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS -f -o /tmp/members.json \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_members?select=name,player_id&alliance_id=eq.$ALLIANCE_ID"
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/members.json"))
+          con_id = [r for r in d if r.get("player_id") is not None]
+          print(f"alliance_members: {len(d)} filas, {len(con_id)} con player_id")
+          if not con_id:
+              print("::error::Ningun miembro tiene player_id: no se puede enlazar el Duelo.")
+              raise SystemExit(1)
+          PY
+
+      # -----------------------------------------------------------------
+      # 3) Historial actual de la tabla nueva.
+      # -----------------------------------------------------------------
+      - name: Fetch alliance_duel (historial)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS -f -o /tmp/duel.json \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            --max-time 60 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_duel?select=uuid,player,player_id,points,update,week_code"
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/duel.json"))
+          players = {r["player"] for r in d if r.get("player")}
+          print(f"alliance_duel: {len(d)} filas / {len(players)} jugadores distintos")
+          PY
+
+      # -----------------------------------------------------------------
+      # 4) Enviar imagenes a Gemini y extraer JSON (player + points).
+      # -----------------------------------------------------------------
+      - name: Extract points via Gemini
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ env.GEMINI_MODEL }}
+        run: |
+          set -euo pipefail
+          count=$(find db/img/duel -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No hay imagenes en db/img/duel/"
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import json, os, base64, glob, time, urllib.request, urllib.error
+
+          GEMINI_KEY = os.environ["GEMINI_KEY"]
+          GEMINI_MODEL = os.environ["GEMINI_MODEL"]
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
+
+          members = json.load(open("/tmp/members.json"))
+          official_names = sorted({m["name"] for m in members if m.get("name")})
+
+          parts = [{
+              "text": "Eres un experto en extracción de datos. Lee las imágenes proporcionadas "
+                      "y extrae el nombre del jugador (Doctor) y sus puntos (Points) del evento "
+                      "Alliance Duel.\n\n"
+                      "Usa esta lista de nombres oficiales para corregir errores tipográficos: "
+                      + ", ".join(official_names),
+              "inline_data": {"mime_type": "image/png", "data": ""}
+          }]
+
+          # Las imagenes se envian una a una: asi cada respuesta queda
+          # asociada a su captura y un fallo no tira el lote entero.
+          extracted = []
+          files = sorted(glob.glob("db/img/duel/*.png") + glob.glob("db/img/duel/*.jpg") +
+                         glob.glob("db/img/duel/*.jpeg"))
+
+          for index, path in enumerate(files):
+              with open(path, "rb") as handle:
+                  b64 = base64.b64encode(handle.read()).decode()
+
+              parts = [{
+                  "text": "Extrae del evento Alliance Duel el nombre del jugador (Doctor) y sus "
+                          "puntos (Points). Usa esta lista de nombres oficiales para corregir "
+                          "errores tipograficos: " + ", ".join(official_names),
+              }, {
+                  "inline_data": {"mime_type": "image/png", "data": b64}
+              }]
+
+              body = {
+                  "contents": [{"parts": parts}],
+                  "generationConfig": {
+                      "response_mime_type": "application/json",
+                      "temperature": 0.1,
+                  },
+              }
+
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=180) as resp:
+                          raw = resp.read()
+                      break
+                  except urllib.error.HTTPError as err:
+                      if attempt == 2:
+                          print(f"::error::Gemini HTTP {err.code} en {path}")
+                          raise
+                      time.sleep(5)
+                  except urllib.error.URLError as err:
+                      if attempt == 2:
+                          print(f"::error::Gemini no se pudo conectar: {err.reason}")
+                          raise
+                      time.sleep(5)
+
+              data = json.loads(raw or b"{}")
+              text = ""
+              for candidate in data.get("candidates") or []:
+                  for piece in (candidate.get("content") or {}).get("parts") or []:
+                      text += piece.get("text") or ""
+
+              text = text.replace("```json", "").replace("```", "").strip()
+              try:
+                  rows = json.loads(text)
+              except json.JSONDecodeError:
+                  print(f"::warning::JSON invalido de Gemini en {path}, se omite")
+                  continue
+
+              if isinstance(rows, dict):
+                  rows = [rows]
+              for row in rows:
+                  if isinstance(row, dict):
+                      extracted.append(row)
+
+              print(f"  [{index + 1}/{len(files)}] {path}: {len(rows)} registros")
+
+          json.dump(extracted, open("/tmp/extracted.json", "w"))
+          print(f"Total extraido: {len(extracted)} registros")
+          PY
+
+      # -----------------------------------------------------------------
+      # 5) Merge: un registro por jugador y semana.
+      #    - Si ya existe un registro del jugador para la semana, se actualiza.
+      #    - Si no, se inserta.
+      #    - Los jugadores sin captura se guardan con 0 puntos, para que el
+      #      total de guerreros de duelo refleje a todos los participantes.
+      # -----------------------------------------------------------------
+      - name: Merge points into alliance_duel
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NOW_TS: ${{ steps.week.outputs.now_ts }}
+          WEEK_CODE: ${{ steps.week.outputs.week_code }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+
+          SB_URL = os.environ["SUPABASE_URL"]
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          NOW_TS = os.environ["NOW_TS"]
+          WEEK_CODE = int(os.environ["WEEK_CODE"])
+
+          def api(method, path, body=None):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+                  "Content-Type": "application/json",
+              }
+              if method in ("POST", "PATCH", "DELETE"):
+                  headers["Prefer"] = "return=minimal"
+              req = urllib.request.Request(url, data=body, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as resp:
+                      raw = resp.read()
+                      return json.loads(raw) if raw else []
+              except urllib.error.HTTPError as err:
+                  print(f"::error::{method} {path} HTTP {err.code}: {err.read().decode()[:400]}")
+                  sys.exit(1)
+
+          members = json.load(open("/tmp/members.json"))
+          history = json.load(open("/tmp/duel.json"))
+          extracted = json.load(open("/tmp/extracted.json"))
+
+          # indice por nombre oficial y por player_id
+          by_name = {}
+          for m in members:
+              if m.get("name") and m.get("player_id") is not None:
+                  by_name.setdefault(m["name"], m["player_id"])
+
+          # indice de lo ya registrado en la semana destino
+          by_player_week = {}
+          for h in history:
+              if h.get("player_id") is None:
+                  continue
+              if int(h.get("week_code") or 0) != WEEK_CODE:
+                  continue
+              key = int(h["player_id"])
+              actual = by_player_week.get(key)
+              if actual is None or str(h.get("update") or "") > str(actual.get("update") or ""):
+                  by_player_week[key] = h
+
+          # Validar lo extraido contra los nombres oficiales
+          new_data = {}
+          ignored = []
+          for item in extracted:
+              if not isinstance(item, dict):
+                  continue
+              name = (item.get("player") or "").strip()
+              if not name:
+                  continue
+              if name not in by_name:
+                  ignored.append(name)
+                  continue
+              try:
+                  new_data[name] = int(item.get("points") or 0)
+              except (TypeError, ValueError):
+                  ignored.append(name)
+
+          print(f"oficiales={len(by_name)} extraidos_validos={len(new_data)}")
+          if ignored:
+              print(f"Ignorados (no en members): {ignored[:10]} ... total={len(ignored)}")
+
+          inserts = 0
+          updates = 0
+
+          for name, player_id in by_name.items():
+              points = new_data.get(name, 0)
+              actual = by_player_week.get(player_id)
+
+              if actual and actual.get("uuid"):
+                  api("PATCH",
+                      f"alliance_duel?uuid=eq.{actual['uuid']}",
+                      json.dumps({"points": points, "update": NOW_TS}).encode("utf-8"))
+                  updates += 1
+              else:
+                  api("POST", "alliance_duel", json.dumps({
+                      "player": name,
+                      "player_id": player_id,
+                      "points": points,
+                      "week_code": WEEK_CODE,
+                      "created_at": NOW_TS,
+                      "update": NOW_TS,
+                  }).encode("utf-8"))
+                  inserts += 1
+
+          print(f"alliance_duel: {inserts} insertados, {updates} actualizados")
+          PY
+
+      # -----------------------------------------------------------------
+      # 6) Purga: conservar como maximo MAX_ROWS_PER_PLAYER semanas.
+      # -----------------------------------------------------------------
+      - name: Purge old rows (keep last N per player)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MAX_ROWS: ${{ env.MAX_ROWS_PER_PLAYER }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          SB_URL = os.environ["SUPABASE_URL"]
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          MAX = int(os.environ["MAX_ROWS"])
+
+          def api_get(path):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
+              req = urllib.request.Request(url, headers=headers, method="GET")
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  raw = resp.read()
+                  return json.loads(raw or b"[]")
+
+          def api_delete(filter_qs):
+              url = f"{SB_URL}/rest/v1/{filter_qs}"
+              headers = {
+                  "apikey": SB_KEY,
+                  "Authorization": f"Bearer {SB_KEY}",
+                  "Prefer": "return=minimal",
+              }
+              req = urllib.request.Request(url, headers=headers, method="DELETE")
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  pass
+
+          rows = api_get("alliance_duel?select=uuid,player_id,week_code,update&order=player_id.asc,week_code.asc")
+
+          by_player = {}
+          for r in rows:
+              if r.get("player_id") is None:
+                  continue
+              by_player.setdefault(r["player_id"], []).append(r)
+
+          to_delete = []
+          for pid, lst in by_player.items():
+              if len(lst) <= MAX:
+                  continue
+              # Se conservan las semanas mas recientes.
+              ordered = sorted(lst, key=lambda r: (int(r.get("week_code") or 0), str(r.get("uuid") or "")))
+              to_delete.extend(r["uuid"] for r in ordered[: len(ordered) - MAX] if r.get("uuid"))
+
+          for chunk_start in range(0, len(to_delete), 50):
+              chunk = to_delete[chunk_start:chunk_start + 50]
+              filt = ",".join('"' + u.replace('"', '\\"') + '"' for u in chunk)
+              api_delete(f"alliance_duel?uuid=in.({filt})")
+
+          print(f"jugadores con exceso: {len([1 for l in by_player.values() if len(l) > MAX])}")
+          print(f"filas eliminadas: {len(to_delete)}")
+          PY
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "=== Resumen ==="
+          echo "week_code: ${{ steps.week.outputs.week_code }}"
+          echo "now_ts   : ${{ steps.week.outputs.now_ts }}"
+          echo "Imagenes procesadas : $(find db/img/duel -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)"

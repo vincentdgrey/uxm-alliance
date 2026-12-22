@@ -1,11 +1,17 @@
 /* Arnés mínimo de DOM para ejercitar js/alliance.js sin navegador.
-   No forma parte del sitio: solo sirve para verificar el render. */
+   No forma parte del sitio: solo sirve para verificar el render.
+
+   Los datos ya no vienen de JSON local: la página los pide a Supabase
+   mediante public.get_uxm_alliance_page(). El arnés simula esa respuesta con
+   el fixture de tests/fixtures/alliance-supabase-page.json. */
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..", "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+const FIXTURE_FILE = "tests/fixtures/alliance-supabase-page.json";
 
 function makeClassList(el) {
   el.classList = {
@@ -158,7 +164,34 @@ function buildDom() {
   return { doc, registry };
 }
 
-function runScenario({ lang = "es", fail = false, failLeaders = false, failContribution = false } = {}) {
+/* Simula la respuesta de la RPC de Supabase.
+
+   Escenarios disponibles:
+     fail        : la peticion falla (error de red o HTTP distinto de 200).
+     failStatus  : la API responde con un codigo HTTP de error.
+     noRows      : la API responde bien pero sin miembros.
+     badJson     : la API responde con un cuerpo que no es JSON.
+     badShape    : la API responde con un JSON sin el listado de miembros.
+     badTypes    : la API responde con valores de tipo incorrecto.
+     emptyDonation : los miembros llegan sin datos de donacion.
+     emptyRole   : los miembros llegan sin rol (options_code sin vinculo).
+     emptyRankLabel : los miembros llegan sin etiqueta de clase.
+     leaderByRank : el lider se declara solo con rank_label R5.
+     snakeCase   : la respuesta usa los nombres de columna en snake_case. */
+function runScenario({
+  lang = "es",
+  fail = false,
+  failStatus = 0,
+  noRows = false,
+  badJson = false,
+  badShape = false,
+  badTypes = false,
+  emptyDonation = false,
+  emptyRole = false,
+  emptyRankLabel = false,
+  leaderByRank = false,
+  snakeCase = false
+} = {}) {
   const { doc, registry } = buildDom();
 
   const context = {
@@ -168,19 +201,89 @@ function runScenario({ lang = "es", fail = false, failLeaders = false, failContr
     location: { search: "" },
     Intl,
     console,
-    fetch: (url) => {
+    setTimeout,
+    clearTimeout,
+    AbortController,
+    fetch: (url, options) => {
       if (fail) return Promise.reject(new Error("sin red"));
 
-      const name = url.split("/").pop();
-      if (failLeaders && name === "alliance-leaders.json") {
-        return Promise.reject(new Error("sin lideres"));
-      }
-      if (failContribution && name === "alliance-contribution.json") {
-        return Promise.reject(new Error("sin contribuciones"));
+      if (failStatus) {
+        return Promise.resolve({
+          ok: false,
+          status: failStatus,
+          headers: { get: () => "application/json" },
+          json: () => Promise.resolve({ message: "error" })
+        });
       }
 
-      const payload = JSON.parse(read("db/alliance/" + name));
-      return Promise.resolve({ ok: true, text: () => Promise.resolve(JSON.stringify(payload)) });
+      if (badJson) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: () => Promise.reject(new Error("json invalido"))
+        });
+      }
+
+      const payload = JSON.parse(read(FIXTURE_FILE));
+
+      if (noRows) {
+        payload.members = [];
+      }
+
+      if (badShape) {
+        delete payload.members;
+      }
+
+      if (badTypes) {
+        /* Tipos incorrectos: la respuesta debe rechazarse por completo. */
+        payload.members = payload.members.map((row, index) => (
+          index === 0 ? { ...row, power: "mucho" } : row
+        ));
+      }
+
+      if (emptyDonation) {
+        payload.members = payload.members.map((row) => ({
+          ...row, donated: null, accumulated: null
+        }));
+      }
+
+      if (emptyRole) {
+        payload.members = payload.members.map((row) => ({ ...row, role: "" }));
+      }
+
+      if (emptyRankLabel) {
+        payload.members = payload.members.map((row) => ({ ...row, rankLabel: null }));
+      }
+
+      if (leaderByRank) {
+        /* El lider se declara unicamente por rank_label R5: el campo
+           leader llega vacio. */
+        payload.members = payload.members.map((row) => (
+          row.name === "VıиceитÐGяey"
+            ? { ...row, leaderCode: "", rankLabel: "R5" }
+            : row
+        ));
+      }
+
+      if (snakeCase) {
+        /* La respuesta usa los nombres de columna, no los de la funcion. */
+        payload.members = payload.members.map((row) => {
+          const copia = { ...row };
+          copia.rank_label = copia.rankLabel;
+          copia.leader = copia.leaderCode;
+          delete copia.rankLabel;
+          delete copia.leaderCode;
+          return copia;
+        });
+      }
+
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: () => Promise.resolve(payload)
+      });
     }
   };
   context.window.I18N = {};
@@ -295,11 +398,29 @@ function readWarriorPointsClasses(registry) {
   return registry.allianceWarriorsBody.children.map((tr) => tr.children[3].className);
 }
 
+/* Clases de las celdas de la tabla de Miembros: una por fila y celda. */
+function readMemberCellClasses(registry) {
+  return registry.allianceMembersBody.children.map((tr) => tr.children.map((td) => td.className));
+}
+
+/* Clases de las celdas de la mini tabla de Grandes Guerreros. */
+function readWarriorCellClasses(registry) {
+  return registry.allianceWarriorsBody.children.map((tr) => tr.children.map((td) => td.className));
+}
+
+/* Clases de las celdas del pie de la mini tabla (lideres adicionales). */
+function readWarriorFootCellClasses(registry) {
+  return registry.allianceWarriorsFoot.children.map((tr) => ({
+    className: tr.className,
+    cells: tr.children.map((cell) => cell.className)
+  }));
+}
+
 module.exports = {
   runScenario, readRows, readHeaders,
   readWarriorRows, readWarriorHearts, readWarriorClasses, readMemberFlags, readWarriorHeaders,
   readLeaderRows, readGoddessRows, readTotals, readWarriorPointsClasses, readWarriorFootRows,
-  readWarriorFootBadges
+  readWarriorFootBadges, readMemberCellClasses, readWarriorCellClasses, readWarriorFootCellClasses
 };
 
 if (require.main === module) {

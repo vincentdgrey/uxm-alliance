@@ -197,11 +197,13 @@ test("el codigo obsoleto de indicadores ad-flag- ya no esta en el CSS", () => {
 test("cada indicador flag declara su regla de estilo en la columna Tarea", () => {
   const css = read("css/activities-daily.css");
 
+  /* Los fondos usan opacidad 30 (sufijo 30) y el texto contrasta con el
+     fondo propio de cada indicador. */
   const expected = {
-    a: { background: "#8a000050", color: "#ffee00" },
-    w: { background: "#ffee0050", color: "#115a96" },
-    i: { background: "#80808050", color: "#115a96" },
-    s: { background: "#006d0050", color: "#fff" }
+    a: { background: "#8a000030", color: "#7e0000" },
+    w: { background: "#ffee0030", color: "#115a96" },
+    i: { background: "#80808030", color: "#115a96" },
+    s: { background: "#006d0030", color: "#015c01" }
   };
 
   for (const [flag, style] of Object.entries(expected)) {
@@ -230,8 +232,8 @@ test("cada indicador ani declara su regla en la columna Contador segun el estado
 
   assert.match(css, /ad-state-countdown > td\.ad-time\.ad-counter-ani-a\s*\{[^}]*background-color:\s*#ffee00[^}]*color:\s*#8a0000/s);
   assert.match(css, /ad-state-progress > td\.ad-time\.ad-counter-ani-a\s*\{[^}]*background-color:\s*#8a0000[^}]*color:\s*#fffb00/s);
-  assert.match(css, /ad-state-countdown > td\.ad-time\.ad-counter-ani-i\s*\{[^}]*background-color:\s*#00578a[^}]*color:\s*#00415f/s);
-  assert.match(css, /ad-state-progress > td\.ad-time\.ad-counter-ani-i\s*\{[^}]*background-color:\s*#00578a[^}]*color:\s*#00415f/s);
+  assert.match(css, /ad-state-countdown > td\.ad-time\.ad-counter-ani-i\s*\{[^}]*background-color:\s*#00578a[^}]*color:\s*#fff/s);
+  assert.match(css, /ad-state-progress > td\.ad-time\.ad-counter-ani-i\s*\{[^}]*background-color:\s*#00578a[^}]*color:\s*#fff/s);
   assert.match(css, /ad-state-progress > td\.ad-time\.ad-counter-ani-s\s*\{[^}]*font-weight:\s*bold/s);
 });
 
@@ -241,7 +243,7 @@ test("las animaciones ani recorren los colores indicados y respetan movimiento r
   assert.match(css, /@keyframes uxm-ad-counter-ani-a-countdown\s*\{[\S\s]*?#ffee00[\S\s]*?#ffee002f[\S\s]*?#9b0000/);
   assert.match(css, /@keyframes uxm-ad-counter-ani-a-progress\s*\{[\S\s]*?#8a0000[\S\s]*?#ff0000/);
   assert.match(css, /@keyframes uxm-ad-counter-ani-i-progress\s*\{[\S\s]*?#00578a[\S\s]*?#00aeff/);
-  assert.match(css, /@keyframes uxm-ad-counter-ani-s-progress\s*\{[\S\s]*?#009400[\S\s]*?#333/);
+  assert.match(css, /@keyframes uxm-ad-counter-ani-s-progress\s*\{[\S\s]*?#00b100[\S\s]*?#333/);
 
   /* Todas las animaciones de los indicadores usan la misma duracion. */
   const animations = css.match(/animation:\s*uxm-ad-counter-ani-[a-z-]+\s+1\.8s ease-in-out infinite/g) || [];
