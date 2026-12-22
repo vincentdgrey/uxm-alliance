@@ -1,5 +1,18 @@
 # Changelog
 
+## [261222a] - 2026-12-22
+
+### Fixed (Clase vacia, Class vacia y fila del lider)
+- La columna **Clase** de Miembros y la columna **Class** de Grandes Guerreros aparecian **vacias**: la funcion desplegada en Supabase era una version anterior del script y no devolvia `rankLabel`. El repositorio ya incluia la correccion; faltaba reaplicar el SQL. Se documenta el diagnostico en el runbook.
+- El reconocimiento del lider deja de depender de `rank_code`: ahora se hace por `alliance_members.leader` = `leader` o, como segunda via, por `alliance_members.rank_label` = `R5`. La descripcion de `options_code` solo se usa para mostrar el rol.
+- El lider queda excluido de Grandes Guerreros por su condicion de lider, no por su rango numerico.
+- La union entre `alliance_members.leader` y `options_code.code` se hace sobre el texto (`o.code::text = m.leader::text`): los dos campos no comparten tipo y la union anterior podia fallar o no encontrar la fila, dejando la columna Rol vacia.
+- El sitio acepta las dos formas de la etiqueta (`rankLabel` y `rank_label`) y las dos del rol (`leaderCode` y `leader`), para no depender de que la funcion este actualizada al momento del despliegue.
+
+### Added (Duel Points en el pie de lideres)
+- El pie `tfoot#allianceWarriorsFoot` muestra ahora los **Duel Points** de cada lider adicional, con el mismo origen (`alliance_duel.points` de la semana consultada) y el mismo formato de millones que el cuerpo de la mini tabla. Sin registro de esa semana muestra `0.00M`.
+- Los puntos `<= 0` del pie se atenuan con la misma clase `alliance-value-zero`.
+
 ## [261221a] - 2026-12-21
 
 ### Added (Supabase como fuente de datos de la Alianza)

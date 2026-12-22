@@ -148,6 +148,9 @@ Debe responder `401` o `403`.
 | `42501` en la RPC | Falta el `grant execute` para `anon`. | Reaplica el script SQL (sección 6). |
 | `42501` o filas vacías en la RPC | El rol `uxm_rpc_owner` no tiene los privilegios o las políticas RLS. | Reaplica el script SQL (sección 7). |
 | La columna **Clase** muestra `R104`…`R105` | La función devuelve `rank_code` sin decodificar. | Reaplica el script SQL: la versión vigente decodifica `rank_code - 100` (101 → R1 … 105 → R5). |
+| La columna **Clase** aparece **vacía** | La función desplegada no devuelve `rankLabel`. | Reaplica el script SQL: la versión vigente incluye `'rankLabel', m.rank_label` en la respuesta. |
+| La fila del líder no se marca en rojo | La función devuelve `rank` sin decodificar, así que el sitio no puede deducir el R5. | Reaplica el script SQL. El sitio reconoce al líder por `leader = 'leader'` o por `rank_label = 'R5'`, nunca por `rank_code`. |
+| La columna **Rol** aparece vacía | `options_code.code` y `alliance_members.leader` no comparten tipo y la unión falla o no encuentra la fila. | La versión vigente une sobre el texto (`o.code::text = m.leader::text`). Reaplica el script SQL. |
 | La tabla sale vacía | `alliance_duel` no tiene registros de la semana consultada, o `alliance_active` no tiene los de la actual. | Revisa las secciones 8 y 9. |
 | `Failed to fetch` en la consola | Problema de red o CORS. | Comprueba la conexión y que la URL del proyecto sea correcta. |
 
@@ -160,19 +163,44 @@ La columna **Clase** muestra `alliance_members.rank_label`, que ya viene formate
 
 `rank_code` sigue existiendo, pero es un dato **interno**: viene codificado como
 **100 + R** (101 = R1 … 105 = R5) y la función RPC lo decodifica a 1–5 para que el
-sitio pueda identificar al líder R5, excluirlo de Grandes Guerreros y ordenar por
-esa columna.
+sitio pueda ordenar por esa columna.
 
 | Dato | Uso |
 |---|---|
 | `rankLabel` (`rank_label`) | Lo que se muestra en la columna Clase. |
-| `rank` (`rank_code` − 100) | Solo lógica interna: R5, exclusión de Grandes Guerreros y ordenación. |
+| `rank` (`rank_code` − 100) | Solo ordenación. |
 
 Si la columna muestra `R104`, la función desplegada es una versión anterior del
 script: reaplica `db/supabase/alliance-public-api.sql`.
 
+Si la columna aparece **vacía**, la función desplegada no devuelve `rankLabel`: también
+hay que reaplicar el script.
+
 Los miembros sin rango válido llegan con `rankLabel` nulo y su celda queda **vacía**,
 nunca como `R0`.
+
+---
+
+## 6 bis. El líder de la Alianza
+
+El sitio reconoce al líder por **dos vías**, en este orden:
+
+1. `alliance_members.leader` vale `leader`.
+2. `alliance_members.rank_label` es `R5`.
+
+No depende de `rank_code`, y la descripción de `options_code` no interviene: esa solo
+sirve para mostrar el texto de la columna **Rol**.
+
+El líder recibe la clase `alliance-member-leader` (fila en `#a31313` con texto blanco) y
+queda excluido de Grandes Guerreros.
+
+Para comprobarlo:
+
+```sql
+select player_id, name, leader, rank_label
+from public.alliance_members
+where retired = false and (leader = 'leader' or rank_label = 'R5');
+```
 
 ---
 

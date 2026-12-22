@@ -820,9 +820,16 @@ Reglas:
 
 ### Roles destacados de la tabla de miembros
 
-- **El líder (R5)**: todo miembro con `rank === 5` dirige la Alianza. Su fila completa recibe la clase `alliance-member-leader` y se muestra en escarlata oscuro `#a31313` con texto blanco `#fff` en todas sus celdas.
+- **El líder**: se reconoce por dos vías, en este orden:
+  1. `alliance_members.leader` vale `leader` (constante `LEADER_TOKEN`).
+  2. `alliance_members.rank_label` es `R5` (constante `LEADER_RANK_LABEL`).
+- La comparación normaliza espacios y mayúsculas: `"Leader"` y `"leader"` son el mismo valor.
+- **No depende de `rank_code`**: ese dato se conserva únicamente como apoyo para ordenar por Clase.
+- La descripción de `options_code` **no** interviene en el reconocimiento: solo sirve para mostrar el texto de la columna **Rol**.
+- La fila del líder recibe la clase `alliance-member-leader` y se muestra en escarlata oscuro `#a31313` con texto blanco `#fff` en todas sus celdas.
+- El líder queda **excluido de Grandes Guerreros** por su condición de líder.
 - El estilo se aplica al `tr` y a sus `td` para que no queden huecos de color, y debe conservar la especificidad frente al color base de la celda.
-- El líder **no** recibe bandera verde: los R5 están excluidos de Grandes Guerreros.
+- El líder **no** recibe bandera verde: los líderes están excluidos de Grandes Guerreros.
 - **La Diosa**: recibe un corazón escarlata propio en la celda de jugadora, con la clase `alliance-goddess-heart` y el color `var(--hot)`. El icono lleva `role="img"` y una identificación accesible traducida (`allianceGoddessLabel`).
   - Su nombre en la base de datos es `ʍìʍì` (U+028D, U+00EC). El nombre anterior era `-ɯıɯı-`, con otros caracteres: **ambos** se conservan en `GODDESS_NAMES` por si la cuenta recupera el anterior.
   - El dato estable es su rol **Mini Boss**, no el nombre de la cuenta.
@@ -849,7 +856,8 @@ Reglas:
 ### Lideres fuera de la mini tabla
 
 - Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías.
-- Cada fila muestra el nombre del jugador, su rol y su clase; la actividad y los puntos quedan vacíos. Las celdas respetan el orden de columnas de la tabla.
+- Cada fila muestra el nombre del jugador, su rol, sus **Duel Points** y su clase; la donación y la actividad quedan vacías.
+- Los **Duel Points** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla. Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
 - La celda del jugador lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`). Es decorativo y no altera el nombre.
 - El nombre se toma del listado de miembros, de modo que el jugador aparece con el nombre que declara `alliance_members.name`.
 - El orden sigue el del listado de miembros (poder descendente).
@@ -929,7 +937,8 @@ Reglas:
 |---|---|---|
 | Jugador | `alliance_members.name` | Se eliminan los caracteres invisibles. |
 | Clase | `alliance_members.rank_label` | Etiqueta ya formateada (`R1`…`R5`). La función RPC la devuelve como `rankLabel` y el sitio la muestra tal cual, **sin anteponer la letra**. Si es nula, la celda queda vacía. |
-| Rango (interno) | `alliance_members.rank_code` | Viene codificado como **100 + R** (101 = R1 … 105 = R5). La función RPC lo decodifica a 1–5 y lo entrega como `rank`. Solo se usa para identificar al líder R5, excluirlo de Grandes Guerreros y ordenar por Clase: **nunca se presenta**. |
+| Rango (interno) | `alliance_members.rank_code` | Viene codificado como **100 + R** (101 = R1 … 105 = R5). La función RPC lo decodifica a 1–5 y lo entrega como `rank`. Solo se usa para **ordenar** por Clase: nunca para reconocer al líder ni para presentar la etiqueta. |
+| Rol | `options_code.description` | Se une con `alliance_members.leader` por código. La unión se hace sobre el texto (`o.code::text = m.leader::text`) porque el código y el campo `leader` no siempre comparten tipo. Solo se usa para **mostrar** el rol. |
 | Poder | `alliance_members.power` | Millones con dos decimales, precedidos del nivel de Santuario. |
 | Bajas | `alliance_members.kills` | Separador de miles del idioma activo. |
 | Santuario | `alliance_members.level` | Se muestra entre corchetes delante del poder. |
