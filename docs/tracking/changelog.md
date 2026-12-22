@@ -1,5 +1,54 @@
 # Changelog
 
+## [261221a] - 2026-12-21
+
+### Added (Supabase como fuente de datos de la Alianza)
+- La subpagina **Alianza** pasa a leer sus datos de **Supabase** (`https://tcieolcwgisuftkyzuji.supabase.co`) mediante una unica funcion publica de solo lectura, `public.get_uxm_alliance_page()`. Antes leia cuatro archivos JSON locales.
+- La funcion vive en el esquema `public`, que ya esta expuesto en Data API: **no requiere tocar *Settings → API → Exposed schemas*** ni enviar la cabecera `Content-Profile`. No hay variante en otro esquema: una sola superficie publica.
+- `db/supabase/alliance-public-api.sql`: script SQL idempotente que crea la funcion RPC, activa RLS en las ocho tablas, revoca los privilegios directos de `anon` y `authenticated`, restringe el permiso de ejecucion a `anon` y anade los indices de apoyo.
+- `docs/runbooks/supabase-alliance-api.md`: runbook con los pasos de despliegue (aplicar SQL, configurar la Publishable Key) y las verificaciones de seguridad negativas.
+- `tests/fixtures/alliance-supabase-page.json`: fixture con la forma exacta de la respuesta de la RPC.
+- La vinculacion de Duelo, donacion, actividad y rol pasa a resolverse en la base de datos por `player_id`: **ya no hay vinculacion por nombre** y las equivalencias de nombres quedan obsoletas para esta pagina.
+- El rol del jugador llega como descripcion desde `options_code` (`options = 'leaders'`), unido por `alliance_members.leader`.
+
+### Changed (reglas de los datos)
+- **Duelo de Alianza**: los puntos se leen de la **semana ISO anterior** (calculada en UTC, formato `YYSS`). Si un jugador no tiene registro de esa semana, sus puntos son `0` aunque tenga semanas anteriores: no hay respaldo a semanas previas.
+- **Donacion**: muestra `Donado / Acumulado`. Donado es el `daily_tech` del registro mas reciente; Acumulado es la suma de los 14 registros mas recientes del jugador.
+- **Centinelas Activos**: son los miembros con `week_active > 0` en la semana ISO actual. Antes lo eran los del array `roster`.
+- La tabla de Miembros muestra primero los activos y despues los inactivos, con el orden por poder descendente dentro de cada grupo.
+- Los Grandes Guerreros exigen puntos estrictamente positivos: una semana sin clasificacion no llena la mini tabla con jugadores a cero.
+- Los miembros retirados (`retired = true`) quedan fuera de ambas tablas.
+- Los archivos de `db/alliance/` quedan como historico: el sitio ya no los carga.
+
+### Security
+- El navegador usa la **Publishable Key** (`sb_publishable_...`), publica por diseno. Se envia en la cabecera `apikey`, no como `Authorization: Bearer`, porque no es un JWT.
+- La Secret Key (`sb_secret_...`) no aparece en el repositorio: solo vive en GitHub Secrets para los workflows server-side.
+- El sitio **no accede a ninguna tabla**: solo invoca la RPC. Las tablas base tienen RLS activo y no conceden privilegios a `anon`.
+- La peticion se hace con `credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-store"` y un corte de 12 s con `AbortController`.
+- Una respuesta no-JSON, con HTTP distinto de 200 o sin el listado de miembros se trata como error: se muestra el mensaje i18n y **no** se muestran datos obsoletos. No hay copia local de respaldo.
+- Los textos remotos (nombres, roles) se insertan con `textContent`, nunca con `innerHTML`.
+
+### Fixed (correcciones detectadas con los datos reales)
+- `alliance_members.rank_code` no guarda 1–5 sino el rango codificado como **100 + R** (101 = R1 … 105 = R5). La funcion RPC lo decodifica a 1–5; sin esa conversion la columna Clase pintaba `R104` en vez de `R4`.
+- La Diosa de la Alianza aparece ahora en la base de datos como `ʍìʍì` (U+028D, U+00EC), con otros caracteres que su nombre anterior `-ɯıɯı-`. `GODDESS_NAMES` conserva **ambos** nombres para que el corazon escarlata siga apareciendo ante un cambio de nombre de cuenta. El dato estable es su rol **Mini Boss**.
+- El workflow `.github/workflows/sync-points-alliance-duel.yml` (nuevo) migra el historico `.legacy/workflow/sync-points-alliance-duel.yml`: escribe en `public.alliance_duel` con `player_id` y `week_code` (YYSS), actualiza el registro del jugador si ya existe para esa semana, conserva 10 semanas por jugador y procesa las capturas de una en una para que un fallo no tire el lote entero. Sin el, `alliance_duel` queda vacia y la columna Duelo Alianza muestra 0.00M en todos los miembros.
+- La funcion RPC se creo en el esquema `public`, que ya esta expuesto en Data API: **no requiere modificar *Settings → API → Exposed schemas*** ni enviar la cabecera `Content-Profile`.
+
+### Added (clase, atenuado y seguridad)
+- La columna **Clase** toma ahora su valor de `alliance_members.rank_label`, que ya viene formateado (`R1`…`R5`): el sitio lo presenta tal cual y **deja de anteponer la letra**. `rank_code` se conserva, decodificado, solo para uso interno (lider R5, exclusion de Grandes Guerreros y ordenacion). El cambio se aplica en Miembros, Grandes Guerreros y su pie de lideres.
+- Las celdas con valor **cero o negativo** se atenuan en gris claro `#ddd` con la clase `alliance-value-zero`: Duelo Alianza, Donacion, Bajas y Actividad. En Donacion manda el **Donado**: un acumulado positivo con donacion cero atenua la celda entera. Un valor nulo no se atenua: la celda queda vacia.
+- La funcion RPC pasa a pertenecer al rol `uxm_rpc_owner` (`nologin noinherit nobypassrls`), con `SELECT` limitado a las columnas publicas y politicas RLS propias. Si el propietario fuera `postgres`, una futura modificacion insegura tendria acceso a todo el proyecto.
+- La consulta en el servidor declara `statement_timeout = '5s'`: el timeout del navegador cancelaba la espera, este cancela el trabajo en PostgreSQL.
+- La peticion declara `redirect: "error"`: sin eso, la cabecera `apikey` podria viajar a otro origen tras una redireccion.
+- La respuesta se valida antes de renderizar (tipos, cantidad de miembros y longitudes). Un dato malformado invalida la respuesta completa: se muestra el error, nunca una tabla a medias.
+- En consola se registra solo el codigo HTTP del fallo: nunca el cuerpo de la respuesta, la clave ni trazas internas.
+- Se elimina la variante de la funcion en el esquema `api`, que la pagina no usaba y que solo ampliaba superficie.
+
+### Changed (retirados y pruebas)
+- Al retirar a un miembro, el workflow pone `retired = true` y deja a NULL `leader`, `rank_label` y `rank_code`. `joined` se conserva. Si el jugador vuelve, los rangos se restauran desde la API pero el rol especial no: hay que reasignarlo a mano.
+- `tests/helpers/alliance-dom-harness.cjs`: el arnes simula la respuesta de la RPC sin red, con escenarios de fallo de red, error HTTP, cuerpo no-JSON, forma inesperada, tipos incorrectos, listado vacio, sin donacion, sin rol y sin etiqueta de clase. Expone las clases de celda de ambas tablas.
+- `tests/alliance-members.test.cjs`: reescrito sobre el fixture de la RPC, con comprobaciones de origen de datos y seguridad (ausencia de claves privilegiadas, uso de `apikey`, sin credenciales, con timeout, sin redirecciones, sin cabecera `Content-Profile`, decodificacion del rango, rol de minimo privilegio y reconocimiento de la Diosa) y verificacion del script SQL y del workflow de retirada.
+
 ## [261217a] - 2026-12-17
 
 ### Added (diseno responsive y espaciado)
