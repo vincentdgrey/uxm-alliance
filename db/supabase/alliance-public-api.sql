@@ -153,16 +153,26 @@ $$;
 
 grant usage on schema public to uxm_rpc_owner;
 
+-- Permite a postgres asumir el rol durante el despliegue.
+--
+-- `set true` habilita el `SET ROLE` de la seccion 6.
+-- `inherit true` es necesario para que postgres pueda modificar los
+-- permisos por defecto del rol: `ALTER DEFAULT PRIVILEGES FOR ROLE x`
+-- exige que la sesion tenga los privilegios de `x`, y una membresia con
+-- `inherit false` no cumple esa comprobacion (error 42501
+-- `permission denied to change default privileges`).
+--
+-- El rol sigue sin `login` ni `bypassrls`, y la membresia se retira al
+-- final del despliegue.
+grant uxm_rpc_owner to postgres with set true, inherit true;
+
 -- La funcion de la Alianza se crea bajo este rol (seccion 6), asi que sus
 -- permisos por defecto son los suyos: las funciones nuevas que cree exigiran
 -- tambien un GRANT explicito para poder invocarse.
+--
+-- Requiere la membresia con `inherit true` de la linea anterior.
 alter default privileges for role uxm_rpc_owner in schema public
   revoke execute on functions from anon, authenticated;
-
--- Permite a postgres asumir temporalmente el rol durante el despliegue.
--- `inherit false` evita que herede sus privilegios; `set true` es lo que
--- habilita el `SET ROLE` de la seccion siguiente.
-grant uxm_rpc_owner to postgres with set true, inherit false;
 
 -- Necesario para crear o reemplazar la funcion en el esquema public.
 grant create on schema public to uxm_rpc_owner;
@@ -443,10 +453,15 @@ grant execute on function public.get_uxm_alliance_page() to anon;
 --    permisos temporales.
 --
 --    La funcion conserva como propietario `uxm_rpc_owner`. Lo que se retira
---    es solo la posibilidad de que `postgres` asuma ese rol y de que el rol
---    pueda crear objetos en el esquema public.
+--    es la membresia que permitia a `postgres` asumir ese rol y el permiso
+--    para crear objetos en el esquema public.
 --
---    En una reaplicacion del script, los `grant` de la seccion 5 se hacen
+--    La membresia temporal con `inherit true` es imprescindible para
+--    `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` (seccion 5), pero
+--    queda revocada al terminar: el rol vuelve a ser inalcanzable para
+--    `postgres` y la unica via de lectura sigue siendo la RPC publica.
+--
+--    En una reaplicacion del script, el `grant` de la seccion 5 se hace
 --    de nuevo antes del `SET ROLE`, de modo que el flujo sigue siendo
 --    idempotente.
 --
