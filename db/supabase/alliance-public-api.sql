@@ -198,9 +198,12 @@ members as (
     and coalesce(m.retired, false) = false
 ),
 -- Rol del jugador: descripcion de options_code para la familia de leaders.
+-- `code` y `alliance_members.leader` no siempre comparten tipo: el primero
+-- puede ser numerico y el segundo texto ("leader", "diplomatic"...). La
+-- union se hace sobre el texto para que funcione en ambos casos.
 roles as (
   select
-    o.code,
+    o.code::text as code,
     o.description
   from public.options_code o
   where o.options = 'leaders'
@@ -294,7 +297,7 @@ payload_members as (
   left join tech t on t.player_id = m.player_id
   left join duel d on d.player_id = m.player_id
   left join active a on a.player_id = m.player_id
-  left join roles r on r.code = m.leader
+  left join roles r on r.code = m.leader::text
 ),
 meta as (
   select
