@@ -1415,11 +1415,36 @@ test("la funcion pertenece a un rol de minimo privilegio", () => {
 
   /* El rol no puede iniciar sesion ni ignorar RLS. */
   assert.match(sql, /create role uxm_rpc_owner nologin noinherit nobypassrls/);
-  assert.match(sql, /alter function public\.get_uxm_alliance_page\(\) owner to uxm_rpc_owner/);
 
   /* Y solo recibe SELECT sobre las columnas publicas. */
   assert.match(sql, /grant select \(player_id, name, rank_label, rank_code/);
   assert.match(sql, /create policy uxm_rpc_read_members on public\.alliance_members/);
+});
+
+test("la funcion se crea bajo el rol limitado, sin transferir el propietario", () => {
+  const sql = read("db/supabase/alliance-public-api.sql");
+
+  /* `ALTER FUNCTION ... OWNER TO` falla con `42501: must be able to SET ROLE`
+     porque PostgreSQL 16+ devuelve al creador el rol con SET FALSE. La
+     funcion se crea directamente bajo el rol con SET ROLE. */
+  assert.doesNotMatch(sql, /alter function public\.get_uxm_alliance_page\(\) owner to/);
+  assert.match(sql, /set role uxm_rpc_owner;/);
+
+  /* El despliegue concede temporalmente lo necesario y lo retira al final. */
+  assert.match(sql, /grant uxm_rpc_owner to postgres with set true, inherit false/);
+  assert.match(sql, /grant create on schema public to uxm_rpc_owner/);
+  assert.match(sql, /reset role;/);
+  assert.match(sql, /revoke create on schema public from uxm_rpc_owner/);
+  assert.match(sql, /revoke uxm_rpc_owner from postgres/);
+
+  /* El orden importa: el SET ROLE va antes de crear la funcion y el reset
+     despues. */
+  const setRole = sql.indexOf("set role uxm_rpc_owner;");
+  const createFn = sql.indexOf("create or replace function public.get_uxm_alliance_page()");
+  const resetRole = sql.indexOf("reset role;");
+
+  assert.ok(setRole < createFn, "el rol se asume antes de crear la funcion");
+  assert.ok(createFn < resetRole, "la sesion vuelve a postgres despues de crearla");
 });
 
 test("no queda una variante de la funcion en otro esquema", () => {
