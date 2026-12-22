@@ -1,5 +1,13 @@
 # Changelog
 
+## [261222c] - 2026-12-22
+
+### Fixed (error 42501 al revocar los permisos por defecto del rol)
+- `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` fallaba con `42501: permission denied to change default privileges`: la sentencia exige que la sesion tenga los **privilegios de** el rol indicado, y una membresia con `inherit false` no cumple la comprobacion.
+- La membresia temporal de `postgres` en el rol pasa a `with set true, inherit true` y se concede **antes** de la sentencia, que ahora se ejecuta correctamente. Se revoca al final del despliegue, asi que el rol vuelve a ser inalcanzable para `postgres`.
+- El rol conserva `nologin` y `nobypassrls`: la membresia temporal no altera las garantias de la funcion ni permite que nadie se conecte con el.
+- El runbook documenta el error, su causa y la secuencia completa del despliegue.
+
 ## [261222b] - 2026-12-22
 
 ### Fixed (error 42501 al desplegar la API)

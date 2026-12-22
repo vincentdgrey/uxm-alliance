@@ -51,11 +51,17 @@ con `SET FALSE`, por lo que esa sentencia falla con
 
 En su lugar, el despliegue:
 
-1. concede temporalmente `uxm_rpc_owner` a `postgres` con `set true, inherit false`,
-2. concede `create on schema public` al rol,
-3. hace `set role uxm_rpc_owner` y crea o reemplaza la función,
-4. aplica los permisos de ejecución como propietario,
-5. hace `reset role` y retira los dos permisos temporales.
+1. concede temporalmente `uxm_rpc_owner` a `postgres` con `set true, inherit true`,
+2. revoca los permisos por defecto de las funciones de ese rol,
+3. concede `create on schema public` al rol,
+4. hace `set role uxm_rpc_owner` y crea o reemplaza la función,
+5. aplica los permisos de ejecución como propietario,
+6. hace `reset role` y retira los dos permisos temporales.
+
+El paso 1 necesita `inherit true`: `ALTER DEFAULT PRIVILEGES FOR ROLE x` exige que
+la sesión tenga los privilegios de `x`, y una membresia con `inherit false` falla con
+`42501: permission denied to change default privileges`. El rol sigue sin `login` ni
+`bypassrls`, y la membresia se retira al terminar.
 
 El flujo es idempotente: al reaplicar el script, los permisos temporales se conceden
 de nuevo antes del `SET ROLE`.
@@ -172,6 +178,7 @@ Debe responder `401` o `403`.
 
 | Error | Causa | Solución |
 |---|---|---|
+| `42501: permission denied to change default privileges` | `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` exige que la sesión tenga los **privilegios de** ese rol, y una membresia con `inherit false` no cumple la comprobación. | El script concede la membresia con `set true, **inherit true**` **antes** de la sentencia, y la revoca al terminar. |
 | `42501: must be able to SET ROLE "uxm_rpc_owner"` | El script intentaba cambiar el propietario con `ALTER FUNCTION ... OWNER TO`. PostgreSQL 16+ devuelve al creador el rol con `SET FALSE`, así que `postgres` no puede asumirlo. | La versión vigente **crea la función directamente bajo el rol** con `SET ROLE uxm_rpc_owner`, y retira los permisos temporales al terminar. No hace falta ninguna transferencia de propietario. |
 | `42501: permission denied for schema public` | El rol no tenía `CREATE` en el esquema donde vive la función. | El script concede `create on schema public` a `uxm_rpc_owner` antes del `SET ROLE` y lo revoca después. |
 | `PGRST106` · *Invalid schema: api* | Se envía `Content-Profile: api` pero `api` no está entre los esquemas expuestos. | Elimina la cabecera `Content-Profile` del código (usa el esquema `public`) **o** añade `api` a *Settings → API → Exposed schemas*. |
