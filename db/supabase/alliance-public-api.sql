@@ -26,10 +26,11 @@
 --      directo a las tablas base.
 --   3. Permisos por defecto: las tablas nuevas no se exponen solas.
 --   4. Indices de apoyo.
---   5. La funcion publica de solo lectura.
---   6. Permisos de ejecucion: solo `anon`.
---   7. Propietario de minimo privilegio (`uxm_rpc_owner`).
---   8. Verificaciones manuales.
+--   5. Rol de minimo privilegio (`uxm_rpc_owner`) y sus permisos.
+--   6. La funcion, creada bajo ese rol (`SET ROLE`).
+--   7. Permisos de ejecucion: solo `anon`.
+--   8. Cierre: se vuelve a `postgres` y se retiran los permisos temporales.
+--   9. Verificaciones manuales.
 --
 -- No hay esquema `api` propio: la funcion vive en `public`, que ya esta
 -- expuesto en Data API, y no requiere tocar el panel.
@@ -121,7 +122,105 @@ create index if not exists options_code_options_idx
   on public.options_code (options, code);
 
 -- ---------------------------------------------------------------------------
--- 5. Funcion publica de solo lectura.
+-- 5. Rol de minimo privilegio para la funcion.
+--
+--    La funcion es `SECURITY DEFINER`: se ejecuta con los privilegios de su
+--    propietario. Si el propietario fuera `postgres`, una futura modificacion
+--    insegura tendria acceso a todo el proyecto. Por eso la funcion se crea
+--    directamente con un rol dedicado como propietario:
+--
+--      - `nologin`        : nadie puede iniciar sesion con el.
+--      - `noinherit`      : no hereda privilegios de otros roles.
+--      - `nobypassrls`    : RLS le sigue aplicando (a diferencia de `postgres`).
+--
+--    El rol solo recibe `SELECT` sobre las columnas publicas de las tablas
+--    que la funcion necesita, y las politicas RLS lo acotan a la Alianza UXM
+--    y a la familia de roles `leaders`.
+--
+--    La funcion NO se crea como `postgres` y luego se le cambia el
+--    propietario: ese `ALTER FUNCTION ... OWNER TO` falla con
+--    `42501: must be able to SET ROLE "uxm_rpc_owner"`, porque PostgreSQL 16+
+--    devuelve al creador el rol con `SET FALSE`. En su lugar se crea
+--    directamente bajo el rol, con `SET ROLE`.
+-- ---------------------------------------------------------------------------
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'uxm_rpc_owner') then
+    create role uxm_rpc_owner nologin noinherit nobypassrls;
+  end if;
+end
+$$;
+
+grant usage on schema public to uxm_rpc_owner;
+
+-- La funcion de la Alianza se crea bajo este rol (seccion 6), asi que sus
+-- permisos por defecto son los suyos: las funciones nuevas que cree exigiran
+-- tambien un GRANT explicito para poder invocarse.
+alter default privileges for role uxm_rpc_owner in schema public
+  revoke execute on functions from anon, authenticated;
+
+-- Permite a postgres asumir temporalmente el rol durante el despliegue.
+-- `inherit false` evita que herede sus privilegios; `set true` es lo que
+-- habilita el `SET ROLE` de la seccion siguiente.
+grant uxm_rpc_owner to postgres with set true, inherit false;
+
+-- Necesario para crear o reemplazar la funcion en el esquema public.
+grant create on schema public to uxm_rpc_owner;
+
+-- Columnas publicas de cada tabla. Nada mas es legible por el rol.
+grant select (player_id, name, rank_label, rank_code, power, kills, level,
+              updated_at, leader, alliance_id, retired)
+  on public.alliance_members to uxm_rpc_owner;
+
+grant select (player_id, daily_tech, created_at, uuid)
+  on public.alliance_tech to uxm_rpc_owner;
+
+grant select (player_id, points, week_code, update, created_at, uuid)
+  on public.alliance_duel to uxm_rpc_owner;
+
+grant select (player_id, week_active, week_code, update, created_at, uuid)
+  on public.alliance_active to uxm_rpc_owner;
+
+grant select (code, options, description)
+  on public.options_code to uxm_rpc_owner;
+
+-- Politicas RLS del rol: se suma a las que ya tuviera la tabla.
+drop policy if exists uxm_rpc_read_members on public.alliance_members;
+create policy uxm_rpc_read_members on public.alliance_members
+  for select to uxm_rpc_owner
+  using (alliance_id = 50358851 and coalesce(retired, false) = false);
+
+drop policy if exists uxm_rpc_read_tech on public.alliance_tech;
+create policy uxm_rpc_read_tech on public.alliance_tech
+  for select to uxm_rpc_owner
+  using (player_id in (
+    select m.player_id from public.alliance_members m
+    where m.alliance_id = 50358851
+  ));
+
+drop policy if exists uxm_rpc_read_duel on public.alliance_duel;
+create policy uxm_rpc_read_duel on public.alliance_duel
+  for select to uxm_rpc_owner
+  using (player_id in (
+    select m.player_id from public.alliance_members m
+    where m.alliance_id = 50358851
+  ));
+
+drop policy if exists uxm_rpc_read_active on public.alliance_active;
+create policy uxm_rpc_read_active on public.alliance_active
+  for select to uxm_rpc_owner
+  using (player_id in (
+    select m.player_id from public.alliance_members m
+    where m.alliance_id = 50358851
+  ));
+
+drop policy if exists uxm_rpc_read_options on public.options_code;
+create policy uxm_rpc_read_options on public.options_code
+  for select to uxm_rpc_owner
+  using (options = 'leaders');
+
+-- ---------------------------------------------------------------------------
+-- 6. Funcion publica de solo lectura.
 --
 --    Devuelve un unico JSON con los miembros ya vinculados y las semanas
 --    utilizadas, para que el sitio no tenga que hacer joins ni conocer los
@@ -141,7 +240,12 @@ create index if not exists options_code_options_idx
 --      - Solo SELECT y solo columnas publicas.
 --      - `statement_timeout` acota la consulta en el servidor: el timeout del
 --        navegador cancela la espera, este cancela el trabajo en PostgreSQL.
+--
+--    Se crea bajo `SET ROLE uxm_rpc_owner` para que la funcion nazca ya con
+--    ese propietario, sin necesidad de transferirlo despues.
 -- ---------------------------------------------------------------------------
+set role uxm_rpc_owner;
+
 create or replace function public.get_uxm_alliance_page()
 returns jsonb
 language sql
@@ -323,121 +427,61 @@ cross join payload_members;
 $$;
 
 -- ---------------------------------------------------------------------------
--- 6. Permisos de ejecucion: solo `anon`, nunca `PUBLIC`.
+-- 7. Permisos de ejecucion: solo `anon`, nunca `PUBLIC`.
 --
 --    Postgres concede EXECUTE a PUBLIC por defecto en toda funcion nueva.
 --    Sin estos revoke, cualquier rol del proyecto podria invocarla.
+--
+--    Se aplican con el rol de la funcion como propietario actual.
 -- ---------------------------------------------------------------------------
 revoke all on function public.get_uxm_alliance_page() from public;
 revoke all on function public.get_uxm_alliance_page() from anon, authenticated;
 grant execute on function public.get_uxm_alliance_page() to anon;
 
 -- ---------------------------------------------------------------------------
--- 7. Propietario de minimo privilegio para la funcion.
+-- 8. Cierre del despliegue: se vuelve a `postgres` y se retiran los
+--    permisos temporales.
 --
---    La funcion es `SECURITY DEFINER`: se ejecuta con los privilegios de su
---    propietario. Si el propietario fuera `postgres`, una futura modificacion
---    insegura tendria acceso a todo el proyecto. Por eso la funcion pertenece
---    a un rol dedicado:
+--    La funcion conserva como propietario `uxm_rpc_owner`. Lo que se retira
+--    es solo la posibilidad de que `postgres` asuma ese rol y de que el rol
+--    pueda crear objetos en el esquema public.
 --
---      - `nologin`        : nadie puede iniciar sesion con el.
---      - `noinherit`      : no hereda privilegios de otros roles.
---      - `nobypassrls`    : RLS le sigue aplicando (a diferencia de `postgres`).
+--    En una reaplicacion del script, los `grant` de la seccion 5 se hacen
+--    de nuevo antes del `SET ROLE`, de modo que el flujo sigue siendo
+--    idempotente.
 --
---    El rol solo recibe `SELECT` sobre las columnas publicas de las tablas
---    que la funcion necesita, y las politicas RLS lo acotan a la Alianza UXM
---    y a la familia de roles `leaders`.
+--    Si una ejecucion anterior quedara con el rol asumido, `reset role;`
+--    devuelve la sesion a `postgres`.
 -- ---------------------------------------------------------------------------
-do $$
-begin
-  if not exists (select 1 from pg_roles where rolname = 'uxm_rpc_owner') then
-    create role uxm_rpc_owner nologin noinherit nobypassrls;
-  end if;
-end
-$$;
+reset role;
 
-grant usage on schema public to uxm_rpc_owner;
-
--- Columnas publicas de cada tabla. Nada mas es legible por el rol.
-grant select (player_id, name, rank_label, rank_code, power, kills, level,
-              updated_at, leader, alliance_id, retired)
-  on public.alliance_members to uxm_rpc_owner;
-
-grant select (player_id, daily_tech, created_at, uuid)
-  on public.alliance_tech to uxm_rpc_owner;
-
-grant select (player_id, points, week_code, update, created_at, uuid)
-  on public.alliance_duel to uxm_rpc_owner;
-
-grant select (player_id, week_active, week_code, update, created_at, uuid)
-  on public.alliance_active to uxm_rpc_owner;
-
-grant select (code, options, description)
-  on public.options_code to uxm_rpc_owner;
-
--- Politicas RLS del rol: se suma a las que ya tuviera la tabla.
-drop policy if exists uxm_rpc_read_members on public.alliance_members;
-create policy uxm_rpc_read_members on public.alliance_members
-  for select to uxm_rpc_owner
-  using (alliance_id = 50358851 and coalesce(retired, false) = false);
-
-drop policy if exists uxm_rpc_read_tech on public.alliance_tech;
-create policy uxm_rpc_read_tech on public.alliance_tech
-  for select to uxm_rpc_owner
-  using (player_id in (
-    select m.player_id from public.alliance_members m
-    where m.alliance_id = 50358851
-  ));
-
-drop policy if exists uxm_rpc_read_duel on public.alliance_duel;
-create policy uxm_rpc_read_duel on public.alliance_duel
-  for select to uxm_rpc_owner
-  using (player_id in (
-    select m.player_id from public.alliance_members m
-    where m.alliance_id = 50358851
-  ));
-
-drop policy if exists uxm_rpc_read_active on public.alliance_active;
-create policy uxm_rpc_read_active on public.alliance_active
-  for select to uxm_rpc_owner
-  using (player_id in (
-    select m.player_id from public.alliance_members m
-    where m.alliance_id = 50358851
-  ));
-
-drop policy if exists uxm_rpc_read_options on public.options_code;
-create policy uxm_rpc_read_options on public.options_code
-  for select to uxm_rpc_owner
-  using (options = 'leaders');
-
--- La funcion pasa a ser de ese rol: ejecuta sus consultas con sus
--- privilegios y con RLS, nunca con los de `postgres`.
-alter function public.get_uxm_alliance_page() owner to uxm_rpc_owner;
+revoke create on schema public from uxm_rpc_owner;
+revoke uxm_rpc_owner from postgres;
 
 -- ---------------------------------------------------------------------------
--- 8. Verificacion final (ejecutar a mano).
+-- 9. Verificacion final (ejecutar a mano).
 --
---    8.1 Con la Publishable Key, el acceso directo a las tablas debe fallar:
+--    9.1 Con la Publishable Key, el acceso directo a las tablas debe fallar:
 --      curl -s -o /dev/null -w '%{http_code}\n' \
 --        "$SUPABASE_URL/rest/v1/alliance_members?select=name" \
 --        -H "apikey: $PUBLISHABLE_KEY"
 --      -> 401 o 403 (no 200).
 --
---    8.2 La RPC debe devolver el JSON publico:
+--    9.2 La RPC debe devolver el JSON publico:
 --      curl -s "$SUPABASE_URL/rest/v1/rpc/get_uxm_alliance_page" \
 --        -X POST -H "apikey: $PUBLISHABLE_KEY" \
 --        -H "Content-Type: application/json" -d '{}' | head -c 800
 --      -> objeto con activityWeekCode, duelWeekCode, members[] y, en cada
 --         miembro, `rank` (numero) y `rankLabel` (texto).
 --
---    8.3 La escritura directa debe fallar:
+--    9.3 La escritura directa debe fallar:
 --      curl -s -o /dev/null -w '%{http_code}\n' -X POST \
 --        "$SUPABASE_URL/rest/v1/visitors" \
 --        -H "apikey: $PUBLISHABLE_KEY" -H "Content-Type: application/json" \
 --        -d '{"page_url":"x"}'
 --      -> 401 o 403.
 --
---    8.4 El propietario de la funcion debe ser el rol limitado:
+--    9.4 El propietario de la funcion debe ser el rol limitado:
 --      select p.proname, r.rolname, r.rolbypassrls, r.rolcanlogin
 --      from pg_proc p
 --      join pg_namespace n on n.oid = p.pronamespace
@@ -445,5 +489,11 @@ alter function public.get_uxm_alliance_page() owner to uxm_rpc_owner;
 --      where p.proname = 'get_uxm_alliance_page';
 --      -> rolname = uxm_rpc_owner, rolbypassrls = false, rolcanlogin = false.
 --
---    8.5 Revisar el Security Advisor del panel: sin hallazgos criticos.
+--    9.5 La sesion debe haber vuelto a `postgres` y el rol no debe poder
+--         crear objetos en el esquema public:
+--      select current_user;
+--      select has_schema_privilege('uxm_rpc_owner', 'public', 'CREATE');
+--      -> current_user = postgres; la segunda consulta = false.
+--
+--    9.6 Revisar el Security Advisor del panel: sin hallazgos criticos.
 -- ---------------------------------------------------------------------------
