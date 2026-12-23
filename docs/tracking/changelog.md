@@ -1,5 +1,14 @@
 # Changelog
 
+## [261223a] - 2026-12-23
+
+### Changed (i18n de la subpágina Alianza)
+- `allianceWarriorsMessage` conserva literal la edición manual en español («Los diez mejores jugadores del Duelo de Alianza de la semana pasada, se destacan los 6 mayores puntajes a quienes se les otorga el Corazón Escarlata UXM») y se traduce con esa redacción a los otros diez idiomas (`en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr` y `pl`).
+- Los cinco encabezados de Grandes Guerreros que estaban en inglés en todos los idiomas (`allianceWarriorsColumnRank`, `allianceWarriorsColumnPlayer`, `allianceWarriorsColumnClass`, `allianceWarriorsColumnActivity` y `allianceWarriorsColumnPoints`) se traducen en los once idiomas. En español son `Posición`, `Jugador`, `Clase`, `Actividad` y `Puntos de Duelo`: `Posición` indica el puesto recalculado (1–10) y `Clase` el rango `R1`–`R5`.
+- `zh` deja de mezclar inglés en `allianceWarriorsTitle` («伟大战士») y `allianceWarriorsEmpty` («尚未加载伟大战士的数据。»).
+- Se eliminan las declaraciones duplicadas de `allianceMembersTotalPlayers` y `allianceGoddessLabel` en `texts.es` (cada clave conserva un único valor idéntico).
+- Se actualizan `tests/alliance-members.test.cjs` y `docs/core/project-rules.md`.
+
 ## [261222c] - 2026-12-22
 
 ### Fixed (error 42501 al revocar los permisos por defecto del rol)
