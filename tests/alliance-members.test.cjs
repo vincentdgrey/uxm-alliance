@@ -485,7 +485,39 @@ test("los encabezados de la mini tabla se traducen", async () => {
   const { registry } = await runScenario({});
 
   assert.deepEqual(readWarriorHeaders(registry),
-    ["Rank", "Player", "Rol", "Duel Points", "Donación", "Activity", "Class"]);
+    ["Posición", "Jugador", "Rol", "Puntos de Duelo", "Donación", "Actividad", "Clase"]);
+});
+
+test("allianceWarriorsMessage y las columnas se traducen en los once idiomas", () => {
+  const vm = require("node:vm");
+  const context = { window: { I18N: {} } };
+  vm.createContext(context);
+  vm.runInContext(read("js/i18n/alliance/i18n.js"), context);
+
+  const i18n = context.window.I18N;
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const columnKeys = [
+    "allianceWarriorsColumnRank", "allianceWarriorsColumnPlayer", "allianceWarriorsColumnRole",
+    "allianceWarriorsColumnClass", "allianceWarriorsColumnActivity",
+    "allianceWarriorsColumnPoints", "allianceWarriorsColumnDonation"
+  ];
+
+  for (const lang of languages) {
+    assert.ok(i18n[lang].allianceWarriorsMessage.includes("6"), lang + " conserva la cifra 6");
+    assert.ok(i18n[lang].allianceWarriorsMessage.includes("UXM"), lang + " conserva UXM");
+    for (const key of columnKeys) {
+      assert.equal(typeof i18n[lang][key], "string", lang + "/" + key);
+      assert.ok(i18n[lang][key].trim().length > 0, lang + "/" + key + " no debe estar vacia");
+    }
+    if (lang !== "es") {
+      assert.notEqual(i18n[lang].allianceWarriorsMessage, i18n.es.allianceWarriorsMessage,
+        lang + " no debe heredar el mensaje en español");
+    }
+  }
+
+  assert.notEqual(i18n.es.allianceWarriorsColumnRank, i18n.es.allianceWarriorsColumnClass);
+  assert.equal(i18n.zh.allianceWarriorsTitle, "伟大战士");
+  assert.doesNotMatch(i18n.zh.allianceWarriorsEmpty, /Great Warriors/);
 });
 
 test("los grandes guerreros excluyen el rango R5 y los jugadores reservados", async () => {
@@ -978,7 +1010,7 @@ test("las columnas de Grandes Guerreros siguen el orden solicitado", () => {
   return runScenario({}).then(({ registry: reg }) => {
     const rows = readWarriorRows(reg);
 
-    /* Rank, Player, Rol, Duel Points, Donacion, Activity y Class. */
+    /* Posicion, Jugador, Rol, Puntos de Duelo, Donacion, Actividad y Clase. */
     assert.deepEqual(rows[0], ["1", "PlagueSurvivor1", "Diplomat", "62.79M", "11.20K / 0.01M", "405", "R4"]);
     assert.deepEqual(rows[9], ["10", "Queenie98", "", "10.21M", "7.55K / 0.01M", "", "R4"]);
   });
