@@ -797,21 +797,23 @@ Reglas:
 
 - La mini tabla se construye a partir de los mismos datos de la tabla de Miembros: no vuelve a pedir los datos ni duplica la vinculación.
 - La tabla declara `class="alliance-table alliance-warriors-table"`. Sus celdas usan el prefijo `alliance-warriors-cell-*`, propio de esta tabla.
-- Las tres ultimas columnas, **Duel Points**, **Activity** y **Class**, se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas. `Rank` queda centrado y `Player` y `Rol` a la izquierda.
+- La descripción de la sección (`allianceWarriorsMessage`) conserva literal la redacción manual española: «Los diez mejores jugadores del Duelo de Alianza de la semana pasada, se destacan los 6 mayores puntajes a quienes se les otorga el Corazón Escarlata UXM». Ese texto es la fuente y se propaga a los otros diez idiomas con la mención de los **6 mayores puntajes** destacados y del **Corazón Escarlata UXM** (`6` y `UXM` se conservan en todos).
+- Las columnas **Puntos de Duelo**, **Donación**, **Actividad** y **Clase** se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas correspondientes. `Posición` queda centrada y `Jugador` y `Rol` a la izquierda.
 - La selección descarta, en este orden:
   1. Los miembros con `rank === 5` (constante `WARRIORS_EXCLUDED_RANK`).
   2. Los jugadores reservados de `WARRIORS_EXCLUDED_NAMES`: `VıиceитÐGяey`, `ShardExchangeBank`, `NathanianFlintt` y `HiCortana`.
   3. Los miembros sin puntos del Duelo de Alianza (`duelPoints > 0`).
 - Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del listado.
-- La columna **Rank** de la mini tabla es la posición recalculada dentro de Grandes Guerreros, **no** la posición original del evento.
-- Las columnas son, en este orden, `Rank`, `Player`, **`Role`**, `Duel Points`, `Donación`, `Activity` y `Class`. La columna **Class** muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
+- La columna **Posición** (`allianceWarriorsColumnRank`) de la mini tabla es la posición recalculada dentro de Grandes Guerreros (1–10), **no** la posición original del evento ni la clase del jugador.
+- Las columnas en español son, en este orden, `Posición`, `Jugador`, `Rol`, `Puntos de Duelo`, `Donación`, `Actividad` y `Clase` (orden de `WARRIORS_COLUMNS`). La columna **Clase** (`allianceWarriorsColumnClass`) muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
+- Las etiquetas de las siete columnas se traducen en los **once idiomas** mediante `allianceWarriorsColumnRank`, `allianceWarriorsColumnPlayer`, `allianceWarriorsColumnRole`, `allianceWarriorsColumnClass`, `allianceWarriorsColumnActivity`, `allianceWarriorsColumnPoints` y `allianceWarriorsColumnDonation`, sin valores heredados por defecto. `Posición` (`Rank`, `Posição`, `Posizione`, `Platzierung`, `Position`, `順位`, `Место`, `排名`, `Sıralama`, `Pozycja`) se distingue siempre de `Clase` en cada idioma. En `zh`, `allianceWarriorsTitle` es «伟大战士» y `allianceWarriorsEmpty` es «尚未加载伟大战士的数据。», sin restos de «Great Warriors».
 - **El orden de las columnas se define una sola vez**, en `WARRIORS_COLUMNS` de `js/alliance.js`. Esa lista declara, para cada columna, su clave, su encabezado y su clase de celda; los encabezados se colocan por posición y las celdas se generan recorriendo la misma lista. Así el encabezado y su dato **no pueden quedar desalineados**, aunque el HTML se actualice por separado.
 - Ese orden se mantiene en el cuerpo y en el pie de líderes adicionales, de modo que las filas del pie queden alineadas con las columnas.
 - La columna **Rol** muestra el papel del jugador en la Alianza, tomado de `options_code.description` a través de `alliance_members.leader`. Los valores se muestran tal como vienen, sin traducir.
 - La mini tabla es estática: no ofrece controles de ordenación y conserva siempre el orden por puntos descendentes.
 - El rol es **opcional**: si la base de datos no devuelve descripción, la tabla y el resto de la página siguen funcionando, con la columna Rol y el pie de líderes vacíos.
 - Los diez jugadores de la mini tabla **no llevan bandera**. Los seis primeros (`WARRIORS_HIGHLIGHT_COUNT`) se destacan con el **corazón escarlata ♥** (`U+2665`, equivalente a `&#9829;`, `&#x2665;` y `&heartsuit;`) delante de su nombre.
-- La celda de esos seis primeros recibe la clase `alliance-warrior-chosen`, y también la celda de **Duel Points** de esas mismas filas: el corazón, el nombre y los puntos usan `var(--hot)` (`#df1b1b`) y comparten una sombra `text-shadow` que les da relieve.
+- La celda de esos seis primeros recibe la clase `alliance-warrior-chosen`, y también la celda de **Puntos de Duelo** de esas mismas filas: el corazón, el nombre y los puntos usan `var(--hot)` (`#df1b1b`) y comparten una sombra `text-shadow` que les da relieve.
 - La regla del destacado se limita a `.alliance-warriors-table tbody td.alliance-warrior-chosen` para no alcanzar a la tabla de Miembros.
 - El selector debe mantener la especificidad frente al color base de la celda: `.alliance-table tbody td.alliance-warrior-chosen`. Una regla suelta `.alliance-warrior-chosen` perdería contra `.alliance-table tbody td` y el texto se vería negro.
 - El icono del corazón tiene su propia clase `alliance-warrior-heart` y se muestra como la **imagen SVG local** `media/icon/heart-scarlet.svg`, aplicada como fondo del `span`. Por eso el icono lleva `filter: drop-shadow` en lugar de `text-shadow`: el SVG se dibuja como imagen y no admite sombra de texto.
@@ -856,8 +858,8 @@ Reglas:
 ### Lideres fuera de la mini tabla
 
 - Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías.
-- Cada fila muestra el nombre del jugador, su rol, sus **Duel Points** y su clase; la donación y la actividad quedan vacías.
-- Los **Duel Points** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla. Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
+- Cada fila muestra el nombre del jugador, su rol, sus **Puntos de Duelo** y su clase; la donación y la actividad quedan vacías.
+- Los **Puntos de Duelo** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla. Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
 - La celda del jugador lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`). Es decorativo y no altera el nombre.
 - El nombre se toma del listado de miembros, de modo que el jugador aparece con el nombre que declara `alliance_members.name`.
 - El orden sigue el del listado de miembros (poder descendente).
@@ -900,14 +902,14 @@ Reglas:
 
 | Columna | Condición |
 |---|---|
-| Duelo Alianza (y Duel Points) | `duelPoints <= 0` |
+| Duelo Alianza (y Puntos de Duelo) | `duelPoints <= 0` |
 | Donación | `contribution <= 0` |
 | Bajas | `kills <= 0` |
 | Actividad | `activity <= 0` |
 
 - **En Donación manda el Donado**: un acumulado positivo con donationsado cero atenúa la celda entera. La regla se apoya en `contribution`, nunca en `accumulate`.
 - Un valor **nulo** no se atenúa: la celda queda vacía, que es una cosa distinta que un cero.
-- La atenuación se aplica en **Miembros y Grandes Guerreros** (columnas Duel Points, Donación y Activity). El pie de líderes contiene celdas vacías y no cambia; el pie de totales conserva su estilo.
+- La atenuación se aplica en **Miembros y Grandes Guerreros** (columnas Puntos de Duelo, Donación y Actividad). El pie de líderes contiene celdas vacías y no cambia; el pie de totales conserva su estilo.
 - La ordenación sigue usando los valores brutos: la clase no altera el orden ni los vacíos al final.
 - La regla CSS usa el contexto de la celda (`.alliance-table tbody td.alliance-value-zero`) para imponerse al color base, y una regla específica para la fila del líder R5, que tiene más especificidad: el atenuado también se aplica allí.
 
