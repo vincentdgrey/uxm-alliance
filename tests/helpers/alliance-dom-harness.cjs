@@ -123,10 +123,15 @@ function buildDom() {
   for (const id of ["allianceMembersBody", "allianceMembersEmpty",
                     "allianceMembersUpdated", "allianceDuelUpdated",
                     "allianceWarriorsBody", "allianceWarriorsEmpty",
-                    "allianceMembersFoot", "allianceWarriorsFoot"]) {
+                    "allianceMembersFoot", "allianceWarriorsFoot",
+                    "allianceWarriorsLoading", "allianceMembersLoading"]) {
     registry[id] = makeElement("div");
     registry[id].id = id;
   }
+
+  /* Como en el HTML inicial: tablas y mensajes vacios ocultos, carga visible. */
+  registry.allianceMembersEmpty.hidden = true;
+  registry.allianceWarriorsEmpty.hidden = true;
 
   /* Los encabezados de la mini tabla de Grandes Guerreros. */
   for (const id of ["allianceWarriorsThRank", "allianceWarriorsThPlayer",
@@ -149,9 +154,11 @@ function buildDom() {
   registry["sel:.alliance-warriors-table thead tr"] = warriorsHeadRow;
 
   const table = makeElement("table");
+  table.hidden = true;
   registry["sel:.alliance-members-table"] = table;
 
   const warriorsTable = makeElement("table");
+  warriorsTable.hidden = true;
   registry["sel:.alliance-warriors-table"] = warriorsTable;
 
   /* Los botones de ordenacion se registran en el DOM. */
@@ -177,7 +184,9 @@ function buildDom() {
      emptyRole   : los miembros llegan sin rol (options_code sin vinculo).
      emptyRankLabel : los miembros llegan sin etiqueta de clase.
      leaderByRank : el lider se declara solo con rank_label R5.
-     snakeCase   : la respuesta usa los nombres de columna en snake_case. */
+     snakeCase   : la respuesta usa los nombres de columna en snake_case.
+     pending     : la peticion queda pendiente hasta llamar a `releaseFetch()`.
+     mutatePayload : funcion que modifica el payload antes de devolverlo. */
 function runScenario({
   lang = "es",
   fail = false,
@@ -190,9 +199,12 @@ function runScenario({
   emptyRole = false,
   emptyRankLabel = false,
   leaderByRank = false,
-  snakeCase = false
+  snakeCase = false,
+  pending = false,
+  mutatePayload = null
 } = {}) {
   const { doc, registry } = buildDom();
+  let releaseFetch = null;
 
   const context = {
     window: {},
@@ -205,6 +217,17 @@ function runScenario({
     clearTimeout,
     AbortController,
     fetch: (url, options) => {
+      if (pending) {
+        return new Promise((resolveFetch) => {
+          releaseFetch = () => resolveFetch({
+            ok: true,
+            status: 200,
+            headers: { get: () => "application/json" },
+            json: () => Promise.resolve(JSON.parse(read(FIXTURE_FILE)))
+          });
+        });
+      }
+
       if (fail) return Promise.reject(new Error("sin red"));
 
       if (failStatus) {
@@ -278,6 +301,10 @@ function runScenario({
         });
       }
 
+      if (typeof mutatePayload === "function") {
+        mutatePayload(payload);
+      }
+
       return Promise.resolve({
         ok: true,
         status: 200,
@@ -295,7 +322,12 @@ function runScenario({
 
   /* La carga de datos es asincrona: se resuelve el microtask y se espera un turno. */
   return new Promise((resolve) => {
-    setTimeout(() => resolve({ doc, registry, context }), 20);
+    setTimeout(() => resolve({
+      doc,
+      registry,
+      context,
+      releaseFetch: () => { if (releaseFetch) releaseFetch(); }
+    }), 20);
   });
 }
 
