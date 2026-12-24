@@ -152,6 +152,26 @@
   color: #ddd;
 }
 
+/* ---------- Color de la columna Donacion ---------- */
+/* Tres estados segun lo donado (contribution) y lo acumulado (accumulate).
+   Los selectores van acotados por tabla para no compartir reglas entre ellas.
+   En la fila del lider R5 no se aplica la clase y, ademas, la regla del lider
+   tiene mas especificidad, por lo que conserva su texto blanco. */
+.alliance-members-table tbody td.alliance-donation-positive,
+.alliance-warriors-table tbody td.alliance-donation-positive {
+  color: var(--steel-blue-500);
+}
+
+.alliance-members-table tbody td.alliance-donation-accumulate,
+.alliance-warriors-table tbody td.alliance-donation-accumulate {
+  color: var(--gray-text-c);
+}
+
+.alliance-members-table tbody td.alliance-donation-zero,
+.alliance-warriors-table tbody td.alliance-donation-zero {
+  color: var(--gray-text-f);
+}
+
 /* ---------- Tabla de Grandes Guerreros ---------- */
 /* Mini tabla compacta con los ocho mejores del Duelo de Alianza. */
 .alliance-warriors-table {
@@ -343,6 +363,29 @@
 }
 
 .alliance-empty[hidden] {
+  display: none;
+}
+
+/* ---------- Indicador de carga ---------- */
+.alliance-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 0;
+  color: var(--steel-blue-500);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.alliance-loading-icon {
+  display: inline-block;
+  width: 90px;
+  height: 18px;
+  flex: 0 0 auto;
+  background: url("../media/ani/svg/working.svg") center / contain no-repeat;
+}
+
+.alliance-loading[hidden] {
   display: none;
 }
 

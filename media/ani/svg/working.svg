@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24" fill="none">
+  <g transform="translate(12 12)">
+    <rect x="-8" y="-8" width="16" height="16" rx="0.4" fill="currentColor" opacity="0.22">
+      <animate attributeName="opacity" values="0.22;1;0.52;0.22;0.22" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="0.8;1.04;0.92;0.8;0.8" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <g transform="translate(36 12)">
+    <rect x="-8" y="-8" width="16" height="16" rx="0.4" fill="currentColor" opacity="0.22">
+      <animate attributeName="opacity" values="0.22;1;0.52;0.22;0.22" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.29s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="0.8;1.04;0.92;0.8;0.8" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.29s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <g transform="translate(60 12)">
+    <rect x="-8" y="-8" width="16" height="16" rx="0.4" fill="currentColor" opacity="0.22">
+      <animate attributeName="opacity" values="0.22;1;0.52;0.22;0.22" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.57s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="0.8;1.04;0.92;0.8;0.8" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.57s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <g transform="translate(84 12)">
+    <rect x="-8" y="-8" width="16" height="16" rx="0.4" fill="currentColor" opacity="0.22">
+      <animate attributeName="opacity" values="0.22;1;0.52;0.22;0.22" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.86s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="0.8;1.04;0.92;0.8;0.8" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="0.86s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <g transform="translate(108 12)">
+    <rect x="-8" y="-8" width="16" height="16" rx="0.4" fill="currentColor" opacity="0.22">
+      <animate attributeName="opacity" values="0.22;1;0.52;0.22;0.22" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="1.14s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="0.8;1.04;0.92;0.8;0.8" keyTimes="0;0.2;0.4;0.6;1" dur="1.43s" begin="1.14s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>
