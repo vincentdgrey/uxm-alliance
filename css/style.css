@@ -58,17 +58,21 @@ body {
   --cyan: #0d6efd;
   --steel-blue-500: #4d7799;
 
+  --red-intense: #ff0000;
+  --red-crimson: #DC143C;
+
   --hot: #df1b1b;
   --scarlet: #ff2400;
-  --safety-orange-500: #ff4800;
+  --safety-orange-500: #e95612;
 
-  --primary-btn: #2266bb;
+  --primary: #2266bb;
   --text-base: #444;
-  --success: #999;
+  --success: #009922;
   --information: var(--steel-blue-500);
-  --alert: var(--hot);
+  --alert: #df1b1b;
   --warning: var(--safety-orange-500);
 
+  --primary-btn: var(--primary);
   --button-radius: 4px;
   /* Espaciado global del sitio.
      --content-gutter es el unico margen lateral del contenido: 10px en movil
