@@ -200,10 +200,31 @@
      i18n de la pagina. */
   var DAILY = [
     {
-      "noday": 1, "phase": "PH01", "events": [
-        { "event": "US", "tasks": [
-          { "code_task": "UNDEAD", "server_time": "" }
+      "noday": 0, "day":"SUN", "phase": "PH00", "events": [
+        { "event": "DY", "tasks": [
+          { "code_task": "DYFALCON", "server_time": "", "flag": "A" },
+          { "code_task": "DYELITE", "server_time": "" },
+          { "code_task": "DYBOTT", "server_time": "" },
+          { "code_task": "DYFARMS", "server_time": "16:30:00", "server_duration": "08:00:00" },
+          { "code_task": "FREETH", "server_time": "" },
+          { "code_task": "SAVETS", "server_time": "" },
+          { "code_task": "DYSOLDIER", "server_time": "" },
+          { "code_task": "DYHOSPITAL", "server_time": "", "flag": "W" }
         ]},
+        { "event": "EQ", "tasks": [
+          { "code_task": "EQGEAR", "server_time": "" },
+          { "code_task": "EQBPRN", "server_time": "" }
+        ]},
+        { "event": "CUM", "tasks": [
+          { "code_task": "CUMULUS", "server_time": "02:00:00", "server_duration": "00:30:00", "ani": "S" },
+          { "code_task": "CUMULUS", "server_time": "09:00:00", "server_duration": "00:30:00", "ani": "S" },
+          { "code_task": "CUMULUS", "server_time": "18:00:00", "server_duration": "00:30:00", "ani": "S" },
+          { "code_task": "CUMULUS", "server_time": "23:00:00", "server_duration": "00:30:00", "ani": "S" }
+        ]}
+      ]
+    },
+    {
+      "noday": 1, "day":"MON", "phase": "PH01", "events": [
         { "event": "AD", "tasks": [
           { "code_task": "ANTX", "server_time": "", "ani": "S" },
           { "code_task": "FALCON", "server_time": "", "flag": "S" },
@@ -224,7 +245,10 @@
       ]
     },
     {
-      "noday": 2, "phase": "PH02", "events": [
+      "noday": 2, "day":"TUE", "phase": "PH02", "events": [
+        { "event": "US", "tasks": [
+          { "code_task": "UNDEAD", "server_time": "" }
+        ]},
         { "event": "AD", "tasks": [
           { "code_task": "WEAPON", "server_time": "" },
           { "code_task": "TCKSUR", "server_time": "" },
@@ -243,7 +267,7 @@
       ]
     },
     {
-      "noday": 3, "phase": "PH03", "events": [
+      "noday": 3, "day":"WED", "phase": "PH03", "events": [
         { "event": "AD", "tasks": [
           { "code_task": "RAVCH1", "server_time": "" },
           { "code_task": "STDSCR", "server_time": "" },
@@ -260,7 +284,7 @@
       ]
     },
     {
-      "noday": 4, "phase": "PH04", "events": [
+      "noday": 4, "day":"TUR", "phase": "PH04", "events": [
         { "event": "AD", "tasks": [
           { "code_task": "WAKEUP", "server_time": "" },
           { "code_task": "TCKHER", "server_time": "" },
@@ -281,7 +305,7 @@
       ]
     },
     {
-      "noday": 5, "phase": "PH05", "events": [
+      "noday": 5, "day":"FRI", "phase": "PH05", "events": [
         { "event": "AD", "tasks": [
           { "code_task": "SOLDT10", "server_time": "", "flag": "S", "ani": "S" },
           { "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
@@ -310,7 +334,7 @@
       ]
     },
     {
-      "noday": 6, "phase": "PH06", "events": [
+      "noday": 6, "day":"SAT", "phase": "PH06", "events": [
         { "event": "AD", "tasks": [
           { "code_task": "CON1SP", "server_time": "", "ani": "S" },
           { "code_task": "SOLD1TRN", "server_time": "", "ani": "S" },
@@ -336,30 +360,6 @@
         ]},
         { "event": "KVK", "tasks": [
           { "code_task": "KWAR", "server_time": "12:00:00", "server_duration": "02:00:00", "flag": "S", "ani": "S" }
-        ]}
-      ]
-    },
-    {
-      "noday": 0, "phase": "PH00", "events": [
-        { "event": "DY", "tasks": [
-          { "code_task": "DYFALCON", "server_time": "", "flag": "A" },
-          { "code_task": "DYELITE", "server_time": "" },
-          { "code_task": "DYBOTT", "server_time": "" },
-          { "code_task": "DYFARMS", "server_time": "16:30:00", "server_duration": "08:00:00" },
-          { "code_task": "FREETH", "server_time": "" },
-          { "code_task": "SAVETS", "server_time": "" },
-          { "code_task": "DYSOLDIER", "server_time": "" },
-          { "code_task": "DYHOSPITAL", "server_time": "", "flag": "W" }
-        ]},
-        { "event": "EQ", "tasks": [
-          { "code_task": "EQGEAR", "server_time": "" },
-          { "code_task": "EQBPRN", "server_time": "" }
-        ]},
-        { "event": "CUM", "tasks": [
-          { "code_task": "CUMULUS", "server_time": "02:00:00", "server_duration": "00:30:00", "ani": "S" },
-          { "code_task": "CUMULUS", "server_time": "09:00:00", "server_duration": "00:30:00", "ani": "S" },
-          { "code_task": "CUMULUS", "server_time": "18:00:00", "server_duration": "00:30:00", "ani": "S" },
-          { "code_task": "CUMULUS", "server_time": "23:00:00", "server_duration": "00:30:00", "ani": "S" }
         ]}
       ]
     }
