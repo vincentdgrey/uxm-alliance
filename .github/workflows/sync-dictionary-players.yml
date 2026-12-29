@@ -1,0 +1,161 @@
+name: Sync Dictionary Players
+
+# Regenera db/alliance/dictionary/dictionary-players.json desde public.alliance_members.
+# Programacion: sabado 20:00 UTC-2 == sabado 22:00 UTC.
+# Nota: GitHub solo dispara `schedule` cuando el workflow esta en la rama por
+# defecto del repositorio; el checkout y el push van siempre contra `develop`.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * 6'
+
+concurrency:
+  group: sync-dictionary-players-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  DICTIONARY_PATH: db/alliance/dictionary/dictionary-players.json
+
+jobs:
+  sync-dictionary-players:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout (develop)
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+
+      - name: Debug - Context info
+        run: |
+          echo "::group::DEBUG contexto"
+          echo "Repo    : ${{ github.repository }}"
+          echo "Ref     : ${{ github.ref }}"
+          echo "Evento  : ${{ github.event_name }}"
+          echo "SHA     : ${{ github.sha }}"
+          echo "UTC now : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "UTC-2   : $(TZ=Etc/GMT+2 date +'%Y-%m-%dT%H:%M:%S-02:00')"
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 1) GET public.alliance_members (player_id, name) y reescritura del
+      #    diccionario ordenado alfabeticamente por name.
+      # -----------------------------------------------------------------
+      - name: Fetch alliance_members and build dictionary
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OUT_PATH: ${{ env.DICTIONARY_PATH }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG supabase dictionary"
+
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::error::Faltan SUPABASE_URL (vars) o SUPABASE_SERVICE_KEY (secrets)."
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          TMP_JSON="/tmp/alliance_members_dictionary.json"
+          code=$(curl -sS -o "$TMP_JSON" -w "%{http_code}" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Accept: application/json" \
+            --max-time 30 --retry 2 --retry-delay 2 \
+            "$SUPABASE_URL/rest/v1/alliance_members?select=player_id,name") || {
+              echo "::error::curl fallo al consultar alliance_members."
+              echo "::endgroup::"
+              exit 1
+            }
+
+          echo "HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "::error::GET alliance_members fallo (HTTP $code):"
+            head -c 800 "$TMP_JSON"; echo
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          python3 - "$OUT_PATH" "$TMP_JSON" <<'PY'
+          import json, sys
+
+          out_path, tmp_path = sys.argv[1], sys.argv[2]
+          with open(tmp_path, encoding="utf-8") as f:
+              rows = json.load(f)
+
+          if not isinstance(rows, list) or not rows:
+              print("::error::La respuesta de alliance_members no es una lista o esta vacia. No se sobrescribe el diccionario.")
+              sys.exit(1)
+
+          def norm_pid(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              try:
+                  return str(int(v))
+              except (ValueError, TypeError):
+                  s = str(v).strip()
+                  return s or None
+
+          dictionary = []
+          skipped = 0
+          for r in rows:
+              if not isinstance(r, dict):
+                  skipped += 1
+                  continue
+              name = r.get("name")
+              if not isinstance(name, str) or not name.strip():
+                  skipped += 1
+                  continue
+              dictionary.append({
+                  "name": name,
+                  "player_id": norm_pid(r.get("player_id")),
+              })
+
+          if not dictionary:
+              print("::error::No se obtuvo ningun jugador con name valido. No se sobrescribe el diccionario.")
+              sys.exit(1)
+
+          dictionary.sort(key=lambda r: (r["name"].lower(), r["name"]))
+
+          with open(out_path, "w", encoding="utf-8") as f:
+              json.dump(dictionary, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"OK: {out_path} actualizado con {len(dictionary)} jugadores (omitidos: {skipped}).")
+          PY
+
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 2) Commit y push a develop solo si el archivo cambio.
+      #    [skip ci] evita disparar workflows encadenados.
+      # -----------------------------------------------------------------
+      - name: Commit and push dictionary (develop)
+        env:
+          GIT_NAME: github-actions[bot]
+          GIT_EMAIL: github-actions[bot]@users.noreply.github.com
+          OUT_PATH: ${{ env.DICTIONARY_PATH }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG commit dictionary"
+
+          git config user.name  "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+
+          git add "$OUT_PATH"
+          if git diff --staged --quiet; then
+            echo "::notice::dictionary-players.json no cambio. No se commitea."
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          ROWS=$(python3 -c "import json;print(len(json.load(open('$OUT_PATH', encoding='utf-8'))))")
+          git commit -m "chore(alliance): sync dictionary-players.json from Supabase (${ROWS} players) [skip ci]"
+          git push origin HEAD:develop
+
+          echo "OK push a develop."
+          echo "::endgroup::"
