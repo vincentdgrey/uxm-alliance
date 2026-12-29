@@ -25,14 +25,17 @@
   /* ---------- Grandes Guerreros ---------- */
   /* Los diez mejores del Duelo de Alianza, sin el rango R5 y sin los
      jugadores excluidos por decision del usuario. El rango R5 queda fuera
-     porque sus miembros encabezan la tabla de forma permanente. */
+     porque sus miembros encabezan la tabla de forma permanente.
+     `WARRIORS_EXCLUDED_NAMES` guarda sus `player_id` (la exclusion por
+     nombre fallaba cuando el jugador cambiaba de nombre); se conserva el
+     nombre historico de la constante. */
   var WARRIORS_COUNT = 10;
   var WARRIORS_EXCLUDED_RANK = 5;
   var WARRIORS_EXCLUDED_NAMES = [
-    "VıиceитÐGяey",
-    "ShardExchangeBank",
-    "NathanianFlintt",
-    "HiCortana"
+    282608910613,
+    297022693653,
+    346798514453,
+    526576181525
   ];
 
   /* Los siete primeros reciben el corazon escarlata de destacado. */
@@ -58,10 +61,10 @@
   var LEADER_RANK_LABEL = "R5";
 
   /* La Diosa de la Alianza recibe su propio corazon escarlata.
-     Su nombre en la base de datos es «ʍìʍì» (U+028D, U+00EC). El nombre
-     anterior era «-ɯıɯı-», con otros caracteres: se conservan ambos por si
-     el jugador recupera su nombre anterior. */
-  var GODDESS_NAMES = ["ʍìʍì", "-ɯıɯı-"];
+     Se reconoce por `player_id` y no por su nombre: el nombre puede cambiar
+     y los caracteres unicode dificultan reconocerlo de forma fiable. El
+     nombre de la constante se conserva por compatibilidad. */
+  var GODDESS_NAMES = [281011036437];
   var GODDESS_LABEL = "Diosa";
 
   var state = {
@@ -70,8 +73,9 @@
     additionalLeaders: [],
     /* Jugadores del Duelo de Alianza con puntos: son los guerreros de duelo. */
     duelWarriorCount: 0,
-    sortColumn: null,
-    sortAscending: true,
+    /* La tabla de Miembros arranca ordenada por Donacion de mayor a menor. */
+    sortColumn: "donation",
+    sortAscending: false,
     requestId: 0
   };
 
@@ -299,6 +303,11 @@
     return ordered.map(function (row, index) {
       var name = stripInvisible(row.name);
       var rank = toNullableNumber(row.rank);
+      /* La RPC entrega `player_id` en el campo `id` como texto; si llega
+         tambien como `player_id`, se prefiere ese valor explicito. */
+      var rawPlayerId = row.player_id !== undefined && row.player_id !== null
+        ? row.player_id
+        : row.id;
 
       /* La etiqueta de clase llega ya formateada ("R1".."R5"): el sitio
          no antepone la letra. Se admite el nombre de la columna
@@ -311,7 +320,7 @@
 
       return {
         order: index,
-        id: String(row.id || ""),
+        id: rawPlayerId === null || rawPlayerId === undefined ? "" : String(rawPlayerId),
         name: name,
         rank: rank,
         rankLabel: String(rawLabel || ""),
@@ -332,9 +341,10 @@
         leaderCode: rawLeader === null || rawLeader === undefined
           ? ""
           : String(rawLeader),
-        /* El rango R5 dirige la Alianza y la Diosa tiene su propio distintivo. */
+        /* El rango R5 dirige la Alianza y la Diosa tiene su propio distintivo.
+           La Diosa se identifica por `player_id`, no por su nombre. */
         isLeader: isLeaderMember(row, rawLeader, rawLabel),
-        isGoddess: GODDESS_NAMES.indexOf(name) >= 0,
+        isGoddess: GODDESS_NAMES.indexOf(Number(rawPlayerId)) >= 0,
         isWarrior: false
       };
     });
@@ -347,12 +357,14 @@
 
   /* ---------- Seleccion de los Grandes Guerreros ---------- */
 
-  /* Un jugador excluido no aparece en la mini tabla, aunque tenga mas puntos. */
+  /* Un jugador excluido no aparece en la mini tabla, aunque tenga mas puntos.
+     La exclusion por jugador se hace por `player_id` (`member.id`), de modo
+     que un cambio de nombre no permite saltarsela. */
   function isWarriorExcluded(member) {
     /* El lider queda fuera por su rol, no por su rango numerico. */
     if (member.isLeader) return true;
     if (member.rank === WARRIORS_EXCLUDED_RANK) return true;
-    return WARRIORS_EXCLUDED_NAMES.indexOf(member.name) >= 0;
+    return WARRIORS_EXCLUDED_NAMES.indexOf(Number(member.id)) >= 0;
   }
 
   /* Elige los diez mejores por puntos del Duelo de Alianza. La clasificacion
@@ -440,7 +452,7 @@
   /* Los puntos del Duelo se expresan en millones con dos decimales. */
   function formatDuelPoints(value) {
     if (value === null || value === undefined) return "";
-    return (value / 1000000).toFixed(2) + "M";
+    return (value / 1000000).toFixed(2) + " M";
   }
 
   /* El poder se expresa en millones con dos decimales, precedido por el
@@ -448,7 +460,7 @@
   function formatPower(power, castle) {
     if (power === null || power === undefined) return "";
 
-    var value = (power / 1000000).toFixed(2) + "M";
+    var value = (power / 1000000).toFixed(2) + " M";
 
     if (castle === null || castle === undefined) return value;
 
@@ -461,11 +473,11 @@
   function formatDonation(contribution, accumulate) {
     if (contribution === null || contribution === undefined) return "";
 
-    var donated = (contribution / 1000).toFixed(2) + "K";
+    var donated = (contribution / 1000).toFixed(2) + " K";
 
     if (accumulate === null || accumulate === undefined) return donated;
 
-    return donated + " / " + (accumulate / 1000000).toFixed(2) + "M";
+    return donated + " / " + (accumulate / 1000000).toFixed(2) + " M";
   }
 
   /* La clase se muestra tal como llega de la base de datos: `rank_label`
@@ -480,6 +492,24 @@
   function isNonPositive(value) {
     if (value === null || value === undefined) return false;
     return value <= 0;
+  }
+
+  /* Clase de color del texto de la celda de Donacion, a partir de lo donado
+     y lo acumulado:
+       - donado > 0 y acumulado > 0   -> acero azul (--steel-blue-500)
+       - donado <= 0 y acumulado > 0  -> gris (--gray-text-c)
+       - donado <= 0 y acumulado <= 0 -> blanco (--gray-text-f)
+     Un valor nulo en cualquiera de los dos no recibe clase de color: la celda
+     conserva el color base (vacia si falta lo donado). */
+  function donationColorClass(contribution, accumulate) {
+    if (contribution === null || contribution === undefined ||
+        accumulate === null || accumulate === undefined) {
+      return "";
+    }
+
+    if (contribution > 0 && accumulate > 0) return "alliance-donation-positive";
+    if (accumulate > 0) return "alliance-donation-accumulate";
+    return "alliance-donation-zero";
   }
 
   /* Convierte la marca de tiempo del archivo a la hora local del navegador. */
@@ -638,11 +668,16 @@
       appendCell(tr, formatPower(member.power, member.castle), "alliance-member-cell-numeric");
       appendMutedCell(tr, formatDuelPoints(member.duelPoints), "alliance-member-cell-duel",
         isNonPositive(member.duelPoints));
-      /* La donacion se atenua por lo donado, no por lo acumulado: un
-         acumulado positivo con donacion cero sigue siendo una celda
-         atenuada. */
-      appendMutedCell(tr, formatDonation(member.contribution, member.accumulate),
-        "alliance-member-cell-donation", isNonPositive(member.contribution));
+      /* La donacion usa su propia escala de tres colores en lugar del
+         atenuado generico. La fila del lider R5 no recibe estas clases para
+         conservar su texto blanco sobre fondo rojo. */
+      var donationClass = "alliance-member-cell-donation";
+      var donationColor = member.isLeader
+        ? ""
+        : donationColorClass(member.contribution, member.accumulate);
+
+      appendCell(tr, formatDonation(member.contribution, member.accumulate),
+        donationColor ? donationClass + " " + donationColor : donationClass);
       appendMutedCell(tr, formatNumber(member.kills), "alliance-member-cell-numeric",
         isNonPositive(member.kills));
       appendMutedCell(tr, member.activity === null ? "" : formatNumber(member.activity),
@@ -791,10 +826,10 @@
   }
 
   /* Indica si el valor de una columna se muestra atenuado: cero o
-     negativo. La donacion se decide por lo donado, no por el acumulado. */
+     negativo. La donacion tiene su propia escala de color y no pasa por
+     este atenuado generico. */
   function warriorValueIsMuted(warrior, key) {
     if (key === "points") return isNonPositive(warrior.points);
-    if (key === "donation") return isNonPositive(warrior.contribution);
     if (key === "activity") return isNonPositive(warrior.activity);
     return false;
   }
@@ -834,6 +869,14 @@
     /* Los puntos comparten el destacado escarlata con el nombre. */
     if (column.key === "points" && warrior.highlighted) {
       className += " alliance-warrior-chosen";
+    }
+
+    /* La donacion usa la misma escala de tres colores que en Miembros. */
+    if (column.key === "donation") {
+      var donationColor = donationColorClass(warrior.contribution, warrior.accumulate);
+      appendCell(row, warriorValue(warrior, column.key),
+        donationColor ? className + " " + donationColor : className);
+      return;
     }
 
     appendMutedCell(row, warriorValue(warrior, column.key), className,
@@ -963,6 +1006,10 @@
   function renderTable(failed) {
     var empty = byId("allianceMembersEmpty");
     var table = document.querySelector(".alliance-members-table");
+    var loading = byId("allianceMembersLoading");
+
+    /* En cuanto llega la respuesta (o falla), se retira el indicador. */
+    if (loading) loading.hidden = true;
 
     renderHeaders();
 
@@ -995,6 +1042,9 @@
   function renderWarriorsTable(failed) {
     var empty = byId("allianceWarriorsEmpty");
     var table = document.querySelector(".alliance-warriors-table");
+    var loading = byId("allianceWarriorsLoading");
+
+    if (loading) loading.hidden = true;
 
     if (failed) {
       if (table) table.hidden = true;

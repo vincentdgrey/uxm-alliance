@@ -171,9 +171,9 @@ Todas las tablas del sitio comparten los mismos estilos base, declarados en `css
 | Token | Valor | Uso |
 |---|---|---|
 | `--table-font` | `system-ui, -apple-system, "Segoe UI", sans-serif` | Fuente legible de `table`, `th` y `td` |
-| `--table-header-bg` | `#4d7799` | Fondo de los encabezados |
+| `--table-header-bg` | `var(--steel-blue-500)` (`#4d7799`) | Fondo de los encabezados |
 | `--table-header-text` | `#fff` | Texto de los encabezados |
-| `--table-cell-text` | `#333` | Texto base de las celdas |
+| `--table-cell-text` | `#666` | Texto base de las celdas |
 | `--table-line-height` | `1` | Alto de línea de las celdas |
 
 Reglas:
@@ -443,7 +443,7 @@ Reglas:
 | `ACTIVITY_CODE` | 68 | Datos estructurales de las actividades codificadas (group, icon, point, codebs) |
 | `EVENT_CODE` | 9 | Definición de eventos (es/en) |
 | `PHASES` | 7 | Fases del Duelo de Alianzas (P00-P06) |
-| `DAILY` | 7 | Programación diaria del Duelo de Alianzas agrupada por día (noday, phase, tasks) |
+| `DAILY` | 7 | Programación diaria del Duelo de Alianzas agrupada por día (`noday`, `day`, `phase`, `events`) |
 
 - Los archivos `db/*.json` son **obsoletos**: se conservan como histórico, no los carga el sitio y no deben editarse ni usarse como referencia.
 - Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos; `db/research/`, `db/buildings/` y `db/player/research.json` sí los carga `js/hero-upgrade.js` y son la fuente de verdad de la Ruta Investigación de HERO UPGRADE.
@@ -452,10 +452,10 @@ Reglas:
 
 #### Estructura de `DAILY` (programación agrupada por día)
 
-- `DAILY` es un array de **siete días**. Cada día declara `noday` (0-6), `phase` (por ejemplo `PH03`) y `tasks`, la lista de tareas de ese día.
-- Cada tarea declara solo lo que la distingue: `event`, `code_task`, `server_time`, `server_duration` y los indicadores opcionales `flag` y `ani`. **Las tareas no repiten `noday`, `day` ni `phase`**: esos valores se heredan del bloque de día.
-- El nombre abreviado del día se deriva de `noday` mediante `DAY_ABBR` al aplanar la programación. La función `flattenDaily()` convierte la estructura agrupada en las filas planas que consume el renderizado, y su resultado se guarda en `DAILY_ROWS`.
-- `DAILY_ROWS` es la lista de filas que usa el renderizador: cada fila lleva `noday`, `day`, `phase` y los campos de la tarea.
+- `DAILY` es un array de **siete días** ordenado desde el domingo (`noday: 0`) hasta el sábado (`noday: 6`). Cada día declara `noday` (0-6), `day` (abreviatura en mayúsculas: `SUN`, `MON`, `TUE`, `WED`, `TUR`, `FRI`, `SAT`), `phase` (por ejemplo `PH03`) y `events`, la lista de bloques de evento de ese día.
+- Cada bloque de `events` declara `event` (código de `EVENT_CODE`) y `tasks`, y cada tarea declara solo lo que la distingue: `code_task`, `server_time`, `server_duration` y los indicadores opcionales `flag` y `ani`. **Las tareas no repiten `noday`, `day`, `phase` ni `event`**: esos valores se heredan del bloque de día o de evento.
+- El nombre abreviado de `day` en las filas aplanadas se deriva siempre de `noday` mediante `DAY_ABBR` (`Sun`, `Mon`, …); la propiedad `day` del bloque de día (`SUN`, `MON`, …, incluido `TUR` en jueves) es informativa y `flattenDaily()` no la lee. La función `flattenDaily()` convierte la estructura agrupada en las filas planas que consume el renderizado, y su resultado se guarda en `DAILY_ROWS`.
+- `DAILY_ROWS` es la lista de filas que usa el renderizador: cada fila lleva `noday`, `day`, `phase`, `event` y los campos de la tarea.
 - **Consecuencia práctica**: para mover, corregir o reordenar una actividad existente basta editar el bloque de su día. El día, la fase y el nombre abreviado se ajustan solos.
 - Para **añadir una actividad nueva** hay que registrar además su ficha en `ACTIVITY_CODE` (icono y puntos) y sus textos en `js/i18n/actividades-diarias/i18n.js`. Esa separación es intencionada: el catálogo evita repetir icono y puntos cada vez que la actividad aparece en la semana.
 - `ACTIVITIES` y `CALENDAR` pertenecen al cronograma de Battle Survival y **no se tocan** al programar una actividad del Duelo de Alianzas. `EVENT_CODE` solo aporta el orden de los grupos de eventos y tampoco se modifica.
@@ -497,7 +497,9 @@ Reglas:
 - Las definiciones vigentes de las operaciones UR en `texts.es.adActivities` son: `CRVNUR` → `Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte` con recurso `Caravanas`; `OPENUR` → `Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]` con recurso `Operaciones Encubiertas`. Las traducciones de `adActivities` en los 11 idiomas se ajustan a esas definiciones, con el español como fuente. Las cifras `4`, `7`, `6` y las marcas `[UR]` y `[SSR]` se conservan en todas las traducciones.
 - Las últimas ediciones manuales de `texts.es.adActivities` también son la fuente de verdad para las siguientes actividades: `ANTX` → `Consume Antitoxinas x660, priorizar primer escuadrón UR`; `HERBS` → `Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10` con recurso `Jardín de Hierbas`; `DYHERBS` → `Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]` con recurso `Jardín de Hierbas`; `GRAIN` → `Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Granja`; `DYGRAIN` → `Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]` con recurso `Granja`; `WOOD` → `Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Aserradero`; `DYWOOD` → `Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]` con recurso `Aserradero`; `SCRAMBLE` → objetivo `100K Puntos de Honor, Captura/Defiende una Granja en el lodo` y recurso `Granjas de la Ciudad Real`; `KWAR` → objetivo `1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados` y recurso `Guerra de Reinos (KvK)`; `CUMULUS` → objetivo `150K Cristales Purificados en Evento, 30min duración` y recurso `Cúmulos de Cristal`. Las cifras, el identificador `KvK` y los recursos vacíos deben conservarse en las traducciones.
 - Las redacciones manuales de los fragmentos de héroe en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas: `SHRDSR` → objetivo `Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin` y recurso `Fragmento de Héroe SR`; `SHRDSS` → objetivo `Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella` y recurso `Fragmento de Héroe SSR`; `SHRDUR` → objetivo `Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque` y recurso `Fragmento de Héroe UR`. La rareza se marca **entre corchetes en el objetivo** (`[SR]`, `[SSR]`, `[UR]`), mientras el recurso conserva el orden habitual de cada idioma. El recurso ya **no** es la tienda del santuario, sino el fragmento concreto; los nombres `Robin`, `Claire` y `Bella` se transliteran en cada idioma y la prioridad `DPS > Soporte > Tanque` se mantiene en ese orden.
-- Las ediciones manuales de los tickets en `texts.es.adActivities` son la fuente de verdad y ya se propagan a los once idiomas: `TCKSUR` → objetivo `Recluta Supervivientes, usando TODOS los Tickets de Superviviente` y recurso `Ticket de Superviviente`; `FREETS` → objetivo `Usa SOLO 1 Ticket GRATIS de Superviviente` y recurso `Ticket de Superviviente`; `TCKHER` → objetivo `Recluta Héroes, usando TODOS los Tickets de Héroe, +50 obtienes Héroe UR` y recurso `Ticket de Héroe`; `FREETH` → objetivo `Usa SOLO 1 Ticket GRATIS de Héroe` y recurso `Ticket de Héroe`. El recurso se mantiene en singular en los 11 idiomas, la cifra `1` se conserva y `TODOS` se traduce como uso exhaustivo de tickets.
+- Las ediciones manuales de los tickets en `texts.es.adActivities` son la fuente de verdad y ya se propagan a los once idiomas: `TCKSUR` → objetivo `Reclutar Supervivientes, Usar TODOS los Tickets de Superviviente` y recurso `Ticket de Superviviente`; `FREETS` → objetivo `Usa SOLO 1 Ticket GRATIS de Superviviente` y recurso `Ticket de Superviviente`; `TCKHER` → objetivo `Reclutar Héroes, Usar TODOS los Tickets de Héroe, cada 50 obtienes Héroe UR` y recurso `Ticket de Héroe`; `FREETH` → objetivo `Usa SOLO 1 Ticket GRATIS de Héroe` y recurso `Ticket de Héroe`. El recurso se mantiene en singular en los 11 idiomas, la cifra `1` se conserva y `TODOS` se traduce como uso exhaustivo de tickets.
+- En `TCKHER` la expresión **`cada 50` sustituye a la antigua `+50`** (se traduce como «every 50», «a cada 50», «ogni 50», «alle 50», «tous les 50», «50枚ごとに», «каждые 50», «每50张», «her 50», «co 50», nunca `+50`). La redacción anterior de `TCKSUR` y `TCKHER` («Recluta Supervivientes, usando…» / «Recluta Héroes, usando…, +50…») queda obsoleta y no debe reintroducirse. Las traducciones de `TCKSUR` en `ja`, `zh` y `tr` ya expresaban «usar todos los tickets» y se conservan.
+- Las once traducciones de `adActivities` recogen también las redacciones que habían quedado sin propagar en francés (`fr`) y japonés (`ja`): `ELIXIR` incluye `200K` puntos personales y `30K` medallas y elimina la variante obsoleta `(+10%)` / `(minute 10)` / `(10分目)` en los 11 idiomas; `SCRAMBLE` incluye `10K` medallas; `KWAR` incluye la referencia a la guerra y `20K` medallas; y `BSBUILD`, `BSHERO`, `BSRAVEN`, `BSSOLDIER` y `BSTECH` incluyen `800` junto a `★` en los 11 idiomas.
 - La actividad `DYWALL` → objetivo `Retira tus soldados del Muro; Día de Guerra` y recurso `Muro Santuario` fue añadida manualmente en `texts.es.adActivities` y está presente en los 11 idiomas, registrada en `ACTIVITY_CODE` y en `DAILY` (día 6, fase `PH06`).
 - Las actividades añadidas manualmente en los días de semana también son la fuente de verdad y están presentes en los 11 idiomas: `WEAPON` → objetivo `Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw` con recurso `Arma Exclusiva`, programada el **martes** (día 2, fase `PH02`); `WAKEUP` → objetivo `Consume Fragmento Despertar Héroe u Omnifragmento de Despertar` con recurso `Despertar Héroe`, programada el **jueves** (día 4, fase `PH04`); `DYFARMS` → objetivo `Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]` con recurso `Aserradero/Granja`, programada el **domingo** (día 0, fase `PH00`). Sus iconos son `shard-weapon.webp` y `shard-awakening.webp`, por lo que declaran la extensión de forma explícita.
 - Las redacciones manuales de las actividades de oportunidad siguiente en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas:
@@ -682,7 +684,7 @@ Reglas:
   - Eventos: `SHIELD`, `ELIXIR`, `CUMULUS`.
 - Muchas de estas actividades **fusionan en el objetivo lo que antes era el recurso** (por ejemplo `CON1SP` y `TCH1SP`) y el recurso pasa a nombrar el objeto concreto (`Acelerador Construcción`, `Acelerador Desarrollo`, `Acelerador Entrenamiento`, `Acelerador Curación`, `Insignia de Habilidad`, `Piedra de Equipo`, `Escudo`, `Cofres de Epígrafes`).
 - `CHEESE7` y `adEvents.CHE` («Trampa del Queso») están traducidos en los once idiomas, pero **aún no existen en `ACTIVITY_CODE`, `EVENT_CODE` ni `DAILY`**: no aparecen en los cronogramas hasta que se integren en los datos. La **única** clave i18n pendiente de integración es `CHEESE7`.
-- `UNDEAD` → objetivo `Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado` y recurso `Murallas`, añadida manualmente en `texts.es.adActivities` y propagada a los once idiomas. Está registrada en `ACTIVITY_CODE` (`group: "US"`, `icon: "undead-siege"`) y en `DAILY` (día 1, lunes, fase `PH01`). La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 8`, y `BS` con `view: 10`).
+- `UNDEAD` → objetivo `Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado` y recurso `Murallas`, añadida manualmente en `texts.es.adActivities` y propagada a los once idiomas. Está registrada en `ACTIVITY_CODE` (`group: "US"`, `icon: "undead-siege"`) y en `DAILY` (día 2, martes, fase `PH02`, tras la edición manual que la trasladó desde el lunes). La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 8`, y `BS` con `view: 10`).
 - `DYELITE` → objetivo `Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera` y recurso `Monstruos`, propagado a los once idiomas.
 - `SOLDT10` → objetivo `Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover` y recurso `Soldado T10`, edición manual de `texts.es.adActivities` propagada a los once idiomas. El texto anterior (`Prioridad Promover T7 a T8` con recurso `Soldiers T6 > T7 > T8`) queda obsoleto: las traducciones expresan la promoción al nivel máximo y el recurso identifica al soldado `T10`.
 - Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte` y el marcador `[x10 Golpes]` en el objetivo: `DEMONW` → `Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz`; `DEMONR` → `Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo`; `DEMONZ` → `Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero`. Las tres comparten el recurso `Rey Demonio`. La marca `x10` se conserva en los once idiomas con la convención local (`[x10 Hits]`, `[x10 Golpes]`, `[x10 Colpi]`, `[x10 Schläge]`, `[x10 Coups]`, `[x10 攻撃]`, `[x10 ударов]`, `[x10 次攻击]`, `[x10 Vuruş]`, `[x10 Ciosów]`).
@@ -801,7 +803,7 @@ Reglas:
 - Las columnas **Puntos de Duelo**, **Donación**, **Actividad** y **Clase** se alinean a la derecha, tanto en los encabezados (`thead th:nth-child(n+4)`) como en las celdas correspondientes. `Posición` queda centrada y `Jugador` y `Rol` a la izquierda.
 - La selección descarta, en este orden:
   1. Los miembros con `rank === 5` (constante `WARRIORS_EXCLUDED_RANK`).
-  2. Los jugadores reservados de `WARRIORS_EXCLUDED_NAMES`: `VıиceитÐGяey`, `ShardExchangeBank`, `NathanianFlintt` y `HiCortana`.
+  2. Los jugadores reservados de `WARRIORS_EXCLUDED_NAMES`, identificados por **`player_id`** (`282608910613`, `297022693653`, `346798514453` y `526576181525`) y no por su nombre: un cambio de nombre del jugador no lo saca de la lista de excluidos. El nombre historico de la constante se conserva.
   3. Los miembros sin puntos del Duelo de Alianza (`duelPoints > 0`).
 - Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del listado.
 - La columna **Posición** (`allianceWarriorsColumnRank`) de la mini tabla es la posición recalculada dentro de Grandes Guerreros (1–10), **no** la posición original del evento ni la clase del jugador.
@@ -833,8 +835,7 @@ Reglas:
 - El estilo se aplica al `tr` y a sus `td` para que no queden huecos de color, y debe conservar la especificidad frente al color base de la celda.
 - El líder **no** recibe bandera verde: los líderes están excluidos de Grandes Guerreros.
 - **La Diosa**: recibe un corazón escarlata propio en la celda de jugadora, con la clase `alliance-goddess-heart` y el color `var(--hot)`. El icono lleva `role="img"` y una identificación accesible traducida (`allianceGoddessLabel`).
-  - Su nombre en la base de datos es `ʍìʍì` (U+028D, U+00EC). El nombre anterior era `-ɯıɯı-`, con otros caracteres: **ambos** se conservan en `GODDESS_NAMES` por si la cuenta recupera el anterior.
-  - El dato estable es su rol **Mini Boss**, no el nombre de la cuenta.
+  - Se identifica por **`player_id`** en `GODDESS_NAMES` (`[281011036437]`, comparado contra `member.id`), **nunca por su nombre**. Su nombre actual (`ʍìʍì`) o anteriores (`-ɯıɯı-`) son irrelevantes: si cambia de nombre conserva el corazón, y otro jugador que use ese nombre no lo recibe.
 - Las marcas se guardan en el propio miembro (`member.isLeader`, `member.isGoddess`), de modo que viajan con su jugador al reordenar la tabla. Bandera y corazón pueden coexistir.
 
 ### Fila de totales
@@ -857,9 +858,9 @@ Reglas:
 
 ### Lideres fuera de la mini tabla
 
-- Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías.
+- Los líderes que **no** aparecen entre los diez grandes guerreros se muestran en un `<tfoot id="allianceWarriorsFoot">`, tras una fila separadora de siete celdas vacías. Sus valores de puntos también usan el espacio antes de `M` (por ejemplo `95.63 M`).
 - Cada fila muestra el nombre del jugador, su rol, sus **Puntos de Duelo** y su clase; la donación y la actividad quedan vacías.
-- Los **Puntos de Duelo** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla. Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
+- Los **Puntos de Duelo** del pie salen de `alliance_duel.points` de la semana consultada, con el mismo formato de millones que el cuerpo de la mini tabla (espacio antes de `M`, por ejemplo `95.63 M`). Si el jugador no tiene registro de esa semana, muestra `0.00M`; no se busca una semana anterior. Los valores `<= 0` se atenúan.
 - La celda del jugador lleva delante del nombre el **distintivo de Badge** (`<span class="alliance-warrior-badge" aria-hidden="true">`), una imagen SVG local (`media/icon/badge.svg`). Es decorativo y no altera el nombre.
 - El nombre se toma del listado de miembros, de modo que el jugador aparece con el nombre que declara `alliance_members.name`.
 - El orden sigue el del listado de miembros (poder descendente).
@@ -875,43 +876,66 @@ Reglas:
 - Los valores `rank` y `activity` nulos se muestran vacíos, nunca como `0`. La columna **Clase** presenta `rank_label` tal cual llega de la base de datos (`R1`…`R5`): el sitio no antepone ninguna letra ni la recalcula.
 - Los **grandes guerreros** (los mismos diez de la mini tabla) llevan delante de su nombre la **bandera negra ⚑** (`U+2691`) en verde `#009922`, mediante la clase `alliance-warrior-flag`. El icono es decorativo (`aria-hidden="true"`).
 - La marca se guarda en el propio miembro (`member.isWarrior`), de modo que la bandera sigue a su jugador cuando la tabla se ordena por cualquier columna. Los R5 y los jugadores reservados nunca reciben bandera.
-- Cada encabezado es un `<button>` dentro del `<th>`, con `aria-sort` en el `th` (`none`, `ascending` o `descending`). La primera pulsación ordena de menor a mayor y la segunda invierte el sentido.
+- Cada encabezado es un `<button>` dentro del `<th>`, con `aria-sort` en el `th` (`none`, `ascending` o `descending`).
+- **Orden inicial**: la tabla arranca ordenada por **Donación descendente** (`state.sortColumn = "donation"`, `state.sortAscending = false` y `aria-sort="descending"` inicial en `allianceThDonation`), de mayor a menor lo donado (`contribution`). La primera pulsación en Donación la pasa a ascendente; en cualquier otra columna la primera pulsación ordena de menor a mayor y la segunda invierte el sentido.
 - El orden usa siempre el valor numérico original, nunca el texto formateado: los números se comparan en bruto y el jugador se ordena con `localeCompare` según el idioma activo.
 - Los valores vacíos quedan **siempre al final**, tanto en ascendente como en descendente. El sentido del orden se aplica dentro del comparador (`compareRows`) y **no** invirtiendo la tabla completa: una inversión global subiría las filas sin datos a la cabecera.
 - Los empates se resuelven con el orden original del listado.
 
 ### Puntos del Duelo de Alianza
 
-- La columna **Duelo Alianza** muestra `alliance_duel.points` expresado en **millones con dos decimales** y el sufijo `M` (por ejemplo `95.63M`). No se usa separador de miles ni formato decimal regional en esta columna.
+- La columna **Duelo Alianza** muestra `alliance_duel.points` expresado en **millones con dos decimales** y el sufijo ` M` precedido de un espacio (por ejemplo `95.63 M`, formato manual vigente de `formatDuelPoints` y `formatPower`). No se usa separador de miles ni formato decimal regional en esta columna.
 - La ordenación de esta columna usa los puntos brutos, no los millones redondeados: el redondeo a dos decimales puede igualar valores distintos.
 - Los puntos provienen **solo** de la semana ISO anterior. Un jugador sin registro de esa semana muestra `0.00M`, nunca una celda vacía.
 - El total de guerreros de Duelo del pie de totales cuenta los miembros con puntos estrictamente positivos.
 
 ### Donación
 
-- La columna **Donación** muestra el formato `Donado / Acumulado`: lo donado en miles y lo acumulado en millones, por ejemplo `21.25K / 0.03M`.
+- La columna **Donación** muestra el formato `Donado / Acumulado`: lo donado en miles y lo acumulado en millones, con espacio antes de la unidad, por ejemplo `21.25 K / 0.03 M` (formato manual vigente de `formatDonation`).
 - **Donado** es el `daily_tech` del registro más reciente del jugador en `alliance_tech`.
 - **Acumulado** es la suma de los `daily_tech` de los **14 registros más recientes** del jugador. El workflow de sincronización conserva ese máximo de 14 filas por `player_id`.
-- Un jugador sin registros de tecnología deja la celda **vacía**; nunca se rellena con `0.00K / 0.00M`.
-- La ordenación por esta columna usa lo donado, no el acumulado.
+- Un jugador sin registros de tecnología deja la celda **vacía**; nunca se rellena con `0.00 K / 0.00 M`.
+- La ordenación por esta columna usa lo donado (`contribution`), no el acumulado, y es el **orden inicial** de la tabla de Miembros (descendente).
+
+#### Colores del texto de Donación
+
+- La celda de **Donación** ya **no** usa `alliance-value-zero`: tiene su propia escala de tres colores en **Miembros y Grandes Guerreros** mediante `donationColorClass(contribution, accumulate)`:
+
+| Clase | Condición | Color |
+|---|---|---|
+| `alliance-donation-positive` | `contribution > 0` y `accumulate > 0` | `var(--steel-blue-500)` (`#4d7799`) |
+| `alliance-donation-accumulate` | `contribution <= 0` y `accumulate > 0` | `var(--gray-text-c)` (`#ccc`) |
+| `alliance-donation-zero` | `contribution <= 0` y `accumulate <= 0` | `var(--gray-text-f)` (`#fff`, blanco **intencional** que se funde con el fondo blanco de la tabla) |
+
+- Si `contribution` o `accumulate` es **nulo** (`null`/`undefined`), la celda **no recibe clase de color** y conserva el color base.
+- **Excepción del líder R5**: la fila `alliance-member-leader` de Miembros **no** recibe estas clases en JavaScript y además la regla CSS del líder (`.alliance-members-table tbody tr.alliance-member-leader > td`) tiene mayor especificidad que `.alliance-members-table tbody td.alliance-donation-*`. Por tanto su celda de Donación conserva el texto blanco `#fff` sobre fondo rojo `#a31313`, sin atenuado `#ddd`.
+- Las reglas CSS se escriben por separado para `.alliance-members-table` y `.alliance-warriors-table` (sin selectores compartidos que mezclen el estilo propio de cada tabla). El pie de líderes adicionales tiene la celda de Donación vacía y no cambia.
 
 ### Valores cero o negativos
 
-- Las celdas cuyo valor es **cero o negativo** se atenúan en gris claro `#ddd` con la clase `alliance-value-zero`.
+- Las celdas de Duelo, Bajas y Actividad cuyo valor es **cero o negativo** se atenúan en gris claro `#ddd` con la clase `alliance-value-zero`. Donación usa su propia escala de colores (ver arriba).
 - Se atenúan estas columnas:
 
 | Columna | Condición |
 |---|---|
 | Duelo Alianza (y Puntos de Duelo) | `duelPoints <= 0` |
-| Donación | `contribution <= 0` |
 | Bajas | `kills <= 0` |
 | Actividad | `activity <= 0` |
 
-- **En Donación manda el Donado**: un acumulado positivo con donationsado cero atenúa la celda entera. La regla se apoya en `contribution`, nunca en `accumulate`.
 - Un valor **nulo** no se atenúa: la celda queda vacía, que es una cosa distinta que un cero.
-- La atenuación se aplica en **Miembros y Grandes Guerreros** (columnas Puntos de Duelo, Donación y Actividad). El pie de líderes contiene celdas vacías y no cambia; el pie de totales conserva su estilo.
+- La atenuación se aplica en **Miembros y Grandes Guerreros** (columnas Puntos de Duelo y Actividad). El pie de líderes contiene celdas vacías y no cambia; el pie de totales conserva su estilo.
 - La ordenación sigue usando los valores brutos: la clase no altera el orden ni los vacíos al final.
 - La regla CSS usa el contexto de la celda (`.alliance-table tbody td.alliance-value-zero`) para imponerse al color base, y una regla específica para la fila del líder R5, que tiene más especificidad: el atenuado también se aplica allí.
+
+### Estado de carga de los datos
+
+- Ambas tablas se alimentan de una única petición a Supabase (`loadData()`). Mientras esa petición está pendiente se muestra una **animación local de carga** con el texto traducible «Cargando datos...» (`allianceLoading`), sin depender de CDNs ni librerías externas adicionales:
+  - En `pages/alliance.html`, cada sección (`Grandes Guerreros` y `Miembros`) declara un contenedor propio: `#allianceWarriorsLoading` y `#allianceMembersLoading`, con clase `.alliance-loading`, `role="status"` y `aria-live="polite"`. Cada uno contiene un `<span class="alliance-loading-icon" aria-hidden="true">` (dibujado como fondo `../media/ani/svg/working.svg` en CSS) y un `<span class="alliance-loading-text" data-i18n-text="allianceLoading">` separado, de modo que `app.js` traduzca el texto sin borrar el icono.
+  - La clave `allianceLoading` está traducida en los **once idiomas** en `js/i18n/alliance/i18n.js` (`es`: `Cargando datos...`, `en`: `Loading data...`, etc.).
+  - Las dos `<table>` llevan el atributo `hidden` en el HTML inicial para que no se vean cabeceras vacías antes de cargar. Los bloques `.alliance-loading` arrancan visibles.
+- `renderTable()` oculta `#allianceMembersLoading` y `renderWarriorsTable()` oculta `#allianceWarriorsLoading` en todas sus salidas (éxito, respuesta vacía y error), de modo que el indicador desaparece tanto al mostrar las filas como al mostrar un mensaje de vacío o de error, y no reaparece al ordenar columnas.
+- `.alliance-loading` usa `display: flex` y declara explícitamente `.alliance-loading[hidden] { display: none; }` para que el atributo `hidden` pueda ocultarlo.
+- La hoja `css/alliance.css` y el script `js/alliance.js` llevan `?v=20261224` para invalidar la caché del navegador.
 
 ### Fechas de actualización
 
@@ -941,7 +965,7 @@ Reglas:
 | Clase | `alliance_members.rank_label` | Etiqueta ya formateada (`R1`…`R5`). La función RPC la devuelve como `rankLabel` y el sitio la muestra tal cual, **sin anteponer la letra**. Si es nula, la celda queda vacía. |
 | Rango (interno) | `alliance_members.rank_code` | Viene codificado como **100 + R** (101 = R1 … 105 = R5). La función RPC lo decodifica a 1–5 y lo entrega como `rank`. Solo se usa para **ordenar** por Clase: nunca para reconocer al líder ni para presentar la etiqueta. |
 | Rol | `options_code.description` | Se une con `alliance_members.leader` por código. La unión se hace sobre el texto (`o.code::text = m.leader::text`) porque el código y el campo `leader` no siempre comparten tipo. Solo se usa para **mostrar** el rol. |
-| Poder | `alliance_members.power` | Millones con dos decimales, precedidos del nivel de Santuario. |
+| Poder | `alliance_members.power` | Millones con dos decimales y espacio antes de `M` (por ejemplo `89.92 M`), precedidos del nivel de Santuario entre corchetes (`[27] 89.92 M`). |
 | Bajas | `alliance_members.kills` | Separador de miles del idioma activo. |
 | Santuario | `alliance_members.level` | Se muestra entre corchetes delante del poder. |
 | Actividad | `alliance_active.week_active` | Solo de la semana ISO **actual** (calculada en UTC). Sin registro, la celda queda vacía. |
@@ -999,7 +1023,7 @@ Reglas:
   - `public.get_uxm_alliance_page()` es `SECURITY DEFINER` con `SET search_path = ''`, `statement_timeout = '5s'` y todas las relaciones cualificadas (`public.alliance_members`, etc.). Es intencionado: permite leer sin conceder `SELECT` sobre las tablas base a los visitantes.
   - **La función se crea bajo el rol `uxm_rpc_owner`**, creado como `nologin noinherit nobypassrls`: nadie puede iniciar sesión con él, no hereda privilegios y **no ignora RLS**. Si el propietario fuera `postgres`, una futura modificación insegura tendría acceso a todo el proyecto.
   - Ese rol solo recibe `SELECT` sobre las **columnas públicas** de las tablas que la función necesita (`player_id`, `name`, `rank_label`, `rank_code`, `power`, `kills`, `level`, `updated_at`, `leader`, …), y las políticas RLS `uxm_rpc_read_*` lo acotan a la Alianza 50358851 y a la familia de roles `leaders`.
-  - **No se usa `ALTER FUNCTION ... OWNER TO`**: PostgreSQL 16+ devuelve al creador el rol con `SET FALSE`, y la transferencia falla con `42501: must be able to SET ROLE`. La función se crea directamente con `SET ROLE uxm_rpc_owner`.
+  - **La función se crea directamente con `SET ROLE uxm_rpc_owner`** antes del `create or replace function`. Antes de ese `SET ROLE` hay un bloque `do $$` previo que ejecuta `alter function ... owner to uxm_rpc_owner` **solo si** la función ya existía con otro propietario (`v_owner <> 'uxm_rpc_owner'`), para que `create or replace` bajo `uxm_rpc_owner` no falle con `42501: must be owner of function`. Después del `create or replace function` **no** hay ningún `ALTER FUNCTION ... OWNER TO`.
   - La membresía temporal es `with set true, inherit true`: el `inherit true` es indispensable porque `ALTER DEFAULT PRIVILEGES FOR ROLE uxm_rpc_owner` exige que la sesión tenga los privilegios de ese rol, y con `inherit false` falla con `42501: permission denied to change default privileges`. El rol sigue sin `login` ni `bypassrls`, y la membresía se retira al terminar el despliegue.
   - El permiso de `EXECUTE` se revoca de `PUBLIC` y se concede **solo** a `anon`.
 - La función devuelve únicamente datos públicos. No expone `uuid`, coordenadas `ll_x`/`ll_y`, avatar, `joined`, `rejoin_count`, la tabla `visitors` ni los historiales de `alliance_honor`.

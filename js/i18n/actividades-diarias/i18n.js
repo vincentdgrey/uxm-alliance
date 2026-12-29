@@ -51,11 +51,11 @@
         CRVNUR: { objective: "Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte", resource: "Caravanas" },
         OPENUR: { objective: "Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]", resource: "Operaciones Encubiertas" },
 
-        TCKSUR: { objective: "Recluta Supervivientes, usando TODOS los Tickets de Superviviente", resource: "Ticket de Superviviente" },
+        TCKSUR: { objective: "Reclutar Supervivientes, Usar TODOS los Tickets de Superviviente", resource: "Ticket de Superviviente" },
         SAVETS: { objective: "GUARDA TODOS los Tickets de Superviviente", resource: "Ticket de Superviviente" },
         FREETS: { objective: "Usa SOLO 1 Ticket GRATIS de Superviviente", resource: "Ticket de Superviviente" },
 
-        TCKHER: { objective: "Recluta Héroes, usando TODOS los Tickets de Héroe, +50 obtienes Héroe UR", resource: "Ticket de Héroe" },
+        TCKHER: { objective: "Reclutar Héroes, Usar TODOS los Tickets de Héroe, cada 50 obtienes Héroe UR", resource: "Ticket de Héroe" },
         SAVETH: { objective: "GUARDA TODOS los Tickets de Héroe", resource: "Ticket de Héroe" },
         FREETH: { objective: "Usa SOLO 1 Ticket GRATIS de Héroe", resource: "Ticket de Héroe" },
 
@@ -182,11 +182,11 @@
         CRVNUR: { objective: "Dispatch 4 Caravans [UR], 1 at a time with the strongest squad", resource: "Caravans" },
         OPENUR: { objective: "Execute 7 Covert Operations [UR], minimum 6 [UR], the seventh hardest one optional [SSR]", resource: "Covert Operations" },
 
-        TCKSUR: { objective: "Recruit Survivors, using ALL Survivor Tickets", resource: "Survivor Ticket" },
+        TCKSUR: { objective: "Recruit Survivors, use ALL Survivor Tickets", resource: "Survivor Ticket" },
         SAVETS: { objective: "SAVE ALL Survivor Tickets", resource: "Survivor Ticket" },
         FREETS: { objective: "Use ONLY 1 FREE Survivor Ticket", resource: "Survivor Ticket" },
 
-        TCKHER: { objective: "Recruit Heroes, using ALL Hero Tickets, +50 you get a UR Hero", resource: "Hero Ticket" },
+        TCKHER: { objective: "Recruit Heroes, use ALL Hero Tickets, every 50 you get a UR Hero", resource: "Hero Ticket" },
         SAVETH: { objective: "SAVE ALL Hero Tickets", resource: "Hero Ticket" },
         FREETH: { objective: "Use ONLY 1 FREE Hero Ticket", resource: "Hero Ticket" },
 
@@ -288,11 +288,11 @@
         CRVNUR: { objective: "Envie 4 Caravanas [UR], 1 de cada vez com o esquadrão mais forte", resource: "Caravanas" },
         OPENUR: { objective: "Execute 7 Operações Secretas [UR], mínimo 6 [UR], a sétima mais difícil opcional [SSR]", resource: "Operações Secretas" },
 
-        TCKSUR: { objective: "Recrute Sobreviventes, usando TODOS os Tickets de Sobrevivente", resource: "Ticket de Sobrevivente" },
+        TCKSUR: { objective: "Recrutar Sobreviventes, Usar TODOS os Tickets de Sobrevivente", resource: "Ticket de Sobrevivente" },
         SAVETS: { objective: "GUARDE TODOS os Tickets de Sobrevivente", resource: "Ticket de Sobrevivente" },
         FREETS: { objective: "Use SOMENTE 1 Ticket GRATUITO de Sobrevivente", resource: "Ticket de Sobrevivente" },
 
-        TCKHER: { objective: "Recrute Heróis, usando TODOS os Tickets de Herói, +50 você obtém um Herói UR", resource: "Ticket de Herói" },
+        TCKHER: { objective: "Recrutar Heróis, Usar TODOS os Tickets de Herói, a cada 50 você obtém um Herói UR", resource: "Ticket de Herói" },
         SAVETH: { objective: "GUARDE TODOS os Tickets de Herói", resource: "Ticket de Herói" },
         FREETH: { objective: "Use SOMENTE 1 Ticket GRATUITO de Herói", resource: "Ticket de Herói" },
 
@@ -395,11 +395,11 @@
         CRVNUR: { objective: "Invia 4 Carovane [UR], 1 alla volta con lo squadrone più forte", resource: "Carovane" },
         OPENUR: { objective: "Esegui 7 Operazioni Segrete [UR], minimo 6 [UR], la settima più difficile opzionale [SSR]", resource: "Operazioni Segrete" },
 
-        TCKSUR: { objective: "Recluta Sopravvissuti, usando TUTTI i Ticket del Sopravvissuto", resource: "Ticket del Sopravvissuto" },
+        TCKSUR: { objective: "Reclutare Sopravvissuti, Usare TUTTI i Ticket del Sopravvissuto", resource: "Ticket del Sopravvissuto" },
         SAVETS: { objective: "SALVA TUTTI i Ticket del Sopravvissuto", resource: "Ticket del Sopravvissuto" },
         FREETS: { objective: "Usa SOLO 1 Ticket GRATIS del Sopravvissuto", resource: "Ticket del Sopravvissuto" },
 
-        TCKHER: { objective: "Recluta Eroi, usando TUTTI i Ticket dell'Eroe, +50 ottieni un Eroe UR", resource: "Ticket dell'Eroe" },
+        TCKHER: { objective: "Reclutare Eroi, Usare TUTTI i Ticket dell'Eroe, ogni 50 ottieni un Eroe UR", resource: "Ticket dell'Eroe" },
         SAVETH: { objective: "SALVA TUTTI i Ticket dell'Eroe", resource: "Ticket dell'Eroe" },
         FREETH: { objective: "Usa SOLO 1 Ticket GRATIS dell'Eroe", resource: "Ticket dell'Eroe" },
 
@@ -502,11 +502,11 @@
         CRVNUR: { objective: "Entsende 4 Karawanen [UR], 1 nach der anderen mit dem stärksten Trupp", resource: "Karawanen" },
         OPENUR: { objective: "Führe 7 Geheime Operationen [UR] aus, mindestens 6 [UR], die siebte schwierigste optional [SSR]", resource: "Geheime Operationen" },
 
-        TCKSUR: { objective: "Rekrutiere Überlebende, mit ALLEN Überlebenden-Tickets", resource: "Überlebenden-Ticket" },
+        TCKSUR: { objective: "Überlebende rekrutieren, ALLE Überlebenden-Tickets verwenden", resource: "Überlebenden-Ticket" },
         SAVETS: { objective: "BEWAHRE ALLE Überlebenden-Tickets auf", resource: "Überlebenden-Ticket" },
         FREETS: { objective: "Nutze NUR 1 KOSTENLOSES Überlebenden-Ticket", resource: "Überlebenden-Ticket" },
 
-        TCKHER: { objective: "Rekrutiere Helden, mit ALLEN Helden-Tickets, +50 erhältst du einen UR-Helden", resource: "Helden-Ticket" },
+        TCKHER: { objective: "Helden rekrutieren, ALLE Helden-Tickets verwenden, alle 50 erhältst du einen UR-Helden", resource: "Helden-Ticket" },
         SAVETH: { objective: "BEWAHRE ALLE Helden-Tickets auf", resource: "Helden-Ticket" },
         FREETH: { objective: "Nutze NUR 1 KOSTENLOSES Helden-Ticket", resource: "Helden-Ticket" },
 
@@ -628,11 +628,11 @@
         CRVNUR: { objective: "Envoyez 4 Caravanes [UR], 1 à la fois avec l'escouade la plus forte", resource: "Caravanes" },
         OPENUR: { objective: "Effectuez 7 Opérations Secrètes [UR], minimum 6 [UR], la septième la plus difficile optionnelle [SSR]", resource: "Opérations Secrètes" },
 
-        TCKSUR: { objective: "Recrutez des Survivants, en utilisant TOUS les Tickets de Survivant", resource: "Ticket de Survivant" },
+        TCKSUR: { objective: "Recruter des Survivants, utiliser TOUS les Tickets de Survivant", resource: "Ticket de Survivant" },
         SAVETS: { objective: "SAUVEGARDEZ TOUS les Tickets de Survivant", resource: "Ticket de Survivant" },
         FREETS: { objective: "Utilisez UNIQUEMENT 1 Ticket GRATUIT de Survivant", resource: "Ticket de Survivant" },
 
-        TCKHER: { objective: "Recrutez des Héros, en utilisant TOUS les Tickets de Héros, +50 vous obtenez un Héros UR", resource: "Ticket de Héros" },
+        TCKHER: { objective: "Recruter des Héros, utiliser TOUS les Tickets de Héros, tous les 50 vous obtenez un Héros UR", resource: "Ticket de Héros" },
         SAVETH: { objective: "SAUVEGARDEZ TOUS les Tickets de Héros", resource: "Ticket de Héros" },
         FREETH: { objective: "Utilisez UNIQUEMENT 1 Ticket GRATUIT de Héros", resource: "Ticket de Héros" },
 
@@ -661,21 +661,21 @@
         EQBPRN: { objective: "Utilisez un Plan d'Équipement pour Épées > Bottes, promouvez pour débloquer des Niveaux et les Statistiques Additionnelles UR", resource: "Plan d'Équipement" },
 
         SHIELD: { objective: "Activez les Boucliers !, 5 Boucliers Gratuits 8H, Achetez des Boucliers 24H dans la Boutique de l'Alliance", resource: "Bouclier" },
-        ELIXIR: { objective: "Capturez l'Atelier d'Alchimie → (+10%) Poste d'Observation → (minute 10) Château de l'Élixir + Relique de Guerre / Autel Maudit", resource: "Château de l'Élixir" },
-        SCRAMBLE: { objective: "100K Points d'Honneur, Capturez/Défendez une Ferme dans la Boue", resource: "Fermes de la Cité Royale" },
-        KWAR: { objective: "1.5M Points d'Honneur, Vaincre/Perdre/Soigner des Soldats", resource: "Guerre des Royaumes (KvK)" },
-        CUMULUS: { objective: "150K Cristaux Purifiés en minedant, recevez 10K Médailles de Gloire, 30min de durée", resource: "Cumuls de Cristal" },
+        ELIXIR: { objective: "200K Points Personnels, recevez 30K Médailles de Gloire, Capturez l'Atelier d'Alchimie → Poste d'Observation → Château de l'Élixir + Relique de Guerre / Autel Maudit", resource: "Château de l'Élixir" },
+        SCRAMBLE: { objective: "100K Points d'Honneur, Capturez/Défendez une Ferme dans la Boue, recevez 10K Médailles de Gloire", resource: "Fermes de la Cité Royale" },
+        KWAR: { objective: "1.5M Points d'Honneur, Vaincre/Perdre/Soigner des Soldats en Guerre, recevez 20K Médailles de Gloire", resource: "Guerre des Royaumes (KvK)" },
+        CUMULUS: { objective: "150K Cristaux Purifiés en minant, recevez 10K Médailles de Gloire, 30min de durée", resource: "Cumuls de Cristal" },
         CHEESE7: { objective: "350M de Dégâts au Voleur de Fromage Nv.7, 30min de durée, 1.4B de dégâts pour le MVP1", resource: "Piège à Fromage" },
         UNDEAD: { objective: "Résistez à 20 Vagues des Morts-Vivants, Placez/Renforcez des soldats sur le Mur, Événement Programmé", resource: "Murs" },
         DEMONW: { objective: "Roi Démon Guerrier [x10 Coups], Dégâts du Héros Montaraz +50%, 4 DPS + 1 Support", resource: "Roi Démon" },
         DEMONR: { objective: "Roi Démon Montaraz [x10 Coups], Dégâts du Héros Mage +50%, 4 DPS + 1 Support", resource: "Roi Démon" },
         DEMONZ: { objective: "Roi Démon Mage [x10 Coups], Dégâts du Héros Guerrier +50%, 4 DPS + 1 Support", resource: "Roi Démon" },
 
-        BSBUILD: { objective: "★ Badges de Compétence, Opportunité à la fin des Constructions [augmenter la Puissance de 30.000] ou Accélérer [50H]", resource: "Bâtiments" },
-        BSHERO: { objective: "★ Badges de Compétence, Opportunité lors de l'Utilisation [23.4M] Antitoxines ou [30] Tickets de Héros", resource: "Héros" },
-        BSRAVEN: { objective: "★ Badges de Compétence, Opportunité d'utiliser de l'Énergie/Endurance lors de [15] Rallys ou du Fruit de Corbeau", resource: "Corbeau" },
-        BSSOLDIER: { objective: "★ Badges de Compétence, Opportunité d'entraîner [2.800] Soldats ou d'Accélérer l'Entraînement [17H]", resource: "Soldats" },
-        BSTECH: { objective: "★ Badges de Compétence, Opportunité à la fin de la Recherche [augmenter la Puissance de 30.000] ou Accélérer [50H]", resource: "Recherche" },
+        BSBUILD: { objective: "★ 800 Badges de Compétence, Opportunité à la fin des Constructions [augmenter la Puissance de 30.000] ou Accélérer [50H]", resource: "Bâtiments" },
+        BSHERO: { objective: "★ 800 Badges de Compétence, Opportunité lors de l'Utilisation [23.4M] Antitoxines ou [30] Tickets de Héros", resource: "Héros" },
+        BSRAVEN: { objective: "★ 800 Badges de Compétence, Opportunité d'utiliser de l'Énergie/Endurance lors de [15] Rallys ou du Fruit de Corbeau", resource: "Corbeau" },
+        BSSOLDIER: { objective: "★ 800 Badges de Compétence, Opportunité d'entraîner [2.800] Soldats ou d'Accélérer l'Entraînement [17H]", resource: "Soldats" },
+        BSTECH: { objective: "★ 800 Badges de Compétence, Opportunité à la fin de la Recherche [augmenter la Puissance de 30.000] ou Accélérer [50H]", resource: "Recherche" },
         BSTRAIN: { objective: "Conseil : Temps d'Entraînement Optimal {time}, jusqu'à la prochaine Battle Survival des Soldats", resource: "Soldats" },
 
         OFFBUILD: { objective: "Prochaine Battle Survival, Terminer les Constructions [augmenter la Puissance de 30.000] ou Accélérer [50H] Construction", resource: "Bâtiments" },
@@ -685,7 +685,7 @@
         OFFTECH: { objective: "Prochaine Battle Survival, Terminer la Recherche [augmenter la Puissance de 30.000] ou Accélérer [50H] Recherche", resource: "Recherche" }
       },
       adPhases: { P00: "Phase 0 : Collecte et Réserve", P01: "Phase 1 : Améliorer le Corbeau", P02: "Phase 2 : Développement du Territoire", P03: "Phase 3 : Recherche Technologique", P04: "Phase 4 : Croissance des Héros", P05: "Phase 5 : Préparation à la Guerre", P06: "Phase 6 : Attaquer l'Ennemi" },
-      adEvents: { DY: "Conseil Quotidien", AD: "Duelo d'Alliance", KVK: "Guerre des Royaumes", ROY: "Émeute de la Cité Royale", BS: "Calendrier Battle Survival", EQ: "Amélioration d'Équipement", BEX: "Bataille de l'Élixir", CUM: "Vallée des Amas de Cristal", CHE: "Piège à Fromage", US: "Siège des Morts-Vivants" }
+      adEvents: { DY: "Conseil Quotidien", AD: "Duel d'Alliance", KVK: "Guerre des Royaumes", ROY: "Émeute de la Cité Royale", BS: "Calendrier Battle Survival", EQ: "Amélioration d'Équipement", BEX: "Bataille de l'Élixir", CUM: "Vallée des Amas de Cristal", CHE: "Piège à Fromage", US: "Siège des Morts-Vivants" }
     },
     ja: {
       scheduleBattleSurvival: "Battle Survival スケジュール",
@@ -739,7 +739,7 @@
         SAVETS: { objective: "生存者のチケットをすべて保存する", resource: "生存者のチケット" },
         FREETS: { objective: "無料の生存者のチケット1個だけを使う", resource: "生存者のチケット" },
 
-        TCKHER: { objective: "英雄をリクルートする、すべての英雄のチケットを使う、+50でUR英雄を獲得", resource: "英雄のチケット" },
+        TCKHER: { objective: "英雄をリクルートする、すべての英雄のチケットを使う、50枚ごとにUR英雄を獲得", resource: "英雄のチケット" },
         SAVETH: { objective: "英雄のチケットをすべて保存する", resource: "英雄のチケット" },
         FREETH: { objective: "無料の英雄チケット1枚だけを使う", resource: "英雄のチケット" },
 
@@ -768,21 +768,21 @@
         EQBPRN: { objective: "剣 > 靴の装備設計図を使い、レベルとURの追加ステータスを解放するために昇格させる", resource: "装備設計図" },
 
         SHIELD: { objective: "シールドを有効化！無料の8Hシールド5個、同盟ショップで24Hシールドを購入", resource: "シールド" },
-        ELIXIR: { objective: "錬金工場を占領する → (+10%) 観測所 → (10分目) エリキールの城 + 戦争遺物 / 呪われた祭壇", resource: "エリキールの城" },
-        SCRAMBLE: { objective: "100K Honorポイント、泥の農園を占領/防衛", resource: "王都農園" },
-        KWAR: { objective: "1.5M Honorポイント、兵士を撃破/失う/回復", resource: "王国戦争 (KvK)" },
-        CUMULUS: { objective: "採掘しながら150K精製クリスタルを採取する、10K荣耀勲章を受け取る、30分間", resource: "クリスタルの山" },
+        ELIXIR: { objective: "200K 個人ポイントを獲得、30K 栄誉勲章を受け取る、錬金工場を占領 → 観測所 → エリキールの城 + 戦争遺物 / 呪われた祭壇", resource: "エリキールの城" },
+        SCRAMBLE: { objective: "100K Honorポイント、泥の農園を占領/防衛する、10K 栄誉勲章を受け取る", resource: "王都農園" },
+        KWAR: { objective: "1.5M Honorポイント、戦争で兵士を撃破/失う/回復、20K 栄誉勲章を受け取る", resource: "王国戦争 (KvK)" },
+        CUMULUS: { objective: "採掘しながら150K精製クリスタルを採取する、10K 栄誉勲章を受け取る、30分間", resource: "クリスタルの山" },
         CHEESE7: { objective: "チーズ泥棒 Lv.7 に350Mダメージ、30分間、1.4BダメージでMVP1", resource: "チーズの罠" },
         UNDEAD: { objective: "アンデッドの20波に耐える、壁に兵士を配置/増援する、開催予定イベント", resource: "城壁" },
         DEMONW: { objective: "デーモンキング ウォリアー [x10 攻撃], モンタラーズ英雄のダメージ +50%、4 DPS + 1 Support", resource: "デーモンキング" },
         DEMONR: { objective: "デーモンキング モンタラーズ [x10 攻撃], ウィザード英雄のダメージ +50%、4 DPS + 1 Support", resource: "デーモンキング" },
         DEMONZ: { objective: "デーモンキング ウィザード [x10 攻撃], ウォリアー英雄のダメージ +50%、4 DPS + 1 Support", resource: "デーモンキング" },
 
-        BSBUILD: { objective: "スキルバッジ ★、建設完了時の機会 [威力を30.000上昇] または加速 [50H]", resource: "建物" },
-        BSHERO: { objective: "スキルバッジ ★、使用時の機会 [23.4M] 解毒剤 または [30] 英雄チケット", resource: "英雄" },
-        BSRAVEN: { objective: "スキルバッジ ★、エネルギー/スタミナを [15] 集结で使用 または レイベンの果物 を使う機会", resource: "レイベン" },
-        BSSOLDIER: { objective: "スキルバッジ ★、兵士 [2.800] を訓練 または [17H] 訓練を加速 する機会", resource: "兵士" },
-        BSTECH: { objective: "スキルバッジ ★、研究完了時の機会 [威力を30.000上昇] または加速 [50H]", resource: "研究" },
+        BSBUILD: { objective: "スキルバッジ ★ 800、建設完了時の機会 [威力を30.000上昇] または加速 [50H]", resource: "建物" },
+        BSHERO: { objective: "スキルバッジ ★ 800、使用時の機会 [23.4M] 解毒剤 または [30] 英雄チケット", resource: "英雄" },
+        BSRAVEN: { objective: "スキルバッジ ★ 800、エネルギー/スタミナを [15] 集結で使用 または レイベンの果物 を使う機会", resource: "レイベン" },
+        BSSOLDIER: { objective: "スキルバッジ ★ 800、兵士 [2.800] を訓練 または [17H] 訓練を加速 する機会", resource: "兵士" },
+        BSTECH: { objective: "スキルバッジ ★ 800、研究完了時の機会 [威力を30.000上昇] または加速 [50H]", resource: "研究" },
         BSTRAIN: { objective: "ヒント: 最適な訓練時間 {time}、次の兵士テーマの Battle Survival まで", resource: "兵士" },
 
         OFFBUILD: { objective: "次の Battle Survival、建設完了 [威力を30.000上昇] または [50H] 建設を加速", resource: "建物" },
@@ -842,11 +842,11 @@
         CRVNUR: { objective: "Отправить 4 Каравана [UR], по одному с самым сильным отрядом", resource: "Караваны" },
         OPENUR: { objective: "Выполнить 7 Скрытых Операций [UR], минимум 6 [UR], самая сложная седьмая по желанию [SSR]", resource: "Скрытые Операции" },
 
-        TCKSUR: { objective: "Нанять Выживших, используйте ВСЕ Билеты Выжившего", resource: "Билет Выжившего" },
+        TCKSUR: { objective: "Нанимать Выживших, использовать ВСЕ Билеты Выжившего", resource: "Билет Выжившего" },
         SAVETS: { objective: "СОХРАНИТЬ ВСЕ Билеты Выжившего", resource: "Билет Выжившего" },
         FREETS: { objective: "Использовать ТОЛЬКО 1 Бесплатный Билет Выжившего", resource: "Билет Выжившего" },
 
-        TCKHER: { objective: "Нанять Героев, используйте ВСЕ Билеты Героя, +50 получите Героя UR", resource: "Билет Героя" },
+        TCKHER: { objective: "Нанимать Героев, использовать ВСЕ Билеты Героя, каждые 50 получаете Героя UR", resource: "Билет Героя" },
         SAVETH: { objective: "СОХРАНИТЬ ВСЕ Билеты Героя", resource: "Билет Героя" },
         FREETH: { objective: "Использовать ТОЛЬКО 1 Бесплатный Билет Героя", resource: "Билет Героя" },
 
@@ -952,7 +952,7 @@
         SAVETS: { objective: "保存所有幸存者票券", resource: "幸存者票券" },
         FREETS: { objective: "仅使用1张免费幸存者票券", resource: "幸存者票券" },
 
-        TCKHER: { objective: "招募英雄，使用所有英雄票券，+50获得UR英雄", resource: "英雄票券" },
+        TCKHER: { objective: "招募英雄，使用所有英雄票券，每50张获得UR英雄", resource: "英雄票券" },
         SAVETH: { objective: "保存所有英雄票券", resource: "英雄票券" },
         FREETH: { objective: "仅使用1张免费英雄票券", resource: "英雄票券" },
 
@@ -1157,7 +1157,7 @@
         },
 
         TCKHER: {
-          objective: "Kahramanları İşe Al, Tüm Kahraman Biletlerini Kullan, +50 ile UR Kahraman kazanırsın",
+          objective: "Kahramanları İşe Al, Tüm Kahraman Biletlerini Kullan, her 50 bilette UR Kahraman kazanırsın",
           resource: "Kahraman Bileti"
         },
         SAVETH: {
@@ -1394,11 +1394,11 @@
         CRVNUR: { objective: "Wyślij 4 Karawany [UR], po jednej z najsilniejszym oddziałem", resource: "Karawany" },
         OPENUR: { objective: "Wykonaj 7 Tajnych Operacji [UR], minimum 6 [UR], najtrudniejsza siódma opcjonalnie [SSR]", resource: "Tajne Operacje" },
 
-        TCKSUR: { objective: "Zatrudnij Ocalałych, używając WSZYSTKICH Biletów Ocalałego", resource: "Bilet Ocalałego" },
+        TCKSUR: { objective: "Zatrudnij Ocalałych, użyj WSZYSTKICH Biletów Ocalałego", resource: "Bilet Ocalałego" },
         SAVETS: { objective: "ZACHOWAJ WSZYSTKIE Bilety Ocalałego", resource: "Bilet Ocalałego" },
         FREETS: { objective: "Użyj TYLKO 1 DARMOWEGO Biletu Ocalałego", resource: "Bilet Ocalałego" },
 
-        TCKHER: { objective: "Zatrudnij Bohaterów, używając WSZYSTKICH Biletów Bohatera, +50 zdobędziesz Bohatera UR", resource: "Bilet Bohatera" },
+        TCKHER: { objective: "Zatrudnij Bohaterów, użyj WSZYSTKICH Biletów Bohatera, co 50 zdobywasz Bohatera UR", resource: "Bilet Bohatera" },
         SAVETH: { objective: "ZACHOWAJ WSZYSTKIE Bilety Bohatera", resource: "Bilet Bohatera" },
         FREETH: { objective: "Użyj TYLKO 1 DARMOWEGO Biletu Bohatera", resource: "Bilet Bohatera" },
 

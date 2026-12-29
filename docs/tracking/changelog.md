@@ -1,5 +1,22 @@
 # Changelog
 
+## [261228a] - 2026-12-28
+
+### Changed (traducciones de Actividades Diarias)
+- Se respetan sin sobrescribir las ediciones manuales de `texts.es.adActivities` en `js/i18n/actividades-diarias/i18n.js` y se propagan a los demás idiomas:
+  - `TCKSUR` → «Reclutar Supervivientes, Usar TODOS los Tickets de Superviviente» (`ja`, `zh` y `tr` ya expresaban la misma redacción y se conservan).
+  - `TCKHER` → «Reclutar Héroes, Usar TODOS los Tickets de Héroe, cada 50 obtienes Héroe UR»: `cada 50` sustituye a `+50` en los once idiomas.
+  - Los recursos `Ticket de Superviviente` y `Ticket de Héroe` se mantienen en singular.
+- Se completan traducciones pendientes en francés (`fr`) y japonés (`ja`):
+  - `ELIXIR` incorpora `200K` puntos personales y `30K` medallas y elimina la variante obsoleta `(+10%)` / `(minute 10)` / `(10分目)`.
+  - `SCRAMBLE` incorpora `10K` medallas de fama y `KWAR` la referencia a la guerra y `20K` medallas.
+  - `BSBUILD`, `BSHERO`, `BSRAVEN`, `BSSOLDIER` y `BSTECH` incorporan la cifra `800` junto a `★`.
+  - Correcciones menores: `fr` `CUMULUS` «en minant» y `fr.adEvents.AD` «Duel d'Alliance»; `ja` `CUMULUS` «栄誉勲章» y `BSRAVEN` «集結».
+
+### Changed (documentación y pruebas)
+- `tests/i18n-structure.test.cjs` actualiza las redacciones españolas protegidas de `TCKSUR` y `TCKHER`.
+- `docs/core/project-rules.md` documenta las redacciones vigentes de los tickets, la sincronización de los once idiomas y los cambios manuales vigentes en `DAILY` (bloques `events` por día, propiedad informativa `day` y `UNDEAD` programado el martes en fase `PH02`).
+
 ## [261223a] - 2026-12-23
 
 ### Changed (i18n de la subpágina Alianza)

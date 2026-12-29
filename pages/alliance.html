@@ -7,7 +7,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/alliance.css?v=20261222">
+  <link rel="stylesheet" href="../css/alliance.css?v=20261224">
 </head>
 <body>
   <nav class="navbar topbar" aria-label="Main navigation">
@@ -48,8 +48,13 @@
     <section class="block-content-info">
       <p class="message-info" id="allianceWarriorsMessage" data-i18n-text="allianceWarriorsMessage"></p>
 
+      <div class="alliance-loading" id="allianceWarriorsLoading" role="status" aria-live="polite">
+        <span class="alliance-loading-icon" aria-hidden="true"></span>
+        <span class="alliance-loading-text" data-i18n-text="allianceLoading">Cargando datos...</span>
+      </div>
+
       <div class="alliance-table-wrap">
-        <table class="alliance-table alliance-warriors-table">
+        <table class="alliance-table alliance-warriors-table" hidden>
           <thead>
             <tr>
               <th scope="col" id="allianceWarriorsThRank"></th>
@@ -76,15 +81,20 @@
     <section class="block-content-info">
       <p class="message-info" id="allianceMembersMessage" data-i18n-text="allianceMembersMessage"></p>
 
+      <div class="alliance-loading" id="allianceMembersLoading" role="status" aria-live="polite">
+        <span class="alliance-loading-icon" aria-hidden="true"></span>
+        <span class="alliance-loading-text" data-i18n-text="allianceLoading">Cargando datos...</span>
+      </div>
+
       <div class="alliance-table-wrap">
-        <table class="alliance-table alliance-members-table">
+        <table class="alliance-table alliance-members-table" hidden>
           <thead>
             <tr>
               <th scope="col" id="allianceThPlayer" aria-sort="none"><button type="button" class="alliance-sort" data-column="player"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
               <th scope="col" id="allianceThRank" aria-sort="none"><button type="button" class="alliance-sort" data-column="rank"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
               <th scope="col" id="allianceThPower" aria-sort="none"><button type="button" class="alliance-sort" data-column="power"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
               <th scope="col" id="allianceThDuel" aria-sort="none"><button type="button" class="alliance-sort" data-column="duel"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col" id="allianceThDonation" aria-sort="none"><button type="button" class="alliance-sort" data-column="donation"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
+              <th scope="col" id="allianceThDonation" aria-sort="descending"><button type="button" class="alliance-sort" data-column="donation"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
               <th scope="col" id="allianceThKills" aria-sort="none"><button type="button" class="alliance-sort" data-column="kills"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
               <th scope="col" id="allianceThActivity" aria-sort="none"><button type="button" class="alliance-sort" data-column="activity"><span class="alliance-sort-label"></span><span class="alliance-sort-mark" aria-hidden="true"></span></button></th>
             </tr>
@@ -129,7 +139,7 @@
   <script src="../js/i18n.js"></script>
   <script src="../js/i18n/alliance/i18n.js"></script>
   <script src="../js/app.js"></script>
-  <script src="../js/alliance.js?v=20261222"></script>
+  <script src="../js/alliance.js?v=20261224"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 </body>

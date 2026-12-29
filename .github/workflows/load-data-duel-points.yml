@@ -1,0 +1,619 @@
+name: Load Data Duel Points
+
+# Carga o actualiza los puntos del Duelo de Alianza desde
+# db/alliance/duel/data/alliance-duel-points.json hacia public.alliance_duel.
+#   - Clave de actualizacion: (week_code, player_id). `week_code` viene en la raiz.
+#   - Los registros con `player_id` nulo o invalido NO se insertan.
+#   - Si un `player_id` no existe en public.alliance_members, se crea con
+#     alliance_id = 50358851 para cumplir la clave foranea.
+#   - Purga: conserva como maximo las 14 semanas (week_code distintos) mas nuevas
+#     por jugador, dejando 1 sola fila por (player_id, week_code).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'db/alliance/duel/data/**'
+
+concurrency:
+  group: load-data-duel-points
+  cancel-in-progress: false
+
+env:
+  SOURCE_PATH: db/alliance/duel/data/alliance-duel-points.json
+  ALLIANCE_ID: "50358851"
+  MAX_WEEKS_PER_PLAYER: "14"
+
+jobs:
+  load-duel-points:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout (develop)
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Debug - Context info
+        run: |
+          echo "::group::DEBUG contexto"
+          echo "Repo      : ${{ github.repository }}"
+          echo "Ref       : ${{ github.ref }}"
+          echo "SHA       : ${{ github.sha }}"
+          echo "Evento    : ${{ github.event_name }}"
+          echo "UTC now   : $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "UTC-2 now : $(TZ=Etc/GMT+2 date +'%Y-%m-%dT%H:%M:%S-02:00')"
+          echo "Source    : $SOURCE_PATH"
+          echo "::endgroup::"
+
+      - name: Validar entorno
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${SUPABASE_URL:-}" ] || { echo "::error::Falta vars.SUPABASE_URL"; exit 1; }
+          [ -n "${SUPABASE_KEY:-}" ] || { echo "::error::Falta secrets.SUPABASE_SERVICE_KEY"; exit 1; }
+          [ -f "$SOURCE_PATH" ]      || { echo "::error::No existe el archivo $SOURCE_PATH"; exit 1; }
+          echo "OK: credenciales presentes y archivo de origen encontrado."
+
+      # -----------------------------------------------------------------
+      # 1) Parseo y validacion del JSON antes de tocar Supabase.
+      #    week_code es raiz; player_id llega como string, numero o null.
+      # -----------------------------------------------------------------
+      - name: Parse duel points payload
+        id: parse
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG parse"
+
+          python3 - "$SOURCE_PATH" <<'PY'
+          import datetime, json, math, os, re, sys
+
+          source_path = sys.argv[1]
+          local_offset = datetime.timezone(datetime.timedelta(hours=-2))
+          now_ts = datetime.datetime.now(local_offset).strftime("%Y-%m-%d %H:%M:%S")
+
+          def to_int(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              if isinstance(v, int):
+                  return v
+              if isinstance(v, float):
+                  if not math.isfinite(v) or not v.is_integer():
+                      return None
+                  return int(v)
+              if isinstance(v, str):
+                  s = v.strip()
+                  if not s or s.lower() == "null" or not re.fullmatch(r"[+-]?\d+", s):
+                      return None
+                  try:
+                      return int(s)
+                  except ValueError:
+                      return None
+              return None
+
+          def to_points(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              if isinstance(v, (int, float)):
+                  n = v
+              elif isinstance(v, str):
+                  s = v.strip().replace(",", "")
+                  if not s:
+                      return None
+                  try:
+                      n = int(s) if re.fullmatch(r"[+-]?\d+", s) else float(s)
+                  except ValueError:
+                      return None
+              else:
+                  return None
+              if isinstance(n, float) and not math.isfinite(n):
+                  return None
+              return int(n) if float(n).is_integer() else n
+
+          try:
+              with open(source_path, encoding="utf-8") as f:
+                  root = json.load(f)
+          except (OSError, json.JSONDecodeError) as err:
+              print(f"::error::No se pudo leer JSON valido en {source_path}: {err}")
+              sys.exit(1)
+
+          if not isinstance(root, dict):
+              print("::error::La raiz del JSON no es un objeto.")
+              sys.exit(1)
+
+          week_code = to_int(root.get("week_code"))
+          if week_code is None or week_code <= 0:
+              print("::error::`week_code` raiz ausente o invalido.")
+              sys.exit(1)
+
+          data = root.get("data")
+          if not isinstance(data, list) or not data:
+              print("::error::La lista `data` no existe o esta vacia. No se toca Supabase.")
+              sys.exit(1)
+
+          by_pid = {}
+          skipped_null_pid = []
+          skipped_invalid = []
+          duplicates = 0
+
+          for item in data:
+              if not isinstance(item, dict):
+                  skipped_invalid.append("(no objeto)")
+                  continue
+
+              pid = to_int(item.get("player_id"))
+              if pid is None or pid <= 0:
+                  skipped_null_pid.append(str(item.get("name") or "?"))
+                  continue
+
+              raw_name = item.get("name")
+              name = raw_name.strip() if isinstance(raw_name, str) else ""
+              points = to_points(item.get("points"))
+              if not name or points is None:
+                  skipped_invalid.append(f"{name or '?'} ({pid})")
+                  continue
+
+              if pid in by_pid:
+                  duplicates += 1
+              by_pid[pid] = {"player_id": pid, "name": name, "points": points}
+
+          rows = list(by_pid.values())
+
+          if skipped_null_pid:
+              muestra = ", ".join(skipped_null_pid[:20])
+              print(f"::warning::Omitidos por player_id nulo o invalido: {len(skipped_null_pid)} ({muestra})")
+          if skipped_invalid:
+              muestra = ", ".join(skipped_invalid[:20])
+              print(f"::warning::Omitidos por name/points invalidos: {len(skipped_invalid)} ({muestra})")
+          if duplicates:
+              print(f"::warning::player_id repetidos en el origen (gana el ultimo): {duplicates}")
+
+          with open("/tmp/duel_rows.json", "w", encoding="utf-8") as f:
+              json.dump(rows, f, ensure_ascii=False)
+
+          print(f"week_code        : {week_code}")
+          print(f"registros origen : {len(data)}")
+          print(f"validos unicos   : {len(rows)}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"now_ts={now_ts}\n")
+              out.write(f"week_code={week_code}\n")
+              out.write(f"source_total={len(data)}\n")
+              out.write(f"valid_total={len(rows)}\n")
+              out.write(f"skipped_null={len(skipped_null_pid)}\n")
+              out.write(f"skipped_invalid={len(skipped_invalid)}\n")
+              out.write(f"has_rows={'true' if rows else 'false'}\n")
+          PY
+
+          if [ "$(python3 -c 'import json;print(len(json.load(open("/tmp/duel_rows.json"))))')" -eq 0 ]; then
+            echo "::notice::No quedaron registros con player_id valido. No se escribe en Supabase."
+          fi
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 2) Asegurar que cada player_id existe en public.alliance_members
+      #    (clave foranea de alliance_duel). Solo se crean los que faltan.
+      # -----------------------------------------------------------------
+      - name: Ensure alliance_members (FK)
+        id: members
+        if: steps.parse.outputs.has_rows == 'true'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NOW_TS: ${{ steps.parse.outputs.now_ts }}
+          ALLIANCE_ID: ${{ env.ALLIANCE_ID }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG alliance_members"
+
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.error, urllib.request
+
+          SB_URL = os.environ["SUPABASE_URL"].rstrip("/")
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          NOW_TS = os.environ["NOW_TS"]
+          ALLIANCE_ID = int(os.environ["ALLIANCE_ID"])
+
+          def api(method, path, body=None, prefer=None, timeout=120):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
+              data = None
+              if body is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+              if prefer:
+                  headers["Prefer"] = prefer
+
+              max_attempts = 3
+              for attempt in range(1, max_attempts + 1):
+                  req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=timeout) as resp:
+                          return resp.read()
+                  except urllib.error.HTTPError as err:
+                      raw_err = err.read().decode("utf-8", errors="replace")
+                      if err.code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} HTTP {err.code}: {raw_err[:400]}")
+                      sys.exit(1)
+                  except urllib.error.URLError as err:
+                      if method != "POST" and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} no se pudo conectar: {err.reason}")
+                      sys.exit(1)
+
+          def to_int(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              try:
+                  n = int(str(v).strip())
+                  return n
+              except (ValueError, TypeError):
+                  return None
+
+          def fetch_all(path, page_size=1000):
+              sep = "&" if "?" in path else "?"
+              rows, offset = [], 0
+              while True:
+                  raw = api("GET", f"{path}{sep}limit={page_size}&offset={offset}")
+                  batch = json.loads(raw or b"[]")
+                  if not isinstance(batch, list):
+                      print(f"::error::GET {path} no devolvio una lista.")
+                      sys.exit(1)
+                  rows.extend(batch)
+                  if len(batch) < page_size:
+                      break
+                  offset += page_size
+              return rows
+
+          members = fetch_all("alliance_members?select=uuid,player_id,name")
+          by_pid = {}
+          by_name = {}
+          for m in members:
+              pid = to_int(m.get("player_id"))
+              if pid is not None:
+                  by_pid[pid] = m
+              if m.get("name"):
+                  by_name.setdefault(m["name"], []).append(m)
+
+          rows = json.load(open("/tmp/duel_rows.json", encoding="utf-8"))
+          valid_rows = []
+          to_create = []
+          linked = 0
+          collisions = []
+
+          for r in rows:
+              pid, name = r["player_id"], r["name"]
+              if pid in by_pid:
+                  valid_rows.append(r)
+                  continue
+
+              same_name = by_name.get(name, [])
+              unlinked = [m for m in same_name if to_int(m.get("player_id")) is None]
+              if unlinked:
+                  uuid = unlinked[0]["uuid"]
+                  api("PATCH", f"alliance_members?uuid=eq.{uuid}", {
+                      "player_id": pid,
+                      "alliance_id": ALLIANCE_ID,
+                      "updated_at": NOW_TS,
+                  }, prefer="return=minimal")
+                  by_pid[pid] = {"uuid": uuid, "player_id": pid, "name": name}
+                  linked += 1
+                  valid_rows.append(r)
+                  continue
+
+              if same_name:
+                  others = [m.get("player_id") for m in same_name]
+                  collisions.append((name, pid, others))
+                  continue
+
+              to_create.append({
+                  "player_id": pid,
+                  "name": name,
+                  "alliance_id": ALLIANCE_ID,
+                  "retired": False,
+                  "rejoin_count": 0,
+                  "joined": NOW_TS,
+                  "updated_at": NOW_TS,
+              })
+              valid_rows.append(r)
+
+          if to_create:
+              api("POST", "alliance_members?on_conflict=player_id", to_create,
+                  prefer="resolution=merge-duplicates,return=minimal")
+
+          if collisions:
+              detalle = "; ".join(f"{n} (pid {p} vs {o})" for n, p, o in collisions[:20])
+              print(f"::warning::Omitidos por colision de `name` con otro player_id en alliance_members: {detalle}")
+
+          with open("/tmp/duel_rows_valid.json", "w", encoding="utf-8") as f:
+              json.dump(valid_rows, f, ensure_ascii=False)
+
+          print(f"ya en alliance_members : {len(rows) - len(to_create) - linked - len(collisions)}")
+          print(f"creados en members     : {len(to_create)} (alliance_id={ALLIANCE_ID})")
+          print(f"enlazados por nombre   : {linked} (registros previos con player_id NULL)")
+          print(f"omitidos por colision  : {len(collisions)}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"created={len(to_create)}\n")
+              out.write(f"linked={linked}\n")
+              out.write(f"collisions={len(collisions)}\n")
+              out.write("ok=true\n")
+          PY
+
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 3) Upsert en public.alliance_duel por (week_code, player_id).
+      #    La PK fisica es uuid, asi que se hace GET de la semana + PATCH de
+      #    existentes y POST masivo de nuevos (no exige indice unico extra).
+      # -----------------------------------------------------------------
+      - name: Upsert alliance_duel
+        id: duel
+        if: steps.parse.outputs.has_rows == 'true'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NOW_TS: ${{ steps.parse.outputs.now_ts }}
+          WEEK_CODE: ${{ steps.parse.outputs.week_code }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG upsert alliance_duel"
+
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.error, urllib.request
+
+          SB_URL = os.environ["SUPABASE_URL"].rstrip("/")
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          NOW_TS = os.environ["NOW_TS"]
+          WEEK_CODE = int(os.environ["WEEK_CODE"])
+
+          def api(method, path, body=None, prefer=None, timeout=120):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
+              data = None
+              if body is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+              if prefer:
+                  headers["Prefer"] = prefer
+
+              max_attempts = 3
+              for attempt in range(1, max_attempts + 1):
+                  req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=timeout) as resp:
+                          return resp.read()
+                  except urllib.error.HTTPError as err:
+                      raw_err = err.read().decode("utf-8", errors="replace")
+                      if err.code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} HTTP {err.code}: {raw_err[:400]}")
+                      sys.exit(1)
+                  except urllib.error.URLError as err:
+                      if method != "POST" and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} no se pudo conectar: {err.reason}")
+                      sys.exit(1)
+
+          def to_int(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              try:
+                  return int(str(v).strip())
+              except (ValueError, TypeError):
+                  return None
+
+          def fetch_all(path, page_size=1000):
+              sep = "&" if "?" in path else "?"
+              rows, offset = [], 0
+              while True:
+                  raw = api("GET", f"{path}{sep}limit={page_size}&offset={offset}")
+                  batch = json.loads(raw or b"[]")
+                  if not isinstance(batch, list):
+                      print(f"::error::GET {path} no devolvio una lista.")
+                      sys.exit(1)
+                  rows.extend(batch)
+                  if len(batch) < page_size:
+                      break
+                  offset += page_size
+              return rows
+
+          rows = json.load(open("/tmp/duel_rows_valid.json", encoding="utf-8"))
+          existing = fetch_all(
+              f"alliance_duel?select=player_id&week_code=eq.{WEEK_CODE}"
+          )
+          existing_pids = {to_int(r.get("player_id")) for r in existing} - {None}
+
+          to_update = []
+          to_insert = []
+          for r in rows:
+              base = {
+                  "player": r["name"],
+                  "points": r["points"],
+                  "update": NOW_TS,
+              }
+              if r["player_id"] in existing_pids:
+                  to_update.append((r["player_id"], base))
+              else:
+                  to_insert.append({
+                      **base,
+                      "player_id": r["player_id"],
+                      "week_code": WEEK_CODE,
+                      "created_at": NOW_TS,
+                  })
+
+          for pid, payload in to_update:
+              api("PATCH", f"alliance_duel?week_code=eq.{WEEK_CODE}&player_id=eq.{pid}",
+                  payload, prefer="return=minimal")
+
+          if to_insert:
+              api("POST", "alliance_duel", to_insert, prefer="return=minimal")
+
+          print(f"alliance_duel (week_code={WEEK_CODE}): {len(to_insert)} insertados, {len(to_update)} actualizados")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"inserted={len(to_insert)}\n")
+              out.write(f"updated={len(to_update)}\n")
+              out.write("ok=true\n")
+          PY
+
+          echo "::endgroup::"
+
+      # -----------------------------------------------------------------
+      # 4) Purga de registros antiguos: conserva como maximo MAX_WEEKS (14)
+      #    semanas distintas mas nuevas por player_id y 1 sola fila por
+      #    (player_id, week_code), eliminando duplicados de la misma semana.
+      #    Lectura paginada para que el limite de PostgREST no oculte excesos.
+      # -----------------------------------------------------------------
+      - name: Purge old alliance_duel rows
+        id: purge
+        if: steps.parse.outputs.has_rows == 'true'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MAX_WEEKS: ${{ env.MAX_WEEKS_PER_PLAYER }}
+        run: |
+          set -euo pipefail
+          echo "::group::DEBUG purge alliance_duel"
+
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.error, urllib.request
+
+          SB_URL = os.environ["SUPABASE_URL"].rstrip("/")
+          SB_KEY = os.environ["SUPABASE_KEY"]
+          MAX_WEEKS = int(os.environ["MAX_WEEKS"])
+
+          def api(method, path, body=None, prefer=None, timeout=120):
+              url = f"{SB_URL}/rest/v1/{path}"
+              headers = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
+              data = None
+              if body is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+              if prefer:
+                  headers["Prefer"] = prefer
+
+              max_attempts = 3
+              for attempt in range(1, max_attempts + 1):
+                  req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=timeout) as resp:
+                          return resp.read()
+                  except urllib.error.HTTPError as err:
+                      raw_err = err.read().decode("utf-8", errors="replace")
+                      if err.code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} HTTP {err.code}: {raw_err[:400]}")
+                      sys.exit(1)
+                  except urllib.error.URLError as err:
+                      if method != "POST" and attempt < max_attempts:
+                          time.sleep(2 * attempt)
+                          continue
+                      print(f"::error::{method} {path} no se pudo conectar: {err.reason}")
+                      sys.exit(1)
+
+          def to_int(v):
+              if v is None or isinstance(v, bool):
+                  return None
+              try:
+                  return int(str(v).strip())
+              except (ValueError, TypeError):
+                  return None
+
+          def fetch_all(path, page_size=1000):
+              sep = "&" if "?" in path else "?"
+              rows, offset = [], 0
+              while True:
+                  raw = api("GET", f"{path}{sep}limit={page_size}&offset={offset}")
+                  batch = json.loads(raw or b"[]")
+                  if not isinstance(batch, list):
+                      print(f"::error::GET {path} no devolvio una lista.")
+                      sys.exit(1)
+                  rows.extend(batch)
+                  if len(batch) < page_size:
+                      break
+                  offset += page_size
+              return rows
+
+          def compute_purge_uuids(all_rows, max_weeks):
+              """Devuelve los uuid a borrar: fuera de las `max_weeks` semanas
+              distintas mas nuevas por jugador o duplicados de una misma semana.
+              """
+              by_player = {}
+              for r in all_rows:
+                  pid = to_int(r.get("player_id"))
+                  if pid is None or not r.get("uuid"):
+                      continue
+                  by_player.setdefault(pid, []).append(r)
+
+              to_delete = []
+              for pid, rows in by_player.items():
+                  by_week = {}
+                  for r in rows:
+                      wc = to_int(r.get("week_code"))
+                      wc = wc if wc is not None else 0
+                      by_week.setdefault(wc, []).append(r)
+
+                  keep_weeks = set(sorted(by_week.keys(), reverse=True)[:max_weeks])
+                  for wc, wrows in by_week.items():
+                      if wc not in keep_weeks:
+                          to_delete.extend(r["uuid"] for r in wrows)
+                          continue
+                      ordered = sorted(
+                          wrows,
+                          key=lambda r: (
+                              str(r.get("update") or ""),
+                              str(r.get("created_at") or ""),
+                              str(r.get("uuid") or ""),
+                          ),
+                          reverse=True,
+                      )
+                      to_delete.extend(r["uuid"] for r in ordered[1:])
+              return to_delete
+
+          all_rows = fetch_all(
+              "alliance_duel?select=uuid,player_id,week_code,update,created_at"
+              "&order=player_id.asc,week_code.desc,update.desc"
+          )
+          to_delete = compute_purge_uuids(all_rows, MAX_WEEKS)
+
+          for start in range(0, len(to_delete), 50):
+              chunk = to_delete[start:start + 50]
+              filt = ",".join('"' + u.replace('"', '\\"') + '"' for u in chunk)
+              api("DELETE", f"alliance_duel?uuid=in.({filt})", prefer="return=minimal")
+
+          print(f"semanas maximas por jugador : {MAX_WEEKS}")
+          print(f"filas purgadas              : {len(to_delete)}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"deleted={len(to_delete)}\n")
+              out.write("ok=true\n")
+          PY
+
+          echo "::endgroup::"
+
+      - name: Notice - Sync result
+        if: always()
+        run: |
+          echo "=== Resumen load-data-duel-points ==="
+          echo "week_code             : ${{ steps.parse.outputs.week_code }}"
+          echo "Origen / validos      : ${{ steps.parse.outputs.source_total }} / ${{ steps.parse.outputs.valid_total }}"
+          echo "Omitidos (pid nulo)   : ${{ steps.parse.outputs.skipped_null }}"
+          echo "Omitidos (invalidos)  : ${{ steps.parse.outputs.skipped_invalid }}"
+          echo "Members creados/enlac.: ${{ steps.members.outputs.created }} / ${{ steps.members.outputs.linked }}"
+          echo "Duel insert/updates   : ${{ steps.duel.outputs.inserted }} / ${{ steps.duel.outputs.updated }}"
+          echo "Duel filas purgadas   : ${{ steps.purge.outputs.deleted }}"
