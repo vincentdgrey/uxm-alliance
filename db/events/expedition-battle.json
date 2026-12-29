@@ -1,0 +1,364 @@
+{
+  "difficulties": [
+    {
+      "difficulty": 1,
+      "warrior": { "might": 351000, "tier": "T3" },
+      "ranger": { "might": 1200000, "tier": "T4" },
+      "warlock": { "might": 355000, "tier": "T3" }
+    },
+    {
+      "difficulty": 2,
+      "warrior": { "might": 937000, "tier": "T4" },
+      "ranger": { "might": 1400000, "tier": "T4" },
+      "warlock": { "might": 948000, "tier": "T4" }
+    },
+    {
+      "difficulty": 3,
+      "warrior": { "might": 1300000, "tier": "T4" },
+      "ranger": { "might": 1600000, "tier": "T4" },
+      "warlock": { "might": 1400000, "tier": "T4" }
+    },
+    {
+      "difficulty": 4,
+      "warrior": { "might": 1600000, "tier": "T4" },
+      "ranger": { "might": 2100000, "tier": "T5" },
+      "warlock": { "might": 1600000, "tier": "T4" }
+    },
+    {
+      "difficulty": 5,
+      "warrior": { "might": 2000000, "tier": "T5" },
+      "ranger": { "might": 2900000, "tier": "T5" },
+      "warlock": { "might": 2100000, "tier": "T5" }
+    },
+    {
+      "difficulty": 6,
+      "warrior": { "might": 2500000, "tier": "T5" },
+      "ranger": { "might": 3600000, "tier": "T6" },
+      "warlock": { "might": 2900000, "tier": "T5" }
+    },
+    {
+      "difficulty": 7,
+      "warrior": { "might": 3000000, "tier": "T6" },
+      "ranger": { "might": 4400000, "tier": "T6" },
+      "warlock": { "might": 3600000, "tier": "T6" }
+    },
+    {
+      "difficulty": 8,
+      "warrior": { "might": 3400000, "tier": "T6" },
+      "ranger": { "might": 5000000, "tier": "T6" },
+      "warlock": { "might": 4400000, "tier": "T6" }
+    },
+    {
+      "difficulty": 9,
+      "warrior": { "might": 3900000, "tier": "T6" },
+      "ranger": { "might": 5300000, "tier": "T6" },
+      "warlock": { "might": 5000000, "tier": "T6" }
+    },
+    {
+      "difficulty": 10,
+      "warrior": { "might": 4300000, "tier": "T6" },
+      "ranger": { "might": 5800000, "tier": "T7" },
+      "warlock": { "might": 5300000, "tier": "T6" }
+    },
+    {
+      "difficulty": 11,
+      "warrior": { "might": 4900000, "tier": "T7" },
+      "ranger": { "might": 6600000, "tier": "T7" },
+      "warlock": { "might": 5800000, "tier": "T7" }
+    },
+    {
+      "difficulty": 12,
+      "warrior": { "might": 5600000, "tier": "T7" },
+      "ranger": { "might": 7000000, "tier": "T7" },
+      "warlock": { "might": 6600000, "tier": "T7" }
+    },
+    {
+      "difficulty": 13,
+      "warrior": { "might": 6100000, "tier": "T7" },
+      "ranger": { "might": 8000000, "tier": "T7" },
+      "warlock": { "might": 7000000, "tier": "T7" }
+    },
+    {
+      "difficulty": 14,
+      "warrior": { "might": 6900000, "tier": "T7" },
+      "ranger": { "might": 8400000, "tier": "T7" },
+      "warlock": { "might": 8000000, "tier": "T7" }
+    },
+    {
+      "difficulty": 15,
+      "warrior": { "might": 7200000, "tier": "T7" },
+      "ranger": { "might": 8700000, "tier": "T7" },
+      "warlock": { "might": 8400000, "tier": "T7" }
+    },
+    {
+      "difficulty": 16,
+      "warrior": { "might": 7500000, "tier": "T7" },
+      "ranger": { "might": 9200000, "tier": "T8" },
+      "warlock": { "might": 8700000, "tier": "T7" }
+    },
+    {
+      "difficulty": 17,
+      "warrior": { "might": 8000000, "tier": "T8" },
+      "ranger": { "might": 9700000, "tier": "T8" },
+      "warlock": { "might": 9200000, "tier": "T8" }
+    },
+    {
+      "difficulty": 18,
+      "warrior": { "might": 8400000, "tier": "T8" },
+      "ranger": { "might": 10900000, "tier": "T8" },
+      "warlock": { "might": 9700000, "tier": "T8" }
+    },
+    {
+      "difficulty": 19,
+      "warrior": { "might": 9500000, "tier": "T8" },
+      "ranger": { "might": 11600000, "tier": "T8" },
+      "warlock": { "might": 10900000, "tier": "T8" }
+    },
+    {
+      "difficulty": 20,
+      "warrior": { "might": 10200000, "tier": "T8" },
+      "ranger": { "might": 11800000, "tier": "T8" },
+      "warlock": { "might": 11600000, "tier": "T8" }
+    },
+    {
+      "difficulty": 21,
+      "warrior": { "might": 10600000, "tier": "T8" },
+      "ranger": { "might": 12300000, "tier": "T8" },
+      "warlock": { "might": 11800000, "tier": "T8" }
+    },
+    {
+      "difficulty": 22,
+      "warrior": { "might": 11300000, "tier": "T8" },
+      "ranger": { "might": 12800000, "tier": "T8" },
+      "warlock": { "might": 12300000, "tier": "T8" }
+    },
+    {
+      "difficulty": 23,
+      "warrior": { "might": 12000000, "tier": "T8" },
+      "ranger": { "might": 13300000, "tier": "T9" },
+      "warlock": { "might": 12800000, "tier": "T8" }
+    },
+    {
+      "difficulty": 24,
+      "warrior": { "might": 12700000, "tier": "T9" },
+      "ranger": { "might": 13700000, "tier": "T9" },
+      "warlock": { "might": 13300000, "tier": "T9" }
+    },
+    {
+      "difficulty": 25,
+      "warrior": { "might": 13100000, "tier": "T9" },
+      "ranger": { "might": 15300000, "tier": "T9" },
+      "warlock": { "might": 13700000, "tier": "T9" }
+    },
+    {
+      "difficulty": 26,
+      "warrior": { "might": 14700000, "tier": "T9" },
+      "ranger": { "might": 15500000, "tier": "T9" },
+      "warlock": { "might": 15300000, "tier": "T9" }
+    },
+    {
+      "difficulty": 27,
+      "warrior": { "might": 14900000, "tier": "T9" },
+      "ranger": { "might": 15700000, "tier": "T9" },
+      "warlock": { "might": 15500000, "tier": "T9" }
+    },
+    {
+      "difficulty": 28,
+      "warrior": { "might": 15100000, "tier": "T9" },
+      "ranger": { "might": 16100000, "tier": "T9" },
+      "warlock": { "might": 15700000, "tier": "T9" }
+    },
+    {
+      "difficulty": 29,
+      "warrior": { "might": 15500000, "tier": "T9" },
+      "ranger": { "might": 16700000, "tier": "T9" },
+      "warlock": { "might": 16100000, "tier": "T9" }
+    },
+    {
+      "difficulty": 30,
+      "warrior": { "might": 16000000, "tier": "T9" },
+      "ranger": { "might": 16900000, "tier": "T9" },
+      "warlock": { "might": 16700000, "tier": "T9" }
+    },
+    {
+      "difficulty": 31,
+      "warrior": { "might": 16200000, "tier": "T9" },
+      "ranger": { "might": 17300000, "tier": "T9" },
+      "warlock": { "might": 16900000, "tier": "T9" }
+    },
+    {
+      "difficulty": 32,
+      "warrior": { "might": 16600000, "tier": "T9" },
+      "ranger": { "might": 17700000, "tier": "T10" },
+      "warlock": { "might": 17300000, "tier": "T9" }
+    },
+    {
+      "difficulty": 33,
+      "warrior": { "might": 17000000, "tier": "T10" },
+      "ranger": { "might": 18200000, "tier": "T10" },
+      "warlock": { "might": 17700000, "tier": "T10" }
+    },
+    {
+      "difficulty": 34,
+      "warrior": { "might": 17500000, "tier": "T10" },
+      "ranger": { "might": 18500000, "tier": "T10" },
+      "warlock": { "might": 18200000, "tier": "T10" }
+    },
+    {
+      "difficulty": 35,
+      "warrior": { "might": 17700000, "tier": "T10" },
+      "ranger": { "might": 20100000, "tier": "T10" },
+      "warlock": { "might": 18500000, "tier": "T10" }
+    },
+    {
+      "difficulty": 36,
+      "warrior": { "might": 19300000, "tier": "T10" },
+      "ranger": { "might": 20100000, "tier": "T10" },
+      "warlock": { "might": 20100000, "tier": "T10" }
+    },
+    {
+      "difficulty": 37,
+      "warrior": { "might": 19300000, "tier": "T10" },
+      "ranger": { "might": 20700000, "tier": "T10" },
+      "warlock": { "might": 20100000, "tier": "T10" }
+    },
+    {
+      "difficulty": 38,
+      "warrior": { "might": 19900000, "tier": "T10" },
+      "ranger": { "might": 21300000, "tier": "T10" },
+      "warlock": { "might": 20700000, "tier": "T10" }
+    },
+    {
+      "difficulty": 39,
+      "warrior": { "might": 20400000, "tier": "T10" },
+      "ranger": { "might": 22200000, "tier": "T10" },
+      "warlock": { "might": 21300000, "tier": "T10" }
+    },
+    {
+      "difficulty": 40,
+      "warrior": { "might": 21300000, "tier": "T10" },
+      "ranger": { "might": 22800000, "tier": "T10" },
+      "warlock": { "might": 22200000, "tier": "T10" }
+    },
+    {
+      "difficulty": 41,
+      "warrior": { "might": 21900000, "tier": "T10" },
+      "ranger": { "might": 23400000, "tier": "T10" },
+      "warlock": { "might": 22800000, "tier": "T10" }
+    },
+    {
+      "difficulty": 42,
+      "warrior": { "might": 22400000, "tier": "T10" },
+      "ranger": { "might": 24400000, "tier": "T10" },
+      "warlock": { "might": 23400000, "tier": "T10" }
+    },
+    {
+      "difficulty": 43,
+      "warrior": { "might": 23500000, "tier": "T10" },
+      "ranger": { "might": 25200000, "tier": "T10" },
+      "warlock": { "might": 24400000, "tier": "T10" }
+    },
+    {
+      "difficulty": 44,
+      "warrior": { "might": 24200000, "tier": "T10" },
+      "ranger": { "might": 25900000, "tier": "T10" },
+      "warlock": { "might": 25200000, "tier": "T10" }
+    },
+    {
+      "difficulty": 45,
+      "warrior": { "might": 24900000, "tier": "T10" },
+      "ranger": { "might": 26700000, "tier": "T10" },
+      "warlock": { "might": 25900000, "tier": "T10" }
+    },
+    {
+      "difficulty": 46,
+      "warrior": { "might": 25700000, "tier": "T10" },
+      "ranger": { "might": 27000000, "tier": "T10" },
+      "warlock": { "might": 26700000, "tier": "T10" }
+    },
+    {
+      "difficulty": 47,
+      "warrior": { "might": 26000000, "tier": "T10" },
+      "ranger": { "might": 27900000, "tier": "T10" },
+      "warlock": { "might": 27000000, "tier": "T10" }
+    },
+    {
+      "difficulty": 48,
+      "warrior": { "might": 26700000, "tier": "T10" },
+      "ranger": { "might": 28800000, "tier": "T10" },
+      "warlock": { "might": 27900000, "tier": "T10" }
+    },
+    {
+      "difficulty": 49,
+      "warrior": { "might": 27700000, "tier": "T10" },
+      "ranger": { "might": 29100000, "tier": "T10" },
+      "warlock": { "might": 28800000, "tier": "T10" }
+    },
+    {
+      "difficulty": 50,
+      "warrior": { "might": 28000000, "tier": "T10" },
+      "ranger": { "might": 29400000, "tier": "T10" },
+      "warlock": { "might": 29100000, "tier": "T10" }
+    },
+    {
+      "difficulty": 51,
+      "warrior": { "might": 30200000, "tier": "T10" },
+      "ranger": { "might": 31800000, "tier": "T10" },
+      "warlock": { "might": 31700000, "tier": "T10" }
+    },
+    {
+      "difficulty": 52,
+      "warrior": { "might": 32100000, "tier": "T10" },
+      "ranger": { "might": 33700000, "tier": "T10" },
+      "warlock": { "might": 33600000, "tier": "T10" }
+    },
+    {
+      "difficulty": 53,
+      "warrior": { "might": 33900000, "tier": "T10" },
+      "ranger": { "might": 35600000, "tier": "T10" },
+      "warlock": { "might": 35500000, "tier": "T10" }
+    },
+    {
+      "difficulty": 54,
+      "warrior": { "might": 35700000, "tier": "T10" },
+      "ranger": { "might": 37500000, "tier": "T10" },
+      "warlock": { "might": 37400000, "tier": "T10" }
+    },
+    {
+      "difficulty": 55,
+      "warrior": { "might": 37500000, "tier": "T10" },
+      "ranger": { "might": 39400000, "tier": "T10" },
+      "warlock": { "might": 39300000, "tier": "T10" }
+    },
+    {
+      "difficulty": 56,
+      "warrior": { "might": 39300000, "tier": "T10" },
+      "ranger": { "might": 41300000, "tier": "T10" },
+      "warlock": { "might": 41200000, "tier": "T10" }
+    },
+    {
+      "difficulty": 57,
+      "warrior": { "might": 41100000, "tier": "T10" },
+      "ranger": { "might": 43200000, "tier": "T10" },
+      "warlock": { "might": 43100000, "tier": "T10" }
+    },
+    {
+      "difficulty": 58,
+      "warrior": { "might": 42900000, "tier": "T10" },
+      "ranger": { "might": 45100000, "tier": "T10" },
+      "warlock": { "might": 45000000, "tier": "T10" }
+    },
+    {
+      "difficulty": 59,
+      "warrior": { "might": 44700000, "tier": "T10" },
+      "ranger": { "might": 47000000, "tier": "T10" },
+      "warlock": { "might": 46800000, "tier": "T10" }
+    },
+    {
+      "difficulty": 60,
+      "warrior": { "might": 46500000, "tier": "T10" },
+      "ranger": { "might": 48900000, "tier": "T10" },
+      "warlock": { "might": 48700000, "tier": "T10" }
+    }
+  ]
+}
