@@ -1,7 +1,7 @@
 {
   "id": "hero",
   "order": 10,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Hero",
     "en": "Hero",
@@ -13,7 +13,8 @@
     "ru": "Герой",
     "zh": "英雄",
     "tr": "Kahraman",
-    "pl": "Bohaterowie"
+    "pl": "Bohaterowie",
+    "uk": "Герої"
   },
   "topics": [
     "hero/factions.json",

@@ -1,7 +1,7 @@
 {
   "id": "donate",
   "order": 40,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Donar",
     "en": "Donate",
@@ -13,7 +13,8 @@
     "ru": "Пожертвовать",
     "zh": "捐赠",
     "tr": "Bağış Yap",
-    "pl": "Wesprzyj"
+    "pl": "Wesprzyj",
+    "uk": "Пожертвувати"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

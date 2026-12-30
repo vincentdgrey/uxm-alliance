@@ -1,7 +1,7 @@
 {
   "id": "rookie-equipment",
   "order": 20,
-  "updated": "2026-11-19",
+  "updated": "2026-12-30",
   "title": {
     "es": "Equipamiento",
     "en": "Equipment",
@@ -13,7 +13,8 @@
     "ru": "Снаряжение",
     "zh": "装备",
     "tr": "Ekipman",
-    "pl": "Ekwipunek"
+    "pl": "Ekwipunek",
+    "uk": "Спорядження"
   },
   "summary": {
     "es": "Qué equipo implementar primero para cada clase y cómo mejorarlo en cada Facción.",
@@ -26,7 +27,8 @@
     "ru": "Какое снаряжение внедрить в первую очередь для каждого класса и как улучшать его в каждой Фракции.",
     "zh": "每个职业优先装备什么，以及在各阵营中如何强化装备。",
     "tr": "Her sınıf için önce hangi ekipmanın alınacağı ve her Faction içinde nasıl geliştirileceği.",
-    "pl": "Jak wyposażać bohaterów, aby maksymalizować ich siłę i przetrwać najtrudniejsze walki."
+    "pl": "Jak wyposażać bohaterów, aby maksymalizować ich siłę i przetrwać najtrudniejsze walki.",
+    "uk": "Яке спорядження впроваджувати першим для кожного класу та як покращувати його в кожній фракції."
   },
   "keywords": {
     "es": [
@@ -248,6 +250,26 @@
       "ATK",
       "DEF",
       "frakcje"
+    ],
+    "uk": [
+      "спорядження",
+      "екіпіровка",
+      "UR",
+      "SSR",
+      "рідкісність",
+      "меч",
+      "рукавиця",
+      "броня",
+      "черевики",
+      "carry",
+      "DPS",
+      "танк",
+      "підтримка",
+      "монстри",
+      "RES",
+      "ATQ",
+      "DEF",
+      "фракції"
     ]
   },
   "sections": [
@@ -263,7 +285,8 @@
         "ru": "Приоритеты редкости",
         "zh": "稀有度优先级",
         "tr": "Nadirlik Öncelikleri",
-        "pl": "Priorytety rzadkości"
+        "pl": "Priorytety rzadkości",
+        "uk": "Пріоритети рідкості"
       },
       "items": {
         "es": [
@@ -342,6 +365,13 @@
           "Ekwipunek SSR, ze względu na swoje atrybuty, jest idealny do walk z potworami, na przykład z Wędrowąną Zarazą, Złodziejem Ser lub Królem Demonów.",
           "Do atakowania Potworów zaleca się utrzymywać Rękawicę SSR Lv.30, aby jak najlepiej wykorzystać Bonus Ataku na Potwory.",
           "Biorąc pod uwagę Frakcje, zaleca się podnosić poziomy ekwipunku i niezbędny ekwipunek dla każdej frakcji, koncentrując się wyłącznie na ekwipunku UR."
+        ],
+        "uk": [
+          "Найкраще спорядження для використання — рідкісність UR (Ultra Rare): воно помітно підсилює героїв.",
+          "Для виготовлення спорядження UR необхідно мати Майстерню спорядження Lv.20, а як попередня умова — Святилище має бути оновлене до Lv.20.",
+          "Спорядження SSR за своїми атрибутами ідеальне для битв із монстрами, наприклад Блукавою чумою, Злодієм сиру або Королем демонів.",
+          "Рекомендується для атаки монстрів тримати рукавицю SSR Lv.30, щоб краще використовувати бонус атаки монстрів.",
+          "З огляду на фракції рекомендується покращувати рівні спорядження відповідно до кожної фракції та її потреб, фокусуючись лише на спорядженні UR."
         ]
       }
     },
@@ -357,7 +387,8 @@
         "ru": "Снаряжение по классам",
         "zh": "各职业装备",
         "tr": "Sınıfa Göre Ekipman",
-        "pl": "Ekwipunek według klasy"
+        "pl": "Ekwipunek według klasy",
+        "uk": "Спорядження за класами"
       },
       "items": {
         "es": [
@@ -414,6 +445,11 @@
           "Klasa Carry/DPS (2): pierwszym elementem do wdrożenia jest miecz UR, aby zmaksymalizować atak; w pierwszym etapie podnieś go do poziomu 40 (500 Atak i 5% Szansa na Krytyka) i uzupełnij go rękawicami UR na poziomie 30 (500 ATK Atak i 2% RES Odporność na Obrażenia); priorytetem dla głównego Carry jest podniesienie jego miecza do poziomu 60 lub 50.",
           "Klasa Tank (2): zdecydowanie potrzebują doskonałej obrony, z Butami UR na poziomie 40 (1000 DEF Obrona i 20% RES Odporność na Obrażenia Energetyczne); drugą opcją jest podniesienie Pancerza UR do poziomu 40 (136K HP Punktów Życia Bohatera i 20% RES Odporność na Obrażenia Fizyczne).",
           "Klasa Wsparcie (1): to ona dostarcza kluczowych bonusów frakcji wojowników/rangers/warlocks, dlatego musi przetrwać jak najdłużej z Pancerzem UR na poziomie 40 (136K HP Punktów Życia Bohatera i 20% RES Odporność na Obrażenia Fizyczne); następnie skupimy się na Rękawicy UR na poziomie 40 (500 ATK Atak i 4% RES Odporność na Obrażenia); ponieważ wsparcie mają zauważalny atak, zalecamy dać im Miecz UR poziomu 30."
+        ],
+        "uk": [
+          "Клас носія/DPS (2): першому з них ми маємо дати меч UR для максимізації атаки, на першому етапі підняти до рівня 40 (500 атаки та 5% ймовірності криту) і доповнити рукавицями UR рівня 30 (500 ATQ атаки та 2% RES опору шкоді); пріоритет для твого головного носія — підняти його меч до рівня 60 або 50.",
+          "Клас танк (2): їм безумовно потрібен чудовий захист — черевики UR рівня 40 (1000 DEF захисту та 20% RES опору шкоді енергії); друга опція — підняти свою броню UR до рівня 40 (136K HP очок життя героя та 20% RES опору фізичній шкоді).",
+          "Клас підтримки (1): саме він дає основні бонуси фракції воїнів/рейнджерів/чарівників, тому йому потрібно виживати якомога довше з бронею UR рівня 40 (136K HP очок життя героя та 20% RES опору фізичній шкоді); після цього зосередимося на рукавиці UR рівня 40 (500 ATQ атаки та 4% RES опору шкоді), а оскільки підтримка має помітну атаку, рекомендовано дати їй меч UR рівня 30."
         ]
       }
     }

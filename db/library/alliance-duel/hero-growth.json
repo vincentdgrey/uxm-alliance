@@ -1,7 +1,7 @@
 {
   "id": "hero-growth",
   "order": 50,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Crecimiento de Héroes",
     "en": "Hero Growth",
@@ -13,7 +13,8 @@
     "ru": "Рост героев",
     "zh": "英雄成长",
     "tr": "Kahraman Gelişimi",
-    "pl": "Rozwój Bohaterów"
+    "pl": "Rozwój Bohaterów",
+    "uk": "Зростання героїв"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

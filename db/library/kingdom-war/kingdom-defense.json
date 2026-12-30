@@ -1,7 +1,7 @@
 {
   "id": "kingdom-defense",
   "order": 30,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Defensa del Reino",
     "en": "Kingdom Defense",
@@ -13,7 +13,8 @@
     "ru": "Оборона королевства",
     "zh": "王国防御",
     "tr": "Krallık Savunması",
-    "pl": "Obrona Królestwa"
+    "pl": "Obrona Królestwa",
+    "uk": "Захист Королівства"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

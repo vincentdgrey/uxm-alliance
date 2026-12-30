@@ -1,7 +1,7 @@
 {
   "id": "caravan",
   "order": 20,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Caravanas",
     "en": "Caravans",
@@ -13,7 +13,8 @@
     "ru": "Караваны",
     "zh": "商队",
     "tr": "Kervanlar",
-    "pl": "Karawany"
+    "pl": "Karawany",
+    "uk": "Каравани"
   },
   "summary": {
     "es": "Cómo enviar caravanas para no perder recompensas y aprovechar las de mayor calidad.",
@@ -26,7 +27,8 @@
     "ru": "Как отправлять караваны, не теряя награды, и как использовать лучшие из них.",
     "zh": "如何派出商队而不损失奖励，以及如何利用最优质的车队。",
     "tr": "Ödülleri kaybetmeden kervan gönderme ve en kaliteli kervanlardan yararlanma yolları.",
-    "pl": "Jak wysyłać karawany, nie tracąc nagród, i jak wykorzystywać te najlepsze."
+    "pl": "Jak wysyłać karawany, nie tracąc nagród, i jak wykorzystywać te najlepsze.",
+    "uk": "Як надсилати каравани, щоб не втрачати нагороди та використовувати найякісніші."
   },
   "keywords": {
     "es": [
@@ -134,6 +136,16 @@
       "fragmenty UR",
       "kuriosytety SSR",
       "rzadkie zasoby"
+    ],
+    "uk": [
+      "караван",
+      "каравани",
+      "загін",
+      "винагорода",
+      "винагороди",
+      "уламки UR",
+      "диковинки SSR",
+      "незвичайні ресурси"
     ]
   },
   "sections": [
@@ -149,7 +161,8 @@
         "ru": "Караваны",
         "zh": "商队",
         "tr": "Kervanlar",
-        "pl": "Karawany"
+        "pl": "Karawany",
+        "uk": "Каравани"
       },
       "paragraphs": {
         "es": [
@@ -206,6 +219,11 @@
           "Aby nie tracić nagród z każdej karawany, wybieraj wysyłanie tylko jednej karawany na raz z najsilniejszym oddziałem.",
           "https://youtu.be/3UWXy1Rl4V0?si=fzsj2m10TtKRrBWn",
           "Preferuj Karawany SSR lub UR: to Twoja szansa na otrzymanie rzadkich lub trudnych do zdobycia zasobów, takich jak Fragmenty UR (złote) czy Kuriosytety SSR (fioletowe)."
+        ],
+        "uk": [
+          "Щоб не втрачати нагороди з кожним караваном, обирай надсилати лише один караван за раз найсильнішим своїм загоном.",
+          "https://youtu.be/3UWXy1Rl4V0?si=fzsj2m10TtKRrBWn",
+          "Обирай каравани SSR або UR: це твоя можливість отримати рідкісні або важкодоступні ресурси, як-от уламки UR (золоті) або диковинки SSR (фіолетові)."
         ]
       }
     }

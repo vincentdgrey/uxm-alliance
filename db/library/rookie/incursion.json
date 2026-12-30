@@ -1,7 +1,7 @@
 {
   "id": "incursion",
   "order": 30,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Incursiones",
     "en": "Incursions",
@@ -13,7 +13,8 @@
     "ru": "Вторжения",
     "zh": "突袭",
     "tr": "Akınlar",
-    "pl": "Napady na Królestwa"
+    "pl": "Napady na Królestwa",
+    "uk": "Вторгнення"
   },
   "summary": {
     "es": "Aprende a saltar entre reinos para atacar a nuestros contrincantes en el Duelo de Alianzas.",
@@ -26,7 +27,8 @@
     "ru": "Научитесь перемещаться между королевствами, чтобы атаковать соперников в Дуэли Альянсов.",
     "zh": "学会在王国之间跳转，以便在联盟对决中攻击我们的对手。",
     "tr": "İttifak Düellosu'nda rakiplerimize saldırmak için krallıklar arasında geçiş yapmayı öğrenin.",
-    "pl": "Jak przeskakiwać między królestwami podczas wojny, aby zaatakować rywali w Pojedynku Sojuszy."
+    "pl": "Jak przeskakiwać między królestwami podczas wojny, aby zaatakować rywali w Pojedynku Sojuszy.",
+    "uk": "Навчися перестрибувати між королівствами, щоб атакувати наших суперників у Дуелі Альянсу."
   },
   "keywords": {
     "es": [
@@ -147,6 +149,18 @@
       "banner",
       "gwiazda",
       "link"
+    ],
+    "uk": [
+      "вторгнення",
+      "вторгнення рейди",
+      "стрибок",
+      "стрибати",
+      "королівство",
+      "королівства",
+      "день війни",
+      "банер",
+      "зірка",
+      "посилання"
     ]
   },
   "sections": [
@@ -162,7 +176,8 @@
         "ru": "Перемещение между Королевствами",
         "zh": "在王国之间跳转",
         "tr": "Krallıklar Arasında Geçiş",
-        "pl": "Przeskakiwanie między Królestwami"
+        "pl": "Przeskakiwanie między Królestwami",
+        "uk": "Стрибки між королівствами"
       },
       "paragraphs": {
         "es": [
@@ -240,6 +255,13 @@
           "Takie przeskoki są bezpłatne i mają czas oczekiwania: po przejściu do innego królestwa na górze pojawi się żółty banner wskazujący odwiedzane królestwo oraz strzałka pozwalająca wrócić.",
           "Można też wrócić: odwiedzenie własnego królestwa przez odnośnik do jakiegoś miejsca to kolejny praktyczny sposób.",
           "Po włączeniu Dnia Wojny kolejnym elementem, który Ci pomoże, są odnośniki stworzone dla sojuszu, umieszczone na mapie królestwa: mają ikonę gwiazdy, a lider doda potrzebne w innych królestwach, co ułatwia łupienie.",
+          "https://youtu.be/QNzA2eoRbTw?si=oN9iXGb5X4iBtNZR"
+        ],
+        "uk": [
+          "Щосуботи або в день війни ми переміщуємося в інше королівство, щоб атакувати наших суперників у Дуелі Альянсу, тому важливо навчитися стрибати між королівствами.",
+          "Такі стрибки безкоштовні, але мають час очікування: коли ти переміщуєшся в інше королівство, угорі з'явиться жовтий банер із зазначенням королівства, яке ти відвідуєш, та стрілка, що дозволить повернутися.",
+          "Також можна повернутися: відвідати власне королівство за посиланням на певне місце — це ще один практичний спосіб.",
+          "Після початку дня війни ще одним помічником будуть посилання, створені для альянсу й розміщені на карті королівства: вони мають іконку зірки, і лідер додасть потрібні для інших королівств, що допомагає грабувати.",
           "https://youtu.be/QNzA2eoRbTw?si=oN9iXGb5X4iBtNZR"
         ]
       }

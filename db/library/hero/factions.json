@@ -1,7 +1,7 @@
 {
   "id": "factions",
   "order": 10,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Facciones",
     "en": "Factions",
@@ -13,7 +13,8 @@
     "ru": "Фракции",
     "zh": "阵营",
     "tr": "Fraksiyonlar",
-    "pl": "Frakcje"
+    "pl": "Frakcje",
+    "uk": "Фракції"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }
