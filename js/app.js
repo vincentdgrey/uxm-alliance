@@ -13,7 +13,7 @@
     { file: "alliance.html",             key: "navAlliance", titleKey: "pageAllianceTitle" },
     { file: "strategy.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
-    { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
+    { file: "tutorials.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
     { file: "kingdom.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
     { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" }
   ];
@@ -265,7 +265,7 @@
     VIDEO_TUTORIAL_SECTIONS.forEach(function (section) {
       var button = document.createElement("a");
       button.className = "btn-outline btn-info-rules";
-      button.href = withLang(pageUrl("video-tutoriales.html"), LANG) + "#" + section.id;
+      button.href = withLang(pageUrl("tutorials.html"), LANG) + "#" + section.id;
       button.textContent = T[section.labelKey] || section.id;
       container.appendChild(button);
     });

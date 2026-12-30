@@ -11,7 +11,7 @@ const pageI18n = {
   daily: "js/i18n/daily-activities/i18n.js",
   kingdom: "js/i18n/kingdom/i18n.js",
   rules: "js/i18n/rules/i18n.js",
-  tutorials: "js/i18n/video-tutoriales/i18n.js",
+  tutorials: "js/i18n/tutorials/i18n.js",
   strategy: "js/i18n/strategy/i18n.js",
   contact: "js/i18n/contact/i18n.js"
 };
@@ -90,7 +90,7 @@ test("el bloque de video tutorial usa YouTube vertical y botones flexibles", () 
   assert.match(css, /\.component-buttons\s*\{[^}]*max-width:\s*40%/s);
   assert.match(css, /@media\s*\(max-width:\s*640px\)/);
   assert.match(js, /VIDEO_TUTORIAL_SECTIONS/);
-  assert.match(js, /pageUrl\("video-tutoriales\.html"\)/);
+  assert.match(js, /pageUrl\("tutorials\.html"\)/);
   assert.match(js, /#"\s*\+\s*section\.id/);
 });
 
@@ -99,11 +99,11 @@ test("los botones enlazan las tres secciones de tutoriales con idioma y ancla", 
   assert.match(js, /id:\s*"learningPriority"/);
   assert.match(js, /id:\s*"tips"/);
   assert.match(js, /id:\s*"events"/);
-  assert.match(js, /withLang\(pageUrl\("video-tutoriales\.html"\), LANG\)/);
+  assert.match(js, /withLang\(pageUrl\("tutorials\.html"\), LANG\)/);
 });
 
 test("la subpágina de tutoriales usa banners y anclas únicas", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const css = read("css/style.css");
   assert.match(html, /id="learningPriority"/);
   assert.match(html, /id="tips"/);
@@ -114,7 +114,7 @@ test("la subpágina de tutoriales usa banners y anclas únicas", () => {
 });
 
 test("las tarjetas de video tutorial se identifican de forma única", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.equal((html.match(/class="card-video"/g) || []).length, 10);
   const ids = [...html.matchAll(/id="(desc-video-[^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, 10);
@@ -125,14 +125,14 @@ test("las tarjetas de video tutorial se identifican de forma única", () => {
 });
 
 test("las tarjetas no usan elementos video con paginas de YouTube", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.doesNotMatch(html, /<video[^>]*youtube\.com\/watch/s);
   assert.doesNotMatch(html, /<video[^>]*src=/s);
   assert.equal((html.match(/<video/gi) || []).length, 0);
 });
 
 test("cada tarjeta declara su video, miniatura y controles", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.equal((html.match(/class="card-video-media"/g) || []).length, 10);
   assert.equal((html.match(/class="card-video-thumb"/g) || []).length, 10);
   assert.equal((html.match(/class="card-video-play"/g) || []).length, 10);
@@ -157,7 +157,7 @@ test("las tarjetas se muestran de a dos por ancho y se apilan en movil", () => {
 });
 
 test("el reproductor se crea bajo demanda y exige un clic para el audio", () => {
-  const js = read("js/video-cards.js");
+  const js = read("js/tutorials.js");
   assert.match(js, /https:\/\/www\.youtube\.com\/iframe_api/);
   assert.match(js, /autoplay:\s*1/);
   assert.match(js, /mute:\s*1/);
@@ -172,18 +172,18 @@ test("el reproductor se crea bajo demanda y exige un clic para el audio", () => 
 });
 
 test("el script de tarjetas se carga despues de i18n y de app", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const cardsPos = html.indexOf('src="../js/video-cards.js"');
+  const cardsPos = html.indexOf('src="../js/tutorials.js"');
   assert.ok(i18nPos >= 0 && appPos >= 0 && cardsPos >= 0);
   assert.ok(i18nPos < appPos, "i18n.js debe cargarse antes que app.js");
-  assert.ok(appPos < cardsPos, "video-cards.js debe cargarse despues de app.js");
-  assert.ok(fs.existsSync(path.join(root, "js/video-cards.js")));
+  assert.ok(appPos < cardsPos, "tutorials.js debe cargarse despues de app.js");
+  assert.ok(fs.existsSync(path.join(root, "js/tutorials.js")));
 });
 
 test("las descripciones de las tarjetas se traducen con data-i18n-text", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const js = read("js/app.js");
   const i18n = readI18n(pageI18n.tutorials);
   assert.equal((html.match(/data-i18n-text="videoTutorial/g) || []).length, 10);
@@ -202,7 +202,7 @@ test("las descripciones de las tarjetas se traducen con data-i18n-text", () => {
 });
 
 test("los encabezados de tutoriales se traducen con claves propias", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const i18n = readI18n(pageI18n.tutorials);
   assert.match(html, /id="learningPriority" data-i18n="tutorialLearningPriorityTitle"/);
   assert.match(html, /id="tips" data-i18n="tutorialTipsTitle"/);
@@ -264,7 +264,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
     { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
     { file: "pages/rules.html", theme: "subpage-rules", initial: "N" },
-    { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
+    { file: "pages/tutorials.html", theme: "subpage-tutorials", initial: "V" },
     { file: "pages/strategy.html", theme: "subpage-strategy", initial: "B" },
     { file: "pages/contact.html", theme: "subpage-contact", initial: "C" }
   ];
@@ -1791,7 +1791,7 @@ test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enl
   assert.ok(i18n.es.rulesAllianceA6.includes("https://www.youtube.com/watch?v=dSniK89OYKk"));
 
   /* El enlace interno a los tutoriales vive en i18n y es relativo para GitHub Pages. */
-  assert.ok(i18n.es.rulesAllianceA9.includes("href='video-tutoriales.html'"));
+  assert.ok(i18n.es.rulesAllianceA9.includes("href='tutorials.html'"));
 });
 
 test("las reglas y los roles se localizan en los 12 idiomas", () => {

@@ -12,7 +12,7 @@ const htmlFiles = [
   "pages/kingdom.html",
   "pages/hero-upgrade.html",
   "pages/rules.html",
-  "pages/video-tutoriales.html",
+  "pages/tutorials.html",
   "pages/strategy.html",
   "pages/contact.html"
 ];
@@ -32,7 +32,7 @@ const jsFiles = [
   "js/hero-upgrade.js",
   "js/alliance-bonuses.js",
   "js/strategy.js",
-  "js/video-cards.js"
+  "js/tutorials.js"
 ];
 
 /* Identificadores tecnicos heredados que ya no deben reaparecer.

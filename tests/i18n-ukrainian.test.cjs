@@ -14,7 +14,7 @@ const pageIds = [
   "alliance",
   "hero-upgrade",
   "rules",
-  "video-tutoriales",
+  "tutorials",
   "strategy",
   "contact"
 ];
@@ -129,7 +129,7 @@ test("las reglas en ucraniano conservan los enlaces y su formato permitido", () 
   assert.ok(uk.rulesAllianceA5.includes("href='https://www.youtube.com/shorts/0InXLpMJIvg'"));
   assert.ok(uk.rulesAllianceA6.includes("href='https://www.youtube.com/watch?v=wWOcYrf1R9c'"));
   assert.ok(uk.rulesAllianceA6.includes("href='https://www.youtube.com/watch?v=dSniK89OYKk'"));
-  assert.ok(uk.rulesAllianceA9.includes("href='video-tutoriales.html'"));
+  assert.ok(uk.rulesAllianceA9.includes("href='tutorials.html'"));
   for (const key of ["rulesAllianceA4", "rulesAllianceA5", "rulesAllianceA6", "rulesAllianceA9"]) {
     assert.ok(uk[key].includes("class='link-info'"), key + " conserva la clase del enlace");
     assert.doesNotMatch(uk[key], /<script|<img|onclick=/i);

@@ -11,7 +11,7 @@ const pageFiles = [
   "js/i18n/index/i18n.js",
   "js/i18n/daily-activities/i18n.js",
   "js/i18n/rules/i18n.js",
-  "js/i18n/video-tutoriales/i18n.js",
+  "js/i18n/tutorials/i18n.js",
   "js/i18n/strategy/i18n.js",
   "js/i18n/contact/i18n.js"
 ];
