@@ -16,7 +16,7 @@
 4. estructura json y valores base:
 
 - list:tech , valor estático predefinido
-- week_code:2652 , ingresa un numero entero basado en el año (dos digitos) y numero de semana según la fecha de hoy zona horaria UTC-2 (ISO 8601)
+- week_code:2653 , ingresa un numero entero basado en el año (dos digitos) y numero de semana según la fecha de hoy zona horaria UTC-2 (ISO 8601)
 - update:1797925424 , dato en formato timestamps de la fecha de hoy zona horaria UTC-2 (ISO 8601)
 
 ```json
