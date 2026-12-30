@@ -53,7 +53,7 @@ const pages = [
   "daily-activities",
   "normas-uxm",
   "video-tutoriales",
-  "estrategia",
+  "strategy",
   "contact",
   "reino",
   "hero-upgrade",
@@ -183,7 +183,7 @@ test("las listas de la biblioteca polaca tienen la misma longitud que las canoni
 /* ---------- Busqueda ---------- */
 
 test("la busqueda ignora los diacriticos polacos", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.ok(
     js.includes('.replace(/ł/g, "l")'),

@@ -15,7 +15,7 @@ const pageIds = [
   "hero-upgrade",
   "normas-uxm",
   "video-tutoriales",
-  "estrategia",
+  "strategy",
   "contact"
 ];
 

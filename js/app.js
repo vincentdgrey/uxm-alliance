@@ -11,7 +11,7 @@
     { file: "normas-uxm.html",          key: "navRules",  titleKey: "pageRulesTitle" },
     { file: "daily-activities.html", key: "navDaily",  titleKey: "pageDailyTitle" },
     { file: "alliance.html",             key: "navAlliance", titleKey: "pageAllianceTitle" },
-    { file: "estrategia.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
+    { file: "strategy.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
     { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
     { file: "reino.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
@@ -309,7 +309,7 @@
 
     var strategyButton = document.createElement("a");
     strategyButton.className = "btn-outline btn-info-rules";
-    strategyButton.href = withLang(pageUrl("estrategia.html"), LANG);
+    strategyButton.href = withLang(pageUrl("strategy.html"), LANG);
     strategyButton.textContent = T.navStrategy;
     buttonBox.appendChild(strategyButton);
 
@@ -324,7 +324,7 @@
       groups.forEach(function (group) {
         var link = document.createElement("a");
         link.className = "search-engine-topic";
-        link.href = withLang(pageUrl("estrategia.html") + "?group=" + encodeURIComponent(group.id), LANG);
+        link.href = withLang(pageUrl("strategy.html") + "?group=" + encodeURIComponent(group.id), LANG);
         link.textContent = group.title;
         groupBox.appendChild(link);
       });

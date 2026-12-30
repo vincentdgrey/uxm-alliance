@@ -15,7 +15,7 @@ const pages = [
   { id: "hero-upgrade", html: "pages/hero-upgrade.html", script: "../js/i18n/hero-upgrade/i18n.js", file: "js/i18n/hero-upgrade/i18n.js" },
   { id: "normas-uxm", html: "pages/normas-uxm.html", script: "../js/i18n/normas-uxm/i18n.js", file: "js/i18n/normas-uxm/i18n.js" },
   { id: "video-tutoriales", html: "pages/video-tutoriales.html", script: "../js/i18n/video-tutoriales/i18n.js", file: "js/i18n/video-tutoriales/i18n.js" },
-  { id: "estrategia", html: "pages/estrategia.html", script: "../js/i18n/estrategia/i18n.js", file: "js/i18n/estrategia/i18n.js" },
+  { id: "strategy", html: "pages/strategy.html", script: "../js/i18n/strategy/i18n.js", file: "js/i18n/strategy/i18n.js" },
   { id: "contact", html: "pages/contact.html", script: "../js/i18n/contact/i18n.js", file: "js/i18n/contact/i18n.js" }
 ];
 

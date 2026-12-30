@@ -248,7 +248,7 @@ test("los titulos de las fases del duelo de alianzas pueden repartirse en varias
 });
 
 test("el sitio no usa 100vw para el contenido, que desborda la barra de scroll", () => {
-  const files = ["css/style.css", "css/alliance.css", "css/reino.css", "css/hero-upgrade.css", "css/daily-activities.css", "css/estrategia.css"];
+  const files = ["css/style.css", "css/alliance.css", "css/reino.css", "css/hero-upgrade.css", "css/daily-activities.css", "css/strategy.css"];
   for (const file of files) {
     const css = read(file);
     assert.doesNotMatch(css, /width:\s*100vw/, file + " no debe declarar width: 100vw");
@@ -262,7 +262,7 @@ test("la portada declara la metaetiqueta viewport con el ancho del dispositivo",
     "pages/alliance.html",
     "pages/reino.html",
     "pages/hero-upgrade.html",
-    "pages/estrategia.html",
+    "pages/strategy.html",
     "pages/video-tutoriales.html",
     "pages/normas-uxm.html",
     "pages/contact.html"

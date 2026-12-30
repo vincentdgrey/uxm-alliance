@@ -12,7 +12,7 @@ const pageI18n = {
   kingdom: "js/i18n/reino/i18n.js",
   rules: "js/i18n/normas-uxm/i18n.js",
   tutorials: "js/i18n/video-tutoriales/i18n.js",
-  strategy: "js/i18n/estrategia/i18n.js",
+  strategy: "js/i18n/strategy/i18n.js",
   contact: "js/i18n/contact/i18n.js"
 };
 const readI18n = (...files) => files.map(read).join("\n");
@@ -265,7 +265,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
     { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
     { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
-    { file: "pages/estrategia.html", theme: "subpage-strategy", initial: "B" },
+    { file: "pages/strategy.html", theme: "subpage-strategy", initial: "B" },
     { file: "pages/contact.html", theme: "subpage-contact", initial: "C" }
   ];
 
@@ -370,13 +370,13 @@ test("la subpagina carga un unico script propio y su hoja de estilos", () => {
 });
 
 test("estrategia carga su hoja de estilos propia después de la compartida", () => {
-  const html = read("pages/estrategia.html");
+  const html = read("pages/strategy.html");
   const sharedPos = html.indexOf('href="../css/style.css"');
-  const strategyPos = html.indexOf('href="../css/estrategia.css"');
+  const strategyPos = html.indexOf('href="../css/strategy.css"');
 
   assert.ok(sharedPos >= 0 && strategyPos >= 0);
-  assert.ok(sharedPos < strategyPos, "estrategia.css debe cargarse después de style.css");
-  assert.ok(fs.existsSync(path.join(root, "css/estrategia.css")));
+  assert.ok(sharedPos < strategyPos, "strategy.css debe cargarse después de style.css");
+  assert.ok(fs.existsSync(path.join(root, "css/strategy.css")));
 });
 
 test("los scripts de calendario sustituidos ya no existen", () => {
@@ -1886,7 +1886,7 @@ test("la portada reserva el bloque de marcadores de la biblioteca estrategica", 
 
   assert.match(html, /<div class="block-bookmarks" id="strategyBookmarks"><\/div>/);
   /* La hoja de la biblioteca aporta el estilo minimalista de los grupos. */
-  assert.match(html, /<link rel="stylesheet" href="css\/estrategia\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="css\/strategy\.css">/);
 });
 
 test("la portada ofrece un boton general y grupos automaticos de la biblioteca", () => {
@@ -1894,7 +1894,7 @@ test("la portada ofrece un boton general y grupos automaticos de la biblioteca",
 
   assert.match(js, /function buildStrategyBookmarks\(container\)/);
   assert.match(js, /btn-outline btn-info-rules/);
-  assert.match(js, /withLang\(pageUrl\("estrategia\.html"\), LANG\)/);
+  assert.match(js, /withLang\(pageUrl\("strategy\.html"\), LANG\)/);
   assert.match(js, /search-engine-topics-list/);
   assert.match(js, /search-engine-topic/);
   /* El grupo viaja en la URL hacia la subpagina. */
@@ -2494,7 +2494,7 @@ test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los doce id
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   assert.match(js, /\{ file: "reino\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
-  assert.match(js, /\{ file: "estrategia\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
+  assert.match(js, /\{ file: "strategy\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
 
   for (const language of languages) {
     const block = new RegExp(`${language}:\\s*\\{[\\s\\S]*?navKingdom:"([^"]+)"`).exec(i18n);

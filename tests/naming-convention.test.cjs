@@ -13,7 +13,7 @@ const htmlFiles = [
   "pages/hero-upgrade.html",
   "pages/normas-uxm.html",
   "pages/video-tutoriales.html",
-  "pages/estrategia.html",
+  "pages/strategy.html",
   "pages/contact.html"
 ];
 const cssFiles = [
@@ -21,7 +21,7 @@ const cssFiles = [
   "css/daily-activities.css",
   "css/reino.css",
   "css/hero-upgrade.css",
-  "css/estrategia.css"
+  "css/strategy.css"
 ];
 const jsFiles = [
   "js/app.js",
@@ -31,7 +31,7 @@ const jsFiles = [
   "js/reino-castle.js",
   "js/hero-upgrade.js",
   "js/alliance-bonuses.js",
-  "js/strategy-library.js",
+  "js/strategy.js",
   "js/video-cards.js"
 ];
 
@@ -140,7 +140,7 @@ test("las clases HTML propias no usan el prefijo searchEngine en camelCase", () 
 
 test("las clases CSS del buscador usan el prefijo kebab-case search-engine", () => {
   /* Solo se revisan las clases: los identificadores DOM mantienen camelCase. */
-  for (const file of [cssFiles[3], "js/strategy-library.js", "js/app.js"]) {
+  for (const file of [cssFiles[3], "js/strategy.js", "js/app.js"]) {
     const source = read(file);
     const classes = source.match(/class(?:Name)?\s*=\s*"([^"]*)"/g) || [];
     for (const attribute of classes) {

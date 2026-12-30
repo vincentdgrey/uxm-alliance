@@ -13,7 +13,7 @@ const htmlFiles = [
   "pages/reino.html",
   "pages/normas-uxm.html",
   "pages/video-tutoriales.html",
-  "pages/estrategia.html",
+  "pages/strategy.html",
   "pages/contact.html"
 ];
 

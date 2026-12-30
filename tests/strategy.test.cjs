@@ -176,7 +176,7 @@ test("cada grupo y cada tema declaran su fecha de actualizacion", () => {
 });
 
 test("el render muestra la fecha de actualizacion como elemento time", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function updatedDate\(source\)/);
   assert.match(js, /function formatUpdated\(value\)/);
@@ -190,14 +190,14 @@ test("el render muestra la fecha de actualizacion como elemento time", () => {
 });
 
 test("la etiqueta de la fecha de actualizacion esta traducida en los doce idiomas", () => {
-  const i18n = read("js/i18n/estrategia/i18n.js");
+  const i18n = read("js/i18n/strategy/i18n.js");
   const found = i18n.match(/searchEngineUpdated:"[^"]*"/g) || [];
 
   assert.equal(found.length, 12, "searchEngineUpdated debe existir en los 12 idiomas");
 });
 
 test("la biblioteca strategies declara los estilos de la fecha", () => {
-  const css = read("css/estrategia.css");
+  const css = read("css/strategy.css");
 
   assert.match(css, /\.search-engine-updated\s*\{/);
   assert.match(css, /\.search-engine-updated-date\s*\{/);
@@ -205,10 +205,10 @@ test("la biblioteca strategies declara los estilos de la fecha", () => {
 });
 
 test("la pagina de estrategia carga su script y su hoja de estilos propios", () => {
-  const html = read("pages/estrategia.html");
+  const html = read("pages/strategy.html");
 
-  assert.match(html, /<script src="\.\.\/js\/strategy-library\.js"><\/script>/);
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/estrategia\.css">/);
+  assert.match(html, /<script src="\.\.\/js\/strategy\.js"><\/script>/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/strategy\.css">/);
   assert.match(html, /class="search-engine-elements row g-4"/);
   assert.match(html, /id="searchEngineTopics"/);
   assert.match(html, /id="searchEngineTree"/);
@@ -216,7 +216,7 @@ test("la pagina de estrategia carga su script y su hoja de estilos propios", () 
 });
 
 test("el buscador separa el campo de busqueda y el arbol de temas", () => {
-  const html = read("pages/estrategia.html");
+  const html = read("pages/strategy.html");
 
   assert.match(html, /col-6 col-lg-6 search-engine-panel/);
   assert.equal((html.match(/col-6 col-lg-6 search-engine-panel/g) || []).length, 2);
@@ -225,7 +225,7 @@ test("el buscador separa el campo de busqueda y el arbol de temas", () => {
 });
 
 test("el script de la biblioteca no inserta html desde los datos", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.doesNotMatch(js, /\.innerHTML\s*=/);
   assert.match(js, /textContent/);
@@ -234,7 +234,7 @@ test("el script de la biblioteca no inserta html desde los datos", () => {
 });
 
 test("la busqueda ignora mayusculas y diacriticos", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /normalize\("NFD"\)/);
   assert.match(js, /\[\\u0300-\\u036f\]/g);
@@ -242,7 +242,7 @@ test("la busqueda ignora mayusculas y diacriticos", () => {
 });
 
 test("el render localiza listas por idioma y aplana los mapas", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function localizeList\(field\)/);
   assert.match(js, /function flatten\(field\)/);
@@ -252,7 +252,7 @@ test("el render localiza listas por idioma y aplana los mapas", () => {
 });
 
 test("la busqueda recorre el texto de las secciones", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function sectionText\(section\)/);
   assert.match(js, /entry\.sections\[i\]\.text\.indexOf\(needle\)/);
@@ -261,7 +261,7 @@ test("la busqueda recorre el texto de las secciones", () => {
 });
 
 test("la localizacion admite cadenas y listas en los mapas por idioma", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function localizeList\(field\)/);
   assert.match(js, /if \(Array\.isArray\(value\) && value\.length\) return value\.join\(" "\)/);
@@ -269,7 +269,7 @@ test("la localizacion admite cadenas y listas en los mapas por idioma", () => {
 });
 
 test("los textos de la biblioteca estan traducidos en los doce idiomas", () => {
-  const i18n = read("js/i18n/estrategia/i18n.js");
+  const i18n = read("js/i18n/strategy/i18n.js");
   const keys = [
     "searchEngineTitle",
     "searchEngineTopicsLabel",
@@ -294,7 +294,7 @@ test("los textos de la biblioteca estan traducidos en los doce idiomas", () => {
 });
 
 test("los estilos de la biblioteca estan definidos en su hoja propia", () => {
-  const css = read("css/estrategia.css");
+  const css = read("css/strategy.css");
 
   for (const selector of [
     /\.search-engine-elements/,
@@ -313,7 +313,7 @@ test("los estilos de la biblioteca estan definidos en su hoja propia", () => {
 });
 
 test("el arbol de grupos es accesible y permite expandir las carpetas", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /aria-expanded/);
   assert.match(js, /aria-controls/);
@@ -323,22 +323,22 @@ test("el arbol de grupos es accesible y permite expandir las carpetas", () => {
 });
 
 test("los grupos del arbol empiezan contraidos y sus temas ocultos", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /var expanded = false/);
   assert.match(js, /subList\.hidden\s*=\s*!expanded/);
 });
 
 test("el arbol de temas limita su alto y permite desplazamiento vertical", () => {
-  const css = read("css/estrategia.css");
+  const css = read("css/strategy.css");
 
   assert.match(css, /#searchEngineTree\s*\{[^}]*max-height:\s*250px/s);
   assert.match(css, /#searchEngineTree\s*\{[^}]*overflow-y:\s*auto/s);
 });
 
 test("los temas de acceso rapido se muestran como enlaces textuales sin estilo de boton", () => {
-  const js = read("js/strategy-library.js");
-  const css = read("css/estrategia.css");
+  const js = read("js/strategy.js");
+  const css = read("css/strategy.css");
 
   assert.match(js, /element\("button", "search-engine-topic"/);
   assert.doesNotMatch(js, /element\("button", "btn btn-outline-primary search-engine-topic"/);
@@ -347,7 +347,7 @@ test("los temas de acceso rapido se muestran como enlaces textuales sin estilo d
 });
 
 test("la pagina de estrategia abre el grupo solicitado por la url", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function requestedGroup\(\)/);
   assert.match(js, /function expandGroupFromUrl\(groups\)/);
@@ -357,7 +357,7 @@ test("la pagina de estrategia abre el grupo solicitado por la url", () => {
 });
 
 test("al seleccionar un tema se expande su grupo para mostrarlo", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.match(js, /function expandTopicGroup\(id\)/);
   assert.match(js, /topic\.group\.setExpanded\(true\)/);
