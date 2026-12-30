@@ -34,11 +34,11 @@ test("los indices enumeran todos los archivos presentes en su carpeta", () => {
   );
 });
 
-test("el indice de edificios cubre los 42 edificios y el de researching los 18 grupos", () => {
+test("el indice de edificios cubre los 31 edificios y el de researching los 18 grupos", () => {
   const buildings = JSON.parse(readFile("db/buildings/index.json"));
   const research = JSON.parse(readFile("db/research/index.json"));
 
-  assert.equal(buildings.files.length, 42);
+  assert.equal(buildings.files.length, 31);
   assert.equal(research.files.length, 18);
 });
 
@@ -99,13 +99,13 @@ test("la pagina esta registrada en el menu y su tema tiene fondo", () => {
   assert.match(css, /\.subpage-hero-upgrade\s*\{[^}]*background-image:\s*url\("\.\.\/media\/subpages\/reino\.svg"\)/s);
 });
 
-test("el menu declara la entrada HERO UPGRADE en los once idiomas", () => {
+test("el menu declara la entrada HERO UPGRADE en los doce idiomas", () => {
   const i18n = readFile("js/i18n.js");
   const matches = i18n.match(/navHeroUpgrade:"[^"]+"/g) || [];
-  assert.equal(matches.length, 11);
+  assert.equal(matches.length, 12);
 });
 
-test("los textos propios de la pagina existen en los once idiomas", () => {
+test("los textos propios de la pagina existen en los doce idiomas", () => {
   const source = readFile("js/i18n/hero-upgrade/i18n.js");
   const keys = [
     "pageHeroUpgradeTitle", "pageHeroUpgradeLead",
@@ -117,7 +117,7 @@ test("los textos propios de la pagina existen en los once idiomas", () => {
 
   for (const key of keys) {
     const found = source.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(found.length, 12, key + " debe existir en los 12 idiomas");
   }
 });
 

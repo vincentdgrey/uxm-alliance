@@ -1,7 +1,7 @@
 {
   "id": "shields",
   "order": 10,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Escudos",
     "en": "Shields",
@@ -13,7 +13,8 @@
     "ru": "Щиты",
     "zh": "盾牌",
     "tr": "Kalkanlar",
-    "pl": "Osłony"
+    "pl": "Osłony",
+    "uk": "Щити"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

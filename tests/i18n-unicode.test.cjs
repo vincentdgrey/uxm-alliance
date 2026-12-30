@@ -13,9 +13,9 @@ const pageFiles = [
   "js/i18n/normas-uxm/i18n.js",
   "js/i18n/video-tutoriales/i18n.js",
   "js/i18n/estrategia/i18n.js",
-  "js/i18n/contacto/i18n.js"
+  "js/i18n/contact/i18n.js"
 ];
-const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
 function loadAllI18n() {
   const context = { window: {} };

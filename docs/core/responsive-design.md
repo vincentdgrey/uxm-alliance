@@ -123,7 +123,7 @@ se crea oculto y **solo se muestra si la tabla desborda de verdad**
 (`scrollWidth > clientWidth`), de modo que en escritorio no aparece.
 
 - El texto viene de la clave `tableScrollHint` de `js/i18n.js`, presente en los
-  once idiomas.
+  doce idiomas.
 - El aviso se recalcula en cada `resize`, para responder a la rotación del
   dispositivo.
 - Cada aviso conserva su propio contenedor: el bucle usa una IIFE para que los
@@ -160,7 +160,7 @@ verticalmente. La rotación se realiza con dos dedos.
 - Áreas táctiles de 44px.
 - Tipografía mínima de los metadatos y campos editables.
 - Colapso de rejillas y footer en tablet.
-- Aviso de scroll: estilo, i18n en once idiomas y comportamiento ejecutable
+- Aviso de scroll: estilo, i18n en doce idiomas y comportamiento ejecutable
   con el arnés `tests/helpers/scroll-hint-dom-harness.cjs`.
 - Contenedores de scroll de todas las tablas anchas.
 - `touch-action` del canvas y `flex-wrap` de los títulos de fase.

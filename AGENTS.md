@@ -5,7 +5,7 @@ Static website on GitHub Pages. The site root is the repository root. No build s
 ## Constraints
 
 - Pure HTML/CSS/JS. Bootstrap via CDN (https://getbootstrap.com/docs/6.0/components). Avoid runtime network dependencies: the only allowed requests are local `fetch` of `db/` files and the Supabase RPC of the Alliance page.
-- Language from `navigator.language` or `?lang=xx`. Default: English. Languages: es, en, pt, it, fr, ru, zh, ja, tr, pl.
+- Language from `navigator.language` or `?lang=xx`. Default: English. Languages: es, en, pt, it, de, fr, ja, ru, zh, tr, pl, uk.
 - Identifiers in English (camelCase JS, kebab-case CSS). Visible texts and comments may be Spanish. Enforced by `tests/naming-convention.test.cjs`.
 - UTC-2 is the origin timezone of every activity schedule; scripts convert to the visitor's zone.
 - Git: the user commits manually. Do not run `git add` or `git commit`; propose atomic commit messages.

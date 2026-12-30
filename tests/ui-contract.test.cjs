@@ -13,7 +13,7 @@ const pageI18n = {
   rules: "js/i18n/normas-uxm/i18n.js",
   tutorials: "js/i18n/video-tutoriales/i18n.js",
   strategy: "js/i18n/estrategia/i18n.js",
-  contact: "js/i18n/contacto/i18n.js"
+  contact: "js/i18n/contact/i18n.js"
 };
 const readI18n = (...files) => files.map(read).join("\n");
 function loadI18n(...files) {
@@ -60,7 +60,7 @@ test("la sección informativa incluye botones de YouTube, Normas UXM y Actividad
   assert.equal(i18n.es.youtubeLabel, "YouTube");
   assert.equal(i18n.es.rulesLabel, "Normas UXM");
   assert.equal(i18n.es.navDaily, "Actividades Diarias");
-  for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"]) {
+  for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"]) {
     assert.equal(typeof i18n[language].navDaily, "string", language);
   }
 });
@@ -197,7 +197,7 @@ test("las descripciones de las tarjetas se traducen con data-i18n-text", () => {
   ];
   for (const key of keys) {
     const found = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(found.length, 12, key + " debe existir en los 12 idiomas");
   }
 });
 
@@ -209,7 +209,7 @@ test("los encabezados de tutoriales se traducen con claves propias", () => {
   assert.match(html, /id="events" data-i18n="tutorialEventsTitle"/);
   for (const key of ["tutorialLearningPriorityTitle", "tutorialTipsTitle", "tutorialEventsTitle"]) {
     const found = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(found.length, 12, key + " debe existir en los 12 idiomas");
   }
   assert.match(i18n, /tutorialLearningPriorityTitle:"Aprendizaje Prioritario"/);
   assert.match(i18n, /tutorialTipsTitle:"Dato Práctico"/);
@@ -266,7 +266,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
     { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
     { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
     { file: "pages/estrategia.html", theme: "subpage-strategy", initial: "B" },
-    { file: "pages/contacto.html", theme: "subpage-contact", initial: "C" }
+    { file: "pages/contact.html", theme: "subpage-contact", initial: "C" }
   ];
 
   for (const page of pages) {
@@ -339,7 +339,7 @@ test("el bloque destacado comparte layout y usa fondo azul grisáceo", () => {
 
 test("los bloques informativos se centran solo con center-content y usan padding responsive", () => {
   const css = read("css/style.css");
-  assert.match(css, /\.block-content-info,\s*\.block-content-featured\s*\{[^}]*padding:\s*0 10%/s);
+  assert.match(css, /\.block-content-info,\s*\.block-content-featured\s*\{[^}]*padding:\s*0 var\(--content-gutter\)/s);
   assert.match(css, /\.block-content-info,\s*\.block-content-featured\s*\{[^}]*text-align:\s*left/s);
   assert.match(css, /\.block-content-info\.center-content,\s*\.block-content-featured\.center-content\s*\{[^}]*text-align:\s*center/s);
 });
@@ -433,10 +433,10 @@ test("las traducciones del calendario viven en el archivo i18n de actividades", 
   assert.match(js, /T\.bsCurrent/);
   assert.match(js, /T\.bsNext/);
   const headers = i18n.match(/bsHeaders:\s*\[/g) || [];
-  assert.equal(headers.length, 11);
+  assert.equal(headers.length, 12);
   for (const key of ["bsPast", "bsCurrent", "bsNext"]) {
     const found = i18n.match(new RegExp(`${key}:\\s*"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(found.length, 12, key + " debe existir en los 12 idiomas");
   }
 });
 
@@ -448,7 +448,7 @@ test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos 
   assert.match(html, /id="allianceMessage" data-i18n-text="allianceMessage"/);
   for (const key of ["survivalMessage", "allianceMessage"]) {
     const matches = i18n.match(new RegExp(`${key}:\\s*"[^"]+"`, "g")) || [];
-    assert.equal(matches.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(matches.length, 12, key + " debe existir en los 12 idiomas");
   }
   assert.match(i18n, /survivalMessage:\s*"Ciclo automático de actividades, calculado según el horario del navegador web, indicando el tiempo transcurrido del evento actual y cuanto falta para terminar\."/);
   assert.match(i18n, /allianceMessage:\s*"Listado de actividades basadas en el Duelo de Alianzas, te permitirá realizar las actividades del dia actual y futuro/);
@@ -551,7 +551,7 @@ test("el encabezado del cronograma de batalla se traduce en todos los idiomas", 
   assert.match(js, /applySectionTitles\(\);/);
   assert.match(js, /initial\.className = "info-initial"/);
   const matches = i18n.match(/scheduleBattleSurvival:\s*"[^"]+"/g) || [];
-  assert.equal(matches.length, 11);
+  assert.equal(matches.length, 12);
   assert.match(i18n, /scheduleBattleSurvival:\s*"Cronograma Batalla Supervivencia"/);
 });
 
@@ -812,7 +812,7 @@ test("el encabezado y las tablas del duelo de alianzas se traducen en todos los 
   assert.match(html, /id="textAD" data-i18n="scheduleAllianceDuel"/);
   assert.match(html, />Duelo de Alianzas<\/h3>/);
 
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
   for (const language of languages) {
     const texts = i18n[language];
     assert.equal(typeof texts.scheduleAllianceDuel, "string", language);
@@ -829,9 +829,9 @@ test("el encabezado y las tablas del duelo de alianzas se traducen en todos los 
   for (const language of languages) assert.ok(!i18n[language].adHeaders.includes("Fase"), language);
 });
 
-test("los encabezados del duelo de alianzas tienen cinco columnas en los 11 idiomas", () => {
+test("los encabezados del duelo de alianzas tienen cinco columnas en los 12 idiomas", () => {
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   for (const language of languages) {
     const values = i18n[language].adHeaders;
@@ -911,7 +911,7 @@ test("los puntos se integran en la columna Tarea con la nota minima", () => {
     i18n.es.adPointsNote,
     "Los Puntos mostrados son referencia a un jugador con VIP 9 e Investigación del Duelo de Alianza en , estos aumentaran, según tu nivel de investigación en el Duelo de Alianza."
   );
-  for (const language of ["en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"]) {
+  for (const language of ["en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"]) {
     assert.equal(typeof i18n[language].adPointsNote, "string", language);
   }
 });
@@ -990,8 +990,8 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
   assert.match(js, /counter\.timeEl\.textContent = fmtCounter\(trainLeft\)/);
   assert.match(js, /counter\.endEl\.textContent = trainingAdviceEndText\(counter\.trainEndSec, counter\.startDayMs\)/);
 
-  /* La plantilla declara los dos marcadores en los once idiomas. */
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  /* La plantilla declara los dos marcadores en los doce idiomas. */
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
   for (const language of languages) {
     const activity = i18n[language].adActivities.DYSOLDIER;
     assert.ok(activity, language + " debe declarar la actividad DYSOLDIER");
@@ -1234,7 +1234,7 @@ test("el duelo de alianzas agrupa por evento segun EVENT_CODE y muestra iconos d
 test("los eventos de battle survival se traducen y los resaltados no dependen del idioma", () => {
   const js = read("js/activities-daily.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   for (const language of languages) {
     const events = i18n[language].bsEvents;
@@ -1272,7 +1272,7 @@ test("los estilos manuales del titulo del duelo de alianzas se conservan", () =>
 test("el texto introductorio de actividades diarias explica el contenido de la pagina", () => {
   const i18n = readI18n(pageI18n.daily);
   const matches = i18n.match(/pageDailyLead:\s*"[^"]+"/g) || [];
-  assert.equal(matches.length, 11);
+  assert.equal(matches.length, 12);
   assert.match(i18n, /pageDailyLead:\s*"Detalles de las actividades diarias que te ayudaran a mejorar diariamente\."/);
 });
 
@@ -1295,12 +1295,11 @@ test("los dos cronogramas comparten un unico temporizador", () => {
 });
 
 test("el autor de la arenga se muestra en cursiva, a la derecha y en gris", () => {
-  const css = read("css/style.css");
+  const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(css, /\.ha-author\s*\{[^}]*font-style:\s*italic/s);
-  assert.match(css, /\.ha-author\s*\{[^}]*color:\s*#7c7c7c/s);
+  assert.match(css, /\.ha-author\s*\{[^}]*color:\s*#888/s);
   assert.match(css, /\.ha-author\s*\{[^}]*text-align:\s*right/s);
-  assert.match(css, /\.ha-author::after\s*\{[^}]*content:\s*""/s);
-  assert.match(css, /\.ha-author::after\s*\{[^}]*border-bottom:\s*1px solid #7c7c7c/s);
+  assert.match(css, /\.ha-author::after\s*\{[^}]*content:\s*"\.\.\.\.\.\.\.\.\.\."/s);
 });
 
 test("la arenga conserva los saltos de línea de la traducción", () => {
@@ -1345,6 +1344,49 @@ test("la navbar es fija y usa el acento caliente en la portada", () => {
   assert.match(css, /\.nav-toggle-bars i\s*\{[^}]*background:\s*#ccc/s);
   assert.match(css, /\.home-topbar\s+\.nav-toggle-bars i\s*\{[^}]*background:\s*var\(--hot\)/s);
   assert.match(css, /\.home-topbar\s+\.topbar-brand\s*\{[^}]*color:\s*var\(--hot\)/s);
+});
+
+test("la navbar pasa de fondo transparente a fondo oscuro de cover al salir el cover", () => {
+  const css = read("css/style.css");
+  const js = read("js/app.js");
+
+  /* Estado base sobre el cover: fija y con fondo transparente. */
+  assert.match(css, /\.topbar\s*\{[^}]*background-color:\s*transparent\s*!important/s);
+
+  /* Estado oscuro: reutiliza el petroleo oscuro de los covers sin hoja nueva. */
+  assert.match(css, /\.topbar\.topbar-dark\s*\{[^}]*background-color:\s*rgba\(8,\s*47,\s*58,\s*\.9\)\s*!important/s);
+
+  /* La marca mantiene contraste en el estado oscuro en ambos contextos. */
+  assert.match(css, /\.topbar\.topbar-dark\s+\.topbar-brand\s*\{[^}]*color:\s*#ccc/s);
+  assert.match(css, /\.topbar\.topbar-dark\.home-topbar\s+\.topbar-brand\s*\{[^}]*color:\s*var\(--hot\)/s);
+
+  /* js/app.js observa el cover y la barra y conmuta la clase de estado. */
+  assert.match(js, /function initTopbarState\(\)/);
+  assert.match(js, /initTopbarState\(\);/);
+  assert.match(js, /document\.querySelector\("\.topbar"\)/);
+  assert.match(js, /document\.querySelector\("#content\.home-content,\s*#content\.subpage-content"\)/);
+  assert.match(js, /classList\.toggle\("topbar-dark",\s*shouldDarkTopbar\(topbarRect\.bottom,\s*coverRect\.bottom\)\)/);
+  assert.match(js, /window\.addEventListener\("scroll",\s*scheduleTopbarState,\s*\{\s*passive:\s*true\s*\}\)/);
+  assert.match(js, /window\.addEventListener\("resize",\s*scheduleTopbarState\)/);
+});
+
+test("shouldDarkTopbar activa el fondo oscuro al tocar el borde o perderse el cover", () => {
+  const js = read("js/app.js");
+  const fnMatch = js.match(/function shouldDarkTopbar\(topbarBottom, coverBottom\) \{[^}]*\}/);
+  assert.ok(fnMatch, "debe existir la funcion pura shouldDarkTopbar");
+  const shouldDarkTopbar = new Function(`${fnMatch[0]}; return shouldDarkTopbar;`)();
+
+  /* Portada y subpagina al inicio del scroll: el cover sigue bajo la barra. */
+  assert.equal(shouldDarkTopbar(60, 800), false);
+  assert.equal(shouldDarkTopbar(61, 64), false);
+
+  /* El borde inferior del cover toca o supera el borde inferior de la barra. */
+  assert.equal(shouldDarkTopbar(60, 60), true);
+  assert.equal(shouldDarkTopbar(60, 20), true);
+
+  /* El cover deja de visualizarse por completo. */
+  assert.equal(shouldDarkTopbar(60, 0), true);
+  assert.equal(shouldDarkTopbar(60, -120), true);
 });
 
 test("el boton de menu ya no dibuja el punto que recorria el borde", () => {
@@ -1417,11 +1459,11 @@ test("el rayo del cover respeta las capas de la pagina y limita su consumo", () 
   assert.match(js, /requestAnimationFrame/);
 });
 
-test("el boton de menu solo se pone escarlata al pasar el mouse con el menu cerrado", () => {
-  const css = read("css/style.css");
+test("el boton de menu marca su borde en escarlata al pasar el mouse con el menu cerrado", () => {
+  const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
-  /* El fondo escarlata esta condicionado al estado cerrado del menu. */
-  assert.match(css, /body:not\(\.nav-open\)\s+\.nav-toggle:hover\s*\{[^}]*background-color:\s*var\(--scarlet\)/s);
+  /* El borde escarlata esta condicionado al estado cerrado del menu. */
+  assert.match(css, /body:not\(\.nav-open\)\s+\.nav-toggle:hover\s*\{[^}]*border:\s*1px solid var\(--scarlet\)/s);
 
   /* Con el menu desplegado el boton vuelve a su fondo transparente. */
   assert.match(css, /\.nav-open\s+\.nav-toggle\s*,[\s\S]*?\{[^}]*background-color:\s*transparent/s);
@@ -1451,7 +1493,7 @@ test("el menú lateral incluye el enlace localizado de inicio", () => {
   assert.match(js, /navHome/);
   assert.match(js, /basePath\(\)\s*\+\s*"index\.html"/);
   assert.equal(i18n.es.navHome, "Inicio");
-  for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"]) {
+  for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"]) {
     assert.equal(typeof i18n[language].navHome, "string", language);
   }
 });
@@ -1469,11 +1511,11 @@ test("la portada incluye un mouse animado que enlaza al contenido", () => {
   assert.ok((i18n.match(/scrollCue:/g) || []).length >= 9);
 });
 
-test("el menú lateral nunca supera 400px y la tercera línea alcanza el borde menos 10px", () => {
-  const css = read("css/style.css");
+test("el menú lateral nunca supera 400px y la línea indicada alcanza el borde menos 10px", () => {
+  const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(css, /\.nav-panel\s*\{[\s\S]*?max-width:\s*400px/);
   assert.doesNotMatch(css, /\.nav-panel\s*\{[\s\S]*?min-width:\s*400px/);
-  assert.match(css, /\.nav-open\s+\.nav-toggle-bars\s+i:nth-child\(3\)/);
+  assert.match(css, /\.nav-open\s+\.nav-toggle-bars\s+i:nth-child\(1\)\s*\{[^}]*width:\s*var\(--nav-toggle-line-end\)/s);
   assert.match(css, /--nav-toggle-line-end:\s*calc\(var\(--nav-panel-width\) - var\(--nav-toggle-line-origin\) - 10px\)/);
 });
 
@@ -1558,7 +1600,7 @@ test("las secciones de portada traducidas están conectadas en todos los idiomas
   for (const id of ["warCryTitle", "warCryMessage", "tutoTitle", "allianceTitle", "allianceMessage"]) {
     assert.match(html, new RegExp(`id="${id}"`));
     assert.match(js, new RegExp(`setText\\("${id}", T\\.${id}\\)`));
-    assert.ok((i18n.match(new RegExp(`\\b${id}:"`, "g")) || []).length === 11);
+    assert.ok((i18n.match(new RegExp(`\\b${id}:"`, "g")) || []).length === 12);
   }
 
   assert.match(i18n, /warCryMessage:"Bajo las llamas más aplastantes,/);
@@ -1566,7 +1608,7 @@ test("las secciones de portada traducidas están conectadas en todos los idiomas
   assert.equal((i18n.match(/allianceMessage:""/g) || []).length, 0);
 });
 
-test("el bloque de bonos de la alianza se genera desde los datos y se localiza en los 11 idiomas", () => {
+test("el bloque de bonos de la alianza se genera desde los datos y se localiza en los 12 idiomas", () => {
   const html = read("index.html");
   const js = read("js/app.js");
   const css = read("css/style.css");
@@ -1595,7 +1637,7 @@ test("el bloque de bonos de la alianza se genera desde los datos y se localiza e
   for (const id of bonusIds) {
     if (id !== "bonusAlliance") {
       assert.match(data, new RegExp(`"key": "${id}"`));
-      assert.ok((i18n.match(new RegExp(`\\b${id}:"`, "g")) || []).length === 11);
+      assert.ok((i18n.match(new RegExp(`\\b${id}:"`, "g")) || []).length === 12);
     }
   }
   assert.match(js, /setText\("bonusAlliance", T\.bonusAlliance\)/);
@@ -1603,7 +1645,7 @@ test("el bloque de bonos de la alianza se genera desde los datos y se localiza e
 
   assert.match(i18n, /bonusAlliance:"Bonos Tecnología de la Alianza"/);
   assert.match(i18n, /bonusInProgress:"Donación En curso"/);
-  assert.equal((i18n.match(/\bbonusInProgress:"/g) || []).length, 11);
+  assert.equal((i18n.match(/\bbonusInProgress:"/g) || []).length, 12);
 
   /* El estado "en curso" se localiza mediante el atributo data-progress. */
   assert.match(js, /name\.className = "in-progress"/);
@@ -1663,7 +1705,7 @@ test("las introducciones de subpágina anuncian el contenido real de cada págin
   for (const [page, [text, file]] of Object.entries(leads)) {
     const i18n = loadI18n("js/i18n.js", file);
     const key = keyByPage[page];
-    for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"]) {
+    for (const language of ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"]) {
       assert.equal(typeof i18n[language][key], "string", language + "/" + key);
     }
     assert.equal(i18n.es[key], text, key + " debe conservar el texto español vigente");
@@ -1677,20 +1719,22 @@ test("las introducciones de subpágina anuncian el contenido real de cada págin
 
 test("los encabezados de las normas se traducen con claves propias", () => {
   const html = read("pages/normas-uxm.html");
-  const i18n = readI18n(pageI18n.rules);
+  const i18n = loadI18n("js/i18n.js", pageI18n.rules);
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   assert.match(html, /id="rulesKingdom" data-i18n="rulesKingdomTitle"/);
   assert.match(html, /id="rulesAlliance" data-i18n="rulesAllianceTitle"/);
   assert.match(html, /id="accendingAlliance" data-i18n="rulesPositionsTitle"/);
 
   for (const key of ["rulesKingdomTitle", "rulesAllianceTitle", "rulesPositionsTitle"]) {
-    const found = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    for (const language of languages) {
+      assert.equal(typeof i18n[language][key], "string", key + " debe existir en " + language);
+    }
   }
 
-  assert.match(i18n, /rulesKingdomTitle:"Normas del Reino 277"/);
-  assert.match(i18n, /rulesAllianceTitle:"Normas de la Alianza"/);
-  assert.match(i18n, /rulesPositionsTitle:"Posiciones y Roles"/);
+  assert.equal(i18n.es.rulesKingdomTitle, "Normas del Reino 277");
+  assert.equal(i18n.es.rulesAllianceTitle, "Normas de la Alianza");
+  assert.equal(i18n.es.rulesPositionsTitle, "Posiciones y Roles");
 });
 
 test("cada bloque de las normas declara su clave de traducción", () => {
@@ -1717,14 +1761,22 @@ test("las reglas de la alianza se numeran de A1 a A11 sin repeticiones", () => {
 test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enlaces", () => {
   const html = read("pages/normas-uxm.html");
   const js = read("js/app.js");
-  const i18n = readI18n(pageI18n.rules);
+  const i18n = loadI18n("js/i18n.js", pageI18n.rules);
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   const richKeys = ["rulesAllianceA4", "rulesAllianceA5", "rulesAllianceA6", "rulesAllianceA9"];
+  const urlsOf = (value) => String(value).match(/https?:\/\/[^\s"'<>]+/g) || [];
 
   for (const key of richKeys) {
     assert.match(html, new RegExp(`data-i18n-html="${key}"`));
-    const found = i18n.match(new RegExp(`${key}:"[^"]*"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    const expectedUrls = urlsOf(i18n.es[key]);
+    for (const language of languages) {
+      const value = i18n[language][key];
+      assert.equal(typeof value, "string", `${key} debe existir en ${language}`);
+      assert.deepEqual(urlsOf(value), expectedUrls, `${key} conserva sus URLs en ${language}`);
+      assert.ok(value.includes("class='link-info'"), `${key} conserva la clase del enlace en ${language}`);
+      assert.doesNotMatch(value, /href=['"]\/pages\//, `${key} no usa rutas absolutas /pages/ en ${language}`);
+    }
   }
 
   /* El motor de traduccion reconoce el contenido con marcado. */
@@ -1733,19 +1785,18 @@ test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enl
   assert.match(js, /applyRichTexts\(\);/);
 
   /* Las URL de los enlaces no cambian con el idioma. */
-  assert.match(html, /href="https:\/\/youtube\.com\/shorts\/gq-YtFJryok"/);
-  assert.match(html, /href="https:\/\/www\.youtube\.com\/shorts\/0InXLpMJIvg"/);
-  assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=wWOcYrf1R9c"/);
-  assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=dSniK89OYKk"/);
-  assert.match(html, /class="link-info"/);
+  assert.ok(i18n.es.rulesAllianceA4.includes("https://youtube.com/shorts/gq-YtFJryok"));
+  assert.ok(i18n.es.rulesAllianceA5.includes("https://www.youtube.com/shorts/0InXLpMJIvg"));
+  assert.ok(i18n.es.rulesAllianceA6.includes("https://www.youtube.com/watch?v=wWOcYrf1R9c"));
+  assert.ok(i18n.es.rulesAllianceA6.includes("https://www.youtube.com/watch?v=dSniK89OYKk"));
 
-  /* El enlace interno a los tutoriales es relativo, para GitHub Pages. */
-  assert.match(html, /data-i18n-html="rulesAllianceA9"[\s\S]*?href="video-tutoriales\.html"/);
-  assert.doesNotMatch(html, /href="\/pages\/video-tutoriales\.html"/);
+  /* El enlace interno a los tutoriales vive en i18n y es relativo para GitHub Pages. */
+  assert.ok(i18n.es.rulesAllianceA9.includes("href='video-tutoriales.html'"));
 });
 
-test("las reglas y los roles se localizan en los 11 idiomas", () => {
-  const i18n = readI18n(pageI18n.rules);
+test("las reglas y los roles se localizan en los 12 idiomas", () => {
+  const i18n = loadI18n("js/i18n.js", pageI18n.rules);
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   const keys = [
     "rulesKingdomK1", "rulesKingdomK2",
@@ -1760,34 +1811,30 @@ test("las reglas y los roles se localizan en los 11 idiomas", () => {
   ];
 
   for (const key of keys) {
-    const found = i18n.match(new RegExp(`\\b${key}:"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    for (const language of languages) {
+      const value = i18n[language][key];
+      assert.equal(typeof value === "string" && value.length > 0, true, `${key} debe existir en ${language}`);
+    }
   }
 });
 
 /* ---------- Formulario de contacto ---------- */
 
-test("la página de contacto incrusta el formulario y ofrece el enlace alternativo", () => {
-  const html = read("pages/contacto.html");
-  const i18n = readI18n(pageI18n.contact);
+test("la página de contacto ofrece el enlace al formulario en pestaña nueva", () => {
+  const html = read("pages/contact.html");
+  const i18n = loadI18n("js/i18n.js", pageI18n.contact);
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   assert.match(html, /<h3 class="subtitle-info" id="contactForm" data-i18n="contactFormTitle">/);
-  assert.match(html, /<div class="form-content">[\s\S]*?<iframe class="form-frame"[\s\S]*?<\/div>/);
+  assert.match(html, /<div class="form-content">[\s\S]*?<p class="form-fallback">[\s\S]*?<a class="link-info" id="contactFormLink" data-i18n-text="contactFormOpen"/);
 
-  /* El formulario incrustado usa la vista embebible de Google Forms. */
-  assert.match(html, /src="https:\/\/docs\.google\.com\/forms\/d\/e\/[^"]+\/viewform\?embedded=true"/);
-  assert.match(html, /loading="lazy"/);
-  assert.match(html, /data-i18n-title="contactFormFrameTitle"/);
-  assert.match(html, /title="Formulario de contacto de UXM"/);
+  /* El enlace abre la URL corta del formulario y es seguro. */
+  assert.match(html, /id="contactFormLink"[\s\S]*?href="https:\/\/forms\.gle\/hMnvZXTBjM81mPsL9" target="_blank" rel="noopener noreferrer"/);
 
-  /* El enlace alternativo apunta al formulario corto y es seguro. */
-  assert.match(html, /href="https:\/\/forms\.gle\/hMnvZXTBjM81mPsL9"/);
-  assert.match(html, /target="_blank"/);
-  assert.match(html, /rel="noopener noreferrer"/);
-
-  for (const key of ["contactFormTitle", "contactFormOpen", "contactFormFrameTitle"]) {
-    const found = i18n.match(new RegExp(`${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+  for (const key of ["contactFormTitle", "contactFormOpen"]) {
+    for (const language of languages) {
+      assert.equal(typeof i18n[language][key], "string", key + " debe existir en " + language);
+    }
   }
 });
 
@@ -1812,7 +1859,7 @@ test("el titulo accesible del iframe se localiza con data-i18n-title", () => {
 
 /* ---------- Traducciones de la portada ---------- */
 
-test("los textos de tutoriales y estrategia de la portada se traducen en los 11 idiomas", () => {
+test("los textos de tutoriales y estrategia de la portada se traducen en los 12 idiomas", () => {
   const html = read("index.html");
   const i18n = readI18n(pageI18n.home);
 
@@ -1823,7 +1870,7 @@ test("los textos de tutoriales y estrategia de la portada se traducen en los 11 
 
   for (const key of ["tutorialsMessage", "strategyTitle", "strategyMessage"]) {
     const found = i18n.match(new RegExp(`\\b${key}:"[^"]+"`, "g")) || [];
-    assert.equal(found.length, 11, key + " debe existir en los 11 idiomas");
+    assert.equal(found.length, 12, key + " debe existir en los 12 idiomas");
   }
 
   /* El texto español conserva la redaccion manual de index.html. */
@@ -1878,12 +1925,12 @@ test("los estilos de los marcadores centran el boton y la lista de grupos", () =
 
 /* ---------- Traducciones de actividades, fases y eventos ---------- */
 
-test("las actividades, fases y eventos del duelo de alianzas se traducen en los 11 idiomas", () => {
+test("las actividades, fases y eventos del duelo de alianzas se traducen en los 12 idiomas", () => {
   const js = read("js/activities-daily.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
-  /* El codigo de cada actividad debe estar en el mapa de los 11 idiomas. */
+  /* El codigo de cada actividad debe estar en el mapa de los 12 idiomas. */
   const activityCode = [...js.matchAll(/"code": "([A-Z0-9]+)"/g)].map((m) => m[1]);
   assert.ok(activityCode.length > 0);
 
@@ -2177,7 +2224,7 @@ test("las traducciones japonesas no contienen textos corruptos", () => {
 test("solo los japones y los chinos contienen caracteres CJK", () => {
   const i18n = loadI18n("js/i18n.js", pageI18n.daily, pageI18n.home, pageI18n.tutorials,
     pageI18n.rules, pageI18n.strategy, pageI18n.contact, pageI18n.kingdom);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   for (const language of languages) {
     if (language === "ja" || language === "zh") continue;
@@ -2399,9 +2446,9 @@ test("la Ciudad Real tiene mas detalle que un bloque simple", () => {
   assert.ok((castleBlock[1].match(/edges\(new THREE\.BoxGeometry/g) || []).length >= 5, "debe tener varios volumenes");
 });
 
-test("los textos del plano 3D estan traducidos en los once idiomas", () => {
+test("los textos del plano 3D estan traducidos en los doce idiomas", () => {
   const i18n = loadI18n("js/i18n.js", pageI18n.kingdom);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
   const keys = [
     "kingdomCastleName",
     "kingdomTowerWest", "kingdomTowerNorth", "kingdomTowerEast", "kingdomTowerSouth",
@@ -2417,9 +2464,9 @@ test("los textos del plano 3D estan traducidos en los once idiomas", () => {
   }
 });
 
-test("los textos propios del reino estan traducidos en los once idiomas", () => {
+test("los textos propios del reino estan traducidos en los doce idiomas", () => {
   const i18n = loadI18n("js/i18n.js", pageI18n.kingdom);
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
   const keys = [
     "pageKingdomTitle", "pageKingdomLead",
     "kingdomInfoTitle", "kingdomInfoMessage",
@@ -2441,10 +2488,10 @@ test("los textos propios del reino estan traducidos en los once idiomas", () => 
   }
 });
 
-test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los once idiomas", () => {
+test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los doce idiomas", () => {
   const js = read("js/app.js");
   const i18n = read("js/i18n.js");
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   assert.match(js, /\{ file: "reino\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
   assert.match(js, /\{ file: "estrategia\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);

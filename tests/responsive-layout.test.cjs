@@ -214,10 +214,10 @@ test("el aviso de scroll se crea oculto y solo se muestra si la tabla desborda",
   assert.match(js, /hint\.hidden\s*=\s*false/);
 });
 
-test("el texto del aviso de scroll existe en los once idiomas", () => {
+test("el texto del aviso de scroll existe en los doce idiomas", () => {
   const i18n = read("js/i18n.js");
   const matches = i18n.match(/tableScrollHint:\s*"[^"]+"/g) || [];
-  assert.equal(matches.length, 11, "tableScrollHint debe existir en los 11 idiomas");
+  assert.equal(matches.length, 12, "tableScrollHint debe existir en los 12 idiomas");
 });
 
 test("cada tabla con ancho minimo declara su contenedor de scroll", () => {
@@ -265,7 +265,7 @@ test("la portada declara la metaetiqueta viewport con el ancho del dispositivo",
     "pages/estrategia.html",
     "pages/video-tutoriales.html",
     "pages/normas-uxm.html",
-    "pages/contacto.html"
+    "pages/contact.html"
   ];
   for (const page of pages) {
     assert.match(read(page), /<meta name="viewport" content="width=device-width, initial-scale=1">/, page);

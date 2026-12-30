@@ -1,7 +1,7 @@
 {
   "id": "kingdom-attacks",
   "order": 20,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Ataque a Reinos",
     "en": "Kingdom Attacks",
@@ -13,7 +13,8 @@
     "ru": "Атака на королевства",
     "zh": "王国攻击",
     "tr": "Krallık Saldırıları",
-    "pl": "Ataki na Królestwa"
+    "pl": "Ataki na Królestwa",
+    "uk": "Атака королівств"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

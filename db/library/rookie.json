@@ -1,7 +1,7 @@
 {
   "id": "rookie",
   "order": 20,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Novatos",
     "en": "Rookies",
@@ -13,7 +13,8 @@
     "ru": "Новички",
     "zh": "新手",
     "tr": "Yeni Başlayanlar",
-    "pl": "Nowicjusze"
+    "pl": "Nowicjusze",
+    "uk": "Новачки"
   },
   "topics": [
     "rookie/onboarding.json",

@@ -1,7 +1,7 @@
 {
   "id": "treasure-hunter",
   "order": 70,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Buscador de Tesoros",
     "en": "Treasure Seeker",
@@ -13,7 +13,8 @@
     "ru": "Искатель Сокровищ",
     "zh": "寻宝者",
     "tr": "Hazine Avcısı",
-    "pl": "Łowca Skarbów"
+    "pl": "Łowca Skarbów",
+    "uk": "Шукач скарбів"
   },
   "summary": {
     "es": "Cómo usar las Operaciones Secretas y los cofres diarios para conseguir fragmentos y recompensas de rareza UR.",
@@ -26,7 +27,8 @@
     "ru": "Как использовать Секретные Операции и ежедневные сундуки, чтобы получить фрагменты и награды редкости UR.",
     "zh": "如何使用秘密行动和每日宝箱获取碎片与 UR 稀有度奖励。",
     "tr": "Gizli Operasyonlar ve günlük sandıklar ile nasıl parça ve UR nadirlik ödülleri elde edeceğiniz.",
-    "pl": "Jak zdobywać skarby z Tajnych Operacji i skrzyń, aby nie marnować swoich odłamków."
+    "pl": "Jak zdobywać skarby z Tajnych Operacji i skrzyń, aby nie marnować swoich odłamków.",
+    "uk": "Як використовувати Приховані операції та щоденні скрині, щоб отримувати уламки та нагороди рідкості UR."
   },
   "keywords": {
     "es": [
@@ -191,6 +193,21 @@
       "SSR",
       "diamenty",
       "ShardExchangeBank"
+    ],
+    "uk": [
+      "шукач скарбів",
+      "скарби",
+      "прихована операція",
+      "приховані операції",
+      "скриня",
+      "скрині",
+      "уламки",
+      "карта скарбів",
+      "святилище",
+      "UR",
+      "SSR",
+      "діаманти",
+      "ShardExchangeBank"
     ]
   },
   "sections": [
@@ -206,7 +223,8 @@
         "ru": "Секретные Операции и Сундуки",
         "zh": "秘密行动与宝箱",
         "tr": "Gizli Operasyonlar ve Sandıklar",
-        "pl": "Tajne Operacje i Skrzynie"
+        "pl": "Tajne Operacje i Skrzynie",
+        "uk": "Приховані операції та скрині"
       },
       "items": {
         "es": [
@@ -285,6 +303,13 @@
           "Jeśli masz 7 tajnych operacji, zdobycie 6 o rzadkości UR będzie łatwiejsze niż ostatnia; ostatnia jest bardzo trudna, prawdopodobnie po to, byś wydał wiele diamentów, ale taktycznie lepiej, aby ostatnia była o rzadkości SSR.",
           "Zdobywając 2 codzienne skrzynie, w tygodniu uda Ci się zdobyć skrzynię UR; w tym celu w naszym sojuszu mamy gracza wsparcia `ShardExchangeBank`, który zajmuje się wymianą potrzebnych Ci odłamków; mając gracza w tej roli, wszystkie odłamki są wymieniane w praktyczny sposób z całym sojuszem.",
           "Nagrody ze skrzyń są doskonałe, abyś mógł się rozwijać: otrzymujesz cenne przyspieszenia, kamienie ekwipunku, odznaki do podnoszenia umiejętności i wiele więcej."
+        ],
+        "uk": [
+          "Щоразу, коли ти обираєш місію Прихованої операції рідкості UR або SSR, тобі видадуть уламки карти скарбів.",
+          "Якщо ти постараєшся виконати 6 Прихованих операцій UR і 1 SSR, ти отримаєш 2 щоденні скрині з усіма уламками, які збереш. Якщо твоє Святилище нижче Lv.27, вищі рівні мають 8 прихованих операцій.",
+          "Якщо в тебе 7 прихованих операцій, отримати 6 рідкості UR буде легше, ніж останню: остання дуже складна, ймовірно щоб ти витратив багато діамантів, але для тактики краще, щоб остання була рідкості SSR.",
+          "Зібравши 2 щоденні скрині, ти за тиждень отримаєш скриню UR: для цього в нашому альянсі є гравець підтримки `ShardExchangeBank`, який займається обміном потрібних тобі уламків і зручно обмінює всі уламки з усім альянсом.",
+          "Нагороди зі скринь чудово підходять для твого розвитку: серед результату ти отримуєш цінні прискорювачі, каміння спорядження, знаки для підвищення навичок та інше."
         ]
       }
     }

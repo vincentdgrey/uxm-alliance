@@ -1,5 +1,16 @@
 # Changelog
 
+## [261230a] - 2026-12-30
+
+### Added (idioma ucraniano)
+- Se añade el ucraniano (`uk`) como duodécimo idioma del sitio, sin modificar `resolveLang()` ni `js/app.js`: se detecta automáticamente con `?lang=uk` y con navegadores `uk` o `uk-UA`, y aparece en el selector como «Українська».
+- Se traducen al ucraniano el núcleo `js/i18n.js` y los nueve archivos `js/i18n/<página>/i18n.js`, conservando claves, orden canónico de actividades/fases/eventos, marcadores dinámicos, cifras, códigos y enlaces `<a>`.
+- Se añade `uk` al final de los mapas de idioma (después de `pl`) en los 4 manifiestos de grupo y los 21 temas de `db/library/`, con `title`, `summary`, `keywords` y las secciones traducidos y conservando URLs y enlaces. La fecha `updated` de esos archivos pasa a `2026-12-30`.
+- Se añaden pruebas de contrato del ucraniano (interfaz, detección, Unicode y biblioteca) en `tests/i18n-ukrainian.test.cjs` y se actualizan las listas `languages` y los conteos de idiomas de las suites existentes a doce idiomas.
+
+### Changed (resumen de idiomas)
+- `AGENTS.md` y `docs/core/project-rules.md` incluyen en el resumen de idiomas el alemán (`de`), que ya estaba implementado en el código pero no en el resumen, y el ucraniano (`uk`): doce idiomas en total.
+
 ## [261228a] - 2026-12-28
 
 ### Changed (traducciones de Actividades Diarias)

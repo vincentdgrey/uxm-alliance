@@ -35,7 +35,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `css/alliance.css` | Estilos propios de la subpágina Alianza (solo en Alianza) |
 | `css/hero-upgrade.css` | Estilos propios de la subpágina HERO UPGRADE (solo en HERO UPGRADE) |
 | `css/estrategia.css` | Estilos propios de la Biblioteca Estratégica (solo en Estrategia) |
-| `js/i18n.js` | Núcleo común de textos por idioma (11 idiomas) |
+| `js/i18n.js` | Núcleo común de textos por idioma (12 idiomas) |
 | `js/i18n/index/i18n.js` | Textos i18n propios de la portada |
 | `js/i18n/actividades-diarias/i18n.js` | Textos i18n propios de Actividades Diarias |
 | `js/i18n/reino/i18n.js` | Textos i18n propios de Reino |
@@ -92,25 +92,29 @@ Reglas:
 
 ### Internacionalización
 
-- `js/i18n.js` define el núcleo común de 11 idiomas: `es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr` y `pl`.
+- `js/i18n.js` define el núcleo común de 12 idiomas: `es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl` y `uk`.
 - Cada página carga el núcleo y después su archivo `js/i18n/<página>/i18n.js`, que amplía `window.I18N` con sus textos propios. El orden es siempre núcleo i18n → i18n de página → `js/app.js` → script propio de página.
 - Las ediciones manuales de `texts.es` se conservan literalmente y constituyen la base para propagar los cambios a los demás idiomas. Una regeneración automática no debe sobrescribir esos textos.
 - El idioma se resuelve con `?lang=<código>`; si no existe, se usa `navigator.language` y, como último recurso, inglés (`DEFAULT_LANG = "en"`).
 - **El polaco (`pl`) se integra con la lógica de detección existente**: no requiere una lista cerrada de idiomas en el código. `resolveLang()` reduce el idioma del navegador a su código de dos letras (`pl-PL` → `pl`) y valida contra `window.I18N`; si existe el bloque, se usa. El parámetro `?lang=pl` tiene prioridad. El selector de idiomas enumera `Object.keys(window.I18N)`, por lo que **Polski** aparece automáticamente. Añadir un idioma no obliga a modificar `resolveLang()`.
 - El bloque `pl` del núcleo declara `name: "Polski"` y el polaco usa el nombre de su propio idioma en el selector, igual que el resto.
 - El polaco no usa caracteres CJK ni cirílicos. La letra `ł` (l con crossed) no se descompone con Unicode NFD, por lo que `normalize()` de `js/strategy-library.js` la sustituye de forma explícita por `l` antes de eliminar los diacríticos combinantes. Así, una búsqueda por `lodz` encuentra `Łódź`.
-- Al añadir o modificar un idioma, deben actualizarse las listas de `languages` de las pruebas (`i18n-structure`, `i18n-unicode`, `strategy-library`, `visit-counter`, `ui-contract`) y los conteos de traducciones por idioma.
+- **El ucraniano (`uk`) se integra con la misma lógica de detección existente**: no requiere cambios en `resolveLang()` ni en `js/app.js`. `resolveLang()` reduce `uk` o `uk-UA` del navegador a `uk` y valida contra `window.I18N`; `?lang=uk` tiene prioridad y el selector de idiomas muestra **Українська** automáticamente al enumerar `Object.keys(window.I18N)`. El bloque `uk` del núcleo declara `name: "Українська"`.
+- El alemán (`de`) ya está implementado en el núcleo y en las páginas del sitio; el resumen de idiomas incluye tanto `de` como `uk`, por lo que el sitio dispone de **doce idiomas** (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`, `uk`).
+- El ucraniano traduce todas las claves del núcleo, de los nueve archivos `js/i18n/<página>/i18n.js` y de la biblioteca (`db/library/`) con el español como fuente, sin depender del relleno desde `es` de `alliance/i18n.js`. En `uk` los marcadores (`{n}`, `{count}`, `{time}`, `{train-time}` —siempre al inicio de `DYSOLDIER.objective`—, `{countdown-end}`, `{players}`, `{points}`, `{date}` y `{technologies}`), las URLs, las etiquetas `<a>` y los valores del juego se conservan igual que en el resto de idiomas.
+- El ucraniano usa cirílico (incluidas `і`, `ї`, `є` y `ґ`) en sus textos lingüísticos y no contiene caracteres CJK. La clase `Montaraz` se nombra «Рейнджер» de forma consistente en `DEMONW` y `DEMONR`. Estas reglas y las de `uk` en la biblioteca se verifican en `tests/i18n-ukrainian.test.cjs`.
+- Al añadir o modificar un idioma, deben actualizarse las listas de `languages` de las pruebas (`i18n-structure`, `i18n-unicode`, `strategy-library`, `visit-counter`, `ui-contract`, `alliance-members`) y los conteos de traducciones por idioma (`ui-contract`, `hero-upgrade`, `strategy-library`, `visit-counter`, `responsive-layout`). El ucraniano cuenta además con el contrato propio de `tests/i18n-ukrainian.test.cjs`.
 - Cada traducción visible del sitio se controla mediante una clave de `window.I18N` y se aplica en `js/app.js` con `setText()` o una función equivalente.
 - Los identificadores HTML y las claves de traducción mantienen el mismo nombre cuando el contenido pertenece a una sección concreta: `warCryTitle`, `warCryMessage`, `tutoTitle`, `tutorialsMessage`, `strategyTitle`, `strategyMessage`, `allianceTitle`, `allianceMessage`, `bonusAlliance`, `bonusFastBuild`, `bonusResearchSpeedup`, `bonusCraftingSpeedup`, `bonusFastTraining`, `bonusRallyStats`, `bonusShardExchange` y `bonusInProgress`.
 - Las tres secciones nuevas de la portada se localizan con atributos, sin necesidad de `setText()`: `tutorialsMessage` y `strategyMessage` declaran `data-i18n-text`, y `strategyTitle` declara `data-i18n` para que reciba la inicial escarlata de `applySectionTitles()`. Sus textos españoles son los manuales vigentes de `index.html`.
 - La arenga española es el texto manual vigente de `index.html`; no se recupera de los bloques obsoletos de `src/`.
-- `allianceMessage` de la portada usa el texto manual vigente de `index.html` como fuente y se traduce a los 11 idiomas. La subpágina de Actividades Diarias define una clave `allianceMessage` propia en su archivo i18n.
+- `allianceMessage` de la portada usa el texto manual vigente de `index.html` como fuente y se traduce a los 12 idiomas. La subpágina de Actividades Diarias define una clave `allianceMessage` propia en su archivo i18n.
 - Las etiquetas de la tabla de bonos tienen su propia clave por fila, de modo que los porcentajes y las estrellas quedan fuera del ámbito de la traducción.
-- La clave `visitTitle` replica el encabezado de la sección de alianza y debe existir en los 11 idiomas, aunque hoy solo la consume la navegación.
-- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead` y `pageContactLead`, presentes en los 11 idiomas.
+- La clave `visitTitle` replica el encabezado de la sección de alianza y debe existir en los 12 idiomas, aunque hoy solo la consume la navegación.
+- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead` y `pageContactLead`, presentes en los 12 idiomas.
 - Las introducciones describen el contenido real de la página: ninguna vuelve a usar el marcador «Próximamente».
-- La introducción de la subpágina Alianza es el texto manual vigente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.». Se conserva literalmente en español y se propaga a los once idiomas como `pageAllianceLead`.
-- Solo los bloques `ja` y `zh` contienen caracteres CJK. Los otros nueve idiomas no deben incluir caracteres chinos ni japoneses: el contrato de pruebas lo verifica.
+- La introducción de la subpágina Alianza es el texto manual vigente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.». Se conserva literalmente en español y se propaga a los doce idiomas como `pageAllianceLead`.
+- Solo los bloques `ja` y `zh` contienen caracteres CJK. Los otros diez idiomas no deben incluir caracteres chinos ni japoneses: el contrato de pruebas lo verifica.
 - Las traducciones japonesas se corrigen sin alterar los valores del juego (`277`, `25%`, `60%`, `30M`, `150K`, `1.5M`, `225M`, `990M`, `Lv.6`, `MVP 1`, `SSR`, `UR`, `R1`, `R2`, `35`, `8H`, `24H`). Los nombres de eventos de `bsEvents` y los objetivos de `adActivities` se traducen con terminología japonesa propia, sin汉字 simplificados ni mezclas con otros idiomas.
 - Todos los archivos i18n se guardan en UTF-8 válido. No se permiten el carácter de reemplazo `�`, secuencias de mojibake, controles invisibles ni mezclas accidentales de alfabetos. Las excepciones en latín son valores técnicos justificados, como `UXM`, `YouTube`, `SSR`, `UR`, `T8`, `Lv.6` o `Rally HP/ATK/DEF`.
 - El chino debe usar caracteres Han y no puede mezclar kana japonés ni cirílico. El ruso debe usar cirílico en sus textos lingüísticos y no puede mezclar CJK. Estas reglas se verifican en `tests/i18n-unicode.test.cjs`.
@@ -228,7 +232,7 @@ Reglas:
 - Todo elemento seleccionable que no tenga un acento explícito usa fondo `#26b` con texto `#fff` en `hover`, `focus-visible` y estado activo.
 - El anillo de foco amarillo `#ffbf47` se mantiene visible sobre fondos azules.
 - Todos los botones y enlaces con apariencia de botón usan `border-radius: var(--button-radius)` (`4px`), con excepción de los enlaces del menú lateral, que usan un radio manual de `1px`.
-- El sitio usa `color-scheme: light` y fondos claros explícitos. Los fondos oscuros permitidos están definidos de forma expresa: menú lateral `rgba(0, 0, 0, .72)`, hero, overlay y backdrop.
+- El sitio usa `color-scheme: light` y fondos claros explícitos. Los fondos oscuros permitidos están definidos de forma expresa: menú lateral `rgba(0, 0, 0, .72)`, estado oscuro de la barra superior `rgba(8, 47, 58, .9)`, hero, overlay y backdrop.
 
 #### Portada de subpágina
 
@@ -237,7 +241,7 @@ Reglas:
   - `<div class="subpage">` como bloque centrado del contenido.
   - `<h1 id="heroTitle" class="subpage-title">` con el título agrupado en `.subpage-title-word`.
 - La primera letra del título vive en `<span class="subpage-title-initial subpage-title-accent">` y se pinta en rojo escarlata `var(--scarlet)` con relieve propio. El resto de la palabra va en un `<span>` contiguo.
-- `js/app.js` reconstruye el `<h1>` con `setSubpageTitle()` al aplicar el idioma, de modo que la inicial escarlata se conserva en los 11 idiomas.
+- `js/app.js` reconstruye el `<h1>` con `setSubpageTitle()` al aplicar el idioma, de modo que la inicial escarlata se conserva en los 12 idiomas.
 - En las subpáginas la inicial escarlata forma parte del flujo normal del texto: `.subpage-title-word` usa `display: inline`. El título puede ajustar sus líneas con `white-space: normal` y `overflow-wrap: anywhere` sin separar visualmente la inicial del resto del contenido. El hero de portada mantiene su alineación superior con `.hero-title-word { align-items: flex-start; }`.
 - El texto del título de subpágina usa el gris claro `#adadad`, tanto en `.subpage-title` como en la regla contextual `#content.subpage-content .subpage-title`.
 - La portada se extiende a todo el ancho de la ventana: `#content.subpage-content` usa `max-width: none`, `width: 100%` y `background-size: cover`.
@@ -263,9 +267,14 @@ Reglas:
 
 ### Navbar superior
 
-- El elemento `<nav class="navbar topbar">` tiene fondo transparente, sin `navbar-translucent` ni `data-bs-theme="dark"`.
-- La barra es fija (`position: fixed; top: 0`) y no ocupa el flujo del documento.
-- `pointer-events: none` se aplica al navbar y a `.container-fluid`; solo el botón, la marca, el panel y el backdrop son interactivos.
+- El elemento `<nav class="navbar topbar">` parte con fondo transparente (`background-color: transparent !important`), sin `navbar-translucent` ni `data-bs-theme="dark"`: sobre el cover la barra es invisible y solo se ven la marca y el botón.
+- La barra permanece fija (`position: fixed; top: 0`) en todo momento y no ocupa el flujo del documento.
+- **Cambio a barra fija oscura (`.topbar.topbar-dark`):** `initTopbarState()` de `js/app.js` localiza `.topbar` y el cover (`#content.home-content, #content.subpage-content`) y conmuta la clase `topbar-dark` según la función pura `shouldDarkTopbar(topbarBottom, coverBottom)`.
+  - Se activa cuando el borde inferior del cover toca el borde inferior de la barra (`coverBottom <= topbarBottom`) o cuando el cover deja de visualizarse (`coverBottom <= 0`).
+  - Al volver a subir (`coverBottom > topbarBottom`) se retira `topbar-dark` y la barra vuelve a ser transparente. La evaluación inicial también se ejecuta al cargar (anclas o scroll restaurado) y se recalcula en `scroll` (pasivo, agrupado con `requestAnimationFrame`) y `resize`.
+  - El fondo oscuro es `rgba(8, 47, 58, .9)` (el tono petróleo de los covers), aplicado desde la propia regla `.topbar.topbar-dark` de `css/style.css` sin hojas ni estilos de componente nuevos, con transición de `background-color` desactivada bajo `prefers-reduced-motion: reduce`.
+  - En este estado oscuro la marca `UXM` usa `#ccc` en subpáginas (`#fff` en `hover`/`focus-visible`) y conserva `var(--hot)` en la portada (`.home-topbar`). Las barras de la hamburguesa mantienen sus colores habituales.
+- `pointer-events: none` se aplica al navbar y a `.container-fluid` en ambos estados; solo el botón, la marca, el panel y el backdrop son interactivos.
 - El botón hamburguesa no tiene borde. Sus tres líneas son de `3px`, separadas `7px`, con `box-shadow` para mantener contraste sobre el video. En las subpáginas usan `#ccc`; en la portada usan `var(--hot)` (`#df1b1b`).
 - En la portada, la marca **UXM** y las líneas de la hamburguesa usan `var(--hot)` (`#df1b1b`).
 - Al abrir el menú, las tres líneas cambian a `var(--scarlet)` (`#ff2400`) y la tercera se alarga desde el origen hasta quedar a `10px` del borde derecho del panel.
@@ -288,7 +297,7 @@ Reglas:
 - Los `.nav-item` y sus enlaces ocupan todo el ancho disponible, sin borde ni aspecto de botón. En `hover` y `focus-visible` se rellenan progresivamente de rojo escarlata desde la izquierda, con texto blanco.
 - La página activa se marca con `.active`, `aria-current="page"` y un punto azul. Los enlaces del menú lateral usan `border-radius: 1px` (ajuste manual del usuario) y no redefinen el radio en el estado activo.
 - Los enlaces se generan con `?lang=` para conservar el idioma y apuntan a `index.html`, `actividades-diarias.html`, `estrategia.html`, `hero-upgrade.html`, `reino.html`, `normas-uxm.html`, `video-tutoriales.html` y `contacto.html`.
-- La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los once idiomas. El archivo `estrategia.html` y la clave `pageStrategyTitle` no cambian.
+- La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los doce idiomas. El archivo `estrategia.html` y la clave `pageStrategyTitle` no cambian.
 - La entrada HERO UPGRADE se muestra con el rótulo traducido de la clave `navHeroUpgrade` («Mejora de Héroe» en español) y apunta a `hero-upgrade.html`.
 
 ## Secciones generales
@@ -389,7 +398,7 @@ Reglas:
 - `.block-buttons` distribuye sus tres enlaces con `gap: 10%`:
   - YouTube: borde y texto `var(--scarlet)`, icono SVG y relleno animado; abre en pestaña nueva con `rel="noopener noreferrer"`.
   - Normas UXM: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/normas-uxm.html` con `?lang=`. Nunca usar `127.0.0.1`.
-  - Actividades Diarias: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/actividades-diarias.html` con `?lang=`. Su etiqueta usa la clave i18n `navDaily`, traducida en los once idiomas.
+  - Actividades Diarias: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/actividades-diarias.html` con `?lang=`. Su etiqueta usa la clave i18n `navDaily`, traducida en los doce idiomas.
 - `.component-buttons` genera tres enlaces `btn-outline btn-info-rules` hacia `#learningPriority`, `#tips` y `#events` de `pages/video-tutoriales.html`, conservando `?lang=`.
 - `.ha-author` se muestra en cursiva, color `#7c7c7c`, alineado a la derecha y con `padding-bottom: 2px`. Su pseudoelemento `::after` dibuja el subrayado gris.
 - `.line-divider-scarlet` dibuja una línea `3px` de rojo escarlata, `width: 100%`, centrada y con `margin: 24px auto 0`.
@@ -466,16 +475,16 @@ Reglas:
 - La resolución vive en `iconPath()` de `js/activities-daily.js`, con `ICON_EXTENSIONS = [".png", ".webp"]` e `ICON_DEFAULT_EXT = ".png"`.
 - Los iconos que solo existen en WebP declaran la extensión de forma explícita, por ejemplo `shard-weapon.webp` y `shard-awakening.webp`. Así se evita una petición fallida antes de mostrar la imagen correcta.
 - La columna de imagen mantiene la clase `ad-task-icon`, el atributo `data-code` y el ocultado de la imagen cuando el archivo no existe.
-- Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 11 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
-- La fuente de verdad de los textos de actividades es `texts.es.adActivities` de `js/i18n/actividades-diarias/i18n.js`. `ACTIVITY_CODE` conserva únicamente los datos estructurales (`group`, `icon`, `point` y `codebs`) y no duplica `objective` ni `resource`. Cuando el usuario modifique `texts.es`, sus valores prevalecen y se traducen a los otros nueve idiomas sin sobrescribir el español.
+- Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 12 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
+- La fuente de verdad de los textos de actividades es `texts.es.adActivities` de `js/i18n/actividades-diarias/i18n.js`. `ACTIVITY_CODE` conserva únicamente los datos estructurales (`group`, `icon`, `point` y `codebs`) y no duplica `objective` ni `resource`. Cuando el usuario modifique `texts.es`, sus valores prevalecen y se traducen a los otros once idiomas sin sobrescribir el español.
 - Los horarios `DAILY.server_time` y las duraciones `DAILY.server_duration` se expresan en UTC-2 y en formato `hh:mm:ss`. Toda fila con `server_time` debe declarar también `server_duration`. Las duraciones se validan con el mismo reloj (`hh:mm:ss`, hasta `23:59:59`), por lo que una duración de 24 h se expresa con `server_time` y un final de día distinto.
 
 ### Cronograma de Batalla de Supervivencia
 
 - La subpágina de actividades diarias incluye el calendario de Batalla de Supervivencia dentro de `<div class="battle-content">`, en la sección `#textBS`.
 - La lógica vive en `initBattleSurvival()` de `js/activities-daily.js`.
-- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `bsHeaders` (cinco encabezados), `bsPast`, `bsCurrent` y `bsNext`, presentes en los 11 idiomas. El calendario no mantiene una tabla de traducciones propia.
-- Los nombres de los eventos de la columna Evento se traducen con la clave `bsEvents`, indexada por `codebs` (`BUILD`, `HEROE`, `RAVEN`, `SOLDIER`, `TECH`, `STANDBY`) y presente en los 11 idiomas. El valor inglés de `ACTIVITIES.event` queda como respaldo.
+- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `bsHeaders` (cinco encabezados), `bsPast`, `bsCurrent` y `bsNext`, presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
+- Los nombres de los eventos de la columna Evento se traducen con la clave `bsEvents`, indexada por `codebs` (`BUILD`, `HEROE`, `RAVEN`, `SOLDIER`, `TECH`, `STANDBY`) y presente en los 12 idiomas. El valor inglés de `ACTIVITIES.event` queda como respaldo.
 - Los resaltados de la tabla no dependen del texto traducido: `bs-hl-track` se aplica a `RAVEN` y `HEROE`. `bs-hl-special` se aplica al código `SOLDIER` en las filas futuras y, además, al contador de la próxima actividad, para que el aviso de proximidad sea aplicable con independencia del evento.
 - La tabla conserva el comportamiento responsivo original: `.bs-schedule` usa `min-width: 640px` y `max-width: 900px`, y `.bs-wrap` aplica `overflow-x: auto` para el desplazamiento horizontal en pantallas pequeñas. La tabla no se estira al ancho de la página.
 - Las dos tablas de los cronogramas (`.bs-schedule` y `.ad-schedule`) usan la fuente **JetBrainsMono Thin** (`font-style: thin`, `font-weight: 100`), declarada mediante `@font-face` en `css/activities-daily.css` con el archivo local `media/fonts/JetBrainsMono-Thin.woff2`. Las tablas usan cifras tabulares (`font-variant-numeric: tabular-nums`) y no dependen de la red. La declaración local de Inter se conserva disponible, pero las tablas ya no la utilizan. Las negritas existentes de encabezados, eventos y filas destacadas se conservan con sus pesos `700` y `normal` originales.
@@ -486,23 +495,23 @@ Reglas:
 
 - La subpágina de actividades diarias incluye el calendario de Duelo de Alianzas dentro de `<div class="duel-alliance-content">`, en la sección `#textAD`.
 - La lógica vive en `initAllianceDuel()` de `js/activities-daily.js`.
-- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `scheduleAllianceDuel` (encabezado de sección) y `adHeaders` (cinco encabezados de tabla), presentes en los 11 idiomas. El calendario no mantiene una tabla de traducciones propia.
+- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `scheduleAllianceDuel` (encabezado de sección) y `adHeaders` (cinco encabezados de tabla), presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
 - Los textos de las actividades, las fases y los eventos también se localizan en `js/i18n/actividades-diarias/i18n.js`, mediante tres mapas por idioma:
   - `adActivities`: indexado por el `code` de `ACTIVITY_CODE` (68 registros activos), con los campos `objective` y `resource`. El mapa i18n declara **69 entradas**: las 68 activas más `CHEESE7`, traducción preparada y pendiente de integrar en los datos.
   - `adPhases`: indexado por la fase normalizada (`P00`-`P06`).
   - `adEvents`: indexado por el `event` de `EVENT_CODE` (`DY`, `AD`, `KVK`, `ROY`, `BS`, `EQ`, `BEX`, `CUM`, `US`), más `CHE` («Trampa del Queso»), pendiente de integrar en los datos.
-- **El orden canónico de `adActivities` y `adEvents` lo define el bloque español** (`texts.es`), no `ACTIVITY_CODE`. Los once idiomas deben declarar las mismas claves en el mismo orden que el español; las pruebas comparan contra el canon español y verifican que todos los `code` de `ACTIVITY_CODE` esten cubiertos.
+- **El orden canónico de `adActivities` y `adEvents` lo define el bloque español** (`texts.es`), no `ACTIVITY_CODE`. Los doce idiomas deben declarar las mismas claves en el mismo orden que el español; las pruebas comparan contra el canon español y verifican que todos los `code` de `ACTIVITY_CODE` esten cubiertos.
 - La resolucion de cada texto sigue el orden **idioma activo → inglés → texto canónico en español**. `js/activities-daily.js` lo aplica con `activityText(code, field)`, `phaseText(phase)` y `eventLabel(r)`. El inglés se toma de `window.I18N.en` mediante la constante `T_EN` y el español canónico de `window.I18N.es` mediante `T_ES`.
-- Los códigos, `codebs`, `icon` y `point` **no se traducen**: son identificadores estables del juego. Los `resource` vacíos en el texto canónico en español permanecen vacíos en los 11 idiomas.
-- Las definiciones vigentes de las operaciones UR en `texts.es.adActivities` son: `CRVNUR` → `Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte` con recurso `Caravanas`; `OPENUR` → `Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]` con recurso `Operaciones Encubiertas`. Las traducciones de `adActivities` en los 11 idiomas se ajustan a esas definiciones, con el español como fuente. Las cifras `4`, `7`, `6` y las marcas `[UR]` y `[SSR]` se conservan en todas las traducciones.
+- Los códigos, `codebs`, `icon` y `point` **no se traducen**: son identificadores estables del juego. Los `resource` vacíos en el texto canónico en español permanecen vacíos en los 12 idiomas.
+- Las definiciones vigentes de las operaciones UR en `texts.es.adActivities` son: `CRVNUR` → `Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte` con recurso `Caravanas`; `OPENUR` → `Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]` con recurso `Operaciones Encubiertas`. Las traducciones de `adActivities` en los 12 idiomas se ajustan a esas definiciones, con el español como fuente. Las cifras `4`, `7`, `6` y las marcas `[UR]` y `[SSR]` se conservan en todas las traducciones.
 - Las últimas ediciones manuales de `texts.es.adActivities` también son la fuente de verdad para las siguientes actividades: `ANTX` → `Consume Antitoxinas x660, priorizar primer escuadrón UR`; `HERBS` → `Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10` con recurso `Jardín de Hierbas`; `DYHERBS` → `Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]` con recurso `Jardín de Hierbas`; `GRAIN` → `Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Granja`; `DYGRAIN` → `Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]` con recurso `Granja`; `WOOD` → `Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Aserradero`; `DYWOOD` → `Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]` con recurso `Aserradero`; `SCRAMBLE` → objetivo `100K Puntos de Honor, Captura/Defiende una Granja en el lodo` y recurso `Granjas de la Ciudad Real`; `KWAR` → objetivo `1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados` y recurso `Guerra de Reinos (KvK)`; `CUMULUS` → objetivo `150K Cristales Purificados en Evento, 30min duración` y recurso `Cúmulos de Cristal`. Las cifras, el identificador `KvK` y los recursos vacíos deben conservarse en las traducciones.
-- Las redacciones manuales de los fragmentos de héroe en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas: `SHRDSR` → objetivo `Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin` y recurso `Fragmento de Héroe SR`; `SHRDSS` → objetivo `Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella` y recurso `Fragmento de Héroe SSR`; `SHRDUR` → objetivo `Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque` y recurso `Fragmento de Héroe UR`. La rareza se marca **entre corchetes en el objetivo** (`[SR]`, `[SSR]`, `[UR]`), mientras el recurso conserva el orden habitual de cada idioma. El recurso ya **no** es la tienda del santuario, sino el fragmento concreto; los nombres `Robin`, `Claire` y `Bella` se transliteran en cada idioma y la prioridad `DPS > Soporte > Tanque` se mantiene en ese orden.
-- Las ediciones manuales de los tickets en `texts.es.adActivities` son la fuente de verdad y ya se propagan a los once idiomas: `TCKSUR` → objetivo `Reclutar Supervivientes, Usar TODOS los Tickets de Superviviente` y recurso `Ticket de Superviviente`; `FREETS` → objetivo `Usa SOLO 1 Ticket GRATIS de Superviviente` y recurso `Ticket de Superviviente`; `TCKHER` → objetivo `Reclutar Héroes, Usar TODOS los Tickets de Héroe, cada 50 obtienes Héroe UR` y recurso `Ticket de Héroe`; `FREETH` → objetivo `Usa SOLO 1 Ticket GRATIS de Héroe` y recurso `Ticket de Héroe`. El recurso se mantiene en singular en los 11 idiomas, la cifra `1` se conserva y `TODOS` se traduce como uso exhaustivo de tickets.
+- Las redacciones manuales de los fragmentos de héroe en `texts.es.adActivities` son la fuente de verdad y están presentes en los 12 idiomas: `SHRDSR` → objetivo `Consume Fragmento de Héroe [SR], prioriza en tu héroe a Promover, ejemplo Robin` y recurso `Fragmento de Héroe SR`; `SHRDSS` → objetivo `Consume Fragmento de Héroe [SSR], prioriza en tu héroe a Promover, ejemplo Claire o Bella` y recurso `Fragmento de Héroe SSR`; `SHRDUR` → objetivo `Consume Fragmento de Héroe [UR], prioriza DPS > Soporte > Tanque` y recurso `Fragmento de Héroe UR`. La rareza se marca **entre corchetes en el objetivo** (`[SR]`, `[SSR]`, `[UR]`), mientras el recurso conserva el orden habitual de cada idioma. El recurso ya **no** es la tienda del santuario, sino el fragmento concreto; los nombres `Robin`, `Claire` y `Bella` se transliteran en cada idioma y la prioridad `DPS > Soporte > Tanque` se mantiene en ese orden.
+- Las ediciones manuales de los tickets en `texts.es.adActivities` son la fuente de verdad y ya se propagan a los doce idiomas: `TCKSUR` → objetivo `Reclutar Supervivientes, Usar TODOS los Tickets de Superviviente` y recurso `Ticket de Superviviente`; `FREETS` → objetivo `Usa SOLO 1 Ticket GRATIS de Superviviente` y recurso `Ticket de Superviviente`; `TCKHER` → objetivo `Reclutar Héroes, Usar TODOS los Tickets de Héroe, cada 50 obtienes Héroe UR` y recurso `Ticket de Héroe`; `FREETH` → objetivo `Usa SOLO 1 Ticket GRATIS de Héroe` y recurso `Ticket de Héroe`. El recurso se mantiene en singular en los 11 idiomas, la cifra `1` se conserva y `TODOS` se traduce como uso exhaustivo de tickets.
 - En `TCKHER` la expresión **`cada 50` sustituye a la antigua `+50`** (se traduce como «every 50», «a cada 50», «ogni 50», «alle 50», «tous les 50», «50枚ごとに», «каждые 50», «每50张», «her 50», «co 50», nunca `+50`). La redacción anterior de `TCKSUR` y `TCKHER` («Recluta Supervivientes, usando…» / «Recluta Héroes, usando…, +50…») queda obsoleta y no debe reintroducirse. Las traducciones de `TCKSUR` en `ja`, `zh` y `tr` ya expresaban «usar todos los tickets» y se conservan.
 - Las once traducciones de `adActivities` recogen también las redacciones que habían quedado sin propagar en francés (`fr`) y japonés (`ja`): `ELIXIR` incluye `200K` puntos personales y `30K` medallas y elimina la variante obsoleta `(+10%)` / `(minute 10)` / `(10分目)` en los 11 idiomas; `SCRAMBLE` incluye `10K` medallas; `KWAR` incluye la referencia a la guerra y `20K` medallas; y `BSBUILD`, `BSHERO`, `BSRAVEN`, `BSSOLDIER` y `BSTECH` incluyen `800` junto a `★` en los 11 idiomas.
-- La actividad `DYWALL` → objetivo `Retira tus soldados del Muro; Día de Guerra` y recurso `Muro Santuario` fue añadida manualmente en `texts.es.adActivities` y está presente en los 11 idiomas, registrada en `ACTIVITY_CODE` y en `DAILY` (día 6, fase `PH06`).
-- Las actividades añadidas manualmente en los días de semana también son la fuente de verdad y están presentes en los 11 idiomas: `WEAPON` → objetivo `Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw` con recurso `Arma Exclusiva`, programada el **martes** (día 2, fase `PH02`); `WAKEUP` → objetivo `Consume Fragmento Despertar Héroe u Omnifragmento de Despertar` con recurso `Despertar Héroe`, programada el **jueves** (día 4, fase `PH04`); `DYFARMS` → objetivo `Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]` con recurso `Aserradero/Granja`, programada el **domingo** (día 0, fase `PH00`). Sus iconos son `shard-weapon.webp` y `shard-awakening.webp`, por lo que declaran la extensión de forma explícita.
-- Las redacciones manuales de las actividades de oportunidad siguiente en `texts.es.adActivities` son la fuente de verdad y están presentes en los 11 idiomas:
+- La actividad `DYWALL` → objetivo `Retira tus soldados del Muro; Día de Guerra` y recurso `Muro Santuario` fue añadida manualmente en `texts.es.adActivities` y está presente en los 12 idiomas, registrada en `ACTIVITY_CODE` y en `DAILY` (día 6, fase `PH06`).
+- Las actividades añadidas manualmente en los días de semana también son la fuente de verdad y están presentes en los 12 idiomas: `WEAPON` → objetivo `Consume Fragmento de Arma Exclusiva: Crimson Greatsword, Forest Blade, Thorn Shackles, Crimson Edge, Puppet Frame, Wolven Claw` con recurso `Arma Exclusiva`, programada el **martes** (día 2, fase `PH02`); `WAKEUP` → objetivo `Consume Fragmento Despertar Héroe u Omnifragmento de Despertar` con recurso `Despertar Héroe`, programada el **jueves** (día 4, fase `PH04`); `DYFARMS` → objetivo `Oportunidad, Inicia la Recolección de Madera/Grano Lv.10 [6.5H 2.2M]` con recurso `Aserradero/Granja`, programada el **domingo** (día 0, fase `PH00`). Sus iconos son `shard-weapon.webp` y `shard-awakening.webp`, por lo que declaran la extensión de forma explícita.
+- Las redacciones manuales de las actividades de oportunidad siguiente en `texts.es.adActivities` son la fuente de verdad y están presentes en los 12 idiomas:
   - `OFFBUILD` → objetivo `Próxima Batalla Supervivencia, Terminar Construcciones [subir 30.000 poder] ó Acelerar [50H] Construcción`, recurso `Edificios`.
   - `OFFHERO` → objetivo `Próxima Batalla Supervivencia, Usar [23.4M] Antitoxinas ó [30] Tickets de Héroe`, recurso `Heroes`.
   - `OFFRAVEN` → objetivo `Próxima Batalla Supervivencia, Usar Stamina/Energía en [15] Rallys ó Fruta de Cuervo`, recurso `Cuervo`.
@@ -524,7 +533,7 @@ Reglas:
   - **El dato fuente almacena `point` sin separador de miles y sin signo**: el `'` y el `+` los agrega el render, no los datos. El separador se aplica solo a la parte entera, después de fijar el decimal.
   - La celda de Tarea recibe la clase `ad-has-point`, que reserva el espacio inferior necesario (`padding-bottom: 16px`), y `.ad-objective` es `position: relative` para que el punto se ubique respecto de la celda.
   - El estilo vigente del punto es `position: absolute; right: 5px; bottom: 1px; color: #999; font-weight: 100; font-size: 0.6rem; white-space: nowrap;`.
-- Bajo las tablas del Duelo de Alianzas se muestra una nota única con la clase `.ad-points-note` y el atributo `data-i18n-text="adPointsNote"`, que aclara que los Puntos mostrados son la referencia de un jugador con VIP 9 e Investigación del Duelo de Alianza y que aumentarán según el nivel de investigación del jugador. La nota se declara en los 11 idiomas y usa un estilo minimalista de `0.8rem`.
+- Bajo las tablas del Duelo de Alianzas se muestra una nota única con la clase `.ad-points-note` y el atributo `data-i18n-text="adPointsNote"`, que aclara que los Puntos mostrados son la referencia de un jugador con VIP 9 e Investigación del Duelo de Alianza y que aumentarán según el nivel de investigación del jugador. La nota se declara en los 12 idiomas y usa un estilo minimalista de `0.8rem`.
 - **El grupo Battle Survival de la tabla del día actual muestra la actividad en curso y todas las que quedan del día** (el panel con las clases `ad-item ad-today ad-open`): la actividad `BS...` de la franja en curso y las actividades `OFF...` pendientes del día, en orden cronológico. **No existen filas ocultas**: la lógica no crea actividades `BS...` con estado distinto de `[PROGRESS]` para luego esconderlas.
   - El listado **se reduce en una actividad cada cuatro horas**, porque las franjas del día consumidas desaparecen al comenzar la siguiente: a las 00:00 quedan cinco `OFF`, a las 04:00 cuatro, a las 08:00 tres, a las 12:00 dos, a las 16:00 una y a las 20:00 ninguna. A las 20:00 el grupo muestra únicamente la actividad `BS...` en curso.
   - La selección la realiza `remainingDaySlots()`, que devuelve las franjas de `CALENDAR` posteriores a la franja en curso y del mismo día. No existe un número fijo de actividades visibles: `OFF_VISIBLE_COUNT` y `nextScheduleSlots()` fueron eliminados.
@@ -635,8 +644,8 @@ Reglas:
   - Todas las animaciones usan `1.8s ease-in-out infinite` y se desactivan con `prefers-reduced-motion: reduce`.
   - La columna Contador conserva el `padding: 6px 4px` definido por el usuario.
 - El calendario presenta los siete días desde el día actual en UTC-2, con el día actual destacado, los dos primeros paneles abiertos y conversión de horarios a la zona local del visitante.
-- El párrafo `survivalMessage` de la página de Actividades Diarias declara `data-i18n-text="survivalMessage"` y su texto se traduce en los 11 idiomas mediante la clave i18n `survivalMessage`.
-- El párrafo `allianceMessage` de la página de Actividades Diarias declara `data-i18n-text="allianceMessage"`. Su redacción española manual es la fuente y se traduce en los 11 idiomas. Esta clave es propia de la subpágina y no modifica el mensaje homónimo de la portada.
+- El párrafo `survivalMessage` de la página de Actividades Diarias declara `data-i18n-text="survivalMessage"` y su texto se traduce en los 12 idiomas mediante la clave i18n `survivalMessage`.
+- El párrafo `allianceMessage` de la página de Actividades Diarias declara `data-i18n-text="allianceMessage"`. Su redacción española manual es la fuente y se traduce en los 12 idiomas. Esta clave es propia de la subpágina y no modifica el mensaje homónimo de la portada.
 - El subtítulo propio `ad-subtitle` se eliminó: el encabezado de la sección es el que identifica el cronograma.
 
 ### Redacciones manuales de `DYBOTT`, `DYBOTWAR` y `DYSOLDIER`
@@ -648,8 +657,8 @@ Reglas:
   - `DYSOLDIER` → objetivo «{train-time} Hrs es el Tiempo de Entrenamiento Optimo T6/T7 (Batalla Supervivencia {countdown-end}), Promover en Preparación de Guerra», redacción estática «Entrena Soldados T6 o T7; Promover el Día de Preparación de Guerra», recurso «Soldado T7».
 - El término del recurso es **Resistencia** (Stamina), no «Energía/Stamina»: cada idioma emplea su denominación local de la resistencia (`Endurance`, `Resistência`, `Resistenza`, `Ausdauer`, `Endurance`, `スタミナ`, `Выносливость`, `体力`, `Dayanıklılık`, `Wytrzymałość`).
 - Estos textos se propagan a los otros diez idiomas con el español como fuente, sin sobrescribir el texto español.
-- **`DYSOLDIER` declara dos campos de objetivo**: `objective` es la plantilla del día actual, con los marcadores `{train-time}` y `{countdown-end}`, y `staticObjective` es la redacción fija de los días futuros. Los dos campos se traducen a los once idiomas y **los marcadores deben conservarse literalmente** en todas las traducciones, porque `buildRow()` los sustituye por nodos en tiempo de render.
-- La redacción vigente de `objective` **empieza por el marcador `{train-time}`** en los once idiomas: el tiempo restante se muestra al principio de la frase. `staticObjective` y `resource` se conservan sin cambios.
+- **`DYSOLDIER` declara dos campos de objetivo**: `objective` es la plantilla del día actual, con los marcadores `{train-time}` y `{countdown-end}`, y `staticObjective` es la redacción fija de los días futuros. Los dos campos se traducen a los doce idiomas y **los marcadores deben conservarse literalmente** en todas las traducciones, porque `buildRow()` los sustituye por nodos en tiempo de render.
+- La redacción vigente de `objective` **empieza por el marcador `{train-time}`** en los doce idiomas: el tiempo restante se muestra al principio de la frase. `staticObjective` y `resource` se conservan sin cambios.
 
 ### Redacciones manuales de `FALCON` y `DYFALCON`
 
@@ -683,11 +692,11 @@ Reglas:
   - Soldados, curación y equipo: `SOLD1TRN`, `SOLDT10`, `DYSOLDIER`, `HEA1SP`, `DYHOSPITAL`, `DYELITE`, `EQGEAR`, `EQBPRN`.
   - Eventos: `SHIELD`, `ELIXIR`, `CUMULUS`.
 - Muchas de estas actividades **fusionan en el objetivo lo que antes era el recurso** (por ejemplo `CON1SP` y `TCH1SP`) y el recurso pasa a nombrar el objeto concreto (`Acelerador Construcción`, `Acelerador Desarrollo`, `Acelerador Entrenamiento`, `Acelerador Curación`, `Insignia de Habilidad`, `Piedra de Equipo`, `Escudo`, `Cofres de Epígrafes`).
-- `CHEESE7` y `adEvents.CHE` («Trampa del Queso») están traducidos en los once idiomas, pero **aún no existen en `ACTIVITY_CODE`, `EVENT_CODE` ni `DAILY`**: no aparecen en los cronogramas hasta que se integren en los datos. La **única** clave i18n pendiente de integración es `CHEESE7`.
-- `UNDEAD` → objetivo `Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado` y recurso `Murallas`, añadida manualmente en `texts.es.adActivities` y propagada a los once idiomas. Está registrada en `ACTIVITY_CODE` (`group: "US"`, `icon: "undead-siege"`) y en `DAILY` (día 2, martes, fase `PH02`, tras la edición manual que la trasladó desde el lunes). La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 8`, y `BS` con `view: 10`).
-- `DYELITE` → objetivo `Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera` y recurso `Monstruos`, propagado a los once idiomas.
-- `SOLDT10` → objetivo `Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover` y recurso `Soldado T10`, edición manual de `texts.es.adActivities` propagada a los once idiomas. El texto anterior (`Prioridad Promover T7 a T8` con recurso `Soldiers T6 > T7 > T8`) queda obsoleto: las traducciones expresan la promoción al nivel máximo y el recurso identifica al soldado `T10`.
-- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 11 idiomas con la composición `4 DPS + 1 Soporte` y el marcador `[x10 Golpes]` en el objetivo: `DEMONW` → `Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz`; `DEMONR` → `Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo`; `DEMONZ` → `Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero`. Las tres comparten el recurso `Rey Demonio`. La marca `x10` se conserva en los once idiomas con la convención local (`[x10 Hits]`, `[x10 Golpes]`, `[x10 Colpi]`, `[x10 Schläge]`, `[x10 Coups]`, `[x10 攻撃]`, `[x10 ударов]`, `[x10 次攻击]`, `[x10 Vuruş]`, `[x10 Ciosów]`).
+- `CHEESE7` y `adEvents.CHE` («Trampa del Queso») están traducidos en los doce idiomas, pero **aún no existen en `ACTIVITY_CODE`, `EVENT_CODE` ni `DAILY`**: no aparecen en los cronogramas hasta que se integren en los datos. La **única** clave i18n pendiente de integración es `CHEESE7`.
+- `UNDEAD` → objetivo `Resistir 20 Oleadas de No Muertos, Colocar/Reforzar soldados en el Muro, Evento programado` y recurso `Murallas`, añadida manualmente en `texts.es.adActivities` y propagada a los doce idiomas. Está registrada en `ACTIVITY_CODE` (`group: "US"`, `icon: "undead-siege"`) y en `DAILY` (día 2, martes, fase `PH02`, tras la edición manual que la trasladó desde el lunes). La cifra `20` se conserva; el nombre propio del evento es `Asedio de No Muertos` en español y `Undead Siege` en inglés (`EVENT_CODE` declara el evento `US` con `view: 8`, y `BS` con `view: 10`).
+- `DYELITE` → objetivo `Usar resistencia en Monstruos de Evento, Recompensas Especiales ladron de oro/condesa/enfermera` y recurso `Monstruos`, propagado a los doce idiomas.
+- `SOLDT10` → objetivo `Prioridad PROMOVER a Nivel Máximo (menor tiempo aceleración), Entrena Soldados para Promover` y recurso `Soldado T10`, edición manual de `texts.es.adActivities` propagada a los doce idiomas. El texto anterior (`Prioridad Promover T7 a T8` con recurso `Soldiers T6 > T7 > T8`) queda obsoleto: las traducciones expresan la promoción al nivel máximo y el recurso identifica al soldado `T10`.
+- Las actividades del Rey Demonio en `texts.es.adActivities` están presentes en los 12 idiomas con la composición `4 DPS + 1 Soporte` y el marcador `[x10 Golpes]` en el objetivo: `DEMONW` → `Rey Demonio Guerrero [x10 Golpes], Daño +50% Héroe Montaraz`; `DEMONR` → `Rey Demonio Montaraz [x10 Golpes], Daño +50% Héroe Brujo`; `DEMONZ` → `Rey Demonio Brujo [x10 Golpes], Daño +50% Héroe Guerrero`. Las tres comparten el recurso `Rey Demonio`. La marca `x10` se conserva en los doce idiomas con la convención local (`[x10 Hits]`, `[x10 Golpes]`, `[x10 Colpi]`, `[x10 Schläge]`, `[x10 Coups]`, `[x10 攻撃]`, `[x10 ударов]`, `[x10 次攻击]`, `[x10 Vuruş]`, `[x10 Ciosów]`, `[x10 ударів]`).
 - **La clase Montaraz se nombra con la misma denominación en cada idioma que la usada por `DEMONR`**, para no presentar dos nombres distintos de la misma clase: `pt` e `it` y `de` y `fr` y `tr` y `pl` emplean «Montaraz», `ja` «モンタラーズ», `ru` «Монтараз» y `zh` «山地人». En inglés se conserva «Ranger», que es la denominación ya usada por `DEMONR` en ese idioma.
 - El valor `30min` no se protege como token literal en las pruebas: cada idioma expresa la duración con su convención local (`30min`, `30分間`, `30мин`, `30分钟`, `30 dakika`) conservando siempre la cifra `30`.
 
@@ -698,8 +707,8 @@ Reglas:
 - La subpágina `pages/reino.html` sigue el formato de Actividades Diarias: misma cabecera, menú lateral, portada de subpágina con inicial escarlata `R`, footer, selector de idiomas y Bootstrap por CDN.
 - Carga `../css/style.css` y después `../css/reino.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/reino/i18n.js`, `../js/app.js`, `../js/reino.js` y el módulo `../js/reino-castle.js`.
 - Usa el tema `subpage-kingdom`, asociado al fondo `media/subpages/reino.svg` declarado en `css/style.css`.
-- El menú la registra en `js/app.js` como `{ file: "reino.html", key: "navKingdom", titleKey: "pageKingdomTitle" }`, detrás de Actividades Diarias. La clave `navKingdom` existe en los once idiomas de `js/i18n.js`.
-- El título y la introducción de la página viven en `js/i18n/reino/i18n.js` con las claves `pageKingdomTitle` y `pageKingdomLead`, presentes en los once idiomas.
+- El menú la registra en `js/app.js` como `{ file: "reino.html", key: "navKingdom", titleKey: "pageKingdomTitle" }`, detrás de Actividades Diarias. La clave `navKingdom` existe en los doce idiomas de `js/i18n.js`.
+- El título y la introducción de la página viven en `js/i18n/reino/i18n.js` con las claves `pageKingdomTitle` y `pageKingdomLead`, presentes en los doce idiomas.
 
 ### Secciones
 
@@ -740,7 +749,7 @@ Reglas:
 - Al cambiar de evento se restablece el filtro a `Ambos` y se desactiva la agrupación, de modo que se muestran todos los registros del nuevo evento.
 - La tabla se pinta siempre con `textContent`: los datos del evento nunca se inyectan como HTML.
 - Estados previstos: `kingdomWarLoading` durante la carga, `kingdomWarEmpty` cuando no hay clasificaciones y `kingdomWarError` cuando el evento no se puede leer.
-- Los textos viven en `js/i18n/reino/i18n.js` en los once idiomas: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupAlliance`, `kingdomWarKingdomFilterLabel`, `kingdomWarFilterBoth`, `kingdomWarFilterOpponent`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
+- Los textos viven en `js/i18n/reino/i18n.js` en los doce idiomas: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupAlliance`, `kingdomWarKingdomFilterLabel`, `kingdomWarFilterBoth`, `kingdomWarFilterOpponent`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
 - La subpágina sí usa `fetch`, pero solo contra archivos locales del mismo sitio (el índice y el evento seleccionado), sin API externa ni CORS de terceros. El resto de la página sigue siendo estática.
 
 ### Plano 3D de la Ciudad Real
@@ -766,7 +775,7 @@ Reglas:
   - La Torre Norte ocupa por tanto la esquina noreste del cuadrado.
 - Los santuarios (ciudades adicionales) se declaran en la constante `SANCTUARIES` con `id`, `nameKey`, `variant` (`blue` o `white`), `level`, `x` y `z`. Para anadir, quitar o reubicar uno basta con editar esa lista: el renderizado es genérico. Las variantes se modelan como formas angulares escalonadas, inspiradas en los iconos `media/draft/sanc-blue.png` y `media/draft/sanc-white.png`, que son solo referencia visual y no se cargan en la página.
 - Las referencias `media/draft/royal-city.png`, `media/draft/sanc-blue.png` y `media/draft/sanc-white.png` son material de diseño: el plano se genera con geometría de Three.js, no con imágenes planas.
-- Etiquetas: `CSS2DObject` para la Ciudad Real, las cuatro torres y cada santuario, más los ejes cardinales N, S, E y O. Los textos vienen de `js/i18n/reino/i18n.js` en los once idiomas: `kingdomCastleName`, `kingdomTowerWest`, `kingdomTowerNorth`, `kingdomTowerEast`, `kingdomTowerSouth`, `kingdomSanctuaryBlue` y `kingdomSanctuaryWhite`.
+- Etiquetas: `CSS2DObject` para la Ciudad Real, las cuatro torres y cada santuario, más los ejes cardinales N, S, E y O. Los textos vienen de `js/i18n/reino/i18n.js` en los doce idiomas: `kingdomCastleName`, `kingdomTowerWest`, `kingdomTowerNorth`, `kingdomTowerEast`, `kingdomTowerSouth`, `kingdomSanctuaryBlue` y `kingdomSanctuaryWhite`.
 - Interacción: arrastrar para rotar, rueda o pinza para acercar y alejar, botón `kingdomRenderTop` para la vista superior y `kingdomRenderReset` para restablecer la perspectiva inicial. El renderizado es bajo demanda, se repinta con el evento `change` de los controles y no hay bucle de animación permanente.
 - **Orientación norte:** tanto la vista superior como la vista inicial conservan el norte hacia arriba. Cada vista fija su vector `camera.up`:
   - Vista superior: `up = (0, 0, -1)` y cámara en `(0, 74, 0.001)`, con el norte arriba y el este a la derecha.
@@ -782,8 +791,8 @@ Reglas:
 - La subpágina `pages/alliance.html` sigue el formato de la subpágina Reino: misma cabecera, menú lateral, portada de subpágina con inicial escarlata `A`, footer, selector de idiomas y Bootstrap por CDN.
 - Carga `../css/style.css` y después `../css/alliance.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/alliance/i18n.js`, `../js/app.js` y `../js/alliance.js`.
 - Usa el tema `subpage-alliance`, asociado al fondo `media/subpages/allianza.svg` declarado en `css/style.css`. Es un recurso vectorial original, local y sin dependencias externas, con ambiente oscuro postapocalíptico y acentos cian y escarlata.
-- El menú la registra en `js/app.js` como `{ file: "alliance.html", key: "navAlliance", titleKey: "pageAllianceTitle" }`, detrás de Reino. La clave `navAlliance` existe en los once idiomas de `js/i18n.js`.
-- El título y la introducción de la página viven en `js/i18n/alliance/i18n.js` con las claves `pageAllianceTitle` y `pageAllianceLead`, presentes en los once idiomas.
+- El menú la registra en `js/app.js` como `{ file: "alliance.html", key: "navAlliance", titleKey: "pageAllianceTitle" }`, detrás de Reino. La clave `navAlliance` existe en los doce idiomas de `js/i18n.js`.
+- El título y la introducción de la página viven en `js/i18n/alliance/i18n.js` con las claves `pageAllianceTitle` y `pageAllianceLead`, presentes en los doce idiomas.
 - La introducción es el texto manual del usuario y se conserva literalmente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.». No se corrigen mayúsculas ni signos.
 
 ### Secciones
@@ -808,7 +817,7 @@ Reglas:
 - Los candidatos se ordenan por puntos descendentes y se toman los primeros diez (`WARRIORS_COUNT`). El desempate usa el orden original del listado.
 - La columna **Posición** (`allianceWarriorsColumnRank`) de la mini tabla es la posición recalculada dentro de Grandes Guerreros (1–10), **no** la posición original del evento ni la clase del jugador.
 - Las columnas en español son, en este orden, `Posición`, `Jugador`, `Rol`, `Puntos de Duelo`, `Donación`, `Actividad` y `Clase` (orden de `WARRIORS_COLUMNS`). La columna **Clase** (`allianceWarriorsColumnClass`) muestra el rango del jugador (`R1`–`R5`) y los puntos mantienen el formato de millones con dos decimales.
-- Las etiquetas de las siete columnas se traducen en los **once idiomas** mediante `allianceWarriorsColumnRank`, `allianceWarriorsColumnPlayer`, `allianceWarriorsColumnRole`, `allianceWarriorsColumnClass`, `allianceWarriorsColumnActivity`, `allianceWarriorsColumnPoints` y `allianceWarriorsColumnDonation`, sin valores heredados por defecto. `Posición` (`Rank`, `Posição`, `Posizione`, `Platzierung`, `Position`, `順位`, `Место`, `排名`, `Sıralama`, `Pozycja`) se distingue siempre de `Clase` en cada idioma. En `zh`, `allianceWarriorsTitle` es «伟大战士» y `allianceWarriorsEmpty` es «尚未加载伟大战士的数据。», sin restos de «Great Warriors».
+- Las etiquetas de las siete columnas se traducen en los **doce idiomas** mediante `allianceWarriorsColumnRank`, `allianceWarriorsColumnPlayer`, `allianceWarriorsColumnRole`, `allianceWarriorsColumnClass`, `allianceWarriorsColumnActivity`, `allianceWarriorsColumnPoints` y `allianceWarriorsColumnDonation`, sin valores heredados por defecto. `Posición` (`Rank`, `Posição`, `Posizione`, `Platzierung`, `Position`, `順位`, `Место`, `排名`, `Sıralama`, `Pozycja`, `Позиція`) se distingue siempre de `Clase` en cada idioma. En `zh`, `allianceWarriorsTitle` es «伟大战士» y `allianceWarriorsEmpty` es «尚未加载伟大战士的数据。», sin restos de «Great Warriors».
 - **El orden de las columnas se define una sola vez**, en `WARRIORS_COLUMNS` de `js/alliance.js`. Esa lista declara, para cada columna, su clave, su encabezado y su clase de celda; los encabezados se colocan por posición y las celdas se generan recorriendo la misma lista. Así el encabezado y su dato **no pueden quedar desalineados**, aunque el HTML se actualice por separado.
 - Ese orden se mantiene en el cuerpo y en el pie de líderes adicionales, de modo que las filas del pie queden alineadas con las columnas.
 - La columna **Rol** muestra el papel del jugador en la Alianza, tomado de `options_code.description` a través de `alliance_members.leader`. Los valores se muestran tal como vienen, sin traducir.
@@ -848,7 +857,7 @@ Reglas:
 | Guerreros de Duelo | `<n> Guerreros de Duelo` | Vacío | Poder de los que participan en el duelo | Vacío | Vacío | Vacío | Suma de los puntos |
 | Centinelas Activos | `<n> Centinelas Activos` | Vacío | Poder de los activos | Vacío | Vacío | Actividad de los activos | Vacío |
 
-- Las etiquetas se traducen en los once idiomas: `allianceMembersTotalPlayers`, `allianceMembersTotalActive` y `allianceMembersTotalWarriors`.
+- Las etiquetas se traducen en los doce idiomas: `allianceMembersTotalPlayers`, `allianceMembersTotalActive` y `allianceMembersTotalWarriors`.
 - El **orden de las filas** es: fuerza total de la Alianza, guerreros de Duelo y centinelas activos.
 - Los recuentos son dinámicos: dependen de los datos de Supabase en el momento de la carga.
 - Los **guerreros de duelo** son los miembros con puntos del Duelo estrictamente positivos en la semana consultada: el total se toma de todos los participantes, no de los diez destacados de Grandes Guerreros.
@@ -871,7 +880,7 @@ Reglas:
 - La tabla se construye desde la lista `members` de la respuesta de Supabase: una fila por miembro **no retirado**. Los registros que solo existen en la clasificación del Duelo de Alianza **no** generan filas.
 - La tabla declara `class="alliance-table alliance-members-table"`. Las clases de celda usan el prefijo `alliance-member-cell-*` y **no se comparten** con la mini tabla de Grandes Guerreros, que usa `alliance-warriors-cell-*`.
 - Las **columnas** son: Jugador, **Clase**, Poder, Duelo Alianza, **Donación**, Bajas y Actividad. El campo `id` se conserva solo como identificador interno.
-- Las **etiquetas** de las columnas se traducen en los once idiomas: `allianceColumnRank` dice «Clase».
+- Las **etiquetas** de las columnas se traducen en los doce idiomas: `allianceColumnRank` dice «Clase».
 - Las **columnas numéricas** (Poder, Bajas, Actividad y Duelo Alianza) alinean **celdas y encabezados** a la derecha. Jugador y Clase permanecen a la izquierda.
 - Los valores `rank` y `activity` nulos se muestran vacíos, nunca como `0`. La columna **Clase** presenta `rank_label` tal cual llega de la base de datos (`R1`…`R5`): el sitio no antepone ninguna letra ni la recalcula.
 - Los **grandes guerreros** (los mismos diez de la mini tabla) llevan delante de su nombre la **bandera negra ⚑** (`U+2691`) en verde `#009922`, mediante la clase `alliance-warrior-flag`. El icono es decorativo (`aria-hidden="true"`).
@@ -931,7 +940,7 @@ Reglas:
 
 - Ambas tablas se alimentan de una única petición a Supabase (`loadData()`). Mientras esa petición está pendiente se muestra una **animación local de carga** con el texto traducible «Cargando datos...» (`allianceLoading`), sin depender de CDNs ni librerías externas adicionales:
   - En `pages/alliance.html`, cada sección (`Grandes Guerreros` y `Miembros`) declara un contenedor propio: `#allianceWarriorsLoading` y `#allianceMembersLoading`, con clase `.alliance-loading`, `role="status"` y `aria-live="polite"`. Cada uno contiene un `<span class="alliance-loading-icon" aria-hidden="true">` (dibujado como fondo `../media/ani/svg/working.svg` en CSS) y un `<span class="alliance-loading-text" data-i18n-text="allianceLoading">` separado, de modo que `app.js` traduzca el texto sin borrar el icono.
-  - La clave `allianceLoading` está traducida en los **once idiomas** en `js/i18n/alliance/i18n.js` (`es`: `Cargando datos...`, `en`: `Loading data...`, etc.).
+  - La clave `allianceLoading` está traducida en los **doce idiomas** en `js/i18n/alliance/i18n.js` (`es`: `Cargando datos...`, `en`: `Loading data...`, etc.).
   - Las dos `<table>` llevan el atributo `hidden` en el HTML inicial para que no se vean cabeceras vacías antes de cargar. Los bloques `.alliance-loading` arrancan visibles.
 - `renderTable()` oculta `#allianceMembersLoading` y `renderWarriorsTable()` oculta `#allianceWarriorsLoading` en todas sus salidas (éxito, respuesta vacía y error), de modo que el indicador desaparece tanto al mostrar las filas como al mostrar un mensaje de vacío o de error, y no reaparece al ordenar columnas.
 - `.alliance-loading` usa `display: flex` y declara explícitamente `.alliance-loading[hidden] { display: none; }` para que el atributo `hidden` pueda ocultarlo.
@@ -1045,9 +1054,9 @@ Reglas:
 - Los subtítulos de sección que deben traducirse declaran el atributo `data-i18n="<clave>"`.
 - `js/app.js` los reconstruye con `applySectionTitles()`, que invoca `setSectionTitle()` y aplica la inicial escarlata mediante `<span class="info-initial">`, igual que el resto de subtítulos.
 - `applySectionTitles()` se ejecuta antes de `applyInfoContent()`, que detecta la inicial ya presente y no la duplica.
-- La clave i18n `scheduleBattleSurvival` traduce el encabezado «Cronograma Batalla Supervivencia» en los 11 idiomas.
-- La clave i18n `scheduleAllianceDuel` traduce el encabezado «Duelo de Alianzas» en los 11 idiomas.
-- Los encabezados de la subpágina de tutoriales usan claves propias: `tutorialLearningPriorityTitle` («Aprendizaje Prioritario»), `tutorialTipsTitle` («Dato Práctico») y `tutorialEventsTitle` («Eventos»), presentes en los 11 idiomas.
+- La clave i18n `scheduleBattleSurvival` traduce el encabezado «Cronograma Batalla Supervivencia» en los 12 idiomas.
+- La clave i18n `scheduleAllianceDuel` traduce el encabezado «Duelo de Alianzas» en los 12 idiomas.
+- Los encabezados de la subpágina de tutoriales usan claves propias: `tutorialLearningPriorityTitle` («Aprendizaje Prioritario»), `tutorialTipsTitle` («Dato Práctico») y `tutorialEventsTitle` («Eventos»), presentes en los 12 idiomas.
 - Las claves `learningPriority`, `tips` y `events` se reservan para los botones de la portada y no deben reutilizarse para los encabezados: sus textos difieren.
 
 ### Textos traducidos con data-i18n-text
@@ -1055,7 +1064,7 @@ Reglas:
 - Los textos simples que deben traducirse, como las descripciones de las tarjetas de video, declaran el atributo `data-i18n-text="<clave>"`.
 - `js/app.js` los aplica con `applyTexts()`, que sustituye el `textContent` del nodo. No se inserta ninguna inicial escarlata ni se modifica la estructura del párrafo.
 - `data-i18n` queda reservado para encabezados con inicial escarlata y `data-i18n-text` para párrafos y textos simples.
-- Las descripciones de las tarjetas de video usan `videoTutorialPriority1..3`, `videoTutorialTip1..3` y `videoTutorialEvent1..4`, presentes en los 11 idiomas. El texto español conserva la redacción manual del usuario, incluidos sus términos, cifras y mayúsculas.
+- Las descripciones de las tarjetas de video usan `videoTutorialPriority1..3`, `videoTutorialTip1..3` y `videoTutorialEvent1..4`, presentes en los 12 idiomas. El texto español conserva la redacción manual del usuario, incluidos sus términos, cifras y mayúsculas.
 - Las descripciones detallan los objetivos, metas y condiciones de cada tutorial y evento. Al traducirlas, deben conservarse los valores del juego: `24H`, `8H`, `25%` a `60%`, `SSR`, `UR`, `Lv.6`, `225M`, `990M`, `150K`, `1.5M`, `MVP 1` y el reino `277`.
 - `videoTutorialPriority1` indica **no perder soldados y evitar dar puntos al enemigo**. Cualquier traducción debe conservar esa negación: es el sentido contrario al de una lectura literal de «perder soldados».
 
@@ -1071,12 +1080,12 @@ Reglas:
 
 - Los elementos que necesitan un texto accesible en un atributo declaran `data-i18n-title="<clave>"`.
 - `js/app.js` los aplica con `applyTitles()`, que escribe el atributo `title` del nodo.
-- Se usa en el `iframe` del formulario de contacto con la clave `contactFormFrameTitle`, presente en los 11 idiomas.
+- Se usa en el `iframe` del formulario de contacto con la clave `contactFormFrameTitle`, presente en los 12 idiomas.
 
 ### Subpágina de Normas UXM
 
 - La subpágina `pages/normas-uxm.html` contiene tres bloques localizables: `.kingdom-content`, `.alliance-content` y `.positions-content`.
-- Los encabezados `#rulesKingdom`, `#rulesAlliance` y `#accendingAlliance` declaran `data-i18n` con las claves `rulesKingdomTitle`, `rulesAllianceTitle` y `rulesPositionsTitle`, presentes en los 11 idiomas.
+- Los encabezados `#rulesKingdom`, `#rulesAlliance` y `#accendingAlliance` declaran `data-i18n` con las claves `rulesKingdomTitle`, `rulesAllianceTitle` y `rulesPositionsTitle`, presentes en los 12 idiomas.
 - El contenido se localiza con claves propias:
   - Reino: `rulesKingdomK1` y `rulesKingdomK2`.
   - Alianza: `rulesAllianceA1` a `rulesAllianceA11`, más `rulesAllianceHelp` para el mensaje de ayuda final.
@@ -1099,7 +1108,7 @@ Reglas:
 - La tabla de bonos vive en `<div class="bonus-alliance left-content">` y usa `.left-content` (`text-align: left`) para alinear el contenido a la izquierda dentro de la sección centrada.
 - El encabezado usa `#bonusAlliance`. La tabla `.info-data` conserva sus estrellas, porcentajes y clases, pero sus filas ya no se escriben en `index.html`: el HTML solo declara `<tbody id="allianceBonusBody"></tbody>`.
 - La fuente de verdad de los datos es `window.ALLIANCE_BONUSES` en `js/alliance-bonuses.js`. Cada registro declara `key` (clave i18n), `value` (porcentaje), `level` (nivel numérico o `null`) e `inProgress`. `index.html` carga `js/alliance-bonuses.js` antes de `js/app.js`.
-- `js/app.js` genera las filas con `buildAllianceBonuses()`: la estrella `★` en la primera celda (`<th scope="row" aria-hidden="true">`), el porcentaje en la segunda, el nivel en la tercera (con el prefijo `Lv.`, o cadena vacía cuando `level` es `null`) y la etiqueta traducida en la cuarta. El nivel ocupa su propia columna y no se concatena a la traducción, de modo que los datos numéricos no se duplican en los once idiomas. Las claves repetidas se descartan para no generar identificadores duplicados.
+- `js/app.js` genera las filas con `buildAllianceBonuses()`: la estrella `★` en la primera celda (`<th scope="row" aria-hidden="true">`), el porcentaje en la segunda, el nivel en la tercera (con el prefijo `Lv.`, o cadena vacía cuando `level` es `null`) y la etiqueta traducida en la cuarta. El nivel ocupa su propia columna y no se concatena a la traducción, de modo que los datos numéricos no se duplican en los doce idiomas. Las claves repetidas se descartan para no generar identificadores duplicados.
 - Las etiquetas de cada bono se localizan con `bonusFastBuild`, `bonusResearchSpeedup`, `bonusCraftingSpeedup`, `bonusFastTraining`, `bonusRallyStats` y `bonusShardExchange`; en `js/i18n/index/i18n.js` estas claves no incluyen el nivel numérico.
 - La celda en curso (`#bonusCraftingSpeedup`) conserva la clase `.in-progress`, cuyo pseudoelemento `::after` muestra el estado localizado mediante `attr(data-progress)`. El valor se asigna en `js/app.js` con la clave `bonusInProgress`.
 - Los porcentajes y las estrellas no se traducen: son valores numéricos del juego.
@@ -1111,7 +1120,7 @@ Reglas:
 
 ### Estructura de la página
 
-- La subpágina `pages/estrategia.html` es la **Biblioteca Estratégica**: su título manual vigente es «Biblioteca Estratégica» y su inicial escarlata es la `B`. La clave i18n `pageStrategyTitle` refleja ese texto en los once idiomas y `pageStrategyLead` conserva la introducción táctica vigente.
+- La subpágina `pages/estrategia.html` es la **Biblioteca Estratégica**: su título manual vigente es «Biblioteca Estratégica» y su inicial escarlata es la `B`. La clave i18n `pageStrategyTitle` refleja ese texto en los doce idiomas y `pageStrategyLead` conserva la introducción táctica vigente.
 - El contenido vive en `<section class="block-content-info">` con tres bloques:
   - `.search-engine-elements`: buscador (izquierda) y árbol de temas (derecha), en una rejilla `row g-4` con dos columnas `col-6 col-lg-6 search-engine-panel`.
   - `.search-engine-topics`: enlaces textuales minimalistas de acceso rápido a cada tema; no usan la apariencia de botones Bootstrap.
@@ -1132,20 +1141,20 @@ Reglas:
   - `id`: identificador estable, sin traducir.
   - `order`: posición del grupo en el árbol y los resultados.
   - `updated`: fecha de la última actualización del grupo, en formato `YYYY-MM-DD`.
-  - `title`: mapa por idioma (`es`, `en`, `pt`, `it`, `fr`, `ja`, `ru`, `zh`, `tr`).
+  - `title`: mapa por idioma (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`, `uk`).
   - `topics`: lista ordenada de rutas relativas a sus archivos de tema.
 - Cada tema declara:
   - `id`: identificador estable y único en toda la biblioteca, sin traducir.
   - `order`: posición del tema dentro de su grupo.
   - `updated`: fecha de la última actualización del tema, en formato `YYYY-MM-DD`.
-  - `title`, `summary` y `keywords`: mapas por idioma (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`). El polaco se declara siempre al final, después de `tr`, para no alterar el orden de los bloques existentes.
-  - `sections`: lista de secciones. Cada sección admite `title`, `paragraphs`, `items` e `image` (`src`, `alt`, `caption`).
+  - `title`, `summary` y `keywords`: mapas por idioma (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`, `uk`). El polaco se declara después de `tr` y el ucraniano siempre al final, después de `pl`, para no alterar el orden de los bloques existentes.
+  - `sections`: lista de secciones. Cada sección admite `title`, `paragraphs`, `items` e `image` (`src`, `alt`, `caption`). En `uk` los mapas `title`, `paragraphs` e `items` de cada sección declaran el ucraniano y las listas tienen la misma longitud que en `es` (también `keywords.uk` tiene la longitud de `keywords.es`), conservando las URLs y las etiquetas `<a>`.
 - Para publicar un grupo nuevo se crea su manifiesto y su carpeta de temas, y se registra el manifiesto en `index.json`. Para publicar un tema nuevo se crea su JSON en la carpeta del grupo y se añade su ruta a `topics`. No hay workflow ni build automático.
 - Los grupos y temas se ordenan por `order` y, en caso de empate, por el título localizado en orden alfabético.
 - Un tema sin secciones muestra el mensaje traducido `searchEngineTopicEmpty`.
 - El grupo «Novatos» (`db/library/rookie.json`) contiene, en este orden: `onboarding` (5), `rules` (10), `caravan` (20), `incursion` (30), `donate` (40), `rallies` (50) y `treasure-hunter` (70).
 - El tema «Equipamiento» (`db/library/hero/equipment.json`) pertenece al grupo «Hero» y no al grupo «Novatos». Su sección «Prioridades de Rareza» incluye la indicación de que para fabricar equipamiento UR se necesita el Taller de Equipamiento Lv.20 y, como requisito previo, el Santuario en Lv.20.
-- El tema «Recolección y Reserva» (`db/library/alliance-duel/reserve.json`) conserva el título español «Recolección y Reserva» y lo propaga a los once idiomas. Su carpeta `sections` sigue vacía, por lo que muestra el mensaje `searchEngineTopicEmpty`.
+- El tema «Recolección y Reserva» (`db/library/alliance-duel/reserve.json`) conserva el título español «Recolección y Reserva» y lo propaga a los doce idiomas. Su carpeta `sections` sigue vacía, por lo que muestra el mensaje `searchEngineTopicEmpty`.
 
 #### Fecha de actualización
 
@@ -1155,7 +1164,7 @@ Reglas:
 - La fecha de un grupo se actualiza cuando cambia su título, su conjunto de temas o su orden.
 - La fecha se muestra junto al tema (en la ficha completa y en los resultados de búsqueda) y junto al grupo (en el botón del árbol).
 - El render usa un elemento semántico `<time datetime="YYYY-MM-DD">` con la fecha formateada en el idioma activo y en UTC, para que la zona horaria del visitante no cambie el día mostrado.
-- La etiqueta de la fecha usa la clave i18n `searchEngineUpdated`, presente en los once idiomas.
+- La etiqueta de la fecha usa la clave i18n `searchEngineUpdated`, presente en los doce idiomas.
 
 ### Carga, árbol y búsqueda
 
@@ -1166,6 +1175,7 @@ Reglas:
 - El texto se resuelve por idioma activo → inglés → español, con la función `localize()`.
 - La búsqueda compara en minúsculas y sin diacríticos latinos (`normalize("NFD")` y el rango `\u0300-\u036f`). Indexa título, resumen, palabras clave, subtítulos, párrafos, listas y textos alternativos de imagen.
 - La normalización sustituye además la letra polaca `ł` por `l`, porque no se descompone con NFD. Así una búsqueda por `lodz` encuentra `Łódź`.
+- En el ucraniano (`uk`) la búsqueda funciona en cirílico con la misma `normalize()` de minúsculas y NFD, sin sustituciones adicionales: la consulta y el índice reciben exactamente la misma transformación.
 - Al escribir, los resultados muestran solo las secciones coincidentes; al elegir un tema (botón o árbol) se muestra el tema completo.
 - Todo el contenido de los JSON se inserta con `textContent`: nunca se interpreta HTML procedente de los datos. La única excepción controlada es la etiqueta `<a>`, descrita más abajo.
 - Las imágenes se referencian como `media/...` y se sirven con `../` desde la subpágina; se rechazan las rutas con `..` o con esquema externo.
@@ -1196,7 +1206,7 @@ Reglas:
 
 ### Textos de la interfaz
 
-- Las claves i18n propias viven en `js/i18n/estrategia/i18n.js` y existen en los once idiomas: `searchEngineTitle`, `searchEngineTopicsLabel`, `searchEngineSearchLabel`, `searchEngineSearchPlaceholder`, `searchEngineClear`, `searchEngineTreeTitle`, `searchEngineInitial`, `searchEngineLoading`, `searchEngineLoadError`, `searchEngineNoResults`, `searchEngineResults`, `searchEngineTopicEmpty`, `searchEngineTopicAll` y `searchEngineUpdated`.
+- Las claves i18n propias viven en `js/i18n/estrategia/i18n.js` y existen en los doce idiomas: `searchEngineTitle`, `searchEngineTopicsLabel`, `searchEngineSearchLabel`, `searchEngineSearchPlaceholder`, `searchEngineClear`, `searchEngineTreeTitle`, `searchEngineInitial`, `searchEngineLoading`, `searchEngineLoadError`, `searchEngineNoResults`, `searchEngineResults`, `searchEngineTopicEmpty`, `searchEngineTopicAll` y `searchEngineUpdated`.
 - `searchEngineResults` usa el marcador `{count}`, que la página sustituye por el número de coincidencias.
 
 ## Subpágina HERO UPGRADE (Mejora de Héroe)
@@ -1206,8 +1216,8 @@ Reglas:
 - La subpágina `pages/hero-upgrade.html` es una **copia del diseño de la subpágina Reino**: misma cabecera, menú lateral, portada de subpágina con inicial escarlata, footer, selector de idiomas y Bootstrap por CDN. No carga Three.js ni el plano de la Ciudad Real.
 - Carga `../css/style.css` y después `../css/hero-upgrade.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/hero-upgrade/i18n.js`, `../js/app.js` y `../js/hero-upgrade.js`.
 - Usa el tema `subpage-hero-upgrade`, asociado al fondo `media/subpages/reino.svg` declarado en `css/style.css`. Reutiliza la ilustración de Reino en lugar de crear un recurso nuevo.
-- El menú la registra en `js/app.js` como `{ file: "hero-upgrade.html", key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" }`, detrás de Biblioteca Estratégica. La clave `navHeroUpgrade` existe en los once idiomas de `js/i18n.js`.
-- El título y la introducción viven en `js/i18n/hero-upgrade/i18n.js` con las claves `pageHeroUpgradeTitle` y `pageHeroUpgradeLead`, presentes en los once idiomas.
+- El menú la registra en `js/app.js` como `{ file: "hero-upgrade.html", key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" }`, detrás de Biblioteca Estratégica. La clave `navHeroUpgrade` existe en los doce idiomas de `js/i18n.js`.
+- El título y la introducción viven en `js/i18n/hero-upgrade/i18n.js` con las claves `pageHeroUpgradeTitle` y `pageHeroUpgradeLead`, presentes en los doce idiomas.
 
 ### Secciones
 
@@ -1273,7 +1283,7 @@ Reglas:
 
 ### Textos de la interfaz
 
-- Las claves i18n propias viven en `js/i18n/hero-upgrade/i18n.js` y existen en los once idiomas: `pageHeroUpgradeTitle`, `pageHeroUpgradeLead`, `heroUpgradeBuildTitle`, `heroUpgradeBuildMessage`, `heroUpgradeBuildCard1Label`, `heroUpgradeBuildCard1Value`, `heroUpgradeBuildCard2Label`, `heroUpgradeBuildCard2Value`, `heroUpgradeBuildCard3Label`, `heroUpgradeBuildCard3Value`, `heroUpgradeResearchTitle`, `heroUpgradeResearchMessage`, `heroUpgradeCurrentLevelLabel`, `heroUpgradeColumnGroup`, `heroUpgradeColumnTime`, `heroUpgradeColumnTechnology`, `heroUpgradeColumnLevel`, `heroUpgradeColumnRequires`, `heroUpgradeSummary`, `heroUpgradeLoading`, `heroUpgradeEmpty`, `heroUpgradeError`, `heroUpgradeConstructionTitle`, `heroUpgradeConstructionMessage`, `heroUpgradeConstructionCard1Label`, `heroUpgradeConstructionCard1Value`, `heroUpgradeConstructionCard2Label`, `heroUpgradeConstructionCard2Value`, `heroUpgradeConstructionCard3Label` y `heroUpgradeConstructionCard3Value`.
+- Las claves i18n propias viven en `js/i18n/hero-upgrade/i18n.js` y existen en los doce idiomas: `pageHeroUpgradeTitle`, `pageHeroUpgradeLead`, `heroUpgradeBuildTitle`, `heroUpgradeBuildMessage`, `heroUpgradeBuildCard1Label`, `heroUpgradeBuildCard1Value`, `heroUpgradeBuildCard2Label`, `heroUpgradeBuildCard2Value`, `heroUpgradeBuildCard3Label`, `heroUpgradeBuildCard3Value`, `heroUpgradeResearchTitle`, `heroUpgradeResearchMessage`, `heroUpgradeCurrentLevelLabel`, `heroUpgradeColumnGroup`, `heroUpgradeColumnTime`, `heroUpgradeColumnTechnology`, `heroUpgradeColumnLevel`, `heroUpgradeColumnRequires`, `heroUpgradeSummary`, `heroUpgradeLoading`, `heroUpgradeEmpty`, `heroUpgradeError`, `heroUpgradeConstructionTitle`, `heroUpgradeConstructionMessage`, `heroUpgradeConstructionCard1Label`, `heroUpgradeConstructionCard1Value`, `heroUpgradeConstructionCard2Label`, `heroUpgradeConstructionCard2Value`, `heroUpgradeConstructionCard3Label` y `heroUpgradeConstructionCard3Value`.
 - Los encabezados de tabla se traducen, pero conservan los nombres de campo canónicos del juego: `group`, `Time`, `technologies`, `Lv` y `Requires`.
 - `heroUpgradeSummary` usa los marcadores `{count}` (tecnologías a actualizar) y `{technologies}` (tecnologías registradas).
 - Los nombres de tecnología, de grupo y los requisitos provienen del juego y solo existen en inglés: se muestran sin traducir.
@@ -1298,6 +1308,6 @@ Reglas:
 - Se cuenta **una visita por sesión**: la marca de sesión se guarda en `sessionStorage` (`uxmVisitSession`) con una validez de 30 minutos. Navegar entre páginas del sitio no aumenta el contador.
 - El texto usa `font-size: 10px` y `color: #ccc` (regla `.visit-counter` en `css/style.css`).
 - En escritorio el contador ocupa la columna central del grid del footer (`grid-column: 2`, `grid-row: 2`), justo bajo el copyright. A `620px` o menos vuelve a `grid-column: 1` y `grid-row: auto` para seguir la columna única.
-- El texto está traducido en los once idiomas mediante la clave `visitCounter` del núcleo `js/i18n.js`, con el marcador `{n}` sustituido por el total con `toLocaleString(LANG)`.
+- El texto está traducido en los doce idiomas mediante la clave `visitCounter` del núcleo `js/i18n.js`, con el marcador `{n}` sustituido por el total con `toLocaleString(LANG)`.
 - Si el almacenamiento está bloqueado (navegación privada, cookies bloqueadas), los accesos a `localStorage` y `sessionStorage` se capturan con `try/catch` y el contador se oculta sin romper el resto del sitio.
 - El contrato funcional de este bloque vive en `tests/visit-counter.test.cjs`.

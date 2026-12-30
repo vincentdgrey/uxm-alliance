@@ -1,0 +1,860 @@
+[
+  {
+    "opponent": "283",
+    "event_date": "2026-11-28",
+    "importedAt": "2026-12-07T20:35:40Z",
+    "importedAtEpoch": 1796675740,
+    "might": [
+      {
+        "rank": 1,
+        "initials": "DTF",
+        "alliance": "Decimate Thy Foes",
+        "losses": -897900000,
+        "percent": -12.2,
+        "kingdom": 283,
+        "before": "7.4B",
+        "after": "6.5B"
+      },
+      {
+        "rank": 2,
+        "initials": "IIM",
+        "alliance": "Invicta Imperium",
+        "losses": -722800000,
+        "percent": -10.7,
+        "kingdom": 277,
+        "before": "6.7B",
+        "after": "6B"
+      },
+      {
+        "rank": 3,
+        "initials": "TX1",
+        "alliance": "Территория Хаоса",
+        "losses": -684500000,
+        "percent": -12.0,
+        "kingdom": 277,
+        "before": "5.7B",
+        "after": "5B"
+      },
+      {
+        "rank": 4,
+        "initials": "FRI",
+        "alliance": "Friends",
+        "losses": -636300000,
+        "percent": -9.9,
+        "kingdom": 277,
+        "before": "6.4B",
+        "after": "5.8B"
+      },
+      {
+        "rank": 5,
+        "initials": "KRK",
+        "alliance": "Søren Kierkegaard",
+        "losses": -500600000,
+        "percent": -8.1,
+        "kingdom": 283,
+        "before": "6.2B",
+        "after": "5.7B"
+      },
+      {
+        "rank": 6,
+        "initials": "LEAF",
+        "alliance": "TheHiddenLeafVillage",
+        "losses": -445700000,
+        "percent": -8.7,
+        "kingdom": 277,
+        "before": "5.1B",
+        "after": "4.7B"
+      },
+      {
+        "rank": 7,
+        "initials": "DEUS",
+        "alliance": "D.E.U.S",
+        "losses": -417400000,
+        "percent": -8.3,
+        "kingdom": 283,
+        "before": "5B",
+        "after": "4.6B"
+      },
+      {
+        "rank": 8,
+        "initials": "Gud",
+        "alliance": "Wisps",
+        "losses": -381100000,
+        "percent": -9.0,
+        "kingdom": 283,
+        "before": "4.2B",
+        "after": "3.9B"
+      },
+      {
+        "rank": 9,
+        "initials": "PAX",
+        "alliance": "Phœnix And neXus",
+        "losses": -371100000,
+        "percent": -7.9,
+        "kingdom": 277,
+        "before": "4.7B",
+        "after": "4.3B"
+      },
+      {
+        "rank": 10,
+        "initials": "CRAB",
+        "alliance": "CrustaceansRaid&Burn",
+        "losses": -358300000,
+        "percent": -7.9,
+        "kingdom": 283,
+        "before": "4.5B",
+        "after": "4.2B"
+      },
+      {
+        "rank": 11,
+        "initials": "LEZ",
+        "alliance": "Legion_zero",
+        "losses": -352800000,
+        "percent": -7.8,
+        "kingdom": 283,
+        "before": "4.6B",
+        "after": "4.2B"
+      },
+      {
+        "rank": 12,
+        "initials": "Crow",
+        "alliance": "Crows",
+        "losses": -352500000,
+        "percent": -8.1,
+        "kingdom": 283,
+        "before": "4.4B",
+        "after": "4B"
+      },
+      {
+        "rank": 13,
+        "initials": "NDB",
+        "alliance": "NoDiscord",
+        "losses": -326500000,
+        "percent": -7.9,
+        "kingdom": 277,
+        "before": "4.1B",
+        "after": "3.8B"
+      },
+      {
+        "rank": 14,
+        "initials": "STL",
+        "alliance": "Steel_Legion",
+        "losses": -303300000,
+        "percent": -10.4,
+        "kingdom": 277,
+        "before": "2.9B",
+        "after": "2.6B"
+      },
+      {
+        "rank": 15,
+        "initials": "APEX",
+        "alliance": "Xtreme-Aperitivo",
+        "losses": -287000000,
+        "percent": -8.8,
+        "kingdom": 283,
+        "before": "3.3B",
+        "after": "3B"
+      },
+      {
+        "rank": 16,
+        "initials": "GEB",
+        "alliance": "GermanBlub",
+        "losses": -279800000,
+        "percent": -6.9,
+        "kingdom": 283,
+        "before": "4.1B",
+        "after": "3.8B"
+      },
+      {
+        "rank": 17,
+        "initials": "JAX",
+        "alliance": "Boomers",
+        "losses": -253500000,
+        "percent": -5.5,
+        "kingdom": 277,
+        "before": "4.6B",
+        "after": "4.4B"
+      },
+      {
+        "rank": 18,
+        "initials": "WRR",
+        "alliance": "werret",
+        "losses": -249700000,
+        "percent": -5.7,
+        "kingdom": 283,
+        "before": "4.4B",
+        "after": "4.1B"
+      },
+      {
+        "rank": 19,
+        "initials": "DMC",
+        "alliance": "DreamersCastle",
+        "losses": -235700000,
+        "percent": -6.7,
+        "kingdom": 277,
+        "before": "3.5B",
+        "after": "3.3B"
+      },
+      {
+        "rank": 20,
+        "initials": "KOJA",
+        "alliance": "猛獣志望生",
+        "losses": -230300000,
+        "percent": -10.2,
+        "kingdom": 277,
+        "before": "2.3B",
+        "after": "2B"
+      },
+      {
+        "rank": 21,
+        "initials": "LfR",
+        "alliance": "LesFrancs",
+        "losses": -194600000,
+        "percent": -6.7,
+        "kingdom": 283,
+        "before": "2.9B",
+        "after": "2.7B"
+      },
+      {
+        "rank": 22,
+        "initials": "Godz",
+        "alliance": "Gods of Olympus",
+        "losses": -177500000,
+        "percent": -5.9,
+        "kingdom": 283,
+        "before": "3B",
+        "after": "2.8B"
+      },
+      {
+        "rank": 23,
+        "initials": "elys",
+        "alliance": "Elysium",
+        "losses": -156700000,
+        "percent": -5.5,
+        "kingdom": 277,
+        "before": "2.9B",
+        "after": "2.7B"
+      },
+      {
+        "rank": 24,
+        "initials": "NASC",
+        "alliance": "Nachtschatten",
+        "losses": -149300000,
+        "percent": -5.4,
+        "kingdom": 277,
+        "before": "2.8B",
+        "after": "2.6B"
+      },
+      {
+        "rank": 25,
+        "initials": "MOON",
+        "alliance": "MoonShadows",
+        "losses": -147500000,
+        "percent": -6.1,
+        "kingdom": 277,
+        "before": "2.4B",
+        "after": "2.3B"
+      },
+      {
+        "rank": 26,
+        "initials": "BNFZ",
+        "alliance": "BlackDivision",
+        "losses": -147400000,
+        "percent": -5.2,
+        "kingdom": 283,
+        "before": "2.9B",
+        "after": "2.7B"
+      },
+      {
+        "rank": 27,
+        "initials": "Nbrc",
+        "alliance": "のんびり治療",
+        "losses": -143500000,
+        "percent": -5.6,
+        "kingdom": 283,
+        "before": "2.6B",
+        "after": "2.4B"
+      },
+      {
+        "rank": 28,
+        "initials": "PDS",
+        "alliance": "PactodeSangre",
+        "losses": -139100000,
+        "percent": -5.9,
+        "kingdom": 277,
+        "before": "2.4B",
+        "after": "2.2B"
+      },
+      {
+        "rank": 29,
+        "initials": "POL",
+        "alliance": "Polska",
+        "losses": -137100000,
+        "percent": -4.9,
+        "kingdom": 277,
+        "before": "2.8B",
+        "after": "2.7B"
+      },
+      {
+        "rank": 30,
+        "initials": "LTAM",
+        "alliance": "los originales",
+        "losses": -128300000,
+        "percent": -4.6,
+        "kingdom": 283,
+        "before": "2.8B",
+        "after": "2.6B"
+      },
+      {
+        "rank": 31,
+        "initials": "ESP",
+        "alliance": "ESPAÑAyOLÉ!",
+        "losses": -119000000,
+        "percent": -6.1,
+        "kingdom": 277,
+        "before": "2B",
+        "after": "1.8B"
+      },
+      {
+        "rank": 32,
+        "initials": "PvdP",
+        "alliance": "PlukVanDePetteflet",
+        "losses": -117500000,
+        "percent": -5.2,
+        "kingdom": 283,
+        "before": "2.3B",
+        "after": "2.1B"
+      },
+      {
+        "rank": 33,
+        "initials": "KML",
+        "alliance": "Kamelot",
+        "losses": -116900000,
+        "percent": -5.0,
+        "kingdom": 277,
+        "before": "2.3B",
+        "after": "2.2B"
+      },
+      {
+        "rank": 34,
+        "initials": "OdK",
+        "alliance": "Orden_der_Krähe",
+        "losses": -105700000,
+        "percent": -7.3,
+        "kingdom": 283,
+        "before": "1.5B",
+        "after": "1.3B"
+      },
+      {
+        "rank": 35,
+        "initials": "SPR",
+        "alliance": "Sempiternal",
+        "losses": -98300000,
+        "percent": -9.4,
+        "kingdom": 283,
+        "before": "1.1B",
+        "after": "952.1M"
+      },
+      {
+        "rank": 36,
+        "initials": "LYNX",
+        "alliance": "Abyssal Lynx",
+        "losses": -97100000,
+        "percent": -4.7,
+        "kingdom": 277,
+        "before": "2.1B",
+        "after": "2B"
+      },
+      {
+        "rank": 37,
+        "initials": "NUT",
+        "alliance": "NutHouse",
+        "losses": -89700000,
+        "percent": -3.2,
+        "kingdom": 283,
+        "before": "2.8B",
+        "after": "2.7B"
+      },
+      {
+        "rank": 38,
+        "initials": "WxW",
+        "alliance": "WitchyWarriors",
+        "losses": -85900000,
+        "percent": -3.2,
+        "kingdom": 277,
+        "before": "2.7B",
+        "after": "2.6B"
+      },
+      {
+        "rank": 39,
+        "initials": "SUN",
+        "alliance": "Genesis",
+        "losses": -81900000,
+        "percent": -4.0,
+        "kingdom": 277,
+        "before": "2B",
+        "after": "2B"
+      },
+      {
+        "rank": 40,
+        "initials": "DzL",
+        "alliance": "Phénix37",
+        "losses": -79200000,
+        "percent": -5.4,
+        "kingdom": 283,
+        "before": "1.5B",
+        "after": "1.4B"
+      },
+      {
+        "rank": 41,
+        "initials": "NOVA",
+        "alliance": "--新星--",
+        "losses": -77300000,
+        "percent": -4.8,
+        "kingdom": 283,
+        "before": "1.6B",
+        "after": "1.5B"
+      },
+      {
+        "rank": 42,
+        "initials": "Hey",
+        "alliance": "Missilia Amori",
+        "losses": -76800000,
+        "percent": -3.5,
+        "kingdom": 283,
+        "before": "2.2B",
+        "after": "2.1B"
+      },
+      {
+        "rank": 43,
+        "initials": "s0Y",
+        "alliance": "Tempuraaaaaa",
+        "losses": -72100000,
+        "percent": -4.5,
+        "kingdom": 277,
+        "before": "1.6B",
+        "after": "1.5B"
+      },
+      {
+        "rank": 44,
+        "initials": "Sov",
+        "alliance": "Souveraineté",
+        "losses": -62700000,
+        "percent": -5.3,
+        "kingdom": 277,
+        "before": "1.2B",
+        "after": "1.1B"
+      },
+      {
+        "rank": 45,
+        "initials": "FAH",
+        "alliance": "TheFeather&TheHeart",
+        "losses": -57900000,
+        "percent": -4.6,
+        "kingdom": 283,
+        "before": "1.3B",
+        "after": "1.2B"
+      },
+      {
+        "rank": 46,
+        "initials": "CSYN",
+        "alliance": "Chaos Syndicate",
+        "losses": -57300000,
+        "percent": -2.4,
+        "kingdom": 283,
+        "before": "2.4B",
+        "after": "2.4B"
+      },
+      {
+        "rank": 47,
+        "initials": "fun",
+        "alliance": "justforfunzies",
+        "losses": -54200000,
+        "percent": -9.0,
+        "kingdom": 283,
+        "before": "599.2M",
+        "after": "545M"
+      },
+      {
+        "rank": 48,
+        "initials": "UXM",
+        "alliance": "UnderXtremeMadness",
+        "losses": -52900000,
+        "percent": -3.5,
+        "kingdom": 277,
+        "before": "1.5B",
+        "after": "1.5B"
+      },
+      {
+        "rank": 49,
+        "initials": "Iuvv",
+        "alliance": "JustHavingFun!",
+        "losses": -43000000,
+        "percent": -4.0,
+        "kingdom": 283,
+        "before": "1.1B",
+        "after": "1B"
+      },
+      {
+        "rank": 50,
+        "initials": "Fors",
+        "alliance": "Forsaken",
+        "losses": -29200000,
+        "percent": -3.3,
+        "kingdom": 283,
+        "before": "890.9M",
+        "after": "861.7M"
+      },
+      {
+        "rank": 51,
+        "initials": "AHHH",
+        "alliance": "Aggressively Average",
+        "losses": -23700000,
+        "percent": -8.0,
+        "kingdom": 277,
+        "before": "294.8M",
+        "after": "271.1M"
+      },
+      {
+        "rank": 52,
+        "initials": "Ant",
+        "alliance": "Anti-Allianz",
+        "losses": -21200000,
+        "percent": -13.8,
+        "kingdom": 283,
+        "before": "153.6M",
+        "after": "132.4M"
+      },
+      {
+        "rank": 53,
+        "initials": "FBG",
+        "alliance": "Falkenberg",
+        "losses": -18200000,
+        "percent": -1.3,
+        "kingdom": 277,
+        "before": "1.4B",
+        "after": "1.3B"
+      },
+      {
+        "rank": 54,
+        "initials": "ExA",
+        "alliance": "ピコピコプーン",
+        "losses": -16100000,
+        "percent": -6.4,
+        "kingdom": 283,
+        "before": "251.2M",
+        "after": "235M"
+      },
+      {
+        "rank": 55,
+        "initials": "IOne",
+        "alliance": "Fugitive",
+        "losses": -15100000,
+        "percent": -23.6,
+        "kingdom": 277,
+        "before": "64.1M",
+        "after": "49M"
+      },
+      {
+        "rank": 56,
+        "initials": "JPY",
+        "alliance": "JustPlay",
+        "losses": -12700000,
+        "percent": -2.1,
+        "kingdom": 283,
+        "before": "599.5M",
+        "after": "586.8M"
+      },
+      {
+        "rank": 57,
+        "initials": "1ST",
+        "alliance": "OneState",
+        "losses": -10000000,
+        "percent": -0.7,
+        "kingdom": 283,
+        "before": "1.3B",
+        "after": "1.3B"
+      },
+      {
+        "rank": 58,
+        "initials": "SYLM",
+        "alliance": "The Sanctuary",
+        "losses": -9900000,
+        "percent": -1.4,
+        "kingdom": 283,
+        "before": "732.2M",
+        "after": "722.3M"
+      },
+      {
+        "rank": 59,
+        "initials": "NDC",
+        "alliance": "Nodiscordrequired",
+        "losses": -9700000,
+        "percent": -0.7,
+        "kingdom": 283,
+        "before": "1.3B",
+        "after": "1.3B"
+      },
+      {
+        "rank": 60,
+        "initials": "SMK",
+        "alliance": "ShowMaker",
+        "losses": -9000000,
+        "percent": -1.9,
+        "kingdom": 283,
+        "before": "479.2M",
+        "after": "470.2M"
+      },
+      {
+        "rank": 61,
+        "initials": "SiC",
+        "alliance": "SimplyCasual",
+        "losses": -8800000,
+        "percent": -1.6,
+        "kingdom": 277,
+        "before": "565.1M",
+        "after": "556.3M"
+      },
+      {
+        "rank": 62,
+        "initials": "KYIV",
+        "alliance": "UkraineK",
+        "losses": -8700000,
+        "percent": -14.2,
+        "kingdom": 283,
+        "before": "61.7M",
+        "after": "53M"
+      },
+      {
+        "rank": 63,
+        "initials": "B13",
+        "alliance": "Babel13",
+        "losses": -7300000,
+        "percent": -7.1,
+        "kingdom": 283,
+        "before": "102.8M",
+        "after": "95.5M"
+      },
+      {
+        "rank": 64,
+        "initials": "Gx18",
+        "alliance": "Ravens",
+        "losses": -7100000,
+        "percent": -1.8,
+        "kingdom": 283,
+        "before": "394.5M",
+        "after": "387.4M"
+      },
+      {
+        "rank": 65,
+        "initials": "Asur",
+        "alliance": "Ausdauer",
+        "losses": -5400000,
+        "percent": -1.1,
+        "kingdom": 283,
+        "before": "471.8M",
+        "after": "466.4M"
+      },
+      {
+        "rank": 66,
+        "initials": "MASS",
+        "alliance": "Mass Effect",
+        "losses": -3100000,
+        "percent": -3.1,
+        "kingdom": 283,
+        "before": "100.8M",
+        "after": "97.7M"
+      },
+      {
+        "rank": 67,
+        "initials": "SiRa",
+        "alliance": "_Sira_",
+        "losses": -3000000,
+        "percent": -2.9,
+        "kingdom": 277,
+        "before": "106.4M",
+        "after": "103.4M"
+      },
+      {
+        "rank": 68,
+        "initials": "mdr",
+        "alliance": "まどろみ商会",
+        "losses": -2900000,
+        "percent": -0.7,
+        "kingdom": 283,
+        "before": "435.5M",
+        "after": "432.5M"
+      },
+      {
+        "rank": 69,
+        "initials": "Gud2",
+        "alliance": "Honey BADger",
+        "losses": -2800000,
+        "percent": -0.3,
+        "kingdom": 283,
+        "before": "1.1B",
+        "after": "1.1B"
+      },
+      {
+        "rank": 70,
+        "initials": "MMI",
+        "alliance": "MeMyselfAndI",
+        "losses": -2600000,
+        "percent": -9.1,
+        "kingdom": 283,
+        "before": "28.3M",
+        "after": "25.7M"
+      },
+      {
+        "rank": 71,
+        "initials": "GA67",
+        "alliance": "TheGreatAlliance",
+        "losses": -2500000,
+        "percent": -2.0,
+        "kingdom": 283,
+        "before": "125.2M",
+        "after": "122.8M"
+      },
+      {
+        "rank": 72,
+        "initials": "Gpa",
+        "alliance": "Peerless Blade",
+        "losses": -2300000,
+        "percent": -0.3,
+        "kingdom": 277,
+        "before": "725.3M",
+        "after": "723M"
+      },
+      {
+        "rank": 73,
+        "initials": "xDEc",
+        "alliance": "Пантера",
+        "losses": -2000000,
+        "percent": -0.4,
+        "kingdom": 277,
+        "before": "533.9M",
+        "after": "531.9M"
+      },
+      {
+        "rank": 74,
+        "initials": "JuL",
+        "alliance": "JusticeLeague",
+        "losses": -1700000,
+        "percent": -0.7,
+        "kingdom": 283,
+        "before": "234.7M",
+        "after": "233.1M"
+      },
+      {
+        "rank": 75,
+        "initials": "LMA",
+        "alliance": "leave me alone",
+        "losses": -1300000,
+        "percent": -2.2,
+        "kingdom": 277,
+        "before": "61.2M",
+        "after": "59.9M"
+      },
+      {
+        "rank": 76,
+        "initials": "MVS",
+        "alliance": "MEVIUS",
+        "losses": -1300000,
+        "percent": -0.5,
+        "kingdom": 283,
+        "before": "251.1M",
+        "after": "249.8M"
+      },
+      {
+        "rank": 77,
+        "initials": "THAI",
+        "alliance": "Thailand",
+        "losses": -1100000,
+        "percent": -0.3,
+        "kingdom": 283,
+        "before": "364M",
+        "after": "362.9M"
+      },
+      {
+        "rank": 78,
+        "initials": "DHP",
+        "alliance": "DrHOPE",
+        "losses": -716000,
+        "percent": -0.8,
+        "kingdom": 283,
+        "before": "92.1M",
+        "after": "91.3M"
+      },
+      {
+        "rank": 79,
+        "initials": "OUT",
+        "alliance": "OUTLAWS2026",
+        "losses": -105500,
+        "percent": -0.4,
+        "kingdom": 283,
+        "before": "27.6M",
+        "after": "27.5M"
+      },
+      {
+        "rank": 80,
+        "initials": "NTY",
+        "alliance": "Naughty",
+        "losses": -27300,
+        "percent": -0.0,
+        "kingdom": 283,
+        "before": "128.6M",
+        "after": "128.6M"
+      },
+      {
+        "rank": 81,
+        "initials": "GZLA",
+        "alliance": "国連ゴジラ対策本部",
+        "losses": -26700,
+        "percent": -0.0,
+        "kingdom": 283,
+        "before": "393.3M",
+        "after": "393.3M"
+      },
+      {
+        "rank": 82,
+        "initials": "Pww",
+        "alliance": "PrestigeWorldwide",
+        "losses": -21100,
+        "percent": -0.0,
+        "kingdom": 277,
+        "before": "288M",
+        "after": "288M"
+      },
+      {
+        "rank": 83,
+        "initials": "ForF",
+        "alliance": "ForFun",
+        "losses": -10900,
+        "percent": -0.0,
+        "kingdom": 283,
+        "before": "32.6M",
+        "after": "32.6M"
+      },
+      {
+        "rank": 84,
+        "initials": "WARZ",
+        "alliance": "WARZONE",
+        "losses": -9300,
+        "percent": -0.2,
+        "kingdom": 283,
+        "before": "4M",
+        "after": "4M"
+      },
+      {
+        "rank": 85,
+        "initials": "JFF",
+        "alliance": "Pitbull",
+        "losses": -5600,
+        "percent": -0.0,
+        "kingdom": 283,
+        "before": "263.7M",
+        "after": "263.7M"
+      }
+    ]
+  }
+]

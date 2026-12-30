@@ -15,7 +15,7 @@
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
     { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
     { file: "reino.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
-    { file: "contacto.html",            key: "navContact", titleKey: "pageContactTitle" }
+    { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" }
   ];
 
   /* ---------- Utilidades ---------- */
@@ -1446,6 +1446,40 @@
     }
   });
 
+  /* ---------- Barra superior oscura al salir del cover ---------- */
+  function shouldDarkTopbar(topbarBottom, coverBottom) {
+    return coverBottom <= 0 || coverBottom <= topbarBottom;
+  }
+
+  function initTopbarState() {
+    var topbar = document.querySelector(".topbar");
+    var cover = document.querySelector("#content.home-content, #content.subpage-content");
+    if (!topbar || !cover) return;
+
+    var scheduled = false;
+
+    function updateTopbarState() {
+      scheduled = false;
+      var topbarRect = topbar.getBoundingClientRect();
+      var coverRect = cover.getBoundingClientRect();
+      topbar.classList.toggle("topbar-dark", shouldDarkTopbar(topbarRect.bottom, coverRect.bottom));
+    }
+
+    function scheduleTopbarState() {
+      if (scheduled) return;
+      scheduled = true;
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(updateTopbarState);
+      } else {
+        updateTopbarState();
+      }
+    }
+
+    window.addEventListener("scroll", scheduleTopbarState, { passive: true });
+    window.addEventListener("resize", scheduleTopbarState);
+    updateTopbarState();
+  }
+
   /* ---------- Selector de idiomas (Menu desplegable de Bootstrap) ---------- */
   var langsBox = byId("langs");
   var sideLangsBox = byId("sideLangs");
@@ -1561,6 +1595,7 @@
   applyTitles();
   applyInfoContent();
   syncNavState();
+  initTopbarState();
   initHeroVideo();
   initCoverLightning();
   initTableScrollHints();

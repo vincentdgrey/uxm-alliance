@@ -1,7 +1,7 @@
 {
   "id": "rules",
   "order": 10,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Normas",
     "en": "Rules",
@@ -13,7 +13,8 @@
     "ru": "Правила",
     "zh": "规则",
     "tr": "Kurallar",
-    "pl": "Zasady"
+    "pl": "Zasady",
+    "uk": "Правила"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": [
     {
@@ -54,7 +57,8 @@
         "ru": "Правила для новых участников",
         "zh": "新成员规则",
         "tr": "Yeni üyeler için kurallar",
-        "pl": "Zasady dla nowych członków"
+        "pl": "Zasady dla nowych członków",
+        "uk": "Правила для нових учасників"
       },
       "items": {
         "es": [
@@ -122,6 +126,12 @@
           "Szczegóły zasad są dostępne w witrynie <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/normas-uxm.html'>Zasady UXM</a>.",
           "Fundamentalna zasada Królestwa brzmi: NIE kradnij ani nie łup na naszym Serwerze.",
           "Fundamentalne zasady Sojuszu to: Wesprzyj ziołami Sojusz, obejrzyj <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/video-tutoriales.html'>Samouczki wideo</a> i weź udział w Pojedynku Sojuszy co tydzień, kierując się <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/actividades-diarias.html'>Przewodnikiem Aktywności</a>."
+        ],
+        "uk": [
+          "Кожна нова людина має дотримуватися правил Королівства 277 і Альянсу UXM.",
+          "Деталі правил доступні на сайті <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/normas-uxm.html'>Правила UXM</a>.",
+          "Основне правило Королівства: НЕ кради й не грабуй на нашому Сервері.",
+          "Основні правила Альянсу: пожертвуй трави Альянсу, вивчай <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/video-tutoriales.html'>Відеоуроки</a> й виконуй Дуель Альянсу щотижня за <a target='_blank' href='https://vincentdgrey.github.io/uxm-alliance/pages/actividades-diarias.html'>Посібником з активностей</a>."
         ]
       }
     }

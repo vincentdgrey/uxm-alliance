@@ -1,7 +1,7 @@
 {
   "id": "onboarding",
   "order": 5,
-  "updated": "2026-11-18",
+  "updated": "2026-12-30",
   "title": {
     "es": "Onboarding",
     "en": "Onboarding",
@@ -13,7 +13,8 @@
     "ru": "Онбординг",
     "zh": "新手引导",
     "tr": "Onboarding",
-    "pl": "Onboarding"
+    "pl": "Onboarding",
+    "uk": "Початок гри"
   },
   "summary": {
     "es": "Bienvenida al nuevo jugador y normas principales de la Alianza UXM.",
@@ -26,7 +27,8 @@
     "ru": "Приветствие нового игрока и основные правила Альянса UXM.",
     "zh": "欢迎新玩家及UXM联盟的主要规则。",
     "tr": "Yeni oyuncuya hoş geldiniz ve UXM İttifakının ana kuralları.",
-    "pl": "Powitanie nowego gracza i główne zasady Sojuszu UXM."
+    "pl": "Powitanie nowego gracza i główne zasady Sojuszu UXM.",
+    "uk": "Вітання нового гравця та основні правила Альянсу UXM."
   },
   "keywords": {
     "es": [
@@ -138,6 +140,16 @@
       "zasady sojuszu",
       "akceptacja zasad",
       "R1"
+    ],
+    "uk": [
+      "онбординг",
+      "вітаємо",
+      "новий гравець",
+      "новачок",
+      "правила",
+      "правила альянсу",
+      "прийняти правила",
+      "R1"
     ]
   },
   "sections": [
@@ -153,7 +165,8 @@
         "ru": "Приветствие",
         "zh": "欢迎",
         "tr": "Hoş geldiniz",
-        "pl": "Powitanie"
+        "pl": "Powitanie",
+        "uk": "Вітання"
       },
       "paragraphs": {
         "es": [
@@ -199,6 +212,10 @@
         "pl": [
           "Cześć @Nowy Gracz!! Witamy w naszym Sojuszu UXM! Mamy nadzieję, że weźmiesz udział w naszych wydarzeniach i wyzwaniach Pojedynku Sojuszy.",
           "Każde Wydarzenie da Ci wystarczająco nagród, by postępować w grze. Nasze bonusy rozwoju (20% budowa, 15% badania i inne) sprawią, że będziesz szybko rosnąć."
+        ],
+        "uk": [
+          "Привіт, @Новий Гравець!! Ласкаво просимо до нашого Альянсу UXM! Сподіваємося, ти братимеш участь у наших подіях і викликах Дуелі Альянсу.",
+          "Кожна подія дасть тобі достатньо нагород для просування в грі. Наші бонуси зростання забезпечать швидке підвищення: 20% до будівництва, 15% до досліджень та інші."
         ]
       }
     },
@@ -214,7 +231,8 @@
         "ru": "Обновление правил Альянса",
         "zh": "联盟规则更新",
         "tr": "İttifak Kuralları Güncellemesi",
-        "pl": "Aktualizacja Zasad Sojuszu"
+        "pl": "Aktualizacja Zasad Sojuszu",
+        "uk": "Оновлення правил Альянсу"
       },
       "paragraphs": {
         "es": [
@@ -249,6 +267,9 @@
         ],
         "pl": [
           "Główne zasady Sojuszu:"
+        ],
+        "uk": [
+          "Основні правила Альянсу:"
         ]
       },
       "items": {
@@ -361,6 +382,16 @@
           "Kieruj się Przewodnikiem Codziennych Aktywności, aby oszczędzać zasoby i aktywować je w odpowiednim dniu: https://vincentdgrey.github.io/uxm-alliance/pages/actividades-diarias.html",
           "Wolno tworzyć Rally z wydarzeniem dnia, nie dłuższe niż 1 minuta. Zdobędziesz nagrodę za Rally, prezent od Sojuszu i nagrodę za wydarzenie.",
           "Wesprzyj ziołami każdego dnia, aby zwiększyć Badania Sojuszu; lider ustala trasę priorytetową dla szybkiego rozwoju."
+        ],
+        "uk": [
+          "Кожне ім'я «Doctor...» має бути змінене на унікальне (обов'язково), щоб нам правильно спілкуватися та ділитися.",
+          "Не кради в Королівстві 277. Щодня поширюються посилання на те, яке королівство ми грабуватимемо: https://youtu.be/dSniK89OYKk?si=5BhgIkoZlNzaHLyj",
+          "Якщо ти грабуватимеш чи крастимеш у когось із Королівства, за наявності доказів тебе самого будуть грабувати.",
+          "Навчися активувати щити щодня війни (субота): https://youtu.be/0InXLpMJIvg?si=9gmZsxN0xRmHiMsN",
+          "Навчися забирати солдатів зі Стіни щодня війни (субота): https://youtu.be/gq-YtFJryok?si=oL7LNUpXEJ_p-Jwa",
+          "Дотримуйся посібника щоденних активностей, щоб зберігати ресурси й активувати їх у правильний день: https://vincentdgrey.github.io/uxm-alliance/pages/actividades-diarias.html",
+          "Краще створювати рейди під подію дня, тривалістю не більше 1 хвилини. Ти отримаєш нагороду за рейд, подарунок Альянсу й нагороду за подію.",
+          "Щодня пожертвуй трави, щоб підвищувати дослідження Альянсу; лідер визначає маршрут пріоритетів для швидкого зростання."
         ]
       }
     },
@@ -376,7 +407,8 @@
         "ru": "Подтверждение и Поддержка",
         "zh": "确认与支持",
         "tr": "Onay ve Destek",
-        "pl": "Potwierdzenie iWsparcie"
+        "pl": "Potwierdzenie iWsparcie",
+        "uk": "Підтвердження та супровід"
       },
       "paragraphs": {
         "es": [
@@ -422,6 +454,10 @@
         "pl": [
           "Prosimy, daj nam znać, że akceptujesz i rozumiesz Zasady Sojuszu, abyśmy mogli zaktualizować Twoją pozycję do R1. 👍😉",
           "Jak zawsze, będziemy dostępni, aby wyjaśnić, jak się rozwijać, i pomóc Ci z pytaniami. 👍😉"
+        ],
+        "uk": [
+          "Будь ласка, нам потрібно, щоб ти повідомив, що приймаєш і розумієш Правила Альянсу, щоб ми могли оновити твою позицію до R1. 👍😉",
+          "Як завжди, ми будемо доступні, щоб пояснити, як покращитися, і допомогти з твоїми запитаннями. 👍😉"
         ]
       }
     }

@@ -79,7 +79,14 @@ contactFormFrameTitle:"UXM 联系表单",
         contactFormTitle:"Formularz kontaktowy",
         contactFormOpen:"Otwórz formularz w nowej karcie",
         contactFormFrameTitle:"Formularz kontaktowy UXM"
-      }
+      },
+    uk: {
+      pageContactTitle:"Контакти",
+      pageContactLead:"Напишіть нам, щоб поділитися враженнями або повідомити про розбій, і поділіться нашим каналом YouTube @VincentDantesGrey.",
+      contactFormTitle:"Контактна форма",
+      contactFormOpen:"Відкрити форму в новій вкладці",
+      contactFormFrameTitle:"Контактна форма UXM"
+    }
   };
 
   Object.keys(texts).forEach(function (lang) {

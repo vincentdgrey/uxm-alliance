@@ -189,7 +189,24 @@ pageTutorialsLead:"在游戏中生存并战斗的最佳视觉指南！",
         videoTutorialEvent4:"Wydarzenie Sojuszy Królestw, Zamieszanie w Królewskim Mieście Królestwa. Cel 150K Punktów Honoru, zdobywanych przez zajmowanie lub obronę plonów, wygrana lub strata żołnierzy również daje punkty w tym spokojnym sposobie podczas Zamieszania (piątek).",
         pageTutorialsTitle:"Samouczki wideo",
         pageTutorialsLead:"Najlepszy wizualny przewodnik, jak przetrwać w grze i odpowiadać ogniem!"
-      }
+      },
+    uk: {
+      tutorialLearningPriorityTitle:"Пріоритетне навчання",
+      tutorialTipsTitle:"Практична порада",
+      tutorialEventsTitle:"Події",
+      videoTutorialPriority1:"Прості кроки, щоб забрати солдатів зі Стіни нашого Святилища — найефективніший спосіб НЕ втрачати солдатів і НЕ давати очки ворогові у День війни (субота).",
+      videoTutorialPriority2:"Кроки, щоб купити й активувати щит на 24H або використати безкоштовні щити на 8H.",
+      videoTutorialPriority3:"Грабування Караванів і Секретних операцій інших Королівств та як уникати крадіжки ресурсів у нашому королівстві 277.",
+      videoTutorialTip1:"Запитуйте офіційну посаду Міністра в Королівському палаці: бонуси від 25% до 60% на прискорювачі, найважливіші з яких — Будівництво й Дослідження.",
+      videoTutorialTip2:"Надсилайте 1 караван за раз найсильнішим загоном: це зменшує втрати від грабежів; бажано надсилати каравани рідкості SSR або UR.",
+      videoTutorialTip3:"Субота — день Війни Королівств або Дуелей Альянсів: кроки, щоб перестрибнути в інше королівство й повернутися безкоштовно.",
+      videoTutorialEvent1:"Подія Альянсу «Злодій сиру» Lv.6. Мета для гравця — 225M шкоди; щонайменше 1 гравець має досягти 990M шкоди, щоб помножити нагороди в 10 разів (MVP 1).",
+      videoTutorialEvent2:"Подія королівств «Долина кристальних скупчень». Мета — видобути 150K кристалів: захоплюйте й видобувайте кристальні скупчення, а за кілька хвилин до кінця йдіть до Священної печери.",
+      videoTutorialEvent3:"Подія королівств: Війна Королівств за Королівське місто. Мета — 1.5M очок честі; її досягають, атакуючи або втрачаючи солдатів; у День війни (субота) потрібно багато пляшок енергії.",
+      videoTutorialEvent4:"Подія альянсів королівства: Заворушення за Королівське місто королівства. Мета — 150K очок честі; її досягають, захоплюючи або захищаючи врожаї: перемога чи втрата солдатів приносить очки мирним шляхом під час Заворушення міста (п'ятниця).",
+      pageTutorialsTitle:"Відеоуроки",
+      pageTutorialsLead:"Ваш найкращий візуальний посібник, щоб вижити в грі й дати бій!"
+    }
   };
 
   Object.keys(texts).forEach(function (lang) {

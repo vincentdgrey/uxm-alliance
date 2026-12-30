@@ -285,5 +285,31 @@ visitTitle:"访问我们的联盟",
       visitTitle:"Odwiedź nasz Sojusz",
       visitCounter:"Wizyty w tej przeglądarce: {n}",
       tableScrollHint:"Przesuń palcem w bok, aby zobaczyć wszystkie kolumny"
-    }
+    },
+  uk: {
+    name:"Українська",
+    now:"Зараз",
+    shard:"Скарби прихованих операцій, які вам потрібні",
+    rules:"Правила",
+    activities:"Активності",
+    tutorials:"Відеоуроки",
+    contact:"Щоб зв'язатися з нами, відвідайте канал із уроками",
+    menu:"Меню",
+    close:"Закрити меню",
+    language:"Мова",
+    copyright:"© 2026 UXM – Under Xtreme Madness Alliance",
+    youtube:"Канал YouTube",
+    navHome:"Головна",
+    navDaily:"Щоденні активності",
+    navKingdom:"Королівство",
+    navAlliance:"Альянс",
+    navRules:"Правила UXM",
+    navTutorials:"Відеоуроки",
+    navStrategy:"Стратегічна бібліотека",
+    navHeroUpgrade:"Покращення героя",
+    navContact:"Контакти",
+    visitTitle:"Відвідайте наш Альянс",
+    visitCounter:"Візитів у цьому браузері: {n}",
+    tableScrollHint:"Проведіть пальцем убік, щоб побачити всі стовпці"
+  }
 };

@@ -1,7 +1,7 @@
 {
   "id": "raven-upgrade",
   "order": 20,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Mejorar del Cuervo",
     "en": "Raven Upgrade",
@@ -13,7 +13,8 @@
     "ru": "Улучшение Вороны",
     "zh": "乌鸦升级",
     "tr": "Karga Yukseltme",
-    "pl": "Ulepszanie Kruka"
+    "pl": "Ulepszanie Kruka",
+    "uk": "Покращення ворона"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

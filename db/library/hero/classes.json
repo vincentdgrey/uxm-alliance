@@ -1,7 +1,7 @@
 {
   "id": "classes",
   "order": 40,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Clases",
     "en": "Classes",
@@ -13,7 +13,8 @@
     "ru": "Классы",
     "zh": "职业",
     "tr": "Sınıflar",
-    "pl": "Klasy"
+    "pl": "Klasy",
+    "uk": "Класи"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

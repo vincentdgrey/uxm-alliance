@@ -1,7 +1,7 @@
 {
   "id": "alliance-duel",
   "order": 40,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Duelo de Alianza",
     "en": "Alliance Duel",
@@ -13,7 +13,8 @@
     "ru": "Дуэль Альянсов",
     "zh": "联盟对决",
     "tr": "İttifak Düellosu",
-    "pl": "Pojedynek Sojuszy"
+    "pl": "Pojedynek Sojuszy",
+    "uk": "Дуель Альянсу"
   },
   "topics": [
     "alliance-duel/reserve.json",

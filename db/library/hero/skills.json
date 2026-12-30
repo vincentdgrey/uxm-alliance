@@ -1,7 +1,7 @@
 {
   "id": "skills",
   "order": 30,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Habilidades",
     "en": "Skills",
@@ -13,7 +13,8 @@
     "ru": "Навыки",
     "zh": "技能",
     "tr": "Yetenekler",
-    "pl": "Umiejętności"
+    "pl": "Umiejętności",
+    "uk": "Навички"
   },
   "summary": {
     "es": "",
@@ -26,7 +27,8 @@
     "ru": "",
     "zh": "",
     "tr": "",
-    "pl": ""
+    "pl": "",
+    "uk": ""
   },
   "keywords": {
     "es": [],
@@ -39,7 +41,8 @@
     "ru": [],
     "zh": [],
     "tr": [],
-    "pl": []
+    "pl": [],
+    "uk": []
   },
   "sections": []
 }

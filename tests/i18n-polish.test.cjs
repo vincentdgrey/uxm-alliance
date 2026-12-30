@@ -54,7 +54,7 @@ const pages = [
   "normas-uxm",
   "video-tutoriales",
   "estrategia",
-  "contacto",
+  "contact",
   "reino",
   "hero-upgrade",
   "index"

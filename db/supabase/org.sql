@@ -12,7 +12,7 @@ CREATE TABLE public.alliance_meta (
 );
 
 CREATE TABLE public.alliance_members (
-  alliance_id numeric DEFAULT '0'::numeric,
+  alliance_id numeric DEFAULT '50358851'::numeric,
   name text,
   updated_at timestamp without time zone,
   uuid uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -43,6 +43,8 @@ CREATE TABLE public.alliance_tech (
   player_id numeric,
   year numeric,
   no_week numeric,
+  week_code numeric,
+  points numeric,
   CONSTRAINT alliance_tech_pkey PRIMARY KEY (uuid),
   CONSTRAINT alliance_tech_player_id_fkey FOREIGN KEY (player_id) REFERENCES public.alliance_members(player_id)
 );

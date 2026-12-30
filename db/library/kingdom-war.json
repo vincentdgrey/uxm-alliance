@@ -1,7 +1,7 @@
 {
   "id": "kingdom-war",
   "order": 30,
-  "updated": "2026-11-17",
+  "updated": "2026-12-30",
   "title": {
     "es": "Guerra de Reinos",
     "en": "Kingdom War",
@@ -13,7 +13,8 @@
     "ru": "Война Королевств",
     "zh": "王国战争",
     "tr": "Krallık Savaşı",
-    "pl": "Wojna Królestw"
+    "pl": "Wojna Królestw",
+    "uk": "Війна Королівств"
   },
   "topics": [
     "kingdom-war/shields.json",
