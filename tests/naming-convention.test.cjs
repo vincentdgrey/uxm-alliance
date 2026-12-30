@@ -140,7 +140,7 @@ test("las clases HTML propias no usan el prefijo searchEngine en camelCase", () 
 
 test("las clases CSS del buscador usan el prefijo kebab-case search-engine", () => {
   /* Solo se revisan las clases: los identificadores DOM mantienen camelCase. */
-  for (const file of [cssFiles[3], "js/strategy.js", "js/app.js"]) {
+  for (const file of ["css/hero-upgrade.css", "js/strategy.js", "js/app.js"]) {
     const source = read(file);
     const classes = source.match(/class(?:Name)?\s*=\s*"([^"]*)"/g) || [];
     for (const attribute of classes) {
