@@ -171,6 +171,7 @@ button,
   padding: 10px 14px;
   background-color: transparent !important;   /* fondo transparente */
   backdrop-filter: none;
+  transition: background-color .2s var(--ease);
   pointer-events: none;                      /* el navbar no bloquea el contenido */
 }
 .topbar .container-fluid {
@@ -180,6 +181,7 @@ button,
   padding: 0;
   pointer-events: none;
 }
+.container-fluid button { background-color: transparent; }
 .topbar .nav-toggle,
 .topbar .topbar-brand,
 .topbar .nav-panel,
@@ -222,25 +224,43 @@ button,
   text-shadow: none;
 }
 
+/* Estado fijo oscuro cuando el cover toca la barra o deja de verse */
+.topbar.topbar-dark {
+  background-color: rgba(8, 47, 58, .9) !important;
+}
+.topbar.topbar-dark .topbar-brand {
+  color: #ccc;
+}
+.topbar.topbar-dark .topbar-brand:hover,
+.topbar.topbar-dark .topbar-brand:focus-visible {
+  color: #fff;
+}
+.topbar.topbar-dark.home-topbar .topbar-brand {
+  color: var(--hot);
+}
+.topbar.topbar-dark.home-topbar .topbar-brand:hover,
+.topbar.topbar-dark.home-topbar .topbar-brand:focus-visible {
+  color: #fff;
+}
+
 .nav-toggle {
   position: relative;
   z-index: 70;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 41px;
+  width: 38px;
   height: 38px;
   padding: 0;
   border: 0;
-  border-radius: var(--button-radius);
   cursor: pointer;
   transition: background-color .2s var(--ease);
-  /* background: transparent; */
-  background-color: #2266bb1f;
+  border-radius: 0px;
+  border: 1px solid transparent;
 }
 /* El fondo escarlata aparece al pasar el mouse solo con el menú cerrado. */
 body:not(.nav-open) .nav-toggle:hover {
-  background-color: var(--scarlet);
+  border: 1px solid var(--scarlet);
 }
 /* Con el menú desplegado el botón vuelve a su fondo transparente. */
 .nav-open .nav-toggle,
@@ -271,14 +291,14 @@ body:not(.nav-open) .nav-toggle:hover {
   box-shadow: var(--nav-uxm-shadow);
 }
 body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
-  /* background-color: var(--scarlet); */
+  /* background-color: #fff; */
   /* background: #ccc; */
 }
 .home-topbar .nav-toggle-bars i {
   background: var(--hot);
 }
 .nav-open .nav-toggle-bars i {
-  background: var(--scarlet);
+  /* background: var(--scarlet); */
 }
 .nav-open .nav-toggle-bars i:nth-child(1) {
   width: var(--nav-toggle-line-end);
@@ -605,6 +625,7 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
   }
   .nav-list a { transition: none; }
   .nav-panel, .nav-backdrop { transition: none; }
+  .topbar { transition: none; }
   .hero-scroll-wheel { animation: none; }
   .cover-lightning { display: none; }
 }
