@@ -1175,9 +1175,9 @@ test("las demas tareas repetidas no se consolidan", () => {
 
 /* ---------- Evento Asedio de No Muertos ---------- */
 
-test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el lunes", () => {
-  /* El lunes a las 12:00 el evento US ya esta declarado. */
-  const result = render(dayAt(1, 12, 0, 0));
+test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el martes", () => {
+  /* El martes a las 12:00 el evento US ya esta declarado en DAILY. */
+  const result = render(dayAt(2, 12, 0, 0));
 
   const events = dayBodies(result).map((body) => body.getAttribute("data-event"));
   assert.ok(events.includes("US"), "debe existir un cuerpo propio para el evento US");
@@ -1196,7 +1196,7 @@ test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el lunes", 
 });
 
 test("el evento Asedio de No Muertos separa sus grupos como los demas eventos", () => {
-  const result = render(dayAt(1, 12, 0, 0));
+  const result = render(dayAt(2, 12, 0, 0));
 
   const bodies = dayBodies(result);
   for (let i = 0; i < bodies.length; i++) {
@@ -1214,7 +1214,7 @@ test("el evento Asedio de No Muertos separa sus grupos como los demas eventos", 
 });
 
 test("la fila del evento Asedio de No Muertos muestra su codigo y su icono", () => {
-  const result = render(dayAt(1, 12, 0, 0));
+  const result = render(dayAt(2, 12, 0, 0));
 
   const row = rowByTaskCode(result, "UNDEAD");
   assert.ok(row, "debe existir la fila UNDEAD");
