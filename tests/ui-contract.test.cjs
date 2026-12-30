@@ -10,7 +10,7 @@ const pageI18n = {
   home: "js/i18n/index/i18n.js",
   daily: "js/i18n/daily-activities/i18n.js",
   kingdom: "js/i18n/reino/i18n.js",
-  rules: "js/i18n/normas-uxm/i18n.js",
+  rules: "js/i18n/rules/i18n.js",
   tutorials: "js/i18n/video-tutoriales/i18n.js",
   strategy: "js/i18n/strategy/i18n.js",
   contact: "js/i18n/contact/i18n.js"
@@ -54,7 +54,7 @@ test("la sección informativa incluye botones de YouTube, Normas UXM y Actividad
   const i18n = loadI18n("js/i18n.js", pageI18n.home);
   assert.match(js, /buildInfoButtons/);
   assert.match(js, /youtube\.com\/@VincentDantesGrey\/videos/);
-  assert.match(js, /normas-uxm\.html/);
+  assert.match(js, /rules\.html/);
   assert.match(js, /daily-activities\.html/);
   assert.doesNotMatch(js, /127\.0\.0\.1/);
   assert.equal(i18n.es.youtubeLabel, "YouTube");
@@ -263,7 +263,7 @@ test("todas las subpáginas usan el estándar de portada subpage-content", () =>
     { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
     { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
-    { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
+    { file: "pages/rules.html", theme: "subpage-rules", initial: "N" },
     { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
     { file: "pages/strategy.html", theme: "subpage-strategy", initial: "B" },
     { file: "pages/contact.html", theme: "subpage-contact", initial: "C" }
@@ -1718,7 +1718,7 @@ test("las introducciones de subpágina anuncian el contenido real de cada págin
 /* ---------- Normas UXM ---------- */
 
 test("los encabezados de las normas se traducen con claves propias", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.rules);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1738,7 +1738,7 @@ test("los encabezados de las normas se traducen con claves propias", () => {
 });
 
 test("cada bloque de las normas declara su clave de traducción", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
 
   assert.match(html, /<div class="kingdom-content">[\s\S]*?data-i18n-text="rulesKingdomK1"[\s\S]*?data-i18n-text="rulesKingdomK2"/);
   assert.match(html, /<div class="alliance-content">[\s\S]*?data-i18n-text="rulesAllianceA1"[\s\S]*?data-i18n-text="rulesAllianceA11"/);
@@ -1749,7 +1749,7 @@ test("cada bloque de las normas declara su clave de traducción", () => {
 });
 
 test("las reglas de la alianza se numeran de A1 a A11 sin repeticiones", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
 
   const labels = [...html.matchAll(/<dt>(A\d+)\.<\/dt>/g)].map((m) => m[1]);
   const expected = Array.from({ length: 11 }, (_, i) => `A${i + 1}`);
@@ -1759,7 +1759,7 @@ test("las reglas de la alianza se numeran de A1 a A11 sin repeticiones", () => {
 });
 
 test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enlaces", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
   const js = read("js/app.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.rules);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];

@@ -51,7 +51,7 @@ test("el polaco declara las mismas claves que el espanol", () => {
 
 const pages = [
   "daily-activities",
-  "normas-uxm",
+  "rules",
   "video-tutoriales",
   "strategy",
   "contact",

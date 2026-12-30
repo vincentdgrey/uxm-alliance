@@ -13,7 +13,7 @@ const pageIds = [
   "reino",
   "alliance",
   "hero-upgrade",
-  "normas-uxm",
+  "rules",
   "video-tutoriales",
   "strategy",
   "contact"
@@ -124,7 +124,7 @@ test("el ucraniano conserva los marcadores dinamicos en todas las paginas", () =
 /* ---------- Normas con enlaces ---------- */
 
 test("las reglas en ucraniano conservan los enlaces y su formato permitido", () => {
-  const uk = loadPage("normas-uxm", false).uk;
+  const uk = loadPage("rules", false).uk;
   assert.ok(uk.rulesAllianceA4.includes("href='https://youtube.com/shorts/gq-YtFJryok'"));
   assert.ok(uk.rulesAllianceA5.includes("href='https://www.youtube.com/shorts/0InXLpMJIvg'"));
   assert.ok(uk.rulesAllianceA6.includes("href='https://www.youtube.com/watch?v=wWOcYrf1R9c'"));

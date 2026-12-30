@@ -11,7 +11,7 @@ const htmlFiles = [
   "pages/daily-activities.html",
   "pages/reino.html",
   "pages/hero-upgrade.html",
-  "pages/normas-uxm.html",
+  "pages/rules.html",
   "pages/video-tutoriales.html",
   "pages/strategy.html",
   "pages/contact.html"

@@ -8,7 +8,7 @@
 
   /* ---------- Páginas del menú ---------- */
   var PAGES = [
-    { file: "normas-uxm.html",          key: "navRules",  titleKey: "pageRulesTitle" },
+    { file: "rules.html",          key: "navRules",  titleKey: "pageRulesTitle" },
     { file: "daily-activities.html", key: "navDaily",  titleKey: "pageDailyTitle" },
     { file: "alliance.html",             key: "navAlliance", titleKey: "pageAllianceTitle" },
     { file: "strategy.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
@@ -240,7 +240,7 @@
 
     var rulesButton = document.createElement("a");
     rulesButton.className = "btn-outline btn-info-rules";
-    rulesButton.href = withLang(pageUrl("normas-uxm.html"), LANG);
+    rulesButton.href = withLang(pageUrl("rules.html"), LANG);
     rulesButton.textContent = T.rulesLabel;
     container.appendChild(rulesButton);
 

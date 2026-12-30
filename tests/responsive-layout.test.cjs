@@ -264,7 +264,7 @@ test("la portada declara la metaetiqueta viewport con el ancho del dispositivo",
     "pages/hero-upgrade.html",
     "pages/strategy.html",
     "pages/video-tutoriales.html",
-    "pages/normas-uxm.html",
+    "pages/rules.html",
     "pages/contact.html"
   ];
   for (const page of pages) {
