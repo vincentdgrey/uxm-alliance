@@ -76,7 +76,7 @@ function render(nowMs) {
     document: doc,
     window: {
       I18N: null,
-      location: { pathname: "/pages/actividades-diarias.html", search: "" },
+      location: { pathname: "/pages/daily-activities.html", search: "" },
       setTimeout, clearTimeout
     },
     Date: class extends RealDate {
@@ -96,8 +96,8 @@ function render(nowMs) {
   vm.createContext(ctx);
 
   vm.runInContext(read("js/i18n.js"), ctx);
-  vm.runInContext(read("js/i18n/actividades-diarias/i18n.js"), ctx);
-  vm.runInContext(read("js/activities-daily.js"), ctx);
+  vm.runInContext(read("js/i18n/daily-activities/i18n.js"), ctx);
+  vm.runInContext(read("js/daily-activities.js"), ctx);
 
   return {
     lists: byId["ad-lists"],

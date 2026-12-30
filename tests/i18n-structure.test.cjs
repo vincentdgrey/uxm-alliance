@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const pages = [
   { id: "index", html: "index.html", script: "js/i18n/index/i18n.js", file: "js/i18n/index/i18n.js" },
-  { id: "actividades-diarias", html: "pages/actividades-diarias.html", script: "../js/i18n/actividades-diarias/i18n.js", file: "js/i18n/actividades-diarias/i18n.js" },
+  { id: "daily-activities", html: "pages/daily-activities.html", script: "../js/i18n/daily-activities/i18n.js", file: "js/i18n/daily-activities/i18n.js" },
   { id: "reino", html: "pages/reino.html", script: "../js/i18n/reino/i18n.js", file: "js/i18n/reino/i18n.js" },
   { id: "alliance", html: "pages/alliance.html", script: "../js/i18n/alliance/i18n.js", file: "js/i18n/alliance/i18n.js" },
   { id: "hero-upgrade", html: "pages/hero-upgrade.html", script: "../js/i18n/hero-upgrade/i18n.js", file: "js/i18n/hero-upgrade/i18n.js" },
@@ -65,7 +65,7 @@ test("los archivos i18n de pagina amplian window.I18N en los doce idiomas", () =
 });
 
 test("los codigos de actividades coinciden con ACTIVITY_CODE", () => {
-  const source = read("js/activities-daily.js");
+  const source = read("js/daily-activities.js");
   const match = source.match(/var ACTIVITY_CODE = (\[[\s\S]*?\n  \]);/);
   assert.ok(match, "debe existir ACTIVITY_CODE");
   const context = {};
@@ -73,7 +73,7 @@ test("los codigos de actividades coinciden con ACTIVITY_CODE", () => {
   vm.runInContext("var ACTIVITY_CODE = " + match[1], context);
   const rows = context.ACTIVITY_CODE;
 
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
   const canonicalCodes = Object.keys(i18n.es.adActivities);
   const expectedCodes = rows.map((row) => row.code);
 
@@ -90,8 +90,8 @@ test("los codigos de actividades coinciden con ACTIVITY_CODE", () => {
 });
 
 test("las traducciones pendientes de integrar en los datos son solo CHEESE7", () => {
-  const i18n = loadI18n("actividades-diarias");
-  const source = read("js/activities-daily.js");
+  const i18n = loadI18n("daily-activities");
+  const source = read("js/daily-activities.js");
   const match = source.match(/var ACTIVITY_CODE = (\[[\s\S]*?\n  \]);/);
   const context = {};
   vm.createContext(context);
@@ -106,7 +106,7 @@ test("las traducciones pendientes de integrar en los datos son solo CHEESE7", ()
 });
 
 test("los textos españoles manuales se conservan como fuente de traduccion", () => {
-  const activities = loadI18n("actividades-diarias").es.adActivities;
+  const activities = loadI18n("daily-activities").es.adActivities;
   const expected = {
     CON1SP: { objective: "Usa Aceleración de Construcción, Activa Ministerio Construcción", resource: "Acelerador Construcción" },
     TCH1SP: { objective: "Usa Aceleración de Investigación, Activa Ministerio Investigación", resource: "Acelerador Desarrollo" },
@@ -179,7 +179,7 @@ test("los textos españoles manuales se conservan como fuente de traduccion", ()
 });
 
 test("todas las traducciones de actividades cubren los codigos canonicos", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
   const canonicalCodes = Object.keys(i18n.es.adActivities);
   assert.ok(canonicalCodes.length > 0);
 
@@ -194,7 +194,7 @@ test("todas las traducciones de actividades cubren los codigos canonicos", () =>
 });
 
 test("los marcadores dinamicos se conservan en todas las traducciones", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
 
   for (const lang of languages) {
     const objective = i18n[lang].adActivities.DYSOLDIER.objective;

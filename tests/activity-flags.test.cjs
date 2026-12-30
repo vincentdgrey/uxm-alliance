@@ -100,7 +100,7 @@ function render(nowMs) {
     document: doc,
     window: {
       I18N: null,
-      location: { pathname: "/pages/actividades-diarias.html", search: "" },
+      location: { pathname: "/pages/daily-activities.html", search: "" },
       setTimeout, clearTimeout
     },
     Date: class extends RealDate {
@@ -120,8 +120,8 @@ function render(nowMs) {
   vm.createContext(ctx);
 
   vm.runInContext(read("js/i18n.js"), ctx);
-  vm.runInContext(read("js/i18n/actividades-diarias/i18n.js"), ctx);
-  vm.runInContext(read("js/activities-daily.js"), ctx);
+  vm.runInContext(read("js/i18n/daily-activities/i18n.js"), ctx);
+  vm.runInContext(read("js/daily-activities.js"), ctx);
 
   return {
     lists: byId["ad-lists"],
@@ -184,18 +184,18 @@ function fridayAt(hour, minute, second) {
 /* ---------- Estructura del CSS ---------- */
 
 test("la columna Contador de las tablas de Actividades usa padding de 6px vertical y 4px horizontal", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   assert.match(css, /\.ad-schedule td\.ad-time\s*\{[^}]*padding:\s*6px 4px/s);
 });
 
 test("el codigo obsoleto de indicadores ad-flag- ya no esta en el CSS", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   assert.ok(!/\.ad-flag-/.test(css), "no deben quedar selectores ad-flag-");
   assert.ok(!/uxm-ad-flag-/.test(css), "no deben quedar animaciones uxm-ad-flag-");
 });
 
 test("cada indicador flag declara su regla de estilo en la columna Tarea", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   /* Los fondos usan opacidad 30 (sufijo 30) y el texto contrasta con el
      fondo propio de cada indicador. */
@@ -218,7 +218,7 @@ test("cada indicador flag declara su regla de estilo en la columna Tarea", () =>
 });
 
 test("las reglas de flag no alcanzan a la columna Contador", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   for (const flag of ["a", "w", "i", "s"]) {
     const rules = css.match(new RegExp("ad-task-flag-" + flag + "[^\\{]*\\{[^}]*\\}", "g")) || [];
     for (const rule of rules) {
@@ -228,7 +228,7 @@ test("las reglas de flag no alcanzan a la columna Contador", () => {
 });
 
 test("cada indicador ani declara su regla en la columna Contador segun el estado", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /ad-state-countdown > td\.ad-time\.ad-counter-ani-a\s*\{[^}]*background-color:\s*#ffee00[^}]*color:\s*#8a0000/s);
   assert.match(css, /ad-state-progress > td\.ad-time\.ad-counter-ani-a\s*\{[^}]*background-color:\s*#8a0000[^}]*color:\s*#fffb00/s);
@@ -238,7 +238,7 @@ test("cada indicador ani declara su regla en la columna Contador segun el estado
 });
 
 test("las animaciones ani recorren los colores indicados y respetan movimiento reducido", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /@keyframes uxm-ad-counter-ani-a-countdown\s*\{[\S\s]*?#ffee00[\S\s]*?#ffee002f[\S\s]*?#9b0000/);
   assert.match(css, /@keyframes uxm-ad-counter-ani-a-progress\s*\{[\S\s]*?#8a0000[\S\s]*?#ff0000/);

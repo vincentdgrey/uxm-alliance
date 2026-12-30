@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const pageFiles = [
   "js/i18n/index/i18n.js",
-  "js/i18n/actividades-diarias/i18n.js",
+  "js/i18n/daily-activities/i18n.js",
   "js/i18n/normas-uxm/i18n.js",
   "js/i18n/video-tutoriales/i18n.js",
   "js/i18n/estrategia/i18n.js",

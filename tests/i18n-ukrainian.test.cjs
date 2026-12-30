@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const pageIds = [
   "index",
-  "actividades-diarias",
+  "daily-activities",
   "reino",
   "alliance",
   "hero-upgrade",
@@ -72,7 +72,7 @@ test("el bloque ucraniano propio de cada pagina declara todas las claves de es s
 /* ---------- Actividades diarias ---------- */
 
 test("el ucraniano mantiene el orden canonico de actividades, eventos, fases y encabezados", () => {
-  const i18n = loadPage("actividades-diarias");
+  const i18n = loadPage("daily-activities");
   assert.deepEqual(Object.keys(i18n.uk.adActivities), Object.keys(i18n.es.adActivities));
   assert.deepEqual(Object.keys(i18n.uk.adEvents), Object.keys(i18n.es.adEvents));
   assert.deepEqual(Object.keys(i18n.uk.adPhases), Object.keys(i18n.es.adPhases));
@@ -196,7 +196,7 @@ test("el ucraniano usa cirilico ucraniano y no contiene caracteres CJK, corrupto
   assert.notEqual(coreAndPages.uk.warCryMessage, coreAndPages.ru.warCryMessage);
   const alliance = loadPage("alliance");
   assert.notEqual(alliance.uk.pageAllianceLead, alliance.ru.pageAllianceLead);
-  const daily = loadPage("actividades-diarias");
+  const daily = loadPage("daily-activities");
   assert.notEqual(daily.uk.survivalMessage, daily.ru.survivalMessage);
 });
 

@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pageI18n = {
   home: "js/i18n/index/i18n.js",
-  daily: "js/i18n/actividades-diarias/i18n.js",
+  daily: "js/i18n/daily-activities/i18n.js",
   kingdom: "js/i18n/reino/i18n.js",
   rules: "js/i18n/normas-uxm/i18n.js",
   tutorials: "js/i18n/video-tutoriales/i18n.js",
@@ -55,7 +55,7 @@ test("la sección informativa incluye botones de YouTube, Normas UXM y Actividad
   assert.match(js, /buildInfoButtons/);
   assert.match(js, /youtube\.com\/@VincentDantesGrey\/videos/);
   assert.match(js, /normas-uxm\.html/);
-  assert.match(js, /actividades-diarias\.html/);
+  assert.match(js, /daily-activities\.html/);
   assert.doesNotMatch(js, /127\.0\.0\.1/);
   assert.equal(i18n.es.youtubeLabel, "YouTube");
   assert.equal(i18n.es.rulesLabel, "Normas UXM");
@@ -234,7 +234,7 @@ test("el banner de subpágina comparte estilo con el divisor y ocupa todo el anc
 });
 
 test("el banner de subpágina usa un contenedor dedicado fuera del bloque informativo", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const css = read("css/style.css");
   assert.match(html, /<section class="subpage-banner">\s*<h3 class="subtitle-info banner-subpage"/);
   assert.match(css, /\.subpage-banner \.banner-subpage\s*\{[^}]*margin:\s*0/s);
@@ -259,7 +259,7 @@ test("el título de subpágina usa el color gris claro solicitado", () => {
 
 test("todas las subpáginas usan el estándar de portada subpage-content", () => {
   const pages = [
-    { file: "pages/actividades-diarias.html", theme: "subpage-daily", initial: "A" },
+    { file: "pages/daily-activities.html", theme: "subpage-daily", initial: "A" },
     { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
     { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
@@ -345,16 +345,16 @@ test("los bloques informativos se centran solo con center-content y usan padding
 });
 
 test("actividades diarias incluye el calendario de batalla de supervivencia", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   assert.match(html, /<div class="battle-content">[\s\S]*?<table class="bs-schedule">[\s\S]*?<tbody id="bs-body"><\/tbody>[\s\S]*?<\/div>/);
   assert.match(html, /id="bs-tzinfo"/);
 });
 
 test("la subpagina carga un unico script propio y su hoja de estilos", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
 
-  assert.match(html, /<script src="\.\.\/js\/activities-daily\.js"><\/script>/);
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/activities-daily\.css">/);
+  assert.match(html, /<script src="\.\.\/js\/daily-activities\.js"><\/script>/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/daily-activities\.css">/);
 
   /* Los scripts reemplazados no deben volver a referenciarse. */
   assert.doesNotMatch(html, /battle-survival-schedule\.js/);
@@ -365,8 +365,8 @@ test("la subpagina carga un unico script propio y su hoja de estilos", () => {
   assert.doesNotMatch(html, /ACTIVITIES\s*=\s*\[/);
   assert.doesNotMatch(html, /<style/);
 
-  assert.ok(fs.existsSync(path.join(root, "js/activities-daily.js")));
-  assert.ok(fs.existsSync(path.join(root, "css/activities-daily.css")));
+  assert.ok(fs.existsSync(path.join(root, "js/daily-activities.js")));
+  assert.ok(fs.existsSync(path.join(root, "css/daily-activities.css")));
 });
 
 test("estrategia carga su hoja de estilos propia después de la compartida", () => {
@@ -385,18 +385,18 @@ test("los scripts de calendario sustituidos ya no existen", () => {
 });
 
 test("el script se carga despues de i18n y de app", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const dailyPos = html.indexOf('src="../js/activities-daily.js"');
+  const dailyPos = html.indexOf('src="../js/daily-activities.js"');
   assert.ok(i18nPos >= 0 && appPos >= 0 && dailyPos >= 0);
   assert.ok(i18nPos < appPos, "i18n.js debe cargarse antes que app.js");
-  assert.ok(appPos < dailyPos, "activities-daily.js debe cargarse despues de app.js");
+  assert.ok(appPos < dailyPos, "daily-activities.js debe cargarse despues de app.js");
 });
 
 test("los estilos del calendario viven en su propia hoja y no se inyectan", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El script ya no crea ni inyecta elementos de estilo. */
   assert.doesNotMatch(js, /var\s+CSS\s*=/);
@@ -415,15 +415,15 @@ test("los estilos del calendario viven en su propia hoja y no se inyectan", () =
 });
 
 test("el calendario no declara subtitulo propio", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   assert.doesNotMatch(html, /bs-subtitle/);
   assert.doesNotMatch(js, /bs-subtitle/);
 });
 
 test("las traducciones del calendario viven en el archivo i18n de actividades", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   const i18n = readI18n(pageI18n.daily);
   assert.doesNotMatch(html, /var I18N\s*=\s*\{/);
   assert.doesNotMatch(js, /var I18N\s*=\s*\{/);
@@ -441,7 +441,7 @@ test("las traducciones del calendario viven en el archivo i18n de actividades", 
 });
 
 test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18n = readI18n(pageI18n.daily);
 
   assert.match(html, /id="survivalMessage" data-i18n-text="survivalMessage"/);
@@ -455,7 +455,7 @@ test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos 
 });
 
 test("los titulos del duelo de alianzas muestran el reset local en formato YYYY.MM.DD HH:mm", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /function phaseTitle\(noday\)/);
   assert.match(js, /function resetTitle\(resetMs\)/);
@@ -474,7 +474,7 @@ test("los titulos del duelo de alianzas muestran el reset local en formato YYYY.
 });
 
 test("el titulo del duelo de alianzas alinea la fase a la izquierda y el reset a la derecha", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /\.ad-item-title \{[^}]*display:\s*flex/s);
   assert.match(css, /\.ad-item-title \{[^}]*align-items:\s*center/s);
@@ -486,8 +486,8 @@ test("el titulo del duelo de alianzas alinea la fase a la izquierda y el reset a
 });
 
 test("solo el contador de fase usa color propio y el titulo mantiene el gris claro", () => {
-  const css = read("css/activities-daily.css");
-  const js = read("js/activities-daily.js");
+  const css = read("css/daily-activities.css");
+  const js = read("js/daily-activities.js");
 
   assert.match(css, /\.ad-title-phase \{[^}]*text-align:\s*left/s);
   assert.match(css, /\.ad-countdown \{[^}]*color:\s*#ffffffad/s);
@@ -502,7 +502,7 @@ test("solo el contador de fase usa color propio y el titulo mantiene el gris cla
 });
 
 test("las dos tablas usan la fuente compartida del sitio y conservan las negritas", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   const styleCss = read("css/style.css");
 
   /* La fuente se sirve de forma local, sin depender de la red. */
@@ -528,8 +528,8 @@ test("las dos tablas usan la fuente compartida del sitio y conservan las negrita
 
 test("la tabla del calendario conserva el comportamiento responsivo original", () => {
   const css = read("css/style.css");
-  const dailyCss = read("css/activities-daily.css");
-  const js = read("js/activities-daily.js");
+  const dailyCss = read("css/daily-activities.css");
+  const js = read("js/daily-activities.js");
 
   assert.doesNotMatch(css, /\.battle-content \.bs-schedule\s*\{/);
   assert.doesNotMatch(dailyCss, /\.battle-content \.bs-schedule\s*\{/);
@@ -540,7 +540,7 @@ test("la tabla del calendario conserva el comportamiento responsivo original", (
 });
 
 test("el encabezado del cronograma de batalla se traduce en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const js = read("js/app.js");
   const i18n = readI18n(pageI18n.daily);
   assert.match(html, /data-i18n="scheduleBattleSurvival"/);
@@ -556,9 +556,9 @@ test("el encabezado del cronograma de batalla se traduce en todos los idiomas", 
 });
 
 test("actividades diarias incluye el calendario de duelo de alianzas sin informacion de zona horaria", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   assert.match(html, /<div class="duel-alliance-content">[\s\S]*?<div id="ad-lists" class="duel-alliance-table"><\/div>[\s\S]*?<\/div>/);
   assert.doesNotMatch(html, /id="ad-tzinfo"/);
@@ -567,7 +567,7 @@ test("actividades diarias incluye el calendario de duelo de alianzas sin informa
 });
 
 test("el duelo de alianzas vincula sus tareas con los horarios de battle survival", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /a && a\.codebs/);
   assert.match(js, /slotsByCodebs/);
@@ -584,7 +584,7 @@ test("el duelo de alianzas vincula sus tareas con los horarios de battle surviva
 });
 
 test("el contador del duelo de alianzas usa server_time con server_duration", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La hora propia del servidor tiene prioridad sobre el vinculo codebs. */
   assert.match(js, /function parseClock\(value\)/);
@@ -601,7 +601,7 @@ test("el contador del duelo de alianzas usa server_time con server_duration", ()
 });
 
 test("los datos de los cronogramas viven en el script unificado y no dependen de red", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.doesNotMatch(js, /\bfetch\s*\(/);
   assert.doesNotMatch(js, /XMLHttpRequest/);
@@ -617,7 +617,7 @@ test("los datos de los cronogramas viven en el script unificado y no dependen de
 });
 
 test("las variables de datos son la fuente de verdad y estan completas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   const readArray = (name) => {
     const start = js.indexOf("var " + name + " = [");
@@ -682,7 +682,7 @@ test("las variables de datos son la fuente de verdad y estan completas", () => {
 });
 
 test("los datos de los cronogramas mantienen su integridad referencial", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   const readArray = (name) => {
     const start = js.indexOf("var " + name + " = [");
@@ -757,7 +757,7 @@ test("los datos de los cronogramas mantienen su integridad referencial", () => {
 });
 
 test("los iconos de actividad admiten las extensiones png y webp", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const fs = require("node:fs");
   const path = require("node:path");
 
@@ -801,12 +801,12 @@ test("los iconos de actividad admiten las extensiones png y webp", () => {
 });
 
 test("los horarios de los datos siguen expresados en UTC-2", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   assert.match(js, /var SRC_TO_UTC_MS = 2 \* 3600 \* 1000/);
 });
 
 test("el encabezado y las tablas del duelo de alianzas se traducen en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   assert.match(html, /id="textAD" data-i18n="scheduleAllianceDuel"/);
@@ -851,8 +851,8 @@ test("los encabezados del duelo de alianzas tienen cinco columnas en los 12 idio
 });
 
 test("la tabla del duelo de alianzas usa cinco columnas con la imagen de la tarea", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Orden de las columnas: hora, icono, tarea, recurso, evento. */
   assert.match(js, /appendCell\(tr, timeTxt, "ad-time"\)/);
@@ -879,9 +879,9 @@ test("la tabla del duelo de alianzas usa cinco columnas con la imagen de la tare
 });
 
 test("los puntos se integran en la columna Tarea con la nota minima", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
-  const html = read("pages/actividades-diarias.html");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
+  const html = read("pages/daily-activities.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   /* Signo "+", un decimal y separador de miles "'" agregado al renderizar.
@@ -917,8 +917,8 @@ test("los puntos se integran en la columna Tarea con la nota minima", () => {
 });
 
 test("el grupo Battle Survival escribe la actividad en curso y las que quedan del dia", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Solo las actividades cuyo codigo empieza por BS se agregan. */
   assert.match(js, /var BS_CODE_PREFIX = "BS"/);
@@ -951,8 +951,8 @@ test("el grupo Battle Survival escribe la actividad en curso y las que quedan de
 });
 
 test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   /* La proxima SOLDIER se busca despues de la franja en curso, con una
@@ -1032,7 +1032,7 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
 });
 
 test("el encabezado y el separador del dia actual usan el verde de batalla", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   /* El dia actual pinta el encabezado y el separador con #1d6e12. */
   assert.match(css, /\.ad-item\.ad-today \.ad-schedule thead th \{[^}]*background:\s*#1d6e12[^}]*border-bottom-color:\s*#1d6e12/s);
@@ -1051,7 +1051,7 @@ test("el encabezado y el separador del dia actual usan el verde de batalla", () 
 });
 
 test("el grupo Battle Survival se separa con la clase de separador de eventos", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* El separador se asigna a la ultima fila de cada cuerpo que tiene
      otro grupo detras, de forma generica para todos los grupos. */
@@ -1061,8 +1061,8 @@ test("el grupo Battle Survival se separa con la clase de separador de eventos", 
 });
 
 test("el contador BS muestra la hora de termino y el restante en la columna Recurso", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El estado vinculado expone el tiempo restante de la duracion. */
   assert.match(js, /remainingSec: LINKED_DEFAULT_DURATION - elapsed/);
@@ -1098,8 +1098,8 @@ test("el contador BS muestra la hora de termino y el restante en la columna Recu
 });
 
 test("la hora de termino usa la clase propia y la bandera monocroma", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* La bandera monocroma hereda el color del nodo que la contiene. */
   assert.match(js, /var BS_FINISH_ICON = "⚑/);
@@ -1114,7 +1114,7 @@ test("la hora de termino usa la clase propia y la bandera monocroma", () => {
 });
 
 test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el contador", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La hora de inicio se formatea en HH:MM con la zona horaria del
      navegador, a partir del instante en UTC-2. */
@@ -1138,7 +1138,7 @@ test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el c
 });
 
 test("la tarea que se repite varias veces se muestra como una sola fila", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La actividad repetida se declara en el codigo y sus filas se consolidan
      al agrupar por evento. */
@@ -1156,8 +1156,8 @@ test("la tarea que se repite varias veces se muestra como una sola fila", () => 
 });
 
 test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   assert.match(js, /var BS_STAR = "★"/);
   assert.match(js, /function appendStars\(cell, text\)/);
@@ -1167,8 +1167,8 @@ test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
 });
 
 test("las tablas del duelo de alianzas comparten ancho y anchos de columna", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Todas las tablas reciben el mismo colgroup. */
   assert.match(js, /var AD_COLUMNS = \[/);
@@ -1202,8 +1202,8 @@ test("las tablas del duelo de alianzas comparten ancho y anchos de columna", () 
 });
 
 test("el duelo de alianzas agrupa por evento segun EVENT_CODE y muestra iconos de tarea", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El orden de los grupos lo define el valor view de EVENT_CODE. */
   assert.match(js, /var orderedEvents = EVENT_CODE\.slice\(\)\.sort\(function \(a, b\) \{/);
@@ -1232,7 +1232,7 @@ test("el duelo de alianzas agrupa por evento segun EVENT_CODE y muestra iconos d
 });
 
 test("los eventos de battle survival se traducen y los resaltados no dependen del idioma", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1255,7 +1255,7 @@ test("los eventos de battle survival se traducen y los resaltados no dependen de
 });
 
 test("los estilos manuales del titulo del duelo de alianzas se conservan", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   /* Valores definidos manualmente por el usuario. */
   assert.match(css, /\.ad-item-title \{[^}]*font-size:\s*1\.2rem/s);
@@ -1277,8 +1277,8 @@ test("el texto introductorio de actividades diarias explica el contenido de la p
 });
 
 test("el calendario no altera el titulo ni el idioma de la pagina", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   assert.doesNotMatch(html, /document\.title\s*=/);
   assert.doesNotMatch(html, /document\.documentElement\.lang\s*=/);
   assert.doesNotMatch(js, /document\.title\s*=/);
@@ -1287,7 +1287,7 @@ test("el calendario no altera el titulo ni el idioma de la pagina", () => {
 });
 
 test("los dos cronogramas comparten un unico temporizador", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const intervals = js.match(/setInterval\s*\(/g) || [];
   assert.equal(intervals.length, 1, "debe existir un solo setInterval");
   assert.match(js, /function initBattleSurvival\(\)/);
@@ -1926,7 +1926,7 @@ test("los estilos de los marcadores centran el boton y la lista de grupos", () =
 /* ---------- Traducciones de actividades, fases y eventos ---------- */
 
 test("las actividades, fases y eventos del duelo de alianzas se traducen en los 12 idiomas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1961,7 +1961,7 @@ test("las actividades, fases y eventos del duelo de alianzas se traducen en los 
 });
 
 test("el render del duelo de alianzas usa las traducciones con respaldo canonico en español", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* El ingles actua como respaldo antes de recurrir al texto canonico. */
   assert.match(js, /var T_EN = window\.I18N\[FALLBACK_LANG\] \|\| T/);
@@ -1981,7 +1981,7 @@ test("el render del duelo de alianzas usa las traducciones con respaldo canonico
 });
 
 test("las fases y los eventos se muestran traducidos en el duelo de alianzas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /return ph \? phaseText\(ph\) : NO_PHASE_TITLE/);
   assert.match(js, /var localized = T\.adEvents && T\.adEvents\[r\.event\]/);
@@ -1991,8 +1991,8 @@ test("las fases y los eventos se muestran traducidos en el duelo de alianzas", (
 /* ---------- Aviso de cierre inminente ---------- */
 
 test("el contador de la proxima actividad se avisa cuando falta una hora o menos", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* La ventana de aviso es de una hora. */
   assert.match(js, /var ALERT_WINDOW_SEC = 3600/);
@@ -2039,7 +2039,7 @@ test("el contador de la proxima actividad se avisa cuando falta una hora o menos
 
 /* ---------- Comportamiento dinamico del aviso ---------- */
 
-/* Minimal DOM para ejecutar js/activities-daily.js en un instante concreto.
+/* Minimal DOM para ejecutar js/daily-activities.js en un instante concreto.
    className y classList se mantienen sincronizados, como en el navegador. */
 function renderBattleSurvival(nowMs) {
   const vm = require("node:vm");
@@ -2096,7 +2096,7 @@ function renderBattleSurvival(nowMs) {
     document: doc,
     window: {
       I18N: null,
-      location: { pathname: "/pages/actividades-diarias.html", search: "" },
+      location: { pathname: "/pages/daily-activities.html", search: "" },
       setTimeout, clearTimeout
     },
     Date: class extends RealDate {
@@ -2113,7 +2113,7 @@ function renderBattleSurvival(nowMs) {
 
   vm.runInContext(read("js/i18n.js"), ctx);
   vm.runInContext(read(pageI18n.daily), ctx);
-  vm.runInContext(read("js/activities-daily.js"), ctx);
+  vm.runInContext(read("js/daily-activities.js"), ctx);
 
   const rows = [];
   (function walk(node) {

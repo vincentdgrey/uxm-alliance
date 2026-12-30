@@ -9,7 +9,7 @@
   /* ---------- Páginas del menú ---------- */
   var PAGES = [
     { file: "normas-uxm.html",          key: "navRules",  titleKey: "pageRulesTitle" },
-    { file: "actividades-diarias.html", key: "navDaily",  titleKey: "pageDailyTitle" },
+    { file: "daily-activities.html", key: "navDaily",  titleKey: "pageDailyTitle" },
     { file: "alliance.html",             key: "navAlliance", titleKey: "pageAllianceTitle" },
     { file: "estrategia.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
@@ -246,7 +246,7 @@
 
     var dailyButton = document.createElement("a");
     dailyButton.className = "btn-outline btn-info-rules";
-    dailyButton.href = withLang(pageUrl("actividades-diarias.html"), LANG);
+    dailyButton.href = withLang(pageUrl("daily-activities.html"), LANG);
     dailyButton.textContent = T.navDaily;
     container.appendChild(dailyButton);
   }

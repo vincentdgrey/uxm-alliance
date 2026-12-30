@@ -962,7 +962,7 @@ test("el icono del menu de la Alianza conserva sus tres lineas", () => {
 });
 
 test("las celdas de Actividades Diarias usan line-height 1.1", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /\.bs-schedule td\s*\{[^}]*line-height:\s*1\.1/s);
   assert.match(css, /\.ad-schedule td\s*\{[^}]*line-height:\s*1\.1/s);
