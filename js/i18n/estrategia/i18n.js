@@ -200,6 +200,24 @@ pageStrategyLead:"Taktyczne instrukcje, które pomogą Ci podczas wydarzeń i w 
         searchEngineTopicEmpty:"Ten temat nie ma jeszcze wczytanych informacji.",
         searchEngineTopicAll:"Zobacz cały temat",
         searchEngineUpdated:"Zaktualizowano:",
+    },
+    uk: {
+      pageStrategyTitle:"Стратегічна бібліотека",
+      pageStrategyLead:"Тактичні інструкції, які допоможуть вам на подіях і в плануванні зростання героїв.",
+      searchEngineTitle:"Пошук",
+      searchEngineTopicsLabel:"Теми:",
+      searchEngineSearchLabel:"Пошук у бібліотеці",
+      searchEngineSearchPlaceholder:"Введіть слово або фразу",
+      searchEngineClear:"Очистити пошук",
+      searchEngineTreeTitle:"Дерево тем",
+      searchEngineInitial:"Виберіть тему з дерева або введіть пошуковий запит, щоб побачити її інформацію.",
+      searchEngineLoading:"Завантаження бібліотеки…",
+      searchEngineLoadError:"Не вдалося завантажити інформаційну бібліотеку.",
+      searchEngineNoResults:"Немає інформації, що відповідає запиту.",
+      searchEngineResults:"Збіги: {count}",
+      searchEngineTopicEmpty:"Ця тема ще не має завантаженої інформації.",
+      searchEngineTopicAll:"Переглянути всю тему",
+      searchEngineUpdated:"Оновлено:"
     }
   };
 

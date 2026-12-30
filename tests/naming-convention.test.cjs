@@ -14,7 +14,7 @@ const htmlFiles = [
   "pages/normas-uxm.html",
   "pages/video-tutoriales.html",
   "pages/estrategia.html",
-  "pages/contacto.html"
+  "pages/contact.html"
 ];
 const cssFiles = [
   "css/style.css",

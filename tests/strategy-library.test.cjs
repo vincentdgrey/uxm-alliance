@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const readJson = (file) => JSON.parse(read(file));
 
-const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 const libraryRoot = path.join(root, "db/library");
 const groupFiles = fs
   .readdirSync(libraryRoot)
@@ -189,11 +189,11 @@ test("el render muestra la fecha de actualizacion como elemento time", () => {
   assert.match(js, /renderUpdated\(group, "search-engine-updated search-engine-tree-group-updated"\)/);
 });
 
-test("la etiqueta de la fecha de actualizacion esta traducida en los once idiomas", () => {
+test("la etiqueta de la fecha de actualizacion esta traducida en los doce idiomas", () => {
   const i18n = read("js/i18n/estrategia/i18n.js");
   const found = i18n.match(/searchEngineUpdated:"[^"]*"/g) || [];
 
-  assert.equal(found.length, 11, "searchEngineUpdated debe existir en los 11 idiomas");
+  assert.equal(found.length, 12, "searchEngineUpdated debe existir en los 12 idiomas");
 });
 
 test("la biblioteca strategies declara los estilos de la fecha", () => {
@@ -268,7 +268,7 @@ test("la localizacion admite cadenas y listas en los mapas por idioma", () => {
   assert.match(js, /return value\.map\(String\)/);
 });
 
-test("los textos de la biblioteca estan traducidos en los once idiomas", () => {
+test("los textos de la biblioteca estan traducidos en los doce idiomas", () => {
   const i18n = read("js/i18n/estrategia/i18n.js");
   const keys = [
     "searchEngineTitle",
@@ -287,7 +287,7 @@ test("los textos de la biblioteca estan traducidos en los once idiomas", () => {
 
   for (const key of keys) {
     const found = i18n.match(new RegExp(`${key}:"[^"]*"`, "g")) || [];
-    assert.equal(found.length, 11, `${key} debe existir en los 11 idiomas`);
+    assert.equal(found.length, 12, `${key} debe existir en los 12 idiomas`);
   }
 
   assert.match(i18n, /pageStrategyTitle:"Biblioteca Estratégica"/);

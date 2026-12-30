@@ -495,14 +495,14 @@ test("los encabezados de la mini tabla se traducen", async () => {
     ["Posición", "Jugador", "Rol", "Puntos de Duelo", "Donación", "Actividad", "Clase"]);
 });
 
-test("allianceWarriorsMessage y las columnas se traducen en los once idiomas", () => {
+test("allianceWarriorsMessage y las columnas se traducen en los doce idiomas", () => {
   const vm = require("node:vm");
   const context = { window: { I18N: {} } };
   vm.createContext(context);
   vm.runInContext(read("js/i18n/alliance/i18n.js"), context);
 
   const i18n = context.window.I18N;
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
   const columnKeys = [
     "allianceWarriorsColumnRank", "allianceWarriorsColumnPlayer", "allianceWarriorsColumnRole",
     "allianceWarriorsColumnClass", "allianceWarriorsColumnActivity",
@@ -1608,7 +1608,7 @@ test("la animacion de carga usa el SVG local y arranca en el HTML", () => {
     "debe existir media/ani/svg/working.svg");
 });
 
-test("allianceLoading esta traducida en los once idiomas", () => {
+test("allianceLoading esta traducida en los doce idiomas", () => {
   const vm = require("node:vm");
   const context = { window: { I18N: {} } };
   vm.createContext(context);
@@ -1616,7 +1616,7 @@ test("allianceLoading esta traducida en los once idiomas", () => {
   vm.runInContext(read("js/i18n/alliance/i18n.js"), context);
 
   const i18n = context.window.I18N;
-  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+  const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
   assert.equal(i18n.es.allianceLoading, "Cargando datos...");
   for (const lang of languages) {

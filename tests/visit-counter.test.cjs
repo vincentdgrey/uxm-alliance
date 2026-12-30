@@ -14,10 +14,10 @@ const htmlFiles = [
   "pages/normas-uxm.html",
   "pages/video-tutoriales.html",
   "pages/estrategia.html",
-  "pages/contacto.html"
+  "pages/contact.html"
 ];
 
-const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl"];
+const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
 test("todas las paginas incluyen el contador de visitas en el footer", () => {
   for (const file of htmlFiles) {
@@ -51,10 +51,10 @@ test("el contador se ubica en la columna central del footer, bajo el copyright",
   assert.match(css, /@media\s*\(max-width:\s*768px\)\s*\{[^@]*\.visit-counter\s*\{[^}]*grid-column:\s*1[^}]*grid-row:\s*auto/s);
 });
 
-test("el texto del contador esta traducido en los once idiomas", () => {
+test("el texto del contador esta traducido en los doce idiomas", () => {
   const i18n = read("js/i18n.js");
   const matches = i18n.match(/visitCounter:"[^"]+"/g) || [];
-  assert.equal(matches.length, 11);
+  assert.equal(matches.length, 12);
   for (const value of matches) {
     assert.match(value, /\{n\}/, value);
   }
