@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pageI18n = {
   home: "js/i18n/index/i18n.js",
   daily: "js/i18n/daily-activities/i18n.js",
-  kingdom: "js/i18n/reino/i18n.js",
+  kingdom: "js/i18n/kingdom/i18n.js",
   rules: "js/i18n/rules/i18n.js",
   tutorials: "js/i18n/video-tutoriales/i18n.js",
   strategy: "js/i18n/strategy/i18n.js",
@@ -260,7 +260,7 @@ test("el título de subpágina usa el color gris claro solicitado", () => {
 test("todas las subpáginas usan el estándar de portada subpage-content", () => {
   const pages = [
     { file: "pages/daily-activities.html", theme: "subpage-daily", initial: "A" },
-    { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
+    { file: "pages/kingdom.html", theme: "subpage-kingdom", initial: "R" },
     { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
     { file: "pages/rules.html", theme: "subpage-rules", initial: "N" },
@@ -2237,30 +2237,30 @@ test("solo los japones y los chinos contienen caracteres CJK", () => {
 /* ---------- Subpagina Reino ---------- */
 
 test("reino carga su hoja de estilos propia después de la compartida", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
   const sharedPos = html.indexOf('href="../css/style.css"');
-  const kingdomPos = html.indexOf('href="../css/reino.css"');
+  const kingdomPos = html.indexOf('href="../css/kingdom.css"');
 
   assert.ok(sharedPos >= 0 && kingdomPos >= 0);
-  assert.ok(sharedPos < kingdomPos, "reino.css debe cargarse después de style.css");
-  assert.ok(fs.existsSync(path.join(root, "css/reino.css")));
+  assert.ok(sharedPos < kingdomPos, "kingdom.css debe cargarse después de style.css");
+  assert.ok(fs.existsSync(path.join(root, "css/kingdom.css")));
 });
 
 test("reino carga su script despues de i18n y de app", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
-  const pagePos = html.indexOf('src="../js/i18n/reino/i18n.js"');
+  const pagePos = html.indexOf('src="../js/i18n/kingdom/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const kingdomPos = html.indexOf('src="../js/reino.js"');
+  const kingdomPos = html.indexOf('src="../js/kingdom.js"');
 
   assert.ok(i18nPos >= 0 && pagePos >= 0 && appPos >= 0 && kingdomPos >= 0);
   assert.ok(i18nPos < pagePos, "el i18n de la pagina debe cargarse antes");
   assert.ok(pagePos < appPos, "app.js debe cargarse despues del i18n de la pagina");
-  assert.ok(appPos < kingdomPos, "reino.js debe cargarse despues de app.js");
+  assert.ok(appPos < kingdomPos, "kingdom.js debe cargarse despues de app.js");
 });
 
 test("reino declara las tres secciones informativas del reino", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /id="textKingdomInfo"/);
   assert.match(html, /id="textKingdomWar"/);
@@ -2271,8 +2271,8 @@ test("reino declara las tres secciones informativas del reino", () => {
 });
 
 test("reino ya no declara las secciones de territorios, ubicacion y consejos", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom.js");
 
   for (const removed of [
     "textKingdomTerritories", "kingdomTerritoryMessage", "kingdomTerritoryEmpty",
@@ -2281,13 +2281,13 @@ test("reino ya no declara las secciones de territorios, ubicacion y consejos", (
     "kingdomAllianceCoords", "kingdomAllianceReference",
     "textKingdomTips", "kingdomTipsMessage", "kingdomTipsList", "kingdomTipsEmpty"
   ]) {
-    assert.ok(!html.includes(removed), "reino.html no debe declarar " + removed);
-    assert.ok(!js.includes(removed), "reino.js no debe usar " + removed);
+    assert.ok(!html.includes(removed), "kingdom.html no debe declarar " + removed);
+    assert.ok(!js.includes(removed), "kingdom.js no debe usar " + removed);
   }
 });
 
 test("la clasificacion de Guerra de Reinos ofrece selector de evento y filtro de reino", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /<select[^>]*id="kingdomWarEvent"/);
   assert.match(html, /<select[^>]*id="kingdomWarKingdomFilter"/);
@@ -2301,7 +2301,7 @@ test("la clasificacion de Guerra de Reinos ofrece selector de evento y filtro de
 });
 
 test("la tabla de clasificacion ordena las columnas por rango, reino, alianza, jugador y puntos", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   const order = ["kingdomWarThRank", "kingdomWarThKingdom", "kingdomWarThAlliance", "kingdomWarThPlayer", "kingdomWarThPoints"];
   const positions = order.map((id) => html.indexOf('id="' + id + '"'));
@@ -2313,16 +2313,16 @@ test("la tabla de clasificacion ordena las columnas por rango, reino, alianza, j
 });
 
 test("reino ya no ofrece el check de agrupacion por Reino", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom.js");
 
-  assert.ok(!html.includes("kingdomWarGroupKingdom"), "reino.html no debe declarar el check por Reino");
-  assert.ok(!js.includes("kingdomWarGroupKingdom"), "reino.js no debe usar el check por Reino");
-  assert.ok(!js.includes("GROUP_KINGDOM"), "reino.js no debe declarar la agrupacion por Reino");
+  assert.ok(!html.includes("kingdomWarGroupKingdom"), "kingdom.html no debe declarar el check por Reino");
+  assert.ok(!js.includes("kingdomWarGroupKingdom"), "kingdom.js no debe usar el check por Reino");
+  assert.ok(!js.includes("GROUP_KINGDOM"), "kingdom.js no debe declarar la agrupacion por Reino");
 });
 
 test("el filtro de reino ofrece ambos, oponente y nuestro reino", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /var FILTER_BOTH = "both"/);
   assert.match(js, /var FILTER_OPPONENT = "opponent"/);
@@ -2331,7 +2331,7 @@ test("el filtro de reino ofrece ambos, oponente y nuestro reino", () => {
 });
 
 test("la agrupacion por Alianza suma puntos y cuenta jugadores dentro de cada Reino", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /row\.kingdom \+ "\|" \+ row\.alliance/);
   assert.match(js, /index\[key\]\.points \+= row\.points/);
@@ -2340,7 +2340,7 @@ test("la agrupacion por Alianza suma puntos y cuenta jugadores dentro de cada Re
 });
 
 test("la clasificacion se carga desde db/kvk con un indice de eventos", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /var KVK_BASE = "\.\.\/db\/kvk\/"/);
   assert.match(js, /var KVK_INDEX = KVK_BASE \+ "index\.json"/);
@@ -2348,28 +2348,28 @@ test("la clasificacion se carga desde db/kvk con un indice de eventos", () => {
 });
 
 test("el plano 3D de la Ciudad Real se monta en su contenedor propio", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /<div class="kingdom-render" id="kingdomRender">/);
   assert.match(html, /id="kingdomRenderFallback"/);
   assert.match(html, /id="kingdomRenderDescription"/);
   assert.match(html, /id="kingdomRenderTop"/);
   assert.match(html, /id="kingdomRenderReset"/);
-  assert.ok(fs.existsSync(path.join(root, "js/reino-castle.js")));
+  assert.ok(fs.existsSync(path.join(root, "js/kingdom-castle.js")));
 });
 
 test("reino carga Three.js mediante import map y su modulo despues de app", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino-castle.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom-castle.js");
 
   const mapPos = html.indexOf('type="importmap"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const castlePos = html.indexOf('src="../js/reino-castle.js"');
+  const castlePos = html.indexOf('src="../js/kingdom-castle.js"');
 
   assert.ok(mapPos >= 0, "reino debe declarar un import map");
   assert.ok(castlePos >= 0, "reino debe cargar su modulo 3D");
   assert.ok(mapPos < castlePos, "el import map debe precede al modulo 3D");
-  assert.ok(appPos < castlePos, "reino-castle.js debe cargarse despues de app.js");
+  assert.ok(appPos < castlePos, "kingdom-castle.js debe cargarse despues de app.js");
 
   assert.match(html, /"three":\s*"https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\/build\/three\.module\.js"/);
   assert.match(html, /"three\/addons\/":\s*"https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\/examples\/jsm\/"/);
@@ -2380,7 +2380,7 @@ test("reino carga Three.js mediante import map y su modulo despues de app", () =
 });
 
 test("la Ciudad Real tiene cuatro torretas con la Torre Norte al noreste", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const towers = js.match(/\{ id: "(west|north|east|south)", labelKey: "kingdomTower\w+", x: -?\d+, z: -?\d+ \}/g) || [];
 
   assert.equal(towers.length, 4, "debe haber cuatro torres");
@@ -2391,7 +2391,7 @@ test("la Ciudad Real tiene cuatro torretas con la Torre Norte al noreste", () =>
 });
 
 test("los santuarios se configuran con variante, nivel y posicion", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const sanctuaries = js.match(/\{ id: "sanctuary-\w+", nameKey: "kingdomSanctuary\w+", variant: "(blue|white)", level: \d+, x: -?\d+, z: -?\d+ \}/g) || [];
 
   assert.ok(sanctuaries.length >= 2, "deben existir los santuarios de ejemplo");
@@ -2399,7 +2399,7 @@ test("los santuarios se configuran con variante, nivel y posicion", () => {
 });
 
 test("las torretas son cilindricas y el castillo no tiene muros", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const towerBlock = /function buildTower\(color\) \{([\s\S]*?)\n\}/.exec(js);
 
   assert.ok(towerBlock, "debe existir buildTower");
@@ -2414,7 +2414,7 @@ test("las torretas son cilindricas y el castillo no tiene muros", () => {
 });
 
 test("el terreno usa lodo central y cesped con veinte celdas por lado", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
 
   assert.match(js, /const GRASS_CELLS = 20;/);
   assert.match(js, /const GRASS_HALF = MUD_HALF \+ GRASS_CELLS \* CELL_SIZE;/);
@@ -2425,7 +2425,7 @@ test("el terreno usa lodo central y cesped con veinte celdas por lado", () => {
 });
 
 test("las vistas mantienen el norte hacia arriba", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
 
   assert.match(js, /const upTop = new THREE\.Vector3\(0, 0, -1\)/, "la vista superior orienta el norte arriba");
   assert.match(js, /const topPosition = new THREE\.Vector3\(0, 74, 0\.001\)/, "la vista superior es cenital");
@@ -2436,7 +2436,7 @@ test("las vistas mantienen el norte hacia arriba", () => {
 });
 
 test("la Ciudad Real tiene mas detalle que un bloque simple", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const castleBlock = /function buildCastle\(\) \{([\s\S]*?)\n\}\n/.exec(js);
 
   assert.ok(castleBlock, "debe existir buildCastle");
@@ -2493,7 +2493,7 @@ test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los doce id
   const i18n = read("js/i18n.js");
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
-  assert.match(js, /\{ file: "reino\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
+  assert.match(js, /\{ file: "kingdom\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
   assert.match(js, /\{ file: "strategy\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
 
   for (const language of languages) {

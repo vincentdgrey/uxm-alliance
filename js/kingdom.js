@@ -1,5 +1,5 @@
 /* Datos y renderizado de la subpagina Reino.
-   Dependencias: js/i18n.js, js/i18n/reino/i18n.js y js/app.js (deben cargarse antes). */
+   Dependencias: js/i18n.js, js/i18n/kingdom/i18n.js y js/app.js (deben cargarse antes). */
 (function () {
   "use strict";
 

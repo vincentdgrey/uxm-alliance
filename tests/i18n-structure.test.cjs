@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pages = [
   { id: "index", html: "index.html", script: "js/i18n/index/i18n.js", file: "js/i18n/index/i18n.js" },
   { id: "daily-activities", html: "pages/daily-activities.html", script: "../js/i18n/daily-activities/i18n.js", file: "js/i18n/daily-activities/i18n.js" },
-  { id: "reino", html: "pages/reino.html", script: "../js/i18n/reino/i18n.js", file: "js/i18n/reino/i18n.js" },
+  { id: "kingdom", html: "pages/kingdom.html", script: "../js/i18n/kingdom/i18n.js", file: "js/i18n/kingdom/i18n.js" },
   { id: "alliance", html: "pages/alliance.html", script: "../js/i18n/alliance/i18n.js", file: "js/i18n/alliance/i18n.js" },
   { id: "hero-upgrade", html: "pages/hero-upgrade.html", script: "../js/i18n/hero-upgrade/i18n.js", file: "js/i18n/hero-upgrade/i18n.js" },
   { id: "rules", html: "pages/rules.html", script: "../js/i18n/rules/i18n.js", file: "js/i18n/rules/i18n.js" },

@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pageIds = [
   "index",
   "daily-activities",
-  "reino",
+  "kingdom",
   "alliance",
   "hero-upgrade",
   "rules",

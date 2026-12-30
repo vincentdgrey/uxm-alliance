@@ -14,7 +14,7 @@
     { file: "strategy.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
     { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
-    { file: "reino.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
+    { file: "kingdom.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
     { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" }
   ];
 

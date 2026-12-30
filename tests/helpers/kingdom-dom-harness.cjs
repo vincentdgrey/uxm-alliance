@@ -1,4 +1,4 @@
-/* Arnés mínimo de DOM para ejercitar js/reino.js sin navegador.
+/* Arnés mínimo de DOM para ejercitar js/kingdom.js sin navegador.
    No forma parte del sitio: solo sirve para verificar el render. */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -109,8 +109,8 @@ function runScenario({
   vm.createContext(context);
 
   vm.runInContext(read("js/i18n.js"), context);
-  vm.runInContext(read("js/i18n/reino/i18n.js"), context);
-  vm.runInContext(read("js/reino.js"), context);
+  vm.runInContext(read("js/i18n/kingdom/i18n.js"), context);
+  vm.runInContext(read("js/kingdom.js"), context);
 
   /* La carga de datos es asincrona: se resuelve el microtask y se espera un turno. */
   return new Promise((resolve) => {

@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { runScenario, readRows } = require("./helpers/reino-dom-harness.cjs");
+const { runScenario, readRows } = require("./helpers/kingdom-dom-harness.cjs");
 
 const HEADERS = [
   "kingdomWarThRank", "kingdomWarThKingdom", "kingdomWarThAlliance",

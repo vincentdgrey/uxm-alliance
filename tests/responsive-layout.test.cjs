@@ -225,7 +225,7 @@ test("cada tabla con ancho minimo declara su contenedor de scroll", () => {
     { css: "css/daily-activities.css", wrap: ".bs-wrap", table: ".bs-schedule" },
     { css: "css/daily-activities.css", wrap: ".ad-wrap", table: ".ad-schedule" },
     { css: "css/alliance.css", wrap: ".alliance-table-wrap", table: ".alliance-table" },
-    { css: "css/reino.css", wrap: ".kingdom-table-wrap", table: ".kingdom-table" },
+    { css: "css/kingdom.css", wrap: ".kingdom-table-wrap", table: ".kingdom-table" },
     { css: "css/hero-upgrade.css", wrap: ".hero-upgrade-table-wrap", table: ".hero-upgrade-table" }
   ];
   for (const page of pages) {
@@ -236,7 +236,7 @@ test("cada tabla con ancho minimo declara su contenedor de scroll", () => {
 });
 
 test("el plano 3D no bloquea el desplazamiento vertical de la pagina", () => {
-  const css = read("css/reino.css");
+  const css = read("css/kingdom.css");
   const body = ruleBody(css, "\\.kingdom-render canvas");
   assert.doesNotMatch(body, /touch-action:\s*none/);
 });
@@ -248,7 +248,7 @@ test("los titulos de las fases del duelo de alianzas pueden repartirse en varias
 });
 
 test("el sitio no usa 100vw para el contenido, que desborda la barra de scroll", () => {
-  const files = ["css/style.css", "css/alliance.css", "css/reino.css", "css/hero-upgrade.css", "css/daily-activities.css", "css/strategy.css"];
+  const files = ["css/style.css", "css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css", "css/daily-activities.css", "css/strategy.css"];
   for (const file of files) {
     const css = read(file);
     assert.doesNotMatch(css, /width:\s*100vw/, file + " no debe declarar width: 100vw");
@@ -260,7 +260,7 @@ test("la portada declara la metaetiqueta viewport con el ancho del dispositivo",
     "index.html",
     "pages/daily-activities.html",
     "pages/alliance.html",
-    "pages/reino.html",
+    "pages/kingdom.html",
     "pages/hero-upgrade.html",
     "pages/strategy.html",
     "pages/video-tutoriales.html",

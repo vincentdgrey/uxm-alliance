@@ -8,7 +8,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const kvkDir = path.join(root, "db/kvk");
 
-/* Reproduce la logica de js/reino.js para verificar los resultados. */
+/* Reproduce la logica de js/kingdom.js para verificar los resultados. */
 function parseEventFile(file) {
   const match = /^kvk-(\d+)-(\d{6})\.json$/.exec(file || "");
   if (!match) return null;
@@ -196,7 +196,7 @@ test("sin agrupar se conservan todas las filas de la clasificacion personal", ()
 });
 
 test("el script del reino no inserta html desde los datos del evento", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   /* Los datos del evento solo se pintan con textContent.
      El unico innerHTML permitido es el que vacia un contenedor. */

@@ -55,7 +55,7 @@ const pages = [
   "video-tutoriales",
   "strategy",
   "contact",
-  "reino",
+  "kingdom",
   "hero-upgrade",
   "index"
 ];
@@ -114,7 +114,7 @@ test("la deteccion por navegador reconoce el polaco", () => {
 });
 
 test("el parametro lang admite el polaco", () => {
-  for (const file of ["js/app.js", "js/reino.js", "js/reino-castle.js", "js/daily-activities.js"]) {
+  for (const file of ["js/app.js", "js/kingdom.js", "js/kingdom-castle.js", "js/daily-activities.js"]) {
     const js = read(file);
     assert.match(js, /\[a-zA-Z\]\{2\}/, file + " acepta codigos de dos letras");
     assert.match(js, /window\.I18N\[/, file + " valida el idioma contra window.I18N");

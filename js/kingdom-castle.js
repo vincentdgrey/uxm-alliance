@@ -1,6 +1,6 @@
 /* Plano 3D interactivo de la Ciudad Real del Reino 277.
    Dependencias: Three.js (modulo), OrbitControls y CSS2DRenderer.
-   Se monta sobre el contenedor #kingdomRender de pages/reino.html. */
+   Se monta sobre el contenedor #kingdomRender de pages/kingdom.html. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";

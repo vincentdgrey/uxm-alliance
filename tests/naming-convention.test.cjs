@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const htmlFiles = [
   "index.html",
   "pages/daily-activities.html",
-  "pages/reino.html",
+  "pages/kingdom.html",
   "pages/hero-upgrade.html",
   "pages/rules.html",
   "pages/video-tutoriales.html",
@@ -19,7 +19,7 @@ const htmlFiles = [
 const cssFiles = [
   "css/style.css",
   "css/daily-activities.css",
-  "css/reino.css",
+  "css/kingdom.css",
   "css/hero-upgrade.css",
   "css/strategy.css"
 ];
@@ -27,8 +27,8 @@ const jsFiles = [
   "js/app.js",
   "js/i18n.js",
   "js/daily-activities.js",
-  "js/reino.js",
-  "js/reino-castle.js",
+  "js/kingdom.js",
+  "js/kingdom-castle.js",
   "js/hero-upgrade.js",
   "js/alliance-bonuses.js",
   "js/strategy.js",

@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const htmlFiles = [
   "index.html",
   "pages/daily-activities.html",
-  "pages/reino.html",
+  "pages/kingdom.html",
   "pages/rules.html",
   "pages/video-tutoriales.html",
   "pages/strategy.html",
