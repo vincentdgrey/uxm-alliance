@@ -15,7 +15,8 @@
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
     { file: "tutorials.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
     { file: "kingdom.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
-    { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" }
+    { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" },
+    { file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }
   ];
 
   /* ---------- Utilidades ---------- */

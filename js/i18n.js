@@ -25,6 +25,21 @@ navContact:"Contacto",
 visitTitle:"Visita nuestra Alianza",
         visitCounter:"Visitas en este navegador: {n}",
         tableScrollHint:"Desliza horizontalmente para ver todas las columnas",
+        navChronometer:"Chronometer",
+        chronometerCompleted:"COMPLETADO",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Personal",
+          opsSecAllianceHelp: "Ayuda OpsSec Alianza",
+          caravanRegular: "Caravana Regular",
+          caravanCommercial: "Caravana Comercial"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "Bono 50% Construcción",
+          bonus50Research: "Bono 50% Investigación",
+          bonus25Soldiers: "Bono 25% Soldados",
+          bonus100Production: "Bono 100% Producción",
+          bonus60Multiple: "Bono 60% Multiple"
+        }
   },
   en: {
 name:"English",
@@ -51,6 +66,21 @@ navContact:"Contact",
 visitTitle:"Visit our Alliance",
         visitCounter:"Visits on this browser: {n}",
         tableScrollHint:"Swipe sideways to see all columns",
+        navChronometer:"Chronometer",
+        chronometerCompleted:"COMPLETED",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Personal",
+          opsSecAllianceHelp: "OpsSec Alliance Help",
+          caravanRegular: "Regular Caravan",
+          caravanCommercial: "Commercial Caravan"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "50% Construction Bonus",
+          bonus50Research: "50% Research Bonus",
+          bonus25Soldiers: "25% Troop Bonus",
+          bonus100Production: "100% Production Bonus",
+          bonus60Multiple: "60% Multiple Bonus"
+        }
   },
   pt: {
 name:"Português",
@@ -77,6 +107,21 @@ navContact:"Contato",
 visitTitle:"Visite a nossa Aliança",
         visitCounter:"Visitas neste navegador: {n}",
         tableScrollHint:"Deslize horizontalmente para ver todas as colunas",
+        navChronometer:"Cronómetro",
+        chronometerCompleted:"CONCLUÍDO",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Pessoal",
+          opsSecAllianceHelp: "Ajuda OpsSec Aliança",
+          caravanRegular: "Caravana Regular",
+          caravanCommercial: "Caravana Comercial"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "Bónus 50% Construção",
+          bonus50Research: "Bónus 50% Investigação",
+          bonus25Soldiers: "Bónus 25% Soldados",
+          bonus100Production: "Bónus 100% Produção",
+          bonus60Multiple: "Bónus 60% Múltiplo"
+        }
   },
   it: {
 name:"Italiano",
@@ -103,6 +148,21 @@ navContact:"Contatti",
 visitTitle:"Visita la nostra Alleanza",
         visitCounter:"Visite in questo browser: {n}",
         tableScrollHint:"Scorri orizzontalmente per vedere tutte le colonne",
+        navChronometer:"Cronometro",
+        chronometerCompleted:"COMPLETATO",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Personale",
+          opsSecAllianceHelp: "Aiuto OpsSec Alleanza",
+          caravanRegular: "Carovana Regolare",
+          caravanCommercial: "Carovana Commerciale"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "Bonus 50% Costruzione",
+          bonus50Research: "Bonus 50% Ricerca",
+          bonus25Soldiers: "Bonus 25% Soldati",
+          bonus100Production: "Bonus 100% Produzione",
+          bonus60Multiple: "Bonus 60% Multiplo"
+        }
   },
   de: {
  name:"Deutsch",
@@ -129,6 +189,21 @@ visitTitle:"Visita la nostra Alleanza",
  visitTitle:"Besuche unsere Allianz",
         visitCounter:"Besuche in diesem Browser: {n}",
         tableScrollHint:"Horizontal wischen, um alle Spalten zu sehen",
+        navChronometer:"Chronometer",
+        chronometerCompleted:"ABGESCHLOSSEN",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Persönlich",
+          opsSecAllianceHelp: "OpsSec Allianzhilfe",
+          caravanRegular: "Normale Karawane",
+          caravanCommercial: "Handelskarawane"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "50% Bau-Bonus",
+          bonus50Research: "50% Forschungs-Bonus",
+          bonus25Soldiers: "25% Truppen-Bonus",
+          bonus100Production: "100% Produktions-Bonus",
+          bonus60Multiple: "60% Multi-Bonus"
+        }
   },
   fr: {
 name:"Français",
@@ -155,6 +230,21 @@ navContact:"Contact",
 visitTitle:"Visitez notre Alliance",
         visitCounter:"Visites sur ce navigateur : {n}",
         tableScrollHint:"Faites glisser horizontalement pour voir toutes les colonnes",
+        navChronometer:"Chronomètre",
+        chronometerCompleted:"TERMINÉ",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec Personnel",
+          opsSecAllianceHelp: "Aide OpsSec Alliance",
+          caravanRegular: "Caravane Régulière",
+          caravanCommercial: "Caravane Commerciale"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "Bonus 50% Construction",
+          bonus50Research: "Bonus 50% Recherche",
+          bonus25Soldiers: "Bonus 25% Soldats",
+          bonus100Production: "Bonus 100% Production",
+          bonus60Multiple: "Bonus 60% Multiple"
+        }
   },
   ja: {
 name:"日本語",
@@ -181,6 +271,21 @@ navContact:"お問い合わせ",
 visitTitle:"私たちの同盟を訪ねる",
         visitCounter:"このブラウザでの訪問回数: {n}",
         tableScrollHint:"横にスワイプするとすべての列を表示できます",
+        navChronometer:"クロノメーター",
+        chronometerCompleted:"完了",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec 個人",
+          opsSecAllianceHelp: "OpsSec 同盟支援",
+          caravanRegular: "通常キャラバン",
+          caravanCommercial: "交易キャラバン"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "ボーナス 50% 建設",
+          bonus50Research: "ボーナス 50% 研究",
+          bonus25Soldiers: "ボーナス 25% 兵士",
+          bonus100Production: "ボーナス 100% 生産",
+          bonus60Multiple: "ボーナス 60% 複合"
+        }
   },
   ru: {
 name:"Русский",
@@ -207,6 +312,21 @@ navContact:"Контакты",
 visitTitle:"Посетите наш Альянс",
         visitCounter:"Визитов в этом браузере: {n}",
         tableScrollHint:"Проведите пальцем в сторону, чтобы увидеть все столбцы",
+        navChronometer:"Хронометр",
+        chronometerCompleted:"ЗАВЕРШЕНО",
+        chronometerTimerReasons: {
+          opsSecPersonal: "Личная ОпсСек",
+          opsSecAllianceHelp: "Помощь альянсу ОпсСек",
+          caravanRegular: "Обычный караван",
+          caravanCommercial: "Торговый караван"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "Бонус 50% к строительству",
+          bonus50Research: "Бонус 50% к исследованиям",
+          bonus25Soldiers: "Бонус 25% к солдатам",
+          bonus100Production: "Бонус 100% к производству",
+          bonus60Multiple: "Бонус 60% ко всему"
+        }
   },
   zh: {
 name:"中文",
@@ -233,6 +353,21 @@ navContact:"联系我们",
 visitTitle:"访问我们的联盟",
         visitCounter:"此浏览器访问次数：{n}",
         tableScrollHint:"左右滑动以查看所有列",
+        navChronometer:"计时器",
+        chronometerCompleted:"已完成",
+        chronometerTimerReasons: {
+          opsSecPersonal: "OpsSec 个人",
+          opsSecAllianceHelp: "OpsSec 联盟援助",
+          caravanRegular: "普通商队",
+          caravanCommercial: "商业商队"
+        },
+        chronometerAlarmReasons: {
+          bonus50Construction: "50% 建造加成",
+          bonus50Research: "50% 研究加成",
+          bonus25Soldiers: "25% 士兵加成",
+          bonus100Production: "100% 生产加成",
+          bonus60Multiple: "60% 多重加成"
+        }
   },
   tr: {
       name:"Türkçe",
@@ -258,7 +393,22 @@ visitTitle:"访问我们的联盟",
       navContact:"İletişim",
       visitTitle:"İttifakımızı Ziyaret Edin",
       visitCounter:"Bu tarayıcıdaki ziyaretler: {n}",
-      tableScrollHint:"Tüm sütunları görmek için yatay kaydırın"
+      tableScrollHint:"Tüm sütunları görmek için yatay kaydırın",
+      navChronometer:"Kronometre",
+      chronometerCompleted:"TAMAMLANDI",
+      chronometerTimerReasons: {
+        opsSecPersonal: "OpsSec Kişisel",
+        opsSecAllianceHelp: "OpsSec İttifak Yardımı",
+        caravanRegular: "Normal Kervan",
+        caravanCommercial: "Ticari Kervan"
+      },
+      chronometerAlarmReasons: {
+        bonus50Construction: "50% İnşaat Bonusu",
+        bonus50Research: "50% Araştırma Bonusu",
+        bonus25Soldiers: "25% Asker Bonusu",
+        bonus100Production: "100% Üretim Bonusu",
+        bonus60Multiple: "60% Çoklu Bonus"
+      }
     },
   pl: {
       name:"Polski",
@@ -284,7 +434,22 @@ visitTitle:"访问我们的联盟",
       navContact:"Kontakt",
       visitTitle:"Odwiedź nasz Sojusz",
       visitCounter:"Wizyty w tej przeglądarce: {n}",
-      tableScrollHint:"Przesuń palcem w bok, aby zobaczyć wszystkie kolumny"
+      tableScrollHint:"Przesuń palcem w bok, aby zobaczyć wszystkie kolumny",
+      navChronometer:"Chronometr",
+      chronometerCompleted:"UKOŃCZONO",
+      chronometerTimerReasons: {
+        opsSecPersonal: "OpsSec Osobiste",
+        opsSecAllianceHelp: "Pomoc OpsSec dla Sojuszu",
+        caravanRegular: "Zwykła Karawana",
+        caravanCommercial: "Karawana Handlowa"
+      },
+      chronometerAlarmReasons: {
+        bonus50Construction: "Bonus 50% Budowa",
+        bonus50Research: "Bonus 50% Badania",
+        bonus25Soldiers: "Bonus 25% Żołnierze",
+        bonus100Production: "Bonus 100% Produkcja",
+        bonus60Multiple: "Bonus 60% Wielokrotny"
+      }
     },
   uk: {
     name:"Українська",
@@ -310,6 +475,21 @@ visitTitle:"访问我们的联盟",
     navContact:"Контакти",
     visitTitle:"Відвідайте наш Альянс",
     visitCounter:"Візитів у цьому браузері: {n}",
-    tableScrollHint:"Проведіть пальцем убік, щоб побачити всі стовпці"
+    tableScrollHint:"Проведіть пальцем убік, щоб побачити всі стовпці",
+    navChronometer:"Хронометр",
+    chronometerCompleted:"ВИКОНАНО",
+    chronometerTimerReasons: {
+      opsSecPersonal: "ОпСек особиста",
+      opsSecAllianceHelp: "Допомога альянсу ОпСек",
+      caravanRegular: "Звичайний караван",
+      caravanCommercial: "Торговий караван"
+    },
+    chronometerAlarmReasons: {
+      bonus50Construction: "Бонус 50% до будівництва",
+      bonus50Research: "Бонус 50% до досліджень",
+      bonus25Soldiers: "Бонус 25% до солдатів",
+      bonus100Production: "Бонус 100% до виробництва",
+      bonus60Multiple: "Бонус 60% множинний"
+    }
   }
 };
