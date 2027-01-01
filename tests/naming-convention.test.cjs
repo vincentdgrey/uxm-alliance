@@ -32,7 +32,8 @@ const jsFiles = [
   "js/hero-upgrade.js",
   "js/alliance-bonuses.js",
   "js/strategy.js",
-  "js/tutorials.js"
+  "js/tutorials.js",
+  "js/visit-tracker.js"
 ];
 
 /* Identificadores tecnicos heredados que ya no deben reaparecer.
