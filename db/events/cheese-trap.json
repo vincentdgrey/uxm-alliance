@@ -1,0 +1,177 @@
+{
+  "event": "Cheese Trap",
+  "rewards_alliance":["Gearstone","Exp","Herbs"],
+  "rewards_personal":["Accel","Diamonds","Gearstone"],
+  "alliance_damage": {
+    "L1": [
+      { "phase": 1, "damage": 1,          "rewards": [106, 39600, 53460] },
+      { "phase": 2, "damage": 20000000,   "rewards": [112, 106000, 153000] },
+      { "phase": 3, "damage": 40000000,   "rewards": [118, 184000, 262000] },
+      { "phase": 4, "damage": 60000000,   "rewards": [124, 271000, 350000] },
+      { "phase": 5, "damage": 100000000,  "rewards": [130, 374000, 438000] }
+    ],
+    "L2": [
+      { "phase": 1, "damage": 1,          "rewards": [112, 64350, 87120] },
+      { "phase": 2, "damage": 75000000,   "rewards": [124, 164000, 186000] },
+      { "phase": 3, "damage": 150000000,  "rewards": [136, 316000, 390000] },
+      { "phase": 4, "damage": 225000000,  "rewards": [148, 512000, 547000] },
+      { "phase": 5, "damage": 375000000,  "rewards": [160, 705000, 684000] }
+    ],
+    "L3": [
+      { "phase": 1, "damage": 1,          "rewards": [118, 163000, 150000] },
+      { "phase": 2, "damage": 230000000,  "rewards": [136, 359000, 301000] },
+      { "phase": 3, "damage": 460000000,  "rewards": [154, 595000, 451000] },
+      { "phase": 4, "damage": 690000000,  "rewards": [172, 874000, 657000] },
+      { "phase": 5, "damage": 1150000000, "rewards": [190, 1100000, 821000] }
+    ],
+    "L4": [
+      { "phase": 1, "damage": 1,          "rewards": [124, 265000, 171000] },
+      { "phase": 2, "damage": 560000000,  "rewards": [148, 558000, 343000] },
+      { "phase": 3, "damage": 1120000000, "rewards": [172, 923000, 513000] },
+      { "phase": 4, "damage": 1680000000, "rewards": [196, 1300000, 684000] },
+      { "phase": 5, "damage": 2800000000, "rewards": [220, 1700000, 924000] }
+    ],
+    "L5": [
+      { "phase": 1, "damage": 1,          "rewards": [130, 412000, 185000] },
+      { "phase": 2, "damage": 1500000000, "rewards": [160, 1000000, 383000] },
+      { "phase": 3, "damage": 3000000000, "rewards": [190, 1700000, 616000] },
+      { "phase": 4, "damage": 4500000000, "rewards": [220, 2800000, 876000] },
+      { "phase": 5, "damage": 7500000000, "rewards": [250, 4300000, 1100000] }
+    ],
+    "L6": [
+      { "phase": 1, "damage": 1,           "rewards": [136, 892000, 226000] },
+      { "phase": 2, "damage": 3200000000,  "rewards": [172, 1800000, 479000] },
+      { "phase": 3, "damage": 6400000000,  "rewards": [208, 2800000, 719000] },
+      { "phase": 4, "damage": 9600000000,  "rewards": [244, 3900000, 985000] },
+      { "phase": 5, "damage": 16000000000, "rewards": [280, 5000000, 1200000] }
+    ],
+    "L7": [
+      { "phase": 1, "damage": 1,           "rewards": [142, 1000000, 260000] },
+      { "phase": 2, "damage": 5500000000,  "rewards": [184, 2100000, 520000] },
+      { "phase": 3, "damage": 11000000000, "rewards": [226, 3200000, 801000] },
+      { "phase": 4, "damage": 16500000000, "rewards": [268, 4400000, 1100000] },
+      { "phase": 5, "damage": 27500000000, "rewards": [310, 5800000, 1400000] }
+    ],
+    "L8": [
+      { "phase": 1, "damage": 1,           "rewards": [148, 1300000, 294000] },
+      { "phase": 2, "damage": 8800000000,  "rewards": [196, 2700000, 602000] },
+      { "phase": 3, "damage": 17600000000, "rewards": [244, 4200000, 903000] },
+      { "phase": 4, "damage": 26400000000, "rewards": [292, 5900000, 1300000] },
+      { "phase": 5, "damage": 44000000000, "rewards": [340, 7700000, 1600000] }
+    ],
+    "L9": [
+      { "phase": 1, "damage": 1,           "rewards": [154, 1700000, 336000] },
+      { "phase": 2, "damage": 14000000000, "rewards": [208, 3400000, 670000] },
+      { "phase": 3, "damage": 28000000000, "rewards": [262, 5200000, 1000000] },
+      { "phase": 4, "damage": 42000000000, "rewards": [316, 6900000, 1400000] },
+      { "phase": 5, "damage": 70000000000, "rewards": [370, 8800000, 1700000] }
+    ],
+    "L10": [
+      { "phase": 1, "damage": 1,            "rewards": [160, 1900000, 355000] },
+      { "phase": 2, "damage": 20000000000,  "rewards": [220, 3800000, 712000] },
+      { "phase": 3, "damage": 40000000000,  "rewards": [280, 5800000, 1100000] },
+      { "phase": 4, "damage": 60000000000,  "rewards": [340, 7800000, 1500000] },
+      { "phase": 5, "damage": 100000000000, "rewards": [400, 9900000, 1800000] }
+    ],
+    "L11": [
+      { "phase": 1, "damage": 1,            "rewards": [165, 1900000, 380000] },
+      { "phase": 2, "damage": 34560000000,  "rewards": [232, 3900000, 760000] },
+      { "phase": 3, "damage": 69120000000,  "rewards": [299, 5900000, 1100000] },
+      { "phase": 4, "damage": 103680000000, "rewards": [365, 8100000, 1500000] },
+      { "phase": 5, "damage": 172800000000, "rewards": [430, 10200000, 1900000] }
+    ],
+    "L12": [
+      { "phase": 1, "damage": 1,            "rewards": [172, 2000000, 390000] },
+      { "phase": 2, "damage": 66000000000,  "rewards": [245, 4100000, 780000] },
+      { "phase": 3, "damage": 132000000000, "rewards": [315, 6300000, 1200000] },
+      { "phase": 4, "damage": 198000000000, "rewards": [390, 8400000, 1600000] },
+      { "phase": 5, "damage": 330000000000, "rewards": [460, 10600000, 2000000] }
+    ]
+  },
+  "personal_damage": {
+    "L1": [
+      { "phase": 1, "damage": 1,       "rewards": [3, 45, 200] },
+      { "phase": 2, "damage": 1000000, "rewards": [5, 55, 340] },
+      { "phase": 3, "damage": 2000000, "rewards": [8, 60, 480] },
+      { "phase": 4, "damage": 3000000, "rewards": [10, 70, 560] },
+      { "phase": 5, "damage": 5000000, "rewards": [11, 75, 640] }
+    ],
+    "L2": [
+      { "phase": 1, "damage": 1,        "rewards": [7, 50, 240] },
+      { "phase": 2, "damage": 2400000,  "rewards": [11, 60, 400] },
+      { "phase": 3, "damage": 4800000,  "rewards": [16, 70, 560] },
+      { "phase": 4, "damage": 7200000,  "rewards": [19, 80, 650] },
+      { "phase": 5, "damage": 12000000, "rewards": [21, 90, 740] }
+    ],
+    "L3": [
+      { "phase": 1, "damage": 1,        "rewards": [11, 50, 280] },
+      { "phase": 2, "damage": 5500000,  "rewards": [17, 65, 460] },
+      { "phase": 3, "damage": 11000000, "rewards": [24, 80, 640] },
+      { "phase": 4, "damage": 16500000, "rewards": [28, 95, 740] },
+      { "phase": 5, "damage": 27500000, "rewards": [31, 105, 840] }
+    ],
+    "L4": [
+      { "phase": 1, "damage": 1,        "rewards": [15, 55, 320] },
+      { "phase": 2, "damage": 9500000,  "rewards": [23, 70, 520] },
+      { "phase": 3, "damage": 19000000, "rewards": [32, 90, 720] },
+      { "phase": 4, "damage": 28500000, "rewards": [37, 105, 830] },
+      { "phase": 5, "damage": 47500000, "rewards": [41, 120, 940] }
+    ],
+    "L5": [
+      { "phase": 1, "damage": 1,         "rewards": [19, 55, 360] },
+      { "phase": 2, "damage": 22000000,  "rewards": [29, 75, 580] },
+      { "phase": 3, "damage": 44000000,  "rewards": [40, 95, 800] },
+      { "phase": 4, "damage": 66000000,  "rewards": [46, 115, 920] },
+      { "phase": 5, "damage": 110000000, "rewards": [51, 135, 1040] }
+    ],
+    "L6": [
+      { "phase": 1, "damage": 1,         "rewards": [23, 60, 400] },
+      { "phase": 2, "damage": 45000000,  "rewards": [35, 85, 640] },
+      { "phase": 3, "damage": 90000000,  "rewards": [48, 105, 880] },
+      { "phase": 4, "damage": 135000000, "rewards": [55, 130, 1010] },
+      { "phase": 5, "damage": 225000000, "rewards": [61, 150, 1140] }
+    ],
+    "L7": [
+      { "phase": 1, "damage": 1,         "rewards": [27, 65, 440] },
+      { "phase": 2, "damage": 70000000,  "rewards": [41, 90, 700] },
+      { "phase": 3, "damage": 140000000, "rewards": [56, 115, 960] },
+      { "phase": 4, "damage": 210000000, "rewards": [64, 140, 1100] },
+      { "phase": 5, "damage": 350000000, "rewards": [71, 165, 1240] }
+    ],
+    "L8": [
+      { "phase": 1, "damage": 1,          "rewards": [31, 0, 480] },
+      { "phase": 2, "damage": 110000000,  "rewards": [47, 95, 760] },
+      { "phase": 3, "damage": 220000000,  "rewards": [64, 125, 1040] },
+      { "phase": 4, "damage": 330000000,  "rewards": [73, 155, 1190] },
+      { "phase": 5, "damage": 550000000,  "rewards": [81, 180, 1340] }
+    ],
+    "L9": [
+      { "phase": 1, "damage": 1,          "rewards": [35, 70, 520] },
+      { "phase": 2, "damage": 160000000,  "rewards": [53, 100, 820] },
+      { "phase": 3, "damage": 320000000,  "rewards": [72, 135, 1120] },
+      { "phase": 4, "damage": 480000000,  "rewards": [82, 165, 1280] },
+      { "phase": 5, "damage": 800000000,  "rewards": [91, 195, 1440] }
+    ],
+    "L10": [
+      { "phase": 1, "damage": 1,          "rewards": [39, 70, 600] },
+      { "phase": 2, "damage": 210000000,  "rewards": [59, 105, 900] },
+      { "phase": 3, "damage": 420000000,  "rewards": [80, 140, 1200] },
+      { "phase": 4, "damage": 630000000,  "rewards": [91, 175, 1350] },
+      { "phase": 5, "damage": 1050000000, "rewards": [101, 210, 1500] }
+    ],
+    "L11": [
+      { "phase": 1, "damage": 1,          "rewards": [44, 86, 640] },
+      { "phase": 2, "damage": 288000000,  "rewards": [66, 120, 960] },
+      { "phase": 3, "damage": 576000000,  "rewards": [87, 152, 1220] },
+      { "phase": 4, "damage": 864000000,  "rewards": [100, 186, 1430] },
+      { "phase": 5, "damage": 1440000000, "rewards": [110, 215, 1630] }
+    ],
+    "L12": [
+      { "phase": 1, "damage": 1,          "rewards": [48, 90, 680] },
+      { "phase": 2, "damage": 360000000,  "rewards": [72, 126, 1020] },
+      { "phase": 3, "damage": 720000000,  "rewards": [95, 161, 1300] },
+      { "phase": 4, "damage": 1080000000, "rewards": [108, 194, 1520] },
+      { "phase": 5, "damage": 1800000000, "rewards": [120, 232, 1730] }
+    ]
+  }
+}
