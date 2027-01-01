@@ -29,11 +29,13 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `pages/tutorials.html` | Video Tutoriales |
 | `pages/strategy.html` | Estrategia |
 | `pages/contact.html` | Contacto |
+| `pages/chronometer.html` | Chronometer (temporizadores y alarmas; fuera de `PAGES`) |
 | `css/style.css` | Estilos del sitio (se carga después de Bootstrap) |
 | `css/daily-activities.css` | Estilos propios de los cronogramas (solo en actividades diarias) |
 | `css/kingdom.css` | Estilos propios de la subpágina Reino (solo en Reino) |
 | `css/alliance.css` | Estilos propios de la subpágina Alianza (solo en Alianza) |
 | `css/hero-upgrade.css` | Estilos propios de la subpágina HERO UPGRADE (solo en HERO UPGRADE) |
+| `css/chronometer.css` | Estilos propios de la subpágina Chronometer (solo en `pages/chronometer.html`) |
 | `css/strategy.css` | Estilos de la Biblioteca Estratégica (en `pages/strategy.html` y en la lista de grupos de `index.html`) |
 | `js/i18n.js` | Núcleo común de textos por idioma (12 idiomas) |
 | `js/i18n/index/i18n.js` | Textos i18n propios de la portada |
@@ -45,6 +47,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `js/i18n/tutorials/i18n.js` | Textos i18n propios de Video Tutoriales |
 | `js/i18n/strategy/i18n.js` | Textos i18n propios de Estrategia |
 | `js/i18n/contact/i18n.js` | Textos i18n propios de Contacto |
+| `js/i18n/chronometer/i18n.js` | Textos i18n propios de Chronometer (12 idiomas) |
 | `js/app.js` | Lógica del sitio: navegación, idiomas, contenido y video |
 | `js/alliance-bonuses.js` | Datos de los bonos de la Alianza (`window.ALLIANCE_BONUSES`) |
 | `js/daily-activities.js` | Script único de la subpágina de actividades diarias: datos, cronogramas y utilidades |
@@ -52,6 +55,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `js/kingdom-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
 | `js/alliance.js` | Subpágina Alianza: tabla de miembros ordenable, vinculación con los puntos del Duelo de Alianza y fechas de actualización |
 | `js/hero-upgrade.js` | Ruta Investigación de HERO UPGRADE: menú de niveles, tabla de tecnologías a actualizar y persistencia local |
+| `js/chronometer.js` | Lógica de Chronometer: funciones puras (`window.UxmChronometer`), tarjetas, cuenta regresiva, display, banners y persistencia local |
 | `js/strategy.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
 | `js/tutorials.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
 | `js/visit-tracker.js` | Registro diario de visitas en Supabase vía RPC (diferido, independiente y silencioso ante fallos) |
@@ -64,6 +68,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `db/player/research.json` | Niveles del jugador base para la Ruta Investigación (HERO UPGRADE) |
 | `tests/ui-contract.test.cjs` | Contrato funcional y visual del sitio |
 | `tests/page-slugs.test.cjs` | Slugs canónicos, existencia de assets locales, `PAGES` válido y contrato del stub único de redirección |
+| `tests/chronometer.test.cjs` | Contrato puro de acarreo/límites/formato/persistencia y contratos estáticos HTML, CSS e i18n de Chronometer |
 | `tests/visit-tracker.test.cjs` | Contrato del tracker de visitas en Supabase, deduplicación diaria, resiliencia y seguridad de su RPC |
 
 **Todas las subpáginas viven en `./pages/`.** Solo `index.html` permanece en la raíz.
@@ -164,6 +169,7 @@ Todos los identificadores técnicos del sitio se escriben en inglés. Esta regla
 - Excepciones de recursos conservados: los archivos compartidos (`css/style.css`, `js/app.js`, `js/i18n.js`) no se renombran; `js/kingdom-castle.js` conserva un nombre propio de módulo complementario para no chocar con `js/kingdom.js`; los fondos `media/subpages/*.svg` conservan sus nombres de archivo actuales (incluido `reino.svg`, compartido con `.subpage-hero-upgrade`); las clases `.subpage-*` y las claves i18n `nav*`/`page*` ya están en inglés y no cambian al cambiar el slug.
 - Los códigos del juego (`BUILD`, `HEROE`, `KVK`, `P00`…), las claves de almacenamiento y las abreviaturas heredadas estables (`bs-`, `ad-`) se conservan.
 - Los `db/*.json` obsoletos no se modifican.
+- Excepción manual en `pages/chronometer.html`: las clases `toolsTime-display` y `toolsTime-section` se conservan en camelCase por edición manual del usuario y llevan además los IDs `toolsTimeDisplay` y `toolsTimeSection`. `css/chronometer.css` y `js/chronometer.js` no declaran clases camelCase: todas sus clases nuevas son `kebab-case` y estilizan también esos contenedores mediante sus IDs o clases internas.
 
 **Identificadores heredados corregidos**
 
@@ -1310,6 +1316,78 @@ Reglas:
 - Los encabezados de tabla se traducen, pero conservan los nombres de campo canónicos del juego: `group`, `Time`, `technologies`, `Lv` y `Requires`.
 - `heroUpgradeSummary` usa los marcadores `{count}` (tecnologías a actualizar) y `{technologies}` (tecnologías registradas).
 - Los nombres de tecnología, de grupo y los requisitos provienen del juego y solo existen en inglés: se muestran sin traducir.
+
+## Subpágina Chronometer
+
+### Alcance y carga de recursos
+
+- Vive en `pages/chronometer.html` y está **fuera de `PAGES`** de `js/app.js`: no aparece en el menú lateral, no carga `js/visit-tracker.js` y sí usa el contador local `#visitCounter` de `app.js`.
+- Recursos locales en orden: `css/style.css`, `css/chronometer.css`; scripts al final de `<body>`: `js/i18n.js` → `js/i18n/chronometer/i18n.js` → `js/app.js` → `js/chronometer.js` (más Bootstrap 6 por CDN con SRI, igual que el resto del sitio). Sin `fetch` ni dependencias de red propias.
+- Portada: `<section class="subpage-content subpage-chronometer" id="content">` sin SVG propio (usa el fondo base `#082f3a` de `#content.subpage-content`, su capa de contraste y el rayo de `app.js`). Como está fuera de `PAGES`, `app.js` no reescribe `#heroTitle` (queda «CHRONOMETER» con la inicial `C` escarlata en el HTML) ni `#pageLead`; `#pageLead` lo rellena `js/chronometer.js` con `pageChronometerLead`.
+- `js/i18n/chronometer/i18n.js` amplía `window.I18N` en los 12 idiomas con `Object.assign(window.I18N[lang] || {}, texts[lang])`, igual que las demás páginas. Contiene las claves `toolsTimeBuildTitle` y `toolsTimeBuildMessage` con el español manual exacto del HTML («Herramientas» y el mensaje de selección de tiempos sin punto final), que `app.js` aplica vía `data-i18n` y `data-i18n-text`. Los elementos que crea `chronometer.js` se traducen leyendo `window.I18N[document.documentElement.lang]` al construirlos (el cambio de idioma del sitio recarga la página con `?lang=`).
+
+### Estructura y columnas
+
+- Se conservan los contenedores manuales `<div class="toolsTime-display" id="toolsTimeDisplay">` y `<div class="toolsTime-section" id="toolsTimeSection">`.
+- Dentro de `toolsTime-section` hay una rejilla `.chronometer-columns` de dos columnas:
+  - **Izquierda, Alarmas**: `<section class="chronometer-column chronometer-column-alarms">` con título `data-i18n="chronometerAlarmsTitle"` («Alarmas (2)») y `#chronometerAlarmsList` con **2 tarjetas apiladas**.
+  - **Derecha, Temporizadores**: `<section class="chronometer-column chronometer-column-timers">` con título `data-i18n="chronometerTimersTitle"` («Temporizadores (3)»), **un único input de texto compartido** `#chronometerPlayerName` (`maxlength="40"`, etiqueta `chronometerPlayerLabel` y placeholder localizado) y `#chronometerTimersList` con **3 tarjetas apiladas**.
+- Cada una de las 5 tarjetas la genera `chronometer.js` (`<article class="chronometer-card">`) y contiene:
+  - Badge numérico de ranura (`1`–`2` en Alarmas, `1`–`3` en Temporizadores, `aria-hidden="true"`).
+  - Tres `<input type="number">` individuales para Hora, Minuto y Segundo (`min="0"`, `max` `100`/`59`/`59`, `step="1"`, valor inicial `0`, `inputmode="numeric"`), cada uno con su `<label>`.
+  - Un `<select>` de motivo con `<label>` (`chronometerReasonLabel`) y un `<button type="button">` **Iniciar** (`chronometerStart`).
+- Motivos (las opciones se traducen en los 12 idiomas y los valores guardados son claves estables en inglés):
+  - **Temporizadores** (`chronometerTimerReasons` en i18n): `opsSecPersonal` («OpsSec Personal»), `opsSecAllianceHelp` («Ayuda OpsSec Alianza»), `caravanRegular` («Caravana Regular»), `caravanCommercial` («Caravana Comercial»).
+  - **Alarmas** (`chronometerAlarmReasons` en i18n): `bonus50Construction` («Bono 50% Construcción»), `bonus50Research` («Bono 50% Investigación»), `bonus25Soldiers` («Bono 25% Soldados»), `bonus100Production` («Bono 100% Producción») y `bonus60Multiple` («Bono 60% Multiple»).
+
+### Entrada Hora / Minuto / Segundo y rueda del mouse
+
+- La lógica de ajuste es pura y vive en `stepTimeParts(parts, unit, delta)` (expuesta en `window.UxmChronometer`), actuando por componente:
+  - **Incremento**: segundo `59` + 1 pasa a `0` y suma `1` al minuto; si el minuto también supera `59` pasa a `0` y suma `1` a la hora (`00:59:59` + 1 s → `01:00:00`). Minuto `59` + 1 pasa a `0` y suma `1` a la hora. Hora suma `1` sin tocar minutos ni segundos.
+  - **Decremento (rueda hacia abajo)**: simétrico con préstamo (`00:01:00` − 1 s → `00:00:59`), respetando el mínimo `0`.
+  - **Límites**: hora máxima `100`, minuto y segundo máximos `59`, mínimo general `00:00:00`. En el tope máximo el incremento permanece en el valor actual (no retrocede ni altera otras unidades: `100:59:59` + 1 s sigue en `100:59:59` y `100:00:00` + 1 h sigue en `100:00:00`).
+- La **rueda del mouse** se escucha con `{ passive: false }` y solo actúa **cuando el input tiene el foco** (`document.activeElement === input`, p. ej. tras hacer clic en el campo): entonces llama a `evt.preventDefault()` para no desplazar la página y ajusta `deltaY < 0` sumando y `deltaY > 0` restando (`deltaY === 0` se ignora). Si el campo no tiene foco, la rueda desplaza la página con normalidad sin cambiar valores. Las teclas `ArrowUp`/`ArrowDown` aplican exactamente el mismo ajuste con foco; `Enter` normaliza y desenfoca.
+- La **escritura manual** admite campo vacío mientras se teclea y se normaliza en `change`, `Enter` o al pulsar **Iniciar** mediante `normalizeTimeParts`: ignora negativos/`NaN` (los lleva a 0), reparte minutos/segundos escritos por encima de `59` con acarreo a la unidad superior y satura escrituras manuales por encima del máximo en `100:59:59`.
+
+### Display (`toolsTime-display`) y banners superiores
+
+- `#chronometerDisplayGrid` dentro de `.toolsTime-display` muestra **5 salidas** `.chronometer-display-item` en orden fijo (las 2 alarmas y luego los 3 temporizadores), cada una con `<p class="chronometer-display-time" role="timer">` y `<p class="chronometer-display-detail">`:
+  - **En reposo (antes del primer Inicio)**: previsualización en vivo `T-HH:MM:SS` del tiempo configurado en los inputs y del motivo/nombre seleccionados.
+  - **En marcha**: actualización cada segundo `T-HH:MM:SS` (sin espacio tras `T-`, `HH` con 2 dígitos y `100` cuando son 100 horas; minutos y segundos siempre de 2 dígitos). Segunda línea:
+    - Temporizadores: `Player <nombre>: <motivo>` usando el nombre compartido capturado al pulsar **Iniciar** (si está vacío, `Player -: <motivo>`).
+    - Alarmas: únicamente `<motivo>` (por ejemplo `Bono 50% Construcción`).
+  - **Al llegar a 0**: conserva `T-00:00:00` con el motivo y el nombre con los que inició, sale del estado de alerta y desaparece del banner. Editar los inputs en este estado no cambia el `T-00:00:00` mostrado hasta volver a pulsar Iniciar.
+- **Botón Iniciar**: guarda una instantánea (`endAtMs = Date.now() + totalSec * 1000`, `configuredSeconds`, `reasonKey` y nombre para temporizadores) y lanza o reinicia esa ranura. Editar después H/M/S, motivo o nombre compartido no altera una cuenta ya en marcha. Pulsar **Iniciar con `00:00:00`** detiene una cuenta en curso o devuelve a reposo una finalizada (`endAtMs = 0`).
+- **Colores del display y del banner**:
+  - Modo normal: fondo azul cielo (`#1e96e0`, variable local `--chronometer-sky`) y texto blanco (`#fff`).
+  - Alerta de los últimos 10 minutos: cuando una cuenta está activa y `0 < remainingSeconds <= 600` (`isAlertWindow`), la salida correspondiente recibe `.is-alert` con fondo **amarillo rey** (`#ffd700`, `--chronometer-royal-yellow`) y texto **rojo** (`#d40000`, `--chronometer-alert-red` en negrita). Su tarjeta además marca el borde izquierdo en rojo. Un temporizador que ya arranca por debajo de 10 minutos entra directamente en modo alerta. A las `00:00:00` vuelve al color normal.
+
+### Banners fijos justo debajo del navbar
+
+- El contenedor `<div id="chronometerBanners" class="chronometer-banners"></div>` es hijo directo de `<body>`, fuera de `<main>` y del cover (`overflow: hidden`), para que los banners con posición fija no se recorten.
+- Se muestra **un banner `.chronometer-banner-item` por cada cuenta activa** (`remainingSeconds > 0`), apilados en orden fijo de ranuras mientras quede al menos una cuenta en marcha; los inactivos usan el atributo `hidden` y la regla `.chronometer-banner-item[hidden] { display: none; }` (necesaria porque su clase declara `display: flex`).
+- Cada banner tiene `position: fixed; left: 0; width: 100%; height: 32px; z-index: 35; pointer-events: none` y su `top` inline vale `Math.round(alturaRealDeTopbar) + indiceActivo * 32` en px. La altura de `.topbar` se mide con `getBoundingClientRect().height` al inicializar, en `load`, en `resize` y mediante `ResizeObserver` sobre `.topbar` si el navegador lo soporta (respaldo inicial `54px`). Así quedan **justo debajo del navbar sin tapar el menú** y se reajustan si la barra cambia de altura al cargar fuentes, con su propio par de colores normal o alerta.
+- Para caber en 32 px muestran la información de su display en **una sola línea** truncada con ellipsis: `T-HH:MM:SS · Player <nombre>: <motivo>` o `T-HH:MM:SS · <motivo>`.
+
+### Cuenta regresiva por reloj y persistencia local
+
+- El tiempo restante se calcula por timestamp con `remainingSeconds(endAtMs, nowMs) = max(0, ceil((endAtMs - nowMs) / 1000))`: es exacto aunque la pestaña pase a segundo plano y nunca baja de 0.
+- Un único `setInterval` de `1000` ms (`tick`) actualiza display y banners solo mientras haya al menos una cuenta activa y se cancela cuando todas terminan; también se refresca al volver a la pestaña (`visibilitychange`). Los textos del DOM solo se reescriben cuando cambian.
+- Persistencia en `localStorage` con la clave `uxmChronometerStateV1` (`{ playerName, slots: { [slotId]: { endAtMs, configuredSeconds, reasonKey, playerName } } }`), todo con `try/catch` y funcionamiento en memoria si el almacenamiento está bloqueado. No escribe ningún archivo JSON del sitio.
+- `sanitizeStoredState` valida lo leído: filtra ranuras desconocidas, `endAtMs` no positivo o finito inválido, olvida cuentas que terminaron hace más de 24 h, recoloca `reasonKey` no permitidos al motivo por defecto de su tipo y limita los nombres a 40 caracteres. Al recargar la página (incluido cambiar de idioma) se restauran las cuentas guardadas y sus inputs conservan la duración original `configuredSeconds`.
+- El sitio **nunca escribe en los JSON** de `db/` ni inventa progreso de jugador: solo guarda las preferencias y cuentas que el visitante introduce en su navegador.
+
+### Estilos propios y responsive
+
+- `css/chronometer.css` se carga después de `css/style.css` y no modifica `:root` ni reglas globales: las tres variables de color locales se declaran en `#toolsTimeSection`, `#toolsTimeDisplay` y `.chronometer-banners`.
+- Tarjetas claras sobre `var(--panel)` con borde `var(--line)`, acento izquierdo `var(--primary-btn)` y `border-radius: var(--button-radius)` (`4px`), tipografía legible `var(--table-font)` en controles y contadores (Cinzel solo en títulos `.subtitle-info`).
+- Botón Iniciar con borde y texto `var(--primary-btn)` en reposo, y fondo `#26b` con texto `#fff` en `hover`, `focus-visible` y `:active`; foco visible con anillo `#ffbf47` en botones, inputs y `select`.
+- Rejilla de 2 columnas (`minmax(0, 1fr)`) en escritorio; pasa a 1 columna en el corte de tablet **`768px`** (Alarmas arriba, Temporizadores debajo). En el corte de móvil **`640px`** los controles alcanzan `min-height: var(--touch-target)` (`44px`), los campos usan `font-size: 16px` (evita zoom automático de iOS) y el botón Iniciar ocupa el ancho de la tarjeta. No se usa `width: 100vw`. Con `prefers-reduced-motion: reduce` las transiciones de las salidas y botones se desactivan.
+
+### Verificación de Chronometer
+
+- `tests/chronometer.test.cjs` prueba con `node:test` y `vm` las funciones puras de `window.UxmChronometer` (sin arneses DOM simulados), contratos estáticos de HTML, CSS y alcance (`PAGES`/`visit-tracker.js`) y las traducciones en los 12 idiomas (UTF-8, alfabetos, porcentajes y textos manuales exactos).
+- `tests/naming-convention.test.cjs` incluye `pages/chronometer.html`, `css/chronometer.css`, `js/chronometer.js` y `js/i18n/chronometer/i18n.js` en sus listas verificadas.
 
 ## Footer
 

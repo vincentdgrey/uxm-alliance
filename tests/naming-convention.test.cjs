@@ -14,14 +14,16 @@ const htmlFiles = [
   "pages/rules.html",
   "pages/tutorials.html",
   "pages/strategy.html",
-  "pages/contact.html"
+  "pages/contact.html",
+  "pages/chronometer.html"
 ];
 const cssFiles = [
   "css/style.css",
   "css/daily-activities.css",
   "css/kingdom.css",
   "css/hero-upgrade.css",
-  "css/strategy.css"
+  "css/strategy.css",
+  "css/chronometer.css"
 ];
 const jsFiles = [
   "js/app.js",
@@ -33,7 +35,9 @@ const jsFiles = [
   "js/alliance-bonuses.js",
   "js/strategy.js",
   "js/tutorials.js",
-  "js/visit-tracker.js"
+  "js/visit-tracker.js",
+  "js/chronometer.js",
+  "js/i18n/chronometer/i18n.js"
 ];
 
 /* Identificadores tecnicos heredados que ya no deben reaparecer.
