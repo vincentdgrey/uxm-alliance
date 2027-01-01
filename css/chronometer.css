@@ -349,6 +349,77 @@
   box-shadow: 0 0 0 2px #ffbf47;
 }
 
+/* ---------- Barra de estado de avisos 8 bits y notificaciones ---------- */
+.chronometer-alerts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background-color: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+}
+
+.chronometer-alerts-status {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--table-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.chronometer-enable-notify-btn,
+.chronometer-sound-toggle {
+  flex-shrink: 0;
+  min-height: var(--touch-target);
+  padding: 8px 16px;
+  background-color: #fff;
+  color: var(--primary-btn);
+  border: 1px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  font-family: var(--table-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+
+.chronometer-enable-notify-btn:hover,
+.chronometer-enable-notify-btn:focus-visible,
+.chronometer-enable-notify-btn:active,
+.chronometer-sound-toggle:hover,
+.chronometer-sound-toggle:focus-visible,
+.chronometer-sound-toggle:active {
+  background-color: #26b;
+  border-color: #26b;
+  color: #fff;
+}
+
+.chronometer-enable-notify-btn:focus-visible,
+.chronometer-sound-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #ffbf47;
+}
+
+.chronometer-sound-toggle.is-muted {
+  background-color: #f1f3f5;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.chronometer-enable-notify-btn[hidden] {
+  display: none;
+}
+
 /* ---------- Puntos de corte del sitio: tablet 768px y movil 640px ---------- */
 @media (max-width: 768px) {
   .chronometer-columns,
@@ -390,10 +461,24 @@
     width: 100%;
     margin: 0;
   }
+  .chronometer-alerts-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .chronometer-alerts-status {
+    flex: 0 0 auto;
+  }
+  .chronometer-enable-notify-btn,
+  .chronometer-sound-toggle {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chronometer-start-btn {
+  .chronometer-start-btn,
+  .chronometer-enable-notify-btn,
+  .chronometer-sound-toggle {
     transition: none;
   }
   .chronometer-display-timer.is-completed,

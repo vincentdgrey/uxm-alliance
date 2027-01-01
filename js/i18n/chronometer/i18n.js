@@ -20,7 +20,13 @@
       chronometerActivationTimeLabel: "Hora de Activación",
       chronometerCountdownLabel: "Cuenta Regresiva",
       chronometerStart: "Iniciar",
-      chronometerCancel: "Cancelar"
+      chronometerCancel: "Cancelar",
+      chronometerSoundOn: "Sonido: activado",
+      chronometerSoundOff: "Sonido: silenciado",
+      chronometerEnableNotifyBtn: "Activar notificaciones",
+      chronometerNotifyStatusActive: "Avisos del sistema activados",
+      chronometerNotifyStatusPending: "Toca o haz clic en esta página para permitir notificaciones",
+      chronometerNotifyStatusBlocked: "Notificaciones bloqueadas en el navegador; el sonido 8 bits sigue activo"
     },
     en: {
       pageChronometerTitle: "Chronometer",
@@ -38,7 +44,13 @@
       chronometerActivationTimeLabel: "Activation Time",
       chronometerCountdownLabel: "Countdown",
       chronometerStart: "Start",
-      chronometerCancel: "Cancel"
+      chronometerCancel: "Cancel",
+      chronometerSoundOn: "Sound: on",
+      chronometerSoundOff: "Sound: muted",
+      chronometerEnableNotifyBtn: "Enable notifications",
+      chronometerNotifyStatusActive: "System alerts enabled",
+      chronometerNotifyStatusPending: "Tap or click on this page to allow notifications",
+      chronometerNotifyStatusBlocked: "Notifications blocked by the browser; 8-bit sound stays active"
     },
     pt: {
       pageChronometerTitle: "Cronómetro",
@@ -56,7 +68,13 @@
       chronometerActivationTimeLabel: "Hora de Ativação",
       chronometerCountdownLabel: "Contagem Regressiva",
       chronometerStart: "Iniciar",
-      chronometerCancel: "Cancelar"
+      chronometerCancel: "Cancelar",
+      chronometerSoundOn: "Som: ativado",
+      chronometerSoundOff: "Som: silenciado",
+      chronometerEnableNotifyBtn: "Ativar notificações",
+      chronometerNotifyStatusActive: "Avisos do sistema ativados",
+      chronometerNotifyStatusPending: "Toca ou clica nesta página para permitir notificações",
+      chronometerNotifyStatusBlocked: "Notificações bloqueadas no navegador; o som 8 bits continua ativo"
     },
     it: {
       pageChronometerTitle: "Cronometro",
@@ -74,7 +92,13 @@
       chronometerActivationTimeLabel: "Ora di Attivazione",
       chronometerCountdownLabel: "Conto alla Rovescia",
       chronometerStart: "Avvia",
-      chronometerCancel: "Annulla"
+      chronometerCancel: "Annulla",
+      chronometerSoundOn: "Suono: attivo",
+      chronometerSoundOff: "Suono: silenziato",
+      chronometerEnableNotifyBtn: "Attiva notifiche",
+      chronometerNotifyStatusActive: "Avvisi di sistema attivi",
+      chronometerNotifyStatusPending: "Tocca o fai clic su questa pagina per consentire le notifiche",
+      chronometerNotifyStatusBlocked: "Notifiche bloccate dal browser; l'audio 8 bit resta attivo"
     },
     de: {
       pageChronometerTitle: "Chronometer",
@@ -92,7 +116,13 @@
       chronometerActivationTimeLabel: "Aktivierungszeit",
       chronometerCountdownLabel: "Countdown",
       chronometerStart: "Starten",
-      chronometerCancel: "Abbrechen"
+      chronometerCancel: "Abbrechen",
+      chronometerSoundOn: "Ton: aktiv",
+      chronometerSoundOff: "Ton: stumm",
+      chronometerEnableNotifyBtn: "Mitteilungen aktivieren",
+      chronometerNotifyStatusActive: "Systembenachrichtigungen aktiv",
+      chronometerNotifyStatusPending: "Tippe oder klicke auf diese Seite, um Benachrichtigungen zuzulassen",
+      chronometerNotifyStatusBlocked: "Benachrichtigungen vom Browser blockiert; der 8-Bit-Ton bleibt aktiv"
     },
     fr: {
       pageChronometerTitle: "Chronomètre",
@@ -110,7 +140,13 @@
       chronometerActivationTimeLabel: "Heure d'Activation",
       chronometerCountdownLabel: "Compte à Rebours",
       chronometerStart: "Démarrer",
-      chronometerCancel: "Annuler"
+      chronometerCancel: "Annuler",
+      chronometerSoundOn: "Son : activé",
+      chronometerSoundOff: "Son : muet",
+      chronometerEnableNotifyBtn: "Activer les notifications",
+      chronometerNotifyStatusActive: "Notifications du système activées",
+      chronometerNotifyStatusPending: "Touchez ou cliquez sur cette page pour autoriser les notifications",
+      chronometerNotifyStatusBlocked: "Notifications bloquées par le navigateur ; le son 8 bits reste actif"
     },
     ja: {
       pageChronometerTitle: "クロノメーター",
@@ -128,7 +164,13 @@
       chronometerActivationTimeLabel: "発動時刻",
       chronometerCountdownLabel: "カウントダウン",
       chronometerStart: "開始",
-      chronometerCancel: "キャンセル"
+      chronometerCancel: "キャンセル",
+      chronometerSoundOn: "サウンド：オン",
+      chronometerSoundOff: "サウンド：ミュート",
+      chronometerEnableNotifyBtn: "通知を有効にする",
+      chronometerNotifyStatusActive: "システム通知が有効です",
+      chronometerNotifyStatusPending: "通知を許可するにはこのページをタップまたはクリックしてください",
+      chronometerNotifyStatusBlocked: "ブラウザで通知がブロックされています。8ビットサウンドは引き続き有効です"
     },
     ru: {
       pageChronometerTitle: "Хронометр",
@@ -146,7 +188,13 @@
       chronometerActivationTimeLabel: "Время активации",
       chronometerCountdownLabel: "Обратный отсчёт",
       chronometerStart: "Запустить",
-      chronometerCancel: "Отмена"
+      chronometerCancel: "Отмена",
+      chronometerSoundOn: "Звук включён",
+      chronometerSoundOff: "Звук выключен",
+      chronometerEnableNotifyBtn: "Включить уведомления",
+      chronometerNotifyStatusActive: "Системные уведомления включены",
+      chronometerNotifyStatusPending: "Нажмите или коснитесь этой страницы, чтобы разрешить уведомления",
+      chronometerNotifyStatusBlocked: "Уведомления заблокированы браузером; звук продолжает работать"
     },
     zh: {
       pageChronometerTitle: "计时器",
@@ -164,7 +212,13 @@
       chronometerActivationTimeLabel: "激活时间",
       chronometerCountdownLabel: "倒计时",
       chronometerStart: "开始",
-      chronometerCancel: "取消"
+      chronometerCancel: "取消",
+      chronometerSoundOn: "声音：已开启",
+      chronometerSoundOff: "声音：已静音",
+      chronometerEnableNotifyBtn: "启用通知",
+      chronometerNotifyStatusActive: "系统通知已开启",
+      chronometerNotifyStatusPending: "点击或轻触此页面以允许通知",
+      chronometerNotifyStatusBlocked: "通知已被浏览器阻止；提示音仍会播放"
     },
     tr: {
       pageChronometerTitle: "Kronometre",
@@ -182,7 +236,13 @@
       chronometerActivationTimeLabel: "Etkinleştirme Saati",
       chronometerCountdownLabel: "Geri Sayım",
       chronometerStart: "Başlat",
-      chronometerCancel: "İptal"
+      chronometerCancel: "İptal",
+      chronometerSoundOn: "Ses: açık",
+      chronometerSoundOff: "Ses: kapalı",
+      chronometerEnableNotifyBtn: "Bildirimleri etkinleştir",
+      chronometerNotifyStatusActive: "Sistem bildirimleri etkin",
+      chronometerNotifyStatusPending: "Bildirimlere izin vermek için bu sayfaya dokun veya tıkla",
+      chronometerNotifyStatusBlocked: "Bildirimler tarayıcı tarafından engellendi; ses uyarısı çalmaya devam eder"
     },
     pl: {
       pageChronometerTitle: "Chronometr",
@@ -200,7 +260,13 @@
       chronometerActivationTimeLabel: "Godzina Aktywacji",
       chronometerCountdownLabel: "Odliczanie",
       chronometerStart: "Uruchom",
-      chronometerCancel: "Anuluj"
+      chronometerCancel: "Anuluj",
+      chronometerSoundOn: "Dźwięk: włączony",
+      chronometerSoundOff: "Dźwięk: wyciszony",
+      chronometerEnableNotifyBtn: "Włącz powiadomienia",
+      chronometerNotifyStatusActive: "Powiadomienia systemowe włączone",
+      chronometerNotifyStatusPending: "Dotknij lub kliknij tę stronę, aby zezwolić na powiadomienia",
+      chronometerNotifyStatusBlocked: "Powiadomienia zablokowane przez przeglądarkę; dźwięk nadal działa"
     },
     uk: {
       pageChronometerTitle: "Хронометр",
@@ -218,7 +284,13 @@
       chronometerActivationTimeLabel: "Час активації",
       chronometerCountdownLabel: "Зворотний відлік",
       chronometerStart: "Запустити",
-      chronometerCancel: "Скасувати"
+      chronometerCancel: "Скасувати",
+      chronometerSoundOn: "Звук увімкнено",
+      chronometerSoundOff: "Звук вимкнено",
+      chronometerEnableNotifyBtn: "Увімкнути сповіщення",
+      chronometerNotifyStatusActive: "Системні сповіщення увімкнено",
+      chronometerNotifyStatusPending: "Торкнись або клацни цю сторінку, щоб дозволити сповіщення",
+      chronometerNotifyStatusBlocked: "Сповіщення заблоковано браузером; звук продовжує працювати"
     }
   };
 

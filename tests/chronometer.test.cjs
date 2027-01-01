@@ -331,8 +331,239 @@ test("sanitizeStoredState valida playerId y snapshot por ranura", () => {
   assert.equal(clean.slots["alarm-1"].reasonKey, "bonus25Soldiers", "una cuenta en estado done conserva su endAtMs pasado reciente");
 
   assert.equal(plain(C.sanitizeStoredState({ playerName: "texto antiguo V1" }, now)).playerId, "", "no mezcla playerName de texto libre V1");
-  assert.deepEqual(plain(C.sanitizeStoredState(null, now)), { playerId: "", slots: {} });
-  assert.deepEqual(plain(C.sanitizeStoredState("corrupto", now)), { playerId: "", slots: {} });
+  assert.deepEqual(plain(C.sanitizeStoredState(null, now)), { playerId: "", soundEnabled: true, slots: {} });
+  assert.deepEqual(plain(C.sanitizeStoredState("corrupto", now)), { playerId: "", soundEnabled: true, slots: {} });
+  assert.equal(plain(C.sanitizeStoredState({ soundEnabled: false }, now)).soundEnabled, false);
+
+  const defaulted = plain(C.sanitizeStoredState({ slots: { "alarm-0": { endAtMs: now + 60000 } } }, now));
+  assert.deepEqual(
+    {
+      notifiedEndAtMs: defaulted.slots["alarm-0"].notifiedEndAtMs,
+      fireballStepIndex: defaulted.slots["alarm-0"].fireballStepIndex,
+      activationSoundEndAtMs: defaulted.slots["alarm-0"].activationSoundEndAtMs,
+      finishSoundEndAtMs: defaulted.slots["alarm-0"].finishSoundEndAtMs
+    },
+    { notifiedEndAtMs: 0, fireballStepIndex: -1, activationSoundEndAtMs: 0, finishSoundEndAtMs: 0 }
+  );
+  const sanitizedMarks = plain(C.sanitizeStoredState({
+    slots: { "alarm-0": { endAtMs: now + 60000, notifiedEndAtMs: -3, fireballStepIndex: 99, activationSoundEndAtMs: now, finishSoundEndAtMs: "x" } }
+  }, now)).slots["alarm-0"];
+  assert.equal(sanitizedMarks.notifiedEndAtMs, 0);
+  assert.equal(sanitizedMarks.fireballStepIndex, C.ALARM_FIREBALL_STEPS_SEC.length - 1);
+  assert.equal(sanitizedMarks.activationSoundEndAtMs, now);
+  assert.equal(sanitizedMarks.finishSoundEndAtMs, 0);
+});
+
+/* ---------- Funciones puras: avisos 8 bits y toast de 5 min ---------- */
+
+test("arrays 8 bits tienen duraciones NES coherentes y timelines sin solapes", () => {
+  const C = loadPureCore();
+  assert.equal(C.NES_FRAME_RATE, 60);
+  assert.equal(C.voiceTotalFrames(C.SMB_GAME_OVER_MELODY), 216);
+  assert.equal(C.voiceTotalFrames(C.SMB_GAME_OVER_BASS), 216);
+  assert.equal(C.voiceTotalFrames(C.SMB_CASTLE_MELODY), 364);
+  assert.equal(C.voiceTotalFrames(C.SMB_CASTLE_BASS), 364);
+
+  const goMel = plain(C.buildVoiceTimeline(C.SMB_GAME_OVER_MELODY, C.NES_FRAME_RATE));
+  assert.ok(Math.abs(goMel[goMel.length - 1].startSec + goMel[goMel.length - 1].durSec - 3.6) < 1e-9);
+  goMel.forEach((note, i) => {
+    assert.ok(note.durSec > 0);
+    assert.ok(note.f >= 0);
+    if (i > 0) assert.ok(Math.abs(note.startSec - (goMel[i - 1].startSec + goMel[i - 1].durSec)) < 1e-9);
+  });
+  assert.equal(C.voiceTotalFrames(null), 0);
+  assert.deepEqual(plain(C.buildVoiceTimeline(null, 60)), []);
+
+  assert.equal(C.FIREBALL_PEW_STEPS.length, 3);
+  assert.equal(C.FIREBALL_PEW_STEPS[0].hz, 195.9);
+  assert.ok(C.FIREBALL_PEW_STEPS[0].hz < C.FIREBALL_PEW_STEPS[1].hz && C.FIREBALL_PEW_STEPS[1].hz < C.FIREBALL_PEW_STEPS[2].hz, "el fireball barre ascendente");
+  assert.ok(C.FIREBALL_PEW_DURATION_SEC > 0 && C.FIREBALL_DOUBLE_GAP_SEC > C.FIREBALL_PEW_DURATION_SEC);
+  assert.deepEqual(plain(C.ALARM_FIREBALL_STEPS_SEC), [300, 270, 240, 210, 180, 150, 120, 90, 60, 50, 40, 30, 20, 10]);
+});
+
+test("selectNextFireballStep dispara en hitos de 30 s y 10 s sin rafagas ni repeticiones", () => {
+  const C = loadPureCore();
+  assert.equal(C.selectNextFireballStep(301, -1), -1, "fuera de los 5 min no toca");
+  assert.equal(C.selectNextFireballStep(0, -1), -1, "al activarse ya no toca fireball");
+  assert.equal(C.selectNextFireballStep(300, -1), 0, "al entrar en la ventana suena el primer fireball");
+  assert.equal(C.selectNextFireballStep(285, 0), -1, "no repite dentro del mismo tramo de 30 s");
+  assert.equal(C.selectNextFireballStep(270, 0), 1);
+  assert.equal(C.selectNextFireballStep(90, 7), -1);
+  assert.equal(C.selectNextFireballStep(61, 7), -1, "entre 61 y 90 sigue esperando el cambio a 10 s");
+  assert.equal(C.selectNextFireballStep(60, 7), 8, "a los 60 s exactos empieza la cadencia de 10 s");
+  assert.equal(C.selectNextFireballStep(59, 8), -1);
+  assert.equal(C.selectNextFireballStep(50, 8), 9);
+  assert.equal(C.selectNextFireballStep(10, 12), 13);
+  assert.equal(C.selectNextFireballStep(5, 13), -1, "tras el hito de 10 s no hay mas fireball antes de activar");
+  assert.equal(C.selectNextFireballStep(40, 3), 10, "tras recargar a los 40 s solo suena el tramo actual, nunca rafaga atrasada");
+  assert.equal(C.selectNextFireballStep(40, 10), -1);
+});
+
+test("collectDueAlarmCues cubre running->done->fin de cuenta extra solo una vez y solo en alarmas", () => {
+  const C = loadPureCore();
+  const now = 5000000000;
+  const base = {
+    id: "alarm-0",
+    kind: "alarm",
+    endAtMs: now + 300000,
+    fireballStepIndex: -1,
+    notifiedEndAtMs: 0,
+    activationSoundEndAtMs: 0,
+    finishSoundEndAtMs: 0
+  };
+
+  assert.deepEqual(plain(C.collectDueAlarmCues([{ ...base, kind: "timer" }], now)), [], "los temporizadores nunca suenan");
+  assert.deepEqual(plain(C.collectDueAlarmCues([{ ...base, endAtMs: 0 }], now)), []);
+  assert.deepEqual(plain(C.collectDueAlarmCues([{ ...base, endAtMs: now + 600000 }], now)), [], "con mas de 5 min no suena");
+
+  const fireCue = plain(C.collectDueAlarmCues([base], now));
+  assert.deepEqual(fireCue, [{ slotId: "alarm-0", type: "fireball", stepIndex: 0, endAtMs: now + 300000 }]);
+
+  const atActivation = now + 300000;
+  assert.deepEqual(
+    plain(C.collectDueAlarmCues([{ ...base, endAtMs: now + 300000 }], atActivation)),
+    [{ slotId: "alarm-0", type: "activation", endAtMs: now + 300000 }],
+    "al activarse suena Castle Complete una vez"
+  );
+  assert.deepEqual(
+    plain(C.collectDueAlarmCues([{ ...base, activationSoundEndAtMs: now + 300000 }], atActivation + 60000)),
+    [],
+    "no repite activacion durante la cuenta extra"
+  );
+
+  const afterExtra = now + 300000 + 300000;
+  assert.deepEqual(
+    plain(C.collectDueAlarmCues([{ ...base, activationSoundEndAtMs: now + 300000 }], afterExtra)),
+    [{ slotId: "alarm-0", type: "finish", endAtMs: now + 300000 }],
+    "al terminar la cuenta extra suena Game Over"
+  );
+  assert.deepEqual(
+    plain(C.collectDueAlarmCues([{ ...base }], afterExtra)),
+    [{ slotId: "alarm-0", type: "finish", endAtMs: now + 300000 }],
+    "si el equipo estuvo dormido desde antes de activar, solo toca finish y nunca Castle a destiempo"
+  );
+  assert.deepEqual(
+    plain(C.collectDueAlarmCues([{ ...base, activationSoundEndAtMs: now + 300000, finishSoundEndAtMs: now + 300000 }], afterExtra + 60000)),
+    [],
+    "Game Over tampoco se repite"
+  );
+});
+
+test("selectDueAlarmToasts y buildAlarmAlertContent cubren el toast unico de 5 min", () => {
+  const C = loadPureCore();
+  const now = 7000000000;
+  const endAtMs = now + 290000;
+  const slot = { id: "alarm-1", kind: "alarm", endAtMs, reasonKey: "bonus50Construction", notifiedEndAtMs: 0 };
+
+  assert.equal(plain(C.selectDueAlarmToasts([{ ...slot, endAtMs: now + 300001 }], now)).length, 0);
+  assert.equal(plain(C.selectDueAlarmToasts([slot], now)).length, 1);
+  assert.equal(plain(C.selectDueAlarmToasts([slot], now))[0].remainingSeconds, 290);
+  assert.equal(plain(C.selectDueAlarmToasts([{ ...slot, notifiedEndAtMs: endAtMs }], now)).length, 0, "no repite toast al recargar");
+  assert.equal(plain(C.selectDueAlarmToasts([{ ...slot, kind: "timer" }], now)).length, 0);
+  assert.equal(plain(C.selectDueAlarmToasts([slot], endAtMs)).length, 0, "ya activada no emite toast de 5 min");
+
+  assert.deepEqual(plain(C.buildAlarmAlertContent("Bono 50% Construcción", 290, "Alarma: tramo final de 5 min")), {
+    title: "Alarma: tramo final de 5 min",
+    body: "Bono 50% Construcción · 00:04:50"
+  });
+});
+
+test("serviceWorkerScriptPath resuelve ruta relativa segun carpeta de la pagina", () => {
+  const C = loadPureCore();
+  assert.equal(C.serviceWorkerScriptPath("/pages/chronometer.html"), "../sw.js");
+  assert.equal(C.serviceWorkerScriptPath("pages/chronometer.html"), "../sw.js");
+  assert.equal(C.serviceWorkerScriptPath("/repo/pages/kingdom.html"), "../sw.js");
+  assert.equal(C.serviceWorkerScriptPath("/index.html"), "sw.js");
+  assert.equal(C.serviceWorkerScriptPath("/"), "sw.js");
+});
+
+test("isCuePatchFresh impide doble emision de un aviso ya reclamado en localStorage", () => {
+  const C = loadPureCore();
+  assert.equal(C.isCuePatchFresh({ notifiedEndAtMs: 0 }, { notifiedEndAtMs: 500 }), true);
+  assert.equal(C.isCuePatchFresh({ notifiedEndAtMs: 500 }, { notifiedEndAtMs: 500 }), false, "otra pestana ya lo notifico");
+
+  assert.equal(C.isCuePatchFresh({ fireballStepIndex: 3 }, { fireballStepIndex: 5 }), true);
+  assert.equal(C.isCuePatchFresh({ fireballStepIndex: 5 }, { fireballStepIndex: 5 }), false);
+  assert.equal(C.isCuePatchFresh({ fireballStepIndex: 6 }, { fireballStepIndex: 5 }), false);
+
+  const finishPatch = { finishSoundEndAtMs: 900, activationSoundEndAtMs: 900 };
+  assert.equal(C.isCuePatchFresh({ finishSoundEndAtMs: 0, activationSoundEndAtMs: 900 }, finishPatch), true);
+  assert.equal(C.isCuePatchFresh({ finishSoundEndAtMs: 900, activationSoundEndAtMs: 0 }, finishPatch), false);
+
+  assert.equal(C.isCuePatchFresh({ endAtMs: 1 }, {}), false);
+  assert.equal(C.isCuePatchFresh({ endAtMs: 1 }, { desconocido: 1 }), false);
+});
+
+test("sintesis 8 bits usa Web Audio sin archivos y marca antes de emitir en tick y sincronizacion", () => {
+  const js = read("js/chronometer.js");
+  assert.doesNotMatch(js, /<audio\b|new Audio\(|\.mp3|\.wav|\.ogg/i, "no carga archivos de audio externos ni locales");
+
+  const fireballStart = js.indexOf("function playFireballDouble()");
+  const fireballEnd = js.indexOf("function unlockAlarmAudio()", fireballStart);
+  const fireballBlock = js.slice(fireballStart, fireballEnd);
+  assert.ok(fireballStart !== -1 && fireballEnd > fireballStart);
+  assert.match(fireballBlock, /osc\.type = "square"/);
+  assert.match(fireballBlock, /FIREBALL_PEW_STEPS\[s\]\.atSec/);
+
+  const twoVoiceStart = js.indexOf("function playTwoVoiceSong(");
+  const twoVoiceBlock = js.slice(twoVoiceStart, js.indexOf("function playGameOver()", twoVoiceStart));
+  assert.match(twoVoiceBlock, /scheduleVoiceNotes\(melody, "square"/);
+  assert.match(twoVoiceBlock, /scheduleVoiceNotes\(bass, "triangle"/);
+
+  const evalStart = js.indexOf("function evaluateAndEmitAlarmCues()");
+  const evalEnd = js.indexOf("/* ---------- Permiso de notificaciones", evalStart);
+  const evalBlock = js.slice(evalStart, evalEnd);
+  assert.ok(evalStart !== -1 && evalEnd > evalStart);
+  assert.match(evalBlock, /collectDueAlarmCues\(slots, now\)/);
+  assert.match(evalBlock, /selectDueAlarmToasts\(slots, now\)/);
+  assert.ok(evalBlock.indexOf("markSlotCueState(cue.slotId") < evalBlock.indexOf("playFireballDouble()"), "marca persistida antes del sonido");
+  assert.ok(evalBlock.indexOf("markSlotCueState(item.slotId") < evalBlock.indexOf("showAlarmToast(item)"), "marca persistida antes del toast");
+
+  const tickStart = js.indexOf("function tick() {");
+  const tickBlock = js.slice(tickStart, js.indexOf("function syncInterval()", tickStart));
+  assert.ok(tickBlock.indexOf("renderAll();") < tickBlock.indexOf("evaluateAndEmitAlarmCues();") && tickBlock.indexOf("evaluateAndEmitAlarmCues();") < tickBlock.indexOf("syncInterval();"));
+});
+
+test("el permiso de Notification solo se solicita en la pagina Chronometer", () => {
+  const js = read("js/chronometer.js");
+  const permMatches = js.match(/\.requestPermission\s*\(/g) || [];
+  assert.equal(permMatches.length, 1, "solo una llamada directa a Notification.requestPermission en todo el script");
+
+  const reqStart = js.indexOf("function requestNotificationsPermission()");
+  const reqEnd = js.indexOf("function setupChronometerAlertsUI()", reqStart);
+  const reqBlock = js.slice(reqStart, reqEnd);
+  assert.ok(reqStart !== -1 && reqEnd > reqStart);
+  assert.ok(reqBlock.indexOf("if (!hasChronometerPage) return;") < reqBlock.indexOf("requestPermission("));
+
+  const setupStart = js.indexOf("function setupChronometerAlertsUI()");
+  const setupEnd = js.indexOf("/* El reloj solo necesita intervalo", setupStart);
+  const setupBlock = js.slice(setupStart, setupEnd);
+  assert.ok(setupStart !== -1 && setupEnd > setupStart);
+  assert.ok(setupBlock.indexOf("if (!hasChronometerPage) return;") < setupBlock.indexOf("requestNotificationsPermission()"));
+
+  const buildStart = js.indexOf("function buildAlertsBar()");
+  const buildEnd = js.indexOf("function requestNotificationsPermission()", buildStart);
+  const buildBlock = js.slice(buildStart, buildEnd);
+  assert.ok(buildBlock.indexOf("if (!hasChronometerPage || alertsBarRefs) return;") < buildBlock.indexOf("requestNotificationsPermission()"));
+
+  const allCalls = js.match(/(?<!function )\brequestNotificationsPermission\(\)/g) || [];
+  assert.equal(allCalls.length, 2, "solo se invoca desde buildAlertsBar y setupChronometerAlertsUI, ambas protegidas");
+});
+
+test("sw.js es un service worker local minimo sin fetch, sin red externa y con clic same-origin", () => {
+  assert.ok(exists("sw.js"), "existe sw.js en la raiz del sitio para cubrir / y pages/");
+  const sw = read("sw.js");
+  assert.doesNotMatch(sw, /https?:\/\//, "sin URLs externas en el service worker");
+  assert.doesNotMatch(sw, /\bfetch\s*\(/, "no realiza peticiones fetch");
+  assert.doesNotMatch(sw, /addEventListener\(\s*["']fetch["']/, "no intercepta peticiones de red");
+  assert.doesNotMatch(sw, /caches\s*\./, "no usa Cache Storage");
+  assert.match(sw, /self\.skipWaiting\(\)/);
+  assert.match(sw, /self\.clients\.claim\(\)/);
+  assert.match(sw, /addEventListener\("notificationclick"/);
+  assert.match(sw, /event\.notification\.close\(\)/);
+  assert.match(sw, /candidate\.origin === self\.location\.origin/, "valida same-origin antes de abrir o enfocar");
+  assert.match(sw, /self\.registration\.scope/, "usa scope relativo para la subruta de GitHub Pages");
+  assert.match(sw, /self\.clients\.openWindow/);
 });
 
 /* ---------- Contrato HTML y alcance aislado ---------- */
@@ -556,6 +787,33 @@ test("style.css declara la regla global de opciones select con hover escarlata d
   assert.match(globalCss, /--scarlet:\s*#ff2400/, "el token global --scarlet es #ff2400");
 });
 
+test("chronometer.css estiliza la barra de avisos encapsulada, tactil y apilada en movil", () => {
+  const css = read("css/chronometer.css");
+  assert.match(css, /\.chronometer-alerts-bar\s*\{[^}]*display:\s*flex[^}]*background-color:\s*var\(--panel\)/s);
+  assert.match(css, /\.chronometer-alerts-status\s*\{[^}]*margin:\s*0[^}]*color:\s*var\(--muted\)/s);
+  assert.match(css, /\.chronometer-enable-notify-btn,\s*\.chronometer-sound-toggle\s*\{[^}]*min-height:\s*var\(--touch-target\)/s);
+  assert.match(css, /\.chronometer-sound-toggle\.is-muted\s*\{/);
+  assert.match(css, /\.chronometer-enable-notify-btn\[hidden\]\s*\{\s*display:\s*none/);
+
+  const mobile = css.slice(css.indexOf("@media (max-width: 640px)"), css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(mobile, /\.chronometer-alerts-bar\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*stretch/s);
+  assert.match(mobile, /\.chronometer-enable-notify-btn,\s*\.chronometer-sound-toggle\s*\{[^}]*width:\s*100%/s);
+
+  const js = read("js/chronometer.js");
+  assert.match(js, /sectionEl\.insertBefore\(bar, sectionEl\.firstChild\)/, "la barra se inserta en #toolsTimeSection, fuera de las tarjetas");
+  assert.match(js, /function buildAlertsBar\(\)\s*\{\s*if \(!hasChronometerPage \|\| alertsBarRefs\) return;/);
+});
+
+test("docs/core/project-rules.md documenta avisos 8 bits, toast, permisos y ediciones manuales", () => {
+  const doc = read("docs/core/project-rules.md");
+  assert.ok(doc.includes("### Avisos sonoros 8 bits y toast nativo de 5 minutos (solo Alarmas A1/A2)"));
+  assert.ok(doc.includes('"FINALIZADO"') && doc.includes("`+ FINALIZADO`"));
+  assert.ok(doc.includes("chronometerAlarmAlertTitle"));
+  assert.ok(doc.includes("isCuePatchFresh"));
+  assert.ok(doc.includes("border-bottom: 1px solid #29a5ff"), "registra el borde manual vigente de los banners");
+  assert.ok(doc.includes("`sw.js`"));
+});
+
 test("buildSlotCard genera la estructura unificada con badges A/T, label en header y fila de acciones", () => {
   const js = read("js/chronometer.js");
   const start = js.indexOf("function buildSlotCard(slot) {");
@@ -630,7 +888,7 @@ test("chronometer.js conserva memoria con localStorage bloqueado y guarda fusion
 
 /* ---------- Contrato i18n y unicode ---------- */
 
-const CORE_BANNER_KEYS = ["navChronometer", "chronometerCompleted", "chronometerExtraFinished", "chronometerTimerReasons", "chronometerAlarmReasons"];
+const CORE_BANNER_KEYS = ["navChronometer", "chronometerCompleted", "chronometerExtraFinished", "chronometerAlarmAlertTitle", "chronometerTimerReasons", "chronometerAlarmReasons"];
 
 function pageOwnKeys(I18N, coreI18n, lang) {
   const coreKeys = new Set(Object.keys(coreI18n[lang]));
@@ -646,7 +904,9 @@ test("i18n de Chronometer cubre los 12 idiomas sin alterar name ni duplicar clav
     "chronometerActivationTimeLabel", "chronometerAlarmsTitle", "chronometerCancel", "chronometerCountdownLabel", "chronometerHoursLabel",
     "chronometerMinutesLabel", "chronometerPlayerLabel", "chronometerPlayerPlaceholder", "chronometerReasonLabel",
     "chronometerSecondsLabel", "chronometerStart", "chronometerTimersTitle", "pageChronometerLead", "pageChronometerTitle",
-    "toolsTimeBuildMessage", "toolsTimeBuildTitle"
+    "toolsTimeBuildMessage", "toolsTimeBuildTitle",
+    "chronometerEnableNotifyBtn", "chronometerNotifyStatusActive", "chronometerNotifyStatusBlocked",
+    "chronometerNotifyStatusPending", "chronometerSoundOff", "chronometerSoundOn"
   ].sort();
   assert.deepEqual(ownKeys, expectedOwnKeys, "las claves propias viven solo en el i18n de Chronometer");
 
@@ -676,7 +936,8 @@ test("los textos manuales espanoles y los motivos exactos se conservan literalme
   assert.equal(es.navChronometer, "Chronometer");
   assert.equal(es.chronometerActivationTimeLabel, "Hora de Activación");
   assert.equal(es.chronometerCountdownLabel, "Cuenta Regresiva");
-  assert.equal(es.chronometerExtraFinished, "TERMINADO");
+  assert.equal(es.chronometerExtraFinished, "FINALIZADO");
+  assert.equal(loadPureCore().formatAlarmExtraText(0, es.chronometerExtraFinished), "+ FINALIZADO");
   assert.equal(es.toolsTimeBuildTitle, "Herramientas");
   assert.equal(es.toolsTimeBuildMessage, "Selecciona los tiempos programados que te asignaron por ministerio, para contar con una alerta visual mejorada y no pierdas tus valiosos 5 minutos de bono de aceleración");
   assert.equal(es.chronometerStart, "Iniciar");

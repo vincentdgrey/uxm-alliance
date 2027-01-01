@@ -37,7 +37,8 @@ const jsFiles = [
   "js/tutorials.js",
   "js/visit-tracker.js",
   "js/chronometer.js",
-  "js/i18n/chronometer/i18n.js"
+  "js/i18n/chronometer/i18n.js",
+  "sw.js"
 ];
 
 /* Identificadores tecnicos heredados que ya no deben reaparecer.
