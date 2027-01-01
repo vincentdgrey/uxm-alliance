@@ -1,0 +1,342 @@
+/* Estilos propios de la subpagina Chronometer. Se carga despues de css/style.css.
+   Todo queda encapsulado en sus propios contenedores: no modifica tokens globales
+   ni el estilo del resto de las paginas. */
+
+#toolsTimeSection,
+#toolsTimeDisplay,
+.chronometer-banners {
+  --chronometer-sky: #1e96e0;
+  --chronometer-royal-yellow: #ffd700;
+  --chronometer-alert-red: #d40000;
+}
+
+/* ---------- Salidas de informacion en toolsTime-display ---------- */
+.chronometer-display-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.chronometer-display-item {
+  padding: 10px 14px;
+  background-color: var(--chronometer-sky);
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+  text-align: left;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+
+.chronometer-display-item.is-alert {
+  background-color: var(--chronometer-royal-yellow);
+  color: var(--chronometer-alert-red);
+  font-weight: 700;
+}
+
+.chronometer-display-time,
+.chronometer-display-detail {
+  margin: 0;
+  color: inherit;
+  font-family: var(--table-font);
+  overflow-wrap: anywhere;
+}
+
+.chronometer-display-time {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+}
+
+.chronometer-display-detail {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---------- Distribucion en dos columnas ---------- */
+.chronometer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.chronometer-column {
+  min-width: 0;
+}
+
+.chronometer-column-title {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.3;
+}
+
+.chronometer-card-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* ---------- Campo compartido de nombre del jugador ---------- */
+.chronometer-player-field {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+}
+
+.chronometer-field-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-family: var(--table-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.chronometer-player-input,
+.chronometer-time-input,
+.chronometer-reason-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  background-color: #fff;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+  font-family: var(--table-font);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.chronometer-player-input:focus,
+.chronometer-time-input:focus,
+.chronometer-reason-select:focus {
+  border-color: #26b;
+  outline: none;
+}
+
+.chronometer-player-input:focus-visible,
+.chronometer-time-input:focus-visible,
+.chronometer-reason-select:focus-visible {
+  border-color: #26b;
+  outline: none;
+  box-shadow: 0 0 0 2px #ffbf47;
+}
+
+/* ---------- Tarjeta de temporizador o alarma ---------- */
+.chronometer-card {
+  padding: 14px 16px 16px;
+  background-color: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  box-shadow: 0 2px 8px rgba(33, 33, 33, .08);
+  text-align: left;
+}
+
+.chronometer-card.is-running {
+  border-left-color: #26b;
+}
+
+.chronometer-card.is-alert {
+  border-left-color: var(--chronometer-alert-red);
+}
+
+.chronometer-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.chronometer-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 8px;
+  background-color: #e9ecef;
+  color: var(--concrete);
+  border-radius: var(--button-radius);
+  font-family: var(--table-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chronometer-time-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.chronometer-time-field {
+  min-width: 0;
+}
+
+.chronometer-time-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-family: var(--table-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.chronometer-time-input {
+  padding: 6px 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.chronometer-reason-field {
+  margin: 0 0 12px;
+}
+
+.chronometer-reason-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-family: var(--table-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.chronometer-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chronometer-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 38px;
+  padding: 8px 20px;
+  background-color: #fff;
+  color: var(--primary-btn);
+  border: 1px solid var(--primary-btn);
+  border-radius: var(--button-radius);
+  font-family: var(--table-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+
+.chronometer-start-btn:hover,
+.chronometer-start-btn:focus-visible,
+.chronometer-start-btn:active {
+  background-color: #26b;
+  border-color: #26b;
+  color: #fff;
+}
+
+.chronometer-start-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #ffbf47;
+}
+
+/* ---------- Banners superiores fijos bajo el navbar ---------- */
+.chronometer-banners {
+  position: relative;
+}
+
+.chronometer-banner-item {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: var(--chronometer-sky);
+  color: #fff;
+  font-family: var(--table-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 32px;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(33, 33, 33, .18);
+}
+
+.chronometer-banner-item[hidden] {
+  display: none;
+}
+
+.chronometer-banner-item.is-alert {
+  background-color: var(--chronometer-royal-yellow);
+  color: var(--chronometer-alert-red);
+  font-weight: 700;
+}
+
+.chronometer-banner-text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Puntos de corte del sitio: tablet 768px y movil 640px ---------- */
+@media (max-width: 768px) {
+  .chronometer-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .chronometer-card {
+    padding: 12px;
+  }
+  .chronometer-player-field {
+    padding: 10px 12px;
+  }
+  .chronometer-time-group {
+    gap: 6px;
+  }
+  .chronometer-time-input,
+  .chronometer-reason-select,
+  .chronometer-player-input,
+  .chronometer-start-btn {
+    min-height: var(--touch-target);
+  }
+  .chronometer-time-input,
+  .chronometer-reason-select,
+  .chronometer-player-input {
+    font-size: 16px;
+  }
+  .chronometer-start-btn {
+    width: 100%;
+  }
+  .chronometer-banner-item {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chronometer-display-item,
+  .chronometer-start-btn {
+    transition: none;
+  }
+}

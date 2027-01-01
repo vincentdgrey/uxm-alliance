@@ -42,18 +42,39 @@
     </section>
 
     <section class="subpage-banner">
-      <h3 class="subtitle-info banner-subpage" id="ministryTimerBuildTitle" data-i18n="ministryTimerBuildTitle">Temporizador Ministerio</h3>
+      <h3 class="subtitle-info banner-subpage" id="toolsTimeBuildTitle" data-i18n="toolsTimeBuildTitle">Herramientas</h3>
     </section>
 
     <section class="block-content-info">
-      <p class="message-info" id="ministryTimerBuildMessage" data-i18n-text="ministryTimerBuildMessage">Selecciona los tiempos programados que te asignaron por ministerio, para contar con una alerta visual mejorada y no pierdas tus valiosos 5 minutos de bono de aceleración</p>
-
-      <div class="ministryTimer-section">
-      </div>
+      <p class="message-info" id="toolsTimeBuildMessage" data-i18n-text="toolsTimeBuildMessage">Selecciona los tiempos programados que te asignaron por ministerio, para contar con una alerta visual mejorada y no pierdas tus valiosos 5 minutos de bono de aceleración</p>
       
+      <div class="toolsTime-display" id="toolsTimeDisplay">
+        <div id="chronometerDisplayGrid" class="chronometer-display-grid"></div>
+      </div>
+
+      <div class="toolsTime-section" id="toolsTimeSection">
+        <div class="chronometer-columns">
+          <section class="chronometer-column chronometer-column-alarms" aria-labelledby="chronometerAlarmsTitle">
+            <h3 id="chronometerAlarmsTitle" class="subtitle-info chronometer-column-title" data-i18n="chronometerAlarmsTitle">Alarmas (2)</h3>
+            <div id="chronometerAlarmsList" class="chronometer-card-list"></div>
+          </section>
+
+          <section class="chronometer-column chronometer-column-timers" aria-labelledby="chronometerTimersTitle">
+            <h3 id="chronometerTimersTitle" class="subtitle-info chronometer-column-title" data-i18n="chronometerTimersTitle">Temporizadores (3)</h3>
+            <div class="chronometer-player-field">
+              <label id="chronometerPlayerLabel" class="chronometer-field-label" for="chronometerPlayerName" data-i18n-text="chronometerPlayerLabel">Jugador</label>
+              <input type="text" id="chronometerPlayerName" class="chronometer-player-input" maxlength="40" autocomplete="off">
+            </div>
+            <div id="chronometerTimersList" class="chronometer-card-list"></div>
+          </section>
+        </div>
+      </div>
+
     </section>
 
   </main>
+
+  <div id="chronometerBanners" class="chronometer-banners"></div>
 
   <footer class="site-footer">
     <a id="ytLink" class="yt-link" href="https://www.youtube.com/@VincentDantesGrey/videos"
