@@ -29,13 +29,13 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `pages/tutorials.html` | Video Tutoriales |
 | `pages/strategy.html` | Estrategia |
 | `pages/contact.html` | Contacto |
-| `pages/chronometer.html` | Chronometer (temporizadores y alarmas; fuera de `PAGES`) |
-| `css/style.css` | Estilos del sitio (se carga después de Bootstrap) |
+| `pages/chronometer.html` | Chronometer (temporizadores y alarmas; última entrada de `PAGES` en el menú lateral) |
+| `css/style.css` | Estilos del sitio (se carga después de Bootstrap) e incluye los estilos globales de los banners de Chronometer |
 | `css/daily-activities.css` | Estilos propios de los cronogramas (solo en actividades diarias) |
 | `css/kingdom.css` | Estilos propios de la subpágina Reino (solo en Reino) |
 | `css/alliance.css` | Estilos propios de la subpágina Alianza (solo en Alianza) |
 | `css/hero-upgrade.css` | Estilos propios de la subpágina HERO UPGRADE (solo en HERO UPGRADE) |
-| `css/chronometer.css` | Estilos propios de la subpágina Chronometer (solo en `pages/chronometer.html`) |
+| `css/chronometer.css` | Estilos propios de la interfaz de la subpágina Chronometer (solo en `pages/chronometer.html`; los banners están en `style.css`) |
 | `css/strategy.css` | Estilos de la Biblioteca Estratégica (en `pages/strategy.html` y en la lista de grupos de `index.html`) |
 | `js/i18n.js` | Núcleo común de textos por idioma (12 idiomas) |
 | `js/i18n/index/i18n.js` | Textos i18n propios de la portada |
@@ -55,7 +55,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `js/kingdom-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
 | `js/alliance.js` | Subpágina Alianza: tabla de miembros ordenable, vinculación con los puntos del Duelo de Alianza y fechas de actualización |
 | `js/hero-upgrade.js` | Ruta Investigación de HERO UPGRADE: menú de niveles, tabla de tecnologías a actualizar y persistencia local |
-| `js/chronometer.js` | Lógica de Chronometer: funciones puras (`window.UxmChronometer`), tarjetas, cuenta regresiva, display, banners y persistencia local |
+| `js/chronometer.js` | Lógica de Chronometer: funciones puras (`window.UxmChronometer`), tarjetas y displays (solo en su página), banners globales en las 10 páginas completas y persistencia local |
 | `js/strategy.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
 | `js/tutorials.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
 | `js/visit-tracker.js` | Registro diario de visitas en Supabase vía RPC (diferido, independiente y silencioso ante fallos) |
@@ -68,7 +68,7 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `db/player/research.json` | Niveles del jugador base para la Ruta Investigación (HERO UPGRADE) |
 | `tests/ui-contract.test.cjs` | Contrato funcional y visual del sitio |
 | `tests/page-slugs.test.cjs` | Slugs canónicos, existencia de assets locales, `PAGES` válido y contrato del stub único de redirección |
-| `tests/chronometer.test.cjs` | Contrato puro de acarreo/límites/formato/persistencia y contratos estáticos HTML, CSS e i18n de Chronometer |
+| `tests/chronometer.test.cjs` | Contrato puro de acarreo/límites/hora de activación/formato/`canDismissSlot`/persistencia y contratos estáticos de páginas (10 con banners globales y stub exento), CSS e i18n de Chronometer |
 | `tests/visit-tracker.test.cjs` | Contrato del tracker de visitas en Supabase, deduplicación diaria, resiliencia y seguridad de su RPC |
 
 **Todas las subpáginas viven en `./pages/`.** Solo `index.html` permanece en la raíz.
@@ -111,7 +111,8 @@ Reglas:
 ### Internacionalización
 
 - `js/i18n.js` define el núcleo común de 12 idiomas: `es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl` y `uk`.
-- Cada página carga el núcleo y después su archivo `js/i18n/<slug>/i18n.js`, que amplía `window.I18N` con sus textos propios. El orden es siempre núcleo i18n → i18n de página → `js/app.js` → script propio de página.
+- Cada página carga el núcleo y después su archivo `js/i18n/<slug>/i18n.js`, que amplía `window.I18N` con sus textos propios. El orden es siempre núcleo i18n → i18n de página → `js/app.js` → script(s) propio(s) de página (en las 10 páginas completas `js/chronometer.js` va inmediatamente después de `js/app.js`).
+- Los textos que necesitan los **banners globales** de Chronometer en cualquier página viven en el núcleo `js/i18n.js` (no en el i18n de página), para no tener que cargar `i18n/chronometer/i18n.js` fuera de Chronometer: `chronometerTimerReasons`, `chronometerAlarmReasons` y `chronometerCompleted` («COMPLETADO»), además de `navChronometer` para el menú lateral. Las claves propias de las tarjetas/controles (`pageChronometerTitle`, `pageChronometerLead`, `chronometerActivationTimeLabel`, `chronometerStart`, `chronometerCancel`, etc.) están solo en `js/i18n/chronometer/i18n.js` sin duplicar las del núcleo.
 - Las ediciones manuales de `texts.es` se conservan literalmente y constituyen la base para propagar los cambios a los demás idiomas. Una regeneración automática no debe sobrescribir esos textos.
 - El idioma se resuelve con `?lang=<código>`; si no existe, se usa `navigator.language` y, como último recurso, inglés (`DEFAULT_LANG = "en"`).
 - **El polaco (`pl`) se integra con la lógica de detección existente**: no requiere una lista cerrada de idiomas en el código. `resolveLang()` reduce el idioma del navegador a su código de dos letras (`pl-PL` → `pl`) y valida contra `window.I18N`; si existe el bloque, se usa. El parámetro `?lang=pl` tiene prioridad. El selector de idiomas enumera `Object.keys(window.I18N)`, por lo que **Polski** aparece automáticamente. Añadir un idioma no obliga a modificar `resolveLang()`.
@@ -119,7 +120,7 @@ Reglas:
 - El polaco no usa caracteres CJK ni cirílicos. La letra `ł` (l con crossed) no se descompone con Unicode NFD, por lo que `normalize()` de `js/strategy.js` la sustituye de forma explícita por `l` antes de eliminar los diacríticos combinantes. Así, una búsqueda por `lodz` encuentra `Łódź`.
 - **El ucraniano (`uk`) se integra con la misma lógica de detección existente**: no requiere cambios en `resolveLang()` ni en `js/app.js`. `resolveLang()` reduce `uk` o `uk-UA` del navegador a `uk` y valida contra `window.I18N`; `?lang=uk` tiene prioridad y el selector de idiomas muestra **Українська** automáticamente al enumerar `Object.keys(window.I18N)`. El bloque `uk` del núcleo declara `name: "Українська"`.
 - El alemán (`de`) ya está implementado en el núcleo y en las páginas del sitio; el resumen de idiomas incluye tanto `de` como `uk`, por lo que el sitio dispone de **doce idiomas** (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`, `uk`).
-- El ucraniano traduce todas las claves del núcleo, de los nueve archivos `js/i18n/<slug>/i18n.js` y de la biblioteca (`db/library/`) con el español como fuente, sin depender del relleno desde `es` de `alliance/i18n.js`. En `uk` los marcadores (`{n}`, `{count}`, `{time}`, `{train-time}` —siempre al inicio de `DYSOLDIER.objective`—, `{countdown-end}`, `{players}`, `{points}`, `{date}` y `{technologies}`), las URLs, las etiquetas `<a>` y los valores del juego se conservan igual que en el resto de idiomas.
+- El ucraniano traduce todas las claves del núcleo, de los nueve archivos `js/i18n/<slug>/i18n.js` cubiertos por `tests/i18n-ukrainian.test.cjs` (el bloque `uk` de `chronometer/i18n.js` y sus claves compartidas del núcleo se verifican en `tests/chronometer.test.cjs`, además de las reglas de núcleo `uk`/`pl` de los tests de i18n) y de la biblioteca (`db/library/`) con el español como fuente, sin depender del relleno desde `es` de `alliance/i18n.js`. En `uk` los marcadores (`{n}`, `{count}`, `{time}`, `{train-time}` —siempre al inicio de `DYSOLDIER.objective`—, `{countdown-end}`, `{players}`, `{points}`, `{date}` y `{technologies}`), las URLs, las etiquetas `<a>` y los valores del juego se conservan igual que en el resto de idiomas.
 - El ucraniano usa cirílico (incluidas `і`, `ї`, `є` y `ґ`) en sus textos lingüísticos y no contiene caracteres CJK. La clase `Montaraz` se nombra «Рейнджер» de forma consistente en `DEMONW` y `DEMONR`. Estas reglas y las de `uk` en la biblioteca se verifican en `tests/i18n-ukrainian.test.cjs`.
 - Al añadir o modificar un idioma, deben actualizarse las listas de `languages` de las pruebas (`i18n-structure`, `i18n-unicode`, `strategy`, `visit-counter`, `ui-contract`, `alliance-members`) y los conteos de traducciones por idioma (`ui-contract`, `hero-upgrade`, `strategy`, `visit-counter`, `responsive-layout`). El ucraniano cuenta además con el contrato propio de `tests/i18n-ukrainian.test.cjs`.
 - Cada traducción visible del sitio se controla mediante una clave de `window.I18N` y se aplica en `js/app.js` con `setText()` o una función equivalente.
@@ -129,7 +130,7 @@ Reglas:
 - `allianceMessage` de la portada usa el texto manual vigente de `index.html` como fuente y se traduce a los 12 idiomas. La subpágina de Actividades Diarias define una clave `allianceMessage` propia en su archivo i18n.
 - Las etiquetas de la tabla de bonos tienen su propia clave por fila, de modo que los porcentajes y las estrellas quedan fuera del ámbito de la traducción.
 - La clave `visitTitle` replica el encabezado de la sección de alianza y debe existir en los 12 idiomas, aunque hoy solo la consume la navegación.
-- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead` y `pageContactLead`, presentes en los 12 idiomas.
+- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead`, `pageContactLead` y `pageChronometerLead`, presentes en los 12 idiomas.
 - Las introducciones describen el contenido real de la página: ninguna vuelve a usar el marcador «Próximamente».
 - La introducción de la subpágina Alianza es el texto manual vigente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.». Se conserva literalmente en español y se propaga a los doce idiomas como `pageAllianceLead`.
 - Solo los bloques `ja` y `zh` contienen caracteres CJK. Los otros diez idiomas no deben incluir caracteres chinos ni japoneses: el contrato de pruebas lo verifica.
@@ -316,7 +317,8 @@ Reglas:
 - El primer enlace es la portada y usa la clave `navHome`; la ruta relativa se calcula con `basePath()` y conserva `?lang=`. En `index.html` se marca como página activa.
 - Los `.nav-item` y sus enlaces ocupan todo el ancho disponible, sin borde ni aspecto de botón. En `hover` y `focus-visible` se rellenan progresivamente de rojo escarlata desde la izquierda, con texto blanco.
 - La página activa se marca con `.active`, `aria-current="page"` y un punto azul. Los enlaces del menú lateral usan `border-radius: 1px` (ajuste manual del usuario) y no redefinen el radio en el estado activo.
-- Los enlaces se generan con `?lang=` para conservar el idioma. El primero es `index.html` y después se generan en el orden exacto de `PAGES` en `js/app.js`: `rules.html`, `daily-activities.html`, `alliance.html`, `strategy.html`, `hero-upgrade.html`, `tutorials.html`, `kingdom.html` y `contact.html`. `PAGES` se corresponde con `currentFile()`, por lo que el slug nuevo es el que activa `.active` y carga título e introducción localizados.
+- Los enlaces se generan con `?lang=` para conservar el idioma. El primero es `index.html` y después se generan en el orden exacto de `PAGES` en `js/app.js`: `rules.html`, `daily-activities.html`, `alliance.html`, `strategy.html`, `hero-upgrade.html`, `tutorials.html`, `kingdom.html`, `contact.html` y, al final, `chronometer.html`. `PAGES` se corresponde con `currentFile()`, por lo que el slug es el que activa `.active` y carga título e introducción localizados.
+- La entrada de Chronometer se registra como `{ file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }`: `navChronometer` está en `js/i18n.js` («Chronometer» en español) y `pageChronometerTitle`/`pageChronometerLead` en `js/i18n/chronometer/i18n.js`, de modo que `app.js` aplica la inicial escarlata de `#heroTitle`, `#pageLead` y `document.title`.
 - La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los doce idiomas. La entrada apunta a `strategy.html` y conserva `pageStrategyTitle` para el título de la página.
 - La entrada HERO UPGRADE se muestra con el rótulo traducido de la clave `navHeroUpgrade` («Mejora de Héroe» en español) y apunta a `hero-upgrade.html`.
 
@@ -1319,75 +1321,126 @@ Reglas:
 
 ## Subpágina Chronometer
 
-### Alcance y carga de recursos
+### Alcance, presencia en el menú y carga de recursos
 
-- Vive en `pages/chronometer.html` y está **fuera de `PAGES`** de `js/app.js`: no aparece en el menú lateral, no carga `js/visit-tracker.js` y sí usa el contador local `#visitCounter` de `app.js`.
-- Recursos locales en orden: `css/style.css`, `css/chronometer.css`; scripts al final de `<body>`: `js/i18n.js` → `js/i18n/chronometer/i18n.js` → `js/app.js` → `js/chronometer.js` (más Bootstrap 6 por CDN con SRI, igual que el resto del sitio). Sin `fetch` ni dependencias de red propias.
-- Portada: `<section class="subpage-content subpage-chronometer" id="content">` sin SVG propio (usa el fondo base `#082f3a` de `#content.subpage-content`, su capa de contraste y el rayo de `app.js`). Como está fuera de `PAGES`, `app.js` no reescribe `#heroTitle` (queda «CHRONOMETER» con la inicial `C` escarlata en el HTML) ni `#pageLead`; `#pageLead` lo rellena `js/chronometer.js` con `pageChronometerLead`.
-- `js/i18n/chronometer/i18n.js` amplía `window.I18N` en los 12 idiomas con `Object.assign(window.I18N[lang] || {}, texts[lang])`, igual que las demás páginas. Contiene las claves `toolsTimeBuildTitle` y `toolsTimeBuildMessage` con el español manual exacto del HTML («Herramientas» y el mensaje de selección de tiempos sin punto final), que `app.js` aplica vía `data-i18n` y `data-i18n-text`. Los elementos que crea `chronometer.js` se traducen leyendo `window.I18N[document.documentElement.lang]` al construirlos (el cambio de idioma del sitio recarga la página con `?lang=`).
+- La página vive en `pages/chronometer.html` y **forma parte de `PAGES`** en `js/app.js` como última entrada: `{ file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }`. Aparece al final del menú lateral con enlace `?lang=`, se marca `.active` y `aria-current="page"` cuando el usuario está en ella, y `app.js` rellena `#heroTitle` (con inicial escarlata), `#pageLead` (`pageChronometerLead`) y `document.title`.
+- Carga `js/visit-tracker.js` con `defer` en `<head>` igual que el resto de páginas de `PAGES`, además del contador local `#visitCounter` de `app.js`.
+- Recursos locales en `pages/chronometer.html`: `css/style.css` y `css/chronometer.css` en `<head>`; scripts al final de `<body>`: `js/i18n.js` → `js/i18n/chronometer/i18n.js` → `js/app.js` → `js/chronometer.js` (más Bootstrap 6 por CDN con SRI).
+- **Banners en toda la plataforma**: `js/chronometer.js` también se carga inmediatamente después de `js/app.js` en `index.html` (`src="js/chronometer.js"`) y en las otras 8 subpáginas de `PAGES` (`src="../js/chronometer.js"`). Las **10 páginas completas** muestran los banners de Chronometer estén o no iniciados desde esa página. La única excepción es el stub `pages/actividades-diarias.html`, que por contrato no carga scripts ni hojas de estilo y redirige de inmediato.
+- `js/chronometer.js` distingue el contexto mediante `hasChronometerPage` (presencia simultánea de `#toolsTimeSection`, `#toolsTimeDisplay`, `#chronometerAlarmDisplays`, `#chronometerTimerDisplays` y `#chronometerPlayerName`):
+  - **En cualquier página completa** crea (si no existe) el contenedor `<div id="chronometerBanners" class="chronometer-banners">` como hijo directo de `document.body`, construye los 5 banners y actualiza su estado desde `localStorage` en vivo.
+  - **Solo en `chronometer.html`** construye las tarjetas, los displays de columna, la etiqueta «Hora de Activación», el `<select>` de jugador y hace `loadPlayerDictionary()`. En el resto de páginas **no hace `fetch` al diccionario** y muestra el nombre guardado en la instantánea (`startedPlayerName`).
+- Portada de `chronometer.html`: `<section class="subpage-content subpage-chronometer" id="content">` sin SVG propio (usa el fondo base `#082f3a` de `#content.subpage-content`, su capa de contraste y el rayo de `app.js`). Título e introducción los gestiona `app.js` por pertenecer a `PAGES` (`chronometer.js` no escribe en `#pageLead`).
+- **i18n separado entre núcleo y página**:
+  - En `js/i18n.js` (núcleo en los 12 idiomas) están `chronometerTimerReasons`, `chronometerAlarmReasons`, `chronometerCompleted` («COMPLETADO») y `navChronometer`, porque los banners se muestran en páginas que no cargan el i18n de Chronometer. El prefijo `Player ` de los temporizadores es literal en todos los idiomas.
+  - En `js/i18n/chronometer/i18n.js` están `pageChronometerTitle`, `pageChronometerLead`, `toolsTimeBuildTitle`, `toolsTimeBuildMessage` (español manual exacto del HTML, aplicado vía `data-i18n`/`data-i18n-text` por `app.js`), `chronometerAlarmsTitle` («Alarmas (2)»), `chronometerTimersTitle` («Temporizadores (3)»), `chronometerPlayerLabel`, `chronometerPlayerPlaceholder`, `chronometerHoursLabel`/`MinutesLabel`/`SecondsLabel`, `chronometerReasonLabel`, `chronometerActivationTimeLabel` («Hora de Activación»), `chronometerStart` («Iniciar») y `chronometerCancel` («Cancelar»). Ninguna clave se duplica entre núcleo y página.
+  - Los textos que crea `chronometer.js` se leen de `window.I18N[document.documentElement.lang]` al iniciar (ya resuelto por `app.js`); el cambio de idioma del sitio recarga la página con `?lang=` y vuelve a pintar los banners en ese idioma.
 
-### Estructura y columnas
+### Estructura, columnas y selector de jugador
 
-- Se conservan los contenedores manuales `<div class="toolsTime-display" id="toolsTimeDisplay">` y `<div class="toolsTime-section" id="toolsTimeSection">`.
+- Se conservan los contenedores manuales `<div class="toolsTime-display" id="toolsTimeDisplay">` (nace con atributo `hidden` en el HTML) y `<div class="toolsTime-section" id="toolsTimeSection">`, ambos dentro del mismo `<section class="block-content-info">`.
 - Dentro de `toolsTime-section` hay una rejilla `.chronometer-columns` de dos columnas:
-  - **Izquierda, Alarmas**: `<section class="chronometer-column chronometer-column-alarms">` con título `data-i18n="chronometerAlarmsTitle"` («Alarmas (2)») y `#chronometerAlarmsList` con **2 tarjetas apiladas**.
-  - **Derecha, Temporizadores**: `<section class="chronometer-column chronometer-column-timers">` con título `data-i18n="chronometerTimersTitle"` («Temporizadores (3)»), **un único input de texto compartido** `#chronometerPlayerName` (`maxlength="40"`, etiqueta `chronometerPlayerLabel` y placeholder localizado) y `#chronometerTimersList` con **3 tarjetas apiladas**.
-- Cada una de las 5 tarjetas la genera `chronometer.js` (`<article class="chronometer-card">`) y contiene:
-  - Badge numérico de ranura (`1`–`2` en Alarmas, `1`–`3` en Temporizadores, `aria-hidden="true"`).
-  - Tres `<input type="number">` individuales para Hora, Minuto y Segundo (`min="0"`, `max` `100`/`59`/`59`, `step="1"`, valor inicial `0`, `inputmode="numeric"`), cada uno con su `<label>`.
-  - Un `<select>` de motivo con `<label>` (`chronometerReasonLabel`) y un `<button type="button">` **Iniciar** (`chronometerStart`).
-- Motivos (las opciones se traducen en los 12 idiomas y los valores guardados son claves estables en inglés):
-  - **Temporizadores** (`chronometerTimerReasons` en i18n): `opsSecPersonal` («OpsSec Personal»), `opsSecAllianceHelp` («Ayuda OpsSec Alianza»), `caravanRegular` («Caravana Regular»), `caravanCommercial` («Caravana Comercial»).
-  - **Alarmas** (`chronometerAlarmReasons` en i18n): `bonus50Construction` («Bono 50% Construcción»), `bonus50Research` («Bono 50% Investigación»), `bonus25Soldiers` («Bono 25% Soldados»), `bonus100Production` («Bono 100% Producción») y `bonus60Multiple` («Bono 60% Multiple»).
+  - **Izquierda, Alarmas**: `<section class="chronometer-column chronometer-column-alarms">` con `#chronometerAlarmsList` y **2 tarjetas apiladas**.
+  - **Derecha, Temporizadores**: `<section class="chronometer-column chronometer-column-timers">` con **un `<select>` compartido** `<select id="chronometerPlayerName" class="chronometer-player-select">` (con `<label>` `chronometerPlayerLabel`) y `#chronometerTimersList` con **3 tarjetas apiladas**.
+- **Poblado del `<select>` de jugador** (solo en `chronometer.html`) desde `../db/alliance/dictionary/dictionary-players.json` con la única llamada `window.fetch(PLAYERS_DICTIONARY_URL, { cache: "no-cache" })` de `chronometer.js` (JSON local en `db/`; sin URLs externas, `XMLHttpRequest`, secretos ni `innerHTML`):
+  - Primera `<option value="">` con `chronometerPlayerPlaceholder`; después una opción por jugador en **el orden original del archivo**, `value = player_id` (string) y etiqueta `name` mediante `textContent`.
+  - `normalizePlayerDictionary` transforma a `{ name, playerId }` y elimina entradas inválidas o duplicadas por `player_id`. `populatePlayerOptions()` aplica el `playerId` restaurado al `<select>`; si ya no existe o falló el `fetch`, queda `selectedIndex = 0` (placeholder) y `selectedPlayerId` se sincroniza con lo visible.
 
-### Entrada Hora / Minuto / Segundo y rueda del mouse
+### Tarjetas e Hora / Minuto / Segundo (rueda y teclado)
 
-- La lógica de ajuste es pura y vive en `stepTimeParts(parts, unit, delta)` (expuesta en `window.UxmChronometer`), actuando por componente:
-  - **Incremento**: segundo `59` + 1 pasa a `0` y suma `1` al minuto; si el minuto también supera `59` pasa a `0` y suma `1` a la hora (`00:59:59` + 1 s → `01:00:00`). Minuto `59` + 1 pasa a `0` y suma `1` a la hora. Hora suma `1` sin tocar minutos ni segundos.
-  - **Decremento (rueda hacia abajo)**: simétrico con préstamo (`00:01:00` − 1 s → `00:00:59`), respetando el mínimo `0`.
-  - **Límites**: hora máxima `100`, minuto y segundo máximos `59`, mínimo general `00:00:00`. En el tope máximo el incremento permanece en el valor actual (no retrocede ni altera otras unidades: `100:59:59` + 1 s sigue en `100:59:59` y `100:00:00` + 1 h sigue en `100:00:00`).
-- La **rueda del mouse** se escucha con `{ passive: false }` y solo actúa **cuando el input tiene el foco** (`document.activeElement === input`, p. ej. tras hacer clic en el campo): entonces llama a `evt.preventDefault()` para no desplazar la página y ajusta `deltaY < 0` sumando y `deltaY > 0` restando (`deltaY === 0` se ignora). Si el campo no tiene foco, la rueda desplaza la página con normalidad sin cambiar valores. Las teclas `ArrowUp`/`ArrowDown` aplican exactamente el mismo ajuste con foco; `Enter` normaliza y desenfoca.
-- La **escritura manual** admite campo vacío mientras se teclea y se normaliza en `change`, `Enter` o al pulsar **Iniciar** mediante `normalizeTimeParts`: ignora negativos/`NaN` (los lleva a 0), reparte minutos/segundos escritos por encima de `59` con acarreo a la unidad superior y satura escrituras manuales por encima del máximo en `100:59:59`.
+Cada tarjeta (`<article class="chronometer-card">`) tiene badge numérico (`1`–`2` Alarmas, `1`–`3` Temporizadores, `aria-hidden="true"`), tres `<input type="number" class="chronometer-time-input">` con su `<label>` y `min="0"`, `step="1"`, `inputmode="numeric"` y valor inicial `0`, un `<select class="chronometer-reason-select">` de motivo con `<label>` y un `<button class="chronometer-start-btn">` (**Iniciar** / **Cancelar**).
 
-### Display (`toolsTime-display`) y banners superiores
+- **Temporizadores (duración, sin cambios respecto al comportamiento aprobado)**:
+  - `max` `100` / `59` / `59` y ajuste con `stepTimeParts(parts, unit, delta)` (`maxHour` por defecto `100`) y `normalizeTimeParts` (acarreo de segundos/minutos y saturación en `100:59:59`).
+- **Alarmas (Hora de Activación local del dispositivo)**:
+  - Sobre `.chronometer-time-group` se muestra la etiqueta `<p class="chronometer-group-label">` con `T.chronometerActivationTimeLabel` («Hora de Activación»), envuelta en `.chronometer-time-block`; `.chronometer-time-group` lleva `role="group"` y `aria-labelledby` a esa etiqueta. Las tarjetas de temporizador **no** tienen esta etiqueta extra.
+  - El input de hora tiene `max="23"` (`ALARM_MAX_HOURS = 23`) y los de minuto/segundo `max="59"`. Rueda y flechas usan `stepTimeParts(..., 23)` (`00:00:00` mínimo, `23:59:59` máximo sin retroceso al incrementar en el tope) y la escritura manual se normaliza en `change`/`Enter`/Iniciar con `normalizeAlarmTimeParts` (acarreo y saturación en `00:00:00`–`23:59:59`).
+  - La H/M/S ingresada es una **hora del día** en la **hora local del reloj del dispositivo**, no una duración.
+- **Rueda del mouse en ambos tipos**: listener con `{ passive: false }` que solo actúa con el input enfocado (`document.activeElement === input`), hace `evt.preventDefault()` y ajusta `deltaY < 0` sumando y `deltaY > 0` restando (`deltaY === 0` se ignora). Sin foco la página se desplaza con normalidad. `ArrowUp`/`ArrowDown` aplican el mismo ajuste con foco; `Enter` normaliza y desenfoca. Editar H/M/S mientras corre una cuenta no altera el aviso activo hasta volver a iniciar tras cancelar.
+- Motivos (claves estables guardadas; textos traducidos en `js/i18n.js`):
+  - **Temporizadores** (`chronometerTimerReasons`): `opsSecPersonal` («OpsSec Personal»), `opsSecAllianceHelp` («Ayuda OpsSec Alianza»), `caravanRegular` («Caravana Regular»), `caravanCommercial` («Caravana Comercial»).
+  - **Alarmas** (`chronometerAlarmReasons`): `bonus50Construction` («Bono 50% Construcción»), `bonus50Research` («Bono 50% Investigación»), `bonus25Soldiers` («Bono 25% Soldados»), `bonus100Production` («Bono 100% Producción») y `bonus60Multiple` («Bono 60% Multiple»).
 
-- `#chronometerDisplayGrid` dentro de `.toolsTime-display` muestra **5 salidas** `.chronometer-display-item` en orden fijo (las 2 alarmas y luego los 3 temporizadores), cada una con `<p class="chronometer-display-time" role="timer">` y `<p class="chronometer-display-detail">`:
-  - **En reposo (antes del primer Inicio)**: previsualización en vivo `T-HH:MM:SS` del tiempo configurado en los inputs y del motivo/nombre seleccionados.
-  - **En marcha**: actualización cada segundo `T-HH:MM:SS` (sin espacio tras `T-`, `HH` con 2 dígitos y `100` cuando son 100 horas; minutos y segundos siempre de 2 dígitos). Segunda línea:
-    - Temporizadores: `Player <nombre>: <motivo>` usando el nombre compartido capturado al pulsar **Iniciar** (si está vacío, `Player -: <motivo>`).
-    - Alarmas: únicamente `<motivo>` (por ejemplo `Bono 50% Construcción`).
-  - **Al llegar a 0**: conserva `T-00:00:00` con el motivo y el nombre con los que inició, sale del estado de alerta y desaparece del banner. Editar los inputs en este estado no cambia el `T-00:00:00` mostrado hasta volver a pulsar Iniciar.
-- **Botón Iniciar**: guarda una instantánea (`endAtMs = Date.now() + totalSec * 1000`, `configuredSeconds`, `reasonKey` y nombre para temporizadores) y lanza o reinicia esa ranura. Editar después H/M/S, motivo o nombre compartido no altera una cuenta ya en marcha. Pulsar **Iniciar con `00:00:00`** detiene una cuenta en curso o devuelve a reposo una finalizada (`endAtMs = 0`).
-- **Colores del display y del banner**:
-  - Modo normal: fondo azul cielo (`#1e96e0`, variable local `--chronometer-sky`) y texto blanco (`#fff`).
-  - Alerta de los últimos 10 minutos: cuando una cuenta está activa y `0 < remainingSeconds <= 600` (`isAlertWindow`), la salida correspondiente recibe `.is-alert` con fondo **amarillo rey** (`#ffd700`, `--chronometer-royal-yellow`) y texto **rojo** (`#d40000`, `--chronometer-alert-red` en negrita). Su tarjeta además marca el borde izquierdo en rojo. Un temporizador que ya arranca por debajo de 10 minutos entra directamente en modo alerta. A las `00:00:00` vuelve al color normal.
+### Cálculo de activación de alarmas (`nextLocalActivationTimestamp`)
 
-### Banners fijos justo debajo del navbar
+Al pulsar **Iniciar** en una tarjeta de alarma en reposo se calcula `endAtMs = nextLocalActivationTimestamp(alarmParts, now)` en hora local del dispositivo (`new Date(año, mes, día, h, m, s, 0)`):
 
-- El contenedor `<div id="chronometerBanners" class="chronometer-banners"></div>` es hijo directo de `<body>`, fuera de `<main>` y del cover (`overflow: hidden`), para que los banners con posición fija no se recorten.
-- Se muestra **un banner `.chronometer-banner-item` por cada cuenta activa** (`remainingSeconds > 0`), apilados en orden fijo de ranuras mientras quede al menos una cuenta en marcha; los inactivos usan el atributo `hidden` y la regla `.chronometer-banner-item[hidden] { display: none; }` (necesaria porque su clase declara `display: flex`).
-- Cada banner tiene `position: fixed; left: 0; width: 100%; height: 32px; z-index: 35; pointer-events: none` y su `top` inline vale `Math.round(alturaRealDeTopbar) + indiceActivo * 32` en px. La altura de `.topbar` se mide con `getBoundingClientRect().height` al inicializar, en `load`, en `resize` y mediante `ResizeObserver` sobre `.topbar` si el navegador lo soporta (respaldo inicial `54px`). Así quedan **justo debajo del navbar sin tapar el menú** y se reajustan si la barra cambia de altura al cargar fuentes, con su propio par de colores normal o alerta.
-- Para caber en 32 px muestran la información de su display en **una sola línea** truncada con ellipsis: `T-HH:MM:SS · Player <nombre>: <motivo>` o `T-HH:MM:SS · <motivo>`.
+- Si hoy a esa `HH:MM:SS` **todavía no ha pasado**, la alarma se programa para **hoy** a esa hora.
+- Si **ya pasó hoy** o coincide exactamente con el segundo actual (`candidateMs <= nowMs`), se programa para **mañana** a esa misma `HH:MM:SS` (`candidate.setDate(candidate.getDate() + 1)`), siempre en el futuro.
+- **`00:00:00` es una hora válida** en alarmas (medianoche de la próxima ocurrencia): no se aplica la regla de «cero = no hacer nada» de los temporizadores.
+- Al recargar la página o sincronizar desde otra pestaña, los inputs de una alarma con `endAtMs > 0` se restauran con `timeOfDayPartsFromTimestamp(endAtMs)` (su hora local `HH:MM:SS` de activación), mientras que los de un temporizador se restauran desde `secondsToParts(configuredSeconds)`.
 
-### Cuenta regresiva por reloj y persistencia local
+### Ciclo de vida por fases (`slotPhase`), displays y banners
 
-- El tiempo restante se calcula por timestamp con `remainingSeconds(endAtMs, nowMs) = max(0, ceil((endAtMs - nowMs) / 1000))`: es exacto aunque la pestaña pase a segundo plano y nunca baja de 0.
-- Un único `setInterval` de `1000` ms (`tick`) actualiza display y banners solo mientras haya al menos una cuenta activa y se cancela cuando todas terminan; también se refresca al volver a la pestaña (`visibilitychange`). Los textos del DOM solo se reescriben cuando cambian.
-- Persistencia en `localStorage` con la clave `uxmChronometerStateV1` (`{ playerName, slots: { [slotId]: { endAtMs, configuredSeconds, reasonKey, playerName } } }`), todo con `try/catch` y funcionamiento en memoria si el almacenamiento está bloqueado. No escribe ningún archivo JSON del sitio.
-- `sanitizeStoredState` valida lo leído: filtra ranuras desconocidas, `endAtMs` no positivo o finito inválido, olvida cuentas que terminaron hace más de 24 h, recoloca `reasonKey` no permitidos al motivo por defecto de su tipo y limita los nombres a 40 caracteres. Al recargar la página (incluido cambiar de idioma) se restauran las cuentas guardadas y sus inputs conservan la duración original `configuredSeconds`.
-- El sitio **nunca escribe en los JSON** de `db/` ni inventa progreso de jugador: solo guarda las preferencias y cuentas que el visitante introduce en su navegador.
+La fase se deriva con `slotPhase(endAtMs, nowMs)` (`idle` si `endAtMs <= 0`, `running` si `endAtMs > nowMs`, `done` si `endAtMs > 0` y `endAtMs <= nowMs`). En `chronometer.html` el display y el banner se actualizan desde el mismo array `slots` en cada `renderAll()`, y en el resto de páginas los banners siguen la misma fase sobre los mismos datos persistidos. Ningún aviso se auto-oculta al terminar.
 
-### Estilos propios y responsive
+1. **Reposo (`idle`)**:
+   - Display de la ranura y su banner llevan `hidden` (si no hay displays visibles, `#toolsTimeDisplay` también recibe `hidden` para no dejar hueco). Botón en **Iniciar** sin `.is-danger`.
+   - Pulsar **Iniciar** en un temporizador fija `endAtMs = now + totalSec * 1000` y captura `configuredSeconds`, `startedPlayerId` (del `<select>` compartido) y `startedPlayerName` (del diccionario). Con `00:00:00` no hace nada. En una alarma fija `endAtMs` con `nextLocalActivationTimestamp` (ver arriba) sin `playerId`/`playerName`.
 
-- `css/chronometer.css` se carga después de `css/style.css` y no modifica `:root` ni reglas globales: las tres variables de color locales se declaran en `#toolsTimeSection`, `#toolsTimeDisplay` y `.chronometer-banners`.
-- Tarjetas claras sobre `var(--panel)` con borde `var(--line)`, acento izquierdo `var(--primary-btn)` y `border-radius: var(--button-radius)` (`4px`), tipografía legible `var(--table-font)` en controles y contadores (Cinzel solo en títulos `.subtitle-info`).
-- Botón Iniciar con borde y texto `var(--primary-btn)` en reposo, y fondo `#26b` con texto `#fff` en `hover`, `focus-visible` y `:active`; foco visible con anillo `#ffbf47` en botones, inputs y `select`.
-- Rejilla de 2 columnas (`minmax(0, 1fr)`) en escritorio; pasa a 1 columna en el corte de tablet **`768px`** (Alarmas arriba, Temporizadores debajo). En el corte de móvil **`640px`** los controles alcanzan `min-height: var(--touch-target)` (`44px`), los campos usan `font-size: 16px` (evita zoom automático de iOS) y el botón Iniciar ocupa el ancho de la tarjeta. No se usa `width: 100vw`. Con `prefers-reduced-motion: reduce` las transiciones de las salidas y botones se desactivan.
+2. **Activo (`running`, `rem > 0`)**:
+   - Sin regla de ocultar en el último segundo. Banner y display en azul cielo (`#1e96e0`) y texto blanco; al entrar en **`isAlertWindow` (`0 < rem <= 300`, 5 minutos)** ambos reciben **`.is-alert`** (fondo **amarillo rey `#ffd700`**, texto **rojo `#d40000`** en negrita) y la tarjeta marca borde izquierdo rojo (`is-alert` y `is-running` en activo).
+   - En `running` ni banner ni display son cerrables por clic: no tienen `.is-dismissible`, `pointer-events` del banner es `none`, y `canDismissSlot` devuelve `false`.
+   - **Temporizador**:
+     - Display grande `T-HH:MM:SS` y debajo `Player <nombre>: <motivo>` (`startedPlayerName` guardado con respaldo al diccionario por `player_id`; si no hay nombre `Player -: ...`).
+     - Banner: `T-HH:MM:SS · Player <nombre>: <motivo>`.
+   - **Alarma**:
+     - Display grande (`chronometer-display-time`): **`⚐ HH:MM:SS`** con la **hora exacta de activación local** (`formatAlarmClock(endAtMs)` incluye horas, minutos y segundos).
+     - Display pequeño (`chronometer-display-detail`): **`HH:MM:SS · <motivo>`** con la **cuenta regresiva calculada** (`formatAlarmRunningDetail(rem, reasonText)`).
+     - Banner: **`⚐ HH:MM:SS · <motivo>`** con el remanente calculado (`formatCountdown(rem, "alarm")` + ` · ` + motivo).
+
+3. **Finalizado (`done`, `now >= endAtMs`)**:
+   - Permanece visible de forma persistente (limpieza de avisos con más de 24 h al leer `localStorage`) hasta cierre manual o botón Cancelar. Botón en **Cancelar** con clase **`.is-danger`** (fondo/borde `var(--alert)` rojo `#df1b1b`, texto `#fff`, `hover`/`focus-visible`/`:active` `#b41414`). Fuera de `running` se retiran `is-alert` e `is-running`.
+   - **Temporizador finalizado**:
+     - Texto **`COMPLETADO`** (`chronometerCompleted`): display `COMPLETADO` + `Player <nombre>: <motivo>` debajo; banner `COMPLETADO · Player <nombre>: <motivo>`.
+     - Clase `.is-completed` con animación `uxm-chronometer-completed` (`1.8s ease-in-out infinite`, pasos discretos `0%, 49.99%` / `50%, 100%`) alternando fondo verde `#38b54a` con texto verde oscuro `#063b16` y fondo verde oscuro `#063b16` con texto blanco `#fff`. Es clicable de inmediato (`.is-dismissible` activo).
+   - **Alarma finalizada (cuenta extra de 5 minutos con cierre bloqueado)**:
+     - Al cumplirse la Hora de Activación arranca `extraAlarmRemainingSeconds(endAtMs, nowMs)` (`EXTRA_ALARM_SECONDS = 300`) con formato **`+ HH:MM:SS`** (`formatExtraCountdown`): baja de **`+ 00:05:00`** a **`+ 00:00:00`** y se queda en `+ 00:00:00`.
+     - Display grande `+ HH:MM:SS` y motivo debajo; banner `+ HH:MM:SS · <motivo>`.
+     - Clase **`.is-alarm-finished`** durante toda la fase `done` de alarma con animación `uxm-chronometer-alarm-finished` (`1.8s ease-in-out infinite`): fondo **rojo `#e32626` ↔ rojo oscuro `#8f1200`** y **texto blanco** (fallback estático rojo oscuro / blanco).
+     - **Bloqueo de cierre durante los 5 min**: mientras `0 < extraRem` (`+ 00:05:00` … `+ 00:00:01`) **no** se aplica `.is-dismissible` (el banner mantiene `pointer-events: none` y sin `cursor: pointer`), ni `role="button"` ni `tabindex`, y el clic/`Enter`/Espacio en banner o display se ignora (`dismissIfDone` solo actúa si `canDismissSlot(kind, endAtMs, Date.now())` es `true`). En ese intervalo **la única forma de cerrar la alarma es el botón Cancelar de esa alarma específica** en `chronometer.html` (accesible desde cualquier página gracias a la entrada de menú). Tampoco se cierra sola al llegar a cero.
+     - **Fin de los 5 min (`extraRem === 0`)**: la cuenta queda visible en **`+ 00:00:00`** y se activa **`.is-dismissible`** en banner y display, con `role="button"` y `tabindex="0"` (`setDoneInteractivity`): a partir de ese instante **el usuario puede cerrarla haciendo clic (o `Enter`/Espacio) en el banner de cualquier página o en el display**, o con **Cancelar** en la tarjeta.
+
+### Cierre manual por clic o teclado (`canDismissSlot` y `.is-dismissible`)
+
+- Regla pura única `canDismissSlot(kind, endAtMs, nowMs)`: para `timer` vale `slotPhase(...) === "done"`; para `alarm` exige además `extraAlarmRemainingSeconds(endAtMs, nowMs) === 0`. `dismissIfDone` y el `keydown` de `Enter`/`" "` la consultan antes de resetear (y solo llaman `preventDefault()` en teclado cuando realmente se cierra).
+- Los estados visuales (`.is-completed`, `.is-alarm-finished`) se encargan únicamente de color y animación; la interactividad de cierre se controla **solo** con `.is-dismissible` (`pointer-events: auto; cursor: pointer` en banner y `cursor: pointer` en display, más foco visible con `outline: 2px solid #ffbf47; outline-offset: -2px`). `role="button"` y `tabindex="0"` se aplican y retiran de forma síncrona con `.is-dismissible`, sin `aria-label` que oculte el texto.
+- Al cerrar un aviso por clic o teclado, `dismissIfDone` resetea la ranura, guarda estado, refresca y, si existe la tarjeta en esa página, devuelve el foco a `startBtn.focus()`. Si se cierra por teclado en una página sin tarjetas de Chronometer, el foco se lleva al botón del menú `#navToggle` para no dejarlo perdido en `body`.
+
+### Banners fijos justo debajo del navbar (globales)
+
+- El contenedor `#chronometerBanners` (`.chronometer-banners`) es hijo directo de `<body>`, fuera de `<main>` (en páginas sin él en el HTML lo crea el script y lo añade a `document.body`).
+- Se muestra **un `.chronometer-banner-item` por ranura en fase `running` o `done`**, apilados en orden de `SLOT_DEFS` (`alarm-0`, `alarm-1`, `timer-0`, `timer-1`, `timer-2`). Los ocultos llevan `hidden` (`.chronometer-banner-item[hidden] { display: none; }`).
+- Cada banner tiene `position: fixed; left: 0; width: 100%; height: 32px; z-index: 35` (por debajo de `.topbar` 40, `.nav-backdrop` 50 y `.nav-panel` 60, de modo que el menú lateral abierto y su fondo quedan por encima de los banners) y `top` inline = `Math.round(alturaRealDeTopbar) + indiceVisible * 32` px, donde `indiceVisible` solo cuenta banners visibles. La altura de `.topbar` se mide con `getBoundingClientRect()` al iniciar, en `load`, en `resize` y con `ResizeObserver` si existe (respaldo `54px`).
+- El texto va en `<span class="chronometer-banner-text">` en una sola línea truncada con ellipsis y `font-variant-numeric: tabular-nums`.
+
+### Distribución de displays y ancho de columna (solo Chronometer)
+
+- Dentro de `#toolsTimeDisplay` hay `.chronometer-display-columns` con `#chronometerAlarmDisplays` (izquierda, `.chronometer-display-alarm`) y `#chronometerTimerDisplays` (derecha, `.chronometer-display-timer`).
+- `.chronometer-display-columns` usa las mismas pistas y gap que `.chronometer-columns` (`repeat(2, minmax(0, 1fr))`, `gap: 24px`, `align-items: start`) para que **cada display tenga exactamente el ancho de su columna de tarjetas** (además `width: 100%`). En el corte de tablet `768px` ambas rejillas pasan a `minmax(0, 1fr)` (alarmas arriba, temporizadores debajo).
+- Los displays tienen IDs `chronometer-display-<slotId>` y los banners `chronometer-banner-<slotId>`.
+
+### Reloj, intervalo inteligente, persistencia y sincronización entre pestañas/páginas
+
+- `remainingSeconds(endAtMs, nowMs) = max(0, ceil((endAtMs - nowMs) / 1000))` calcula por marca de tiempo absoluta: al navegar entre páginas del sitio (recarga completa) los conteos continúan exactos sin perder segundos.
+- Un único `setInterval` de `1000` ms por pestaña solo existe cuando `needsInterval(now)` es `true` (alguna ranura en `running` o alguna alarma en `done` con `extraRem > 0`). Cuando todo está en reposo, `COMPLETADO` o `+ 00:00:00` estático, el intervalo se apaga solo (el último `tick` ya dejó pintado `+ 00:00:00` y `.is-dismissible` antes de apagarse) y las animaciones de fondo siguen en CSS puro. Al apagar el intervalo no se reescribe `localStorage`, evitando sobrescribir datos recién guardados por otra pestaña.
+- Estado persistido en `localStorage` bajo **`uxmChronometerStateV2`**: `{ playerId, slots: { [slotId]: { endAtMs, configuredSeconds, reasonKey, startedPlayerId, startedPlayerName } } }` (con `try/catch` para funcionar en memoria si está bloqueado; nunca escribe archivos en `db/`). `sanitizeStoredState` valida longitudes (`playerId`/`startedPlayerId` ≤ 30, `startedPlayerName` ≤ 40), `reasonKey` permitido, `endAtMs` positivo y antigüedad menor de 24 h.
+- **Sincronización en vivo entre pestañas abiertas** (`syncFromStorage`): cada contexto escucha `window` `storage` (`evt.key === STORAGE_KEY` o `evt.key === null`) y además relee al volver a la pestaña (`visibilitychange` con `!document.hidden`). `readStoredRaw()` devuelve `undefined` cuando `localStorage` está **bloqueado** (lanza excepción) o el JSON está corrupto, frente a `null` cuando simplemente no hay clave guardada: `syncFromStorage()` **ignora `undefined`** para que un fallo de almacenamiento nunca borre las cuentas activas en memoria (siguen funcionando en memoria en esa pestaña). Cuando la lectura es válida aplica el estado saneado a las 5 ranuras (reseteando a `idle` las que ya no estén en `clean.slots`, por ejemplo canceladas o cerradas en otra pestaña), refresca `renderAll()` y `syncInterval()` y actualiza los inputs/selects de tarjeta **sin pisar el campo que tenga el foco**. En el `<select>` de jugador, si el id guardado aún no tiene `<option>` cargada (durante el `fetch` o si falla), se fuerza `selectedIndex = 0` para que se vea el placeholder en vez de una caja en blanco, sin perder `selectedPlayerId` en memoria para cuando lleguen las opciones. Como `localStorage` se comparte por origen, al recargar o navegar a cualquier otra página los banners ya aparecen actualizados.
+- **Escritura fusionada por ranura (`saveState(changedSlotId)`)**: cada acción guarda indicando qué cambió (`saveState(slot.id)` al iniciar/cancelar/cerrar o cambiar motivo de una tarjeta; `saveState("playerId")` al cambiar el `<select>` de jugador). La función relee y sanea `localStorage` y solo sobrescribe esa ranura (o solo `playerId`), conservando del almacenamiento el resto de ranuras activas y el `playerId` que no se estaban modificando aquí: dos pestañas que inicien cuentas distintas casi a la vez no se pisan sus ranuras ni `playerId`. Tampoco se llama a `saveState` al apagar el intervalo ni al sincronizar desde almacenamiento (evita bucles de escritura entre pestañas).
+
+### Estilos encapsulados y responsive
+
+- **`css/style.css`** (cargada en las 10 páginas completas): al final contiene un bloque nuevo encapsulado con `.chronometer-banners` (que declara localmente las variables `--chronometer-sky`, `--chronometer-royal-yellow`, `--chronometer-alert-red`, `--chronometer-green`, `--chronometer-green-dark`, `--chronometer-red` y `--chronometer-red-dark` **sin tocar `:root`**), todas las reglas `.chronometer-banner-*`, `.is-alert`, `.is-completed`, `.is-alarm-finished`, `.is-dismissible`, los dos `@keyframes` (`uxm-chronometer-completed` y `uxm-chronometer-alarm-finished`), el ajuste de `font-size: 12px`/`padding` en `@media (max-width: 640px)` y `animation: none` en `@media (prefers-reduced-motion: reduce)`. No modifica ninguna regla previa de otras páginas.
+- **`css/chronometer.css`** (solo en `chronometer.html`, después de `style.css`): contiene únicamente estilos de displays, columnas, tarjetas, botones y la etiqueta de grupo `.chronometer-group-label`. Declara las mismas variables locales en `#toolsTimeSection` y `#toolsTimeDisplay` y reutiliza los `@keyframes` globales de `style.css` para `.chronometer-display-timer.is-completed` y `.chronometer-display-alarm.is-alarm-finished`. No contiene selectores `.chronometer-banner-*` ni `@keyframes` duplicados, ni `100vw`.
+- Tarjetas claras sobre `var(--panel)` con `border-radius: var(--button-radius)` y `var(--table-font)` en controles/contadores. Botón Iniciar blanco con borde/texto `var(--primary-btn)` y hover `#26b`; `.is-danger` anclado bajo `.chronometer-card .chronometer-start-btn.is-danger` para ganar especificidad al hover base.
+- Rejillas a 1 columna en `768px`. En `640px` controles con `min-height: var(--touch-target)` y `font-size: 16px` (sin zoom iOS), botón a ancho completo y banners de 12px de fuente. Con `prefers-reduced-motion: reduce` no hay animaciones de estado en displays ni banners ni transición del botón (quedan sus colores de fallback estáticos legibles).
 
 ### Verificación de Chronometer
 
-- `tests/chronometer.test.cjs` prueba con `node:test` y `vm` las funciones puras de `window.UxmChronometer` (sin arneses DOM simulados), contratos estáticos de HTML, CSS y alcance (`PAGES`/`visit-tracker.js`) y las traducciones en los 12 idiomas (UTF-8, alfabetos, porcentajes y textos manuales exactos).
-- `tests/naming-convention.test.cjs` incluye `pages/chronometer.html`, `css/chronometer.css`, `js/chronometer.js` y `js/i18n/chronometer/i18n.js` en sus listas verificadas.
+- `tests/chronometer.test.cjs` cubre con `node:test` y `vm` (sin arneses DOM simulados en el repo):
+  - Funciones puras: `stepTimeParts` (con tope `100` por defecto y `23` para Hora de Activación), `normalizeTimeParts`, `normalizeAlarmTimeParts`, `nextLocalActivationTimestamp` (hoy/mañana/igualdad de segundo/`00:00:00`/cambio de mes y año), `timeOfDayPartsFromTimestamp`, formatos `T-`, `⚐ HH:MM:SS`, `+ 00:05:00`…`+ 00:00:00`, `slotPhase`, `canDismissSlot` en todas las fronteras de la cuenta extra, `formatDetailLine`/`formatBannerText`, diccionario (sintético y real de `db/`) y `sanitizeStoredState`.
+  - Contratos estáticos: entrada en `PAGES` al final, carga de `chronometer.js` tras `app.js` y `style.css` en las **10 páginas completas**, ausencia total de scripts/CSS de Chronometer en el stub, `visit-tracker.js` con `defer` en `<head>` de `chronometer.html`, ausencia de `setInterval` en `app.js`, CSS global en `style.css` sin duplicados en `chronometer.css`, `is-dismissible` para clic, `fetch` solo en página Chronometer, guardia `syncFromStorage` ante almacenamiento bloqueado (`undefined`), `saveState(changedSlotId)` fusionado por ranura, respaldo de foco `#navToggle`, listener `storage` y paridad/separación de claves i18n entre `js/i18n.js` y `js/i18n/chronometer/i18n.js` con UTF-8, alfabetos, porcentajes y textos manuales exactos.
+- `tests/visit-tracker.test.cjs` verifica `visit-tracker.js` en las 10 páginas (`index.html` + las 9 de `PAGES`) y su ausencia en el stub. `tests/naming-convention.test.cjs` verifica nomenclatura en los archivos de Chronometer y `css/style.css`.
 
 ## Footer
 
@@ -1416,8 +1469,8 @@ Reglas:
 ### Registro de visitas en Supabase
 
 - Es **independiente del contador local del pie**: `js/app.js`, `countLocalVisits()`, `uxmVisitCount` y `uxmVisitSession` no cambian y el texto visible del footer sigue siendo exclusivamente local.
-- La lógica vive en `js/visit-tracker.js` (IIFE autocontenido en ES5, sin SDK de Supabase ni dependencias de `app.js` o `i18n.js`). Se carga con `<script ... defer></script>` en `<head>` de `index.html` (`js/visit-tracker.js`) y de las ocho subpáginas canónicas de `PAGES` (`../js/visit-tracker.js`).
-- **No lo cargan** el stub `pages/actividades-diarias.html` (prohibido hacer peticiones externas en stubs de redirección) ni `pages/chronometer.html` (fuera de `PAGES`).
+- La lógica vive en `js/visit-tracker.js` (IIFE autocontenido en ES5, sin SDK de Supabase ni dependencias de `app.js` o `i18n.js`). Se carga con `<script ... defer></script>` en `<head>` de `index.html` (`js/visit-tracker.js`) y de las nueve subpáginas de `PAGES` (`../js/visit-tracker.js`), incluida `pages/chronometer.html`.
+- **No lo carga** el stub `pages/actividades-diarias.html` (prohibido hacer peticiones externas en stubs de redirección); es la única página HTML del sitio que no carga el tracker.
 - **Sin impacto en la carga:**
   - El atributo `defer` impide que bloquee el parseo del HTML.
   - Durante la evaluación y el evento `load` no hay ninguna llamada de red: el script solo registra un listener de `load` (si `readyState` ya es `"complete"`, programa directamente el paso siguiente).
