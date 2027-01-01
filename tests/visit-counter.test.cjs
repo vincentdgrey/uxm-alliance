@@ -53,13 +53,13 @@ test("el contador se ubica en la columna central del footer, bajo el copyright",
 
 test("el texto del contador esta traducido en los doce idiomas", () => {
   const i18n = read("js/i18n.js");
-  const matches = i18n.match(/visitCounter:"[^"]+"/g) || [];
+  const matches = i18n.match(/visitCounter:\s*"[^"]+"/g) || [];
   assert.equal(matches.length, 12);
   for (const value of matches) {
     assert.match(value, /\{n\}/, value);
   }
   for (const lang of languages) {
-    const block = new RegExp(`${lang}:\\s*\\{[\\s\\S]*?visitCounter:"([^"]+)"`).exec(i18n);
+    const block = new RegExp(`${lang}:\\s*\\{[\\s\\S]*?visitCounter:\\s*"([^"]+)"`).exec(i18n);
     assert.ok(block, `falta visitCounter en ${lang}`);
   }
 });

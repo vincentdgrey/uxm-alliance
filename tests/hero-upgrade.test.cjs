@@ -101,7 +101,7 @@ test("la pagina esta registrada en el menu y su tema tiene fondo", () => {
 
 test("el menu declara la entrada HERO UPGRADE en los doce idiomas", () => {
   const i18n = readFile("js/i18n.js");
-  const matches = i18n.match(/navHeroUpgrade:"[^"]+"/g) || [];
+  const matches = i18n.match(/navHeroUpgrade:\s*"[^"]+"/g) || [];
   assert.equal(matches.length, 12);
 });
 
