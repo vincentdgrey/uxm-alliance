@@ -23,6 +23,64 @@
   var TIMER_REASON_KEYS = ["opsSecPersonal", "opsSecAllianceHelp", "caravanRegular", "caravanCommercial"];
   var ALARM_REASON_KEYS = ["bonus50Construction", "bonus50Research", "bonus25Soldiers", "bonus100Production", "bonus60Multiple"];
 
+  /* Nucleo 8 bits NES a 2 voces (square duty 50% y triangle) a 60 frames por segundo.
+     Arrays decodificados desde las tablas de longitud/frecuencia del motor de audio NES. */
+  var NES_FRAME_RATE = 60;
+  /* Un pew original: duty 50%, barrido ascendente en pasos de hardware (periodo 570 -> 284 -> 141)
+     y corte del contador de software a 5 frames. */
+  var FIREBALL_PEW_STEPS = [
+    { atSec: 0, hz: 195.9 },
+    { atSec: 0.03333, hz: 392.5 },
+    { atSec: 0.06667, hz: 787.8 }
+  ];
+  var FIREBALL_PEW_DURATION_SEC = 0.08333;
+  /* Separacion elegida para encadenar los 2 pew seguidos (parametro de sintesis ajustable). */
+  var FIREBALL_DOUBLE_GAP_SEC = 0.18;
+  /* Hitos de segundos restantes antes de la Hora de Activacion: 30 s y ultimo minuto cada 10 s. */
+  var ALARM_FIREBALL_STEPS_SEC = [300, 270, 240, 210, 180, 150, 120, 90, 60, 50, 40, 30, 20, 10];
+
+  /* Castle Complete (pista 7 de referencia): 364 frames = 6.0667 s en ambos canales. */
+  var SMB_CASTLE_MELODY = [
+    { f: 522.7, frames: 8 }, { f: 391.1, frames: 8 }, { f: 329, frames: 8 },
+    { f: 522.7, frames: 8 }, { f: 391.1, frames: 8 }, { f: 329, frames: 8 },
+    { f: 522.7, frames: 24 }, { f: 0, frames: 24 },
+    { f: 553.8, frames: 8 }, { f: 414.3, frames: 8 }, { f: 348.5, frames: 8 },
+    { f: 553.8, frames: 8 }, { f: 414.3, frames: 8 }, { f: 348.5, frames: 8 },
+    { f: 553.8, frames: 24 }, { f: 0, frames: 24 },
+    { f: 621.4, frames: 8 }, { f: 466.1, frames: 8 }, { f: 391.1, frames: 8 },
+    { f: 621.4, frames: 8 }, { f: 466.1, frames: 8 }, { f: 391.1, frames: 8 },
+    { f: 621.4, frames: 24 },
+    { f: 694.8, frames: 12 }, { f: 694.8, frames: 12 }, { f: 694.8, frames: 12 },
+    { f: 782.2, frames: 64 }
+  ];
+  var SMB_CASTLE_BASS = [
+    { f: 130.7, frames: 48 }, { f: 130.7, frames: 8 }, { f: 130.7, frames: 4 },
+    { f: 130.7, frames: 4 }, { f: 130.7, frames: 8 }, { f: 130.7, frames: 8 },
+    { f: 130.7, frames: 8 }, { f: 130.7, frames: 8 },
+    { f: 138.4, frames: 48 }, { f: 138.4, frames: 8 }, { f: 138.4, frames: 4 },
+    { f: 138.4, frames: 4 }, { f: 138.4, frames: 8 }, { f: 138.4, frames: 8 },
+    { f: 138.4, frames: 8 }, { f: 138.4, frames: 8 },
+    { f: 233, frames: 8 }, { f: 195.6, frames: 8 }, { f: 155.4, frames: 8 },
+    { f: 233, frames: 8 }, { f: 195.6, frames: 8 }, { f: 155.4, frames: 8 }, { f: 233, frames: 8 },
+    { f: 233, frames: 4 }, { f: 233, frames: 4 }, { f: 233, frames: 8 },
+    { f: 261.4, frames: 12 }, { f: 261.4, frames: 12 }, { f: 261.4, frames: 12 },
+    { f: 292.8, frames: 64 }
+  ];
+
+  /* Game Over Theme (pista 9 de referencia): 216 frames = 3.6 s en ambos canales. */
+  var SMB_GAME_OVER_MELODY = [
+    { f: 522.7, frames: 9 }, { f: 0, frames: 18 }, { f: 391.1, frames: 9 },
+    { f: 0, frames: 18 }, { f: 329, frames: 18 },
+    { f: 438.7, frames: 12 }, { f: 492.8, frames: 12 }, { f: 438.7, frames: 12 },
+    { f: 414.3, frames: 18 }, { f: 466.1, frames: 18 }, { f: 414.3, frames: 18 },
+    { f: 391.1, frames: 54 }
+  ];
+  var SMB_GAME_OVER_BASS = [
+    { f: 195.6, frames: 9 }, { f: 0, frames: 18 }, { f: 164.5, frames: 9 },
+    { f: 0, frames: 18 }, { f: 130.7, frames: 18 }, { f: 174.2, frames: 36 },
+    { f: 138.4, frames: 54 }, { f: 130.7, frames: 54 }
+  ];
+
   /* Orden fijo: columnas de izquierda (Alarmas) a derecha (Temporizadores). */
   var SLOT_DEFS = [
     { id: "alarm-0", kind: "alarm", index: 0, defaultReasonKey: ALARM_REASON_KEYS[0] },
@@ -272,14 +330,26 @@
     return "";
   }
 
+  function positiveMs(value) {
+    var n = Number(value);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function sanitizeFireballStepIndex(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return -1;
+    return clampInt(Math.floor(n), -1, ALARM_FIREBALL_STEPS_SEC.length - 1);
+  }
+
   /* Valida y limpia el estado recuperado de localStorage. */
   function sanitizeStoredState(raw, nowMs) {
-    var clean = { playerId: "", slots: {} };
+    var clean = { playerId: "", soundEnabled: true, slots: {} };
     if (!raw || typeof raw !== "object") return clean;
 
     if (typeof raw.playerId === "string") {
       clean.playerId = trimString(raw.playerId).slice(0, PLAYER_ID_MAX_LENGTH);
     }
+    clean.soundEnabled = raw.soundEnabled !== false;
 
     var rawSlots = raw.slots;
     if (!rawSlots || typeof rawSlots !== "object") return clean;
@@ -300,11 +370,147 @@
         configuredSeconds: configured,
         reasonKey: isAllowedReasonKey(def.kind, entry.reasonKey) ? entry.reasonKey : def.defaultReasonKey,
         startedPlayerId: typeof entry.startedPlayerId === "string" ? trimString(entry.startedPlayerId).slice(0, PLAYER_ID_MAX_LENGTH) : "",
-        startedPlayerName: typeof entry.startedPlayerName === "string" ? entry.startedPlayerName.slice(0, PLAYER_NAME_MAX_LENGTH) : ""
+        startedPlayerName: typeof entry.startedPlayerName === "string" ? entry.startedPlayerName.slice(0, PLAYER_NAME_MAX_LENGTH) : "",
+        notifiedEndAtMs: positiveMs(entry.notifiedEndAtMs),
+        fireballStepIndex: sanitizeFireballStepIndex(entry.fireballStepIndex),
+        activationSoundEndAtMs: positiveMs(entry.activationSoundEndAtMs),
+        finishSoundEndAtMs: positiveMs(entry.finishSoundEndAtMs)
       };
     });
 
     return clean;
+  }
+
+  /* ---------- Funciones puras de avisos 8 bits y toast de 5 minutos ---------- */
+
+  function voiceTotalFrames(notes) {
+    if (!Array.isArray(notes)) return 0;
+    var total = 0;
+    notes.forEach(function (n) {
+      if (!n || typeof n !== "object") return;
+      var f = Number(n.f);
+      var frames = Number(n.frames);
+      if (!isFinite(f) || f < 0 || !isFinite(frames) || frames <= 0) return;
+      total += Math.floor(frames);
+    });
+    return total;
+  }
+
+  function buildVoiceTimeline(notes, fps) {
+    var rate = Number(fps);
+    if (!isFinite(rate) || rate <= 0) rate = NES_FRAME_RATE;
+    var timeline = [];
+    var elapsedFrames = 0;
+    if (!Array.isArray(notes)) return timeline;
+    notes.forEach(function (n) {
+      if (!n || typeof n !== "object") return;
+      var f = Number(n.f);
+      var frames = Number(n.frames);
+      if (!isFinite(f) || f < 0 || !isFinite(frames) || frames <= 0) return;
+      var wholeFrames = Math.floor(frames);
+      timeline.push({
+        f: f,
+        startSec: elapsedFrames / rate,
+        durSec: wholeFrames / rate
+      });
+      elapsedFrames += wholeFrames;
+    });
+    return timeline;
+  }
+
+  /* Devuelve el indice del tramo de Fireball actual si aun no ha sonado en esta cuenta; -1 si no toca.
+     Anclado al tramo cruzado: no acumula rafagas tras throttling ni repite al recargar. */
+  function selectNextFireballStep(remSec, lastPlayedIndex) {
+    var rem = Number(remSec);
+    if (!isFinite(rem) || !isAlertWindow(rem)) return -1;
+    var last = isFinite(Number(lastPlayedIndex)) ? Math.floor(Number(lastPlayedIndex)) : -1;
+    if (last < -1) last = -1;
+    var chosen = -1;
+    for (var i = 0; i < ALARM_FIREBALL_STEPS_SEC.length; i++) {
+      if (ALARM_FIREBALL_STEPS_SEC[i] >= rem) chosen = i;
+    }
+    return chosen > last ? chosen : -1;
+  }
+
+  /* Como mucho 1 aviso sonoro por ranura y llamada (solo alarmas A1/A2). */
+  function collectDueAlarmCues(slots, nowMs) {
+    var due = [];
+    if (!Array.isArray(slots) || !isFinite(Number(nowMs))) return due;
+    slots.forEach(function (slot) {
+      if (!slot || slot.kind !== "alarm") return;
+      var endAtMs = Number(slot.endAtMs);
+      if (!isFinite(endAtMs) || endAtMs <= 0) return;
+      var phase = slotPhase(endAtMs, nowMs);
+      if (phase === "running") {
+        var stepIndex = selectNextFireballStep(remainingSeconds(endAtMs, nowMs), slot.fireballStepIndex);
+        if (stepIndex >= 0) due.push({ slotId: slot.id, type: "fireball", stepIndex: stepIndex, endAtMs: endAtMs });
+        return;
+      }
+      if (phase !== "done") return;
+      var activationDone = Number(slot.activationSoundEndAtMs) === endAtMs;
+      var finishDone = Number(slot.finishSoundEndAtMs) === endAtMs;
+      if (extraAlarmRemainingSeconds(endAtMs, nowMs) === 0) {
+        if (!finishDone || !activationDone) {
+          due.push({ slotId: slot.id, type: "finish", endAtMs: endAtMs });
+        }
+      } else if (!activationDone) {
+        due.push({ slotId: slot.id, type: "activation", endAtMs: endAtMs });
+      }
+    });
+    return due;
+  }
+
+  /* Toast nativo unico al entrar en los 5 min previos a la activacion (solo alarmas). */
+  function selectDueAlarmToasts(slots, nowMs) {
+    var due = [];
+    if (!Array.isArray(slots) || !isFinite(Number(nowMs))) return due;
+    slots.forEach(function (slot) {
+      if (!slot || slot.kind !== "alarm") return;
+      var endAtMs = Number(slot.endAtMs);
+      if (!isFinite(endAtMs) || endAtMs <= 0) return;
+      if (slotPhase(endAtMs, nowMs) !== "running") return;
+      var rem = remainingSeconds(endAtMs, nowMs);
+      if (!isAlertWindow(rem)) return;
+      if (Number(slot.notifiedEndAtMs) === endAtMs) return;
+      due.push({ slotId: slot.id, endAtMs: endAtMs, remainingSeconds: rem, reasonKey: slot.reasonKey });
+    });
+    return due;
+  }
+
+  function buildAlarmAlertContent(reasonText, remainingSec, titleText) {
+    var reason = reasonText == null ? "" : String(reasonText);
+    var title = trimString(titleText) || "Alarma";
+    return {
+      title: title,
+      body: reason + " · " + formatHms(remainingSec)
+    };
+  }
+
+  function serviceWorkerScriptPath(pathname) {
+    var path = String(pathname || "");
+    return /(^|\/)pages\//.test(path) ? "../sw.js" : "sw.js";
+  }
+
+  /* Comprueba contra el estado ya guardado en localStorage que el aviso del parche sigue pendiente.
+     Evita que dos pestañas que leen a la vez emitan el mismo sonido o toast dos veces. */
+  function isCuePatchFresh(slotState, patch) {
+    if (!slotState || !patch || typeof patch !== "object") return false;
+    var keys = Object.keys(patch);
+    if (!keys.length) return false;
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (key === "activationSoundEndAtMs" && patch.finishSoundEndAtMs != null) continue;
+      var next = Number(patch[key]);
+      var current = Number(slotState[key]);
+      if (key === "fireballStepIndex") {
+        if (!(next > current)) return false;
+      } else if (key === "notifiedEndAtMs" || key === "activationSoundEndAtMs" || key === "finishSoundEndAtMs") {
+        if (next > 0 && current === next) return false;
+      } else {
+        return false;
+      }
+    }
+    return true;
   }
 
   /* API pura expuesta para pruebas sin DOM. */
@@ -350,7 +556,24 @@
       formatBannerText: formatBannerText,
       normalizePlayerDictionary: normalizePlayerDictionary,
       findPlayerName: findPlayerName,
-      sanitizeStoredState: sanitizeStoredState
+      sanitizeStoredState: sanitizeStoredState,
+      NES_FRAME_RATE: NES_FRAME_RATE,
+      FIREBALL_PEW_STEPS: FIREBALL_PEW_STEPS,
+      FIREBALL_PEW_DURATION_SEC: FIREBALL_PEW_DURATION_SEC,
+      FIREBALL_DOUBLE_GAP_SEC: FIREBALL_DOUBLE_GAP_SEC,
+      ALARM_FIREBALL_STEPS_SEC: ALARM_FIREBALL_STEPS_SEC,
+      SMB_CASTLE_MELODY: SMB_CASTLE_MELODY,
+      SMB_CASTLE_BASS: SMB_CASTLE_BASS,
+      SMB_GAME_OVER_MELODY: SMB_GAME_OVER_MELODY,
+      SMB_GAME_OVER_BASS: SMB_GAME_OVER_BASS,
+      voiceTotalFrames: voiceTotalFrames,
+      buildVoiceTimeline: buildVoiceTimeline,
+      selectNextFireballStep: selectNextFireballStep,
+      collectDueAlarmCues: collectDueAlarmCues,
+      selectDueAlarmToasts: selectDueAlarmToasts,
+      buildAlarmAlertContent: buildAlarmAlertContent,
+      serviceWorkerScriptPath: serviceWorkerScriptPath,
+      isCuePatchFresh: isCuePatchFresh
     };
   }
 
@@ -441,6 +664,7 @@
     var cachedTopbarHeight = 54;
     var players = [];
     var selectedPlayerId = "";
+    var soundEnabled = true;
 
     function reasonTextFor(kind, reasonKey) {
       var dict = kind === "alarm" ? alarmReasons : timerReasons;
@@ -726,11 +950,15 @@
         configuredSeconds: slot.configuredSeconds,
         reasonKey: slot.reasonKey,
         startedPlayerId: slot.startedPlayerId,
-        startedPlayerName: slot.startedPlayerName
+        startedPlayerName: slot.startedPlayerName,
+        notifiedEndAtMs: slot.notifiedEndAtMs,
+        fireballStepIndex: slot.fireballStepIndex,
+        activationSoundEndAtMs: slot.activationSoundEndAtMs,
+        finishSoundEndAtMs: slot.finishSoundEndAtMs
       };
     }
 
-    /* Guardado fusionado: solo sobrescribe la ranura modificada (o playerId) y conserva
+    /* Guardado fusionado: solo sobrescribe la ranura modificada (o playerId/soundEnabled) y conserva
        de localStorage las demas ranuras/playerId para no pisar cambios de otras pestañas. */
     function saveState(changedSlotId) {
       var raw = readStoredRaw();
@@ -745,8 +973,50 @@
       });
       writeStoredRaw({
         playerId: storedClean && changedSlotId !== "playerId" ? storedClean.playerId : selectedPlayerId,
+        soundEnabled: storedClean && changedSlotId !== "soundEnabled" ? storedClean.soundEnabled : soundEnabled,
         slots: slotData
       });
+    }
+
+    /* Marca persistente fusionada de un aviso emitido: solo actua si la ranura sigue teniendo
+       el mismo endAtMs (no fue cancelada ni reiniciada en otra pestaña). Devuelve true si procede emitir. */
+    function markSlotCueState(slotId, expectedEndAtMs, patch) {
+      var slot = null;
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i].id === slotId) { slot = slots[i]; break; }
+      }
+      if (!slot || slot.endAtMs !== expectedEndAtMs) return false;
+
+      var raw = readStoredRaw();
+      if (raw === undefined) {
+        if (!isCuePatchFresh(slot, patch)) return false;
+        Object.keys(patch).forEach(function (key) { slot[key] = patch[key]; });
+        return true;
+      }
+      var clean = sanitizeStoredState(raw, Date.now());
+      var storedSlot = clean.slots[slotId];
+      if (!storedSlot || storedSlot.endAtMs !== expectedEndAtMs) {
+        slot.endAtMs = storedSlot ? storedSlot.endAtMs : 0;
+        return false;
+      }
+      if (!isCuePatchFresh(storedSlot, patch)) return false;
+      var mergedSlot = {};
+      Object.keys(storedSlot).forEach(function (key) { mergedSlot[key] = storedSlot[key]; });
+      Object.keys(patch).forEach(function (key) {
+        mergedSlot[key] = patch[key];
+        slot[key] = patch[key];
+      });
+      var slotData = {};
+      Object.keys(clean.slots).forEach(function (id) {
+        slotData[id] = id === slotId ? mergedSlot : clean.slots[id];
+      });
+      writeStoredRaw({
+        playerId: clean.playerId,
+        soundEnabled: clean.soundEnabled,
+        slots: slotData
+      });
+      soundEnabled = clean.soundEnabled;
+      return true;
     }
 
     var slots = SLOT_DEFS.map(function (def) {
@@ -758,7 +1028,11 @@
         endAtMs: 0,
         configuredSeconds: 0,
         startedPlayerId: "",
-        startedPlayerName: ""
+        startedPlayerName: "",
+        notifiedEndAtMs: 0,
+        fireballStepIndex: -1,
+        activationSoundEndAtMs: 0,
+        finishSoundEndAtMs: 0
       };
     });
 
@@ -767,10 +1041,15 @@
       slot.configuredSeconds = 0;
       slot.startedPlayerId = "";
       slot.startedPlayerName = "";
+      slot.notifiedEndAtMs = 0;
+      slot.fireballStepIndex = -1;
+      slot.activationSoundEndAtMs = 0;
+      slot.finishSoundEndAtMs = 0;
     }
 
     function applyCleanState(clean) {
       selectedPlayerId = clean.playerId;
+      soundEnabled = clean.soundEnabled !== false;
       slots.forEach(function (slot) {
         var saved = clean.slots[slot.id];
         if (!saved) {
@@ -782,6 +1061,10 @@
         slot.reasonKey = saved.reasonKey;
         slot.startedPlayerId = saved.startedPlayerId;
         slot.startedPlayerName = saved.startedPlayerName;
+        slot.notifiedEndAtMs = saved.notifiedEndAtMs;
+        slot.fireballStepIndex = saved.fireballStepIndex;
+        slot.activationSoundEndAtMs = saved.activationSoundEndAtMs;
+        slot.finishSoundEndAtMs = saved.finishSoundEndAtMs;
       });
     }
 
@@ -821,11 +1104,14 @@
       applyCleanState(sanitizeStoredState(raw, Date.now()));
       syncCardInputsFromSlots(true);
       renderAll();
+      updateAlertsBar();
+      evaluateAndEmitAlarmCues();
       syncInterval();
     }
 
     /* Boton principal: en reposo Iniciar; con aviso activo o final Cancelar. */
     function onPrimaryAction(slot) {
+      unlockAlarmAudio();
       var now = Date.now();
       if (slotPhase(slot.endAtMs, now) !== "idle") {
         resetSlot(slot);
@@ -838,6 +1124,10 @@
       var ref = refs[slot.id];
       if (!ref) return;
       slot.reasonKey = isAllowedReasonKey(slot.kind, ref.select.value) ? ref.select.value : slot.reasonKey;
+      slot.notifiedEndAtMs = 0;
+      slot.fireballStepIndex = -1;
+      slot.activationSoundEndAtMs = 0;
+      slot.finishSoundEndAtMs = 0;
 
       if (slot.kind === "alarm") {
         /* La alarma programa su proxima Hora de Activacion local aunque sea 00:00:00. */
@@ -878,6 +1168,346 @@
         if (navToggle && typeof navToggle.focus === "function") navToggle.focus();
       }
       syncInterval();
+    }
+
+    /* ---------- Sintesis 8 bits Web Audio (sin archivos de sonido ni red) ---------- */
+    var audioContext = null;
+    var masterGainNode = null;
+    var SFX_MELODY_VOLUME = 0.13;
+    var SFX_BASS_VOLUME = 0.17;
+    var SFX_FIREBALL_VOLUME = 0.15;
+    var swRegistrationPromise = null;
+    var alertsBarRefs = null;
+
+    function ensureAudioContext() {
+      if (audioContext) return audioContext;
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (typeof AudioCtor !== "function") return null;
+      try {
+        audioContext = new AudioCtor();
+        masterGainNode = audioContext.createGain();
+        masterGainNode.gain.value = 1;
+        if (typeof audioContext.createDynamicsCompressor === "function") {
+          var compressor = audioContext.createDynamicsCompressor();
+          masterGainNode.connect(compressor);
+          compressor.connect(audioContext.destination);
+        } else {
+          masterGainNode.connect(audioContext.destination);
+        }
+      } catch (error) {
+        audioContext = null;
+        masterGainNode = null;
+      }
+      return audioContext;
+    }
+
+    function isAudioReady() {
+      return Boolean(audioContext && audioContext.state === "running" && masterGainNode);
+    }
+
+    function scheduleVoiceNotes(notes, waveType, peakGain, baseTime) {
+      var ctx = audioContext;
+      var timeline = buildVoiceTimeline(notes, NES_FRAME_RATE);
+      for (var i = 0; i < timeline.length; i++) {
+        var item = timeline[i];
+        if (item.f <= 0) continue;
+        var startAt = baseTime + item.startSec;
+        var endAt = startAt + item.durSec;
+        var attackEnd = startAt + Math.min(0.003, item.durSec * 0.2);
+        var releaseStart = Math.max(attackEnd + 0.001, endAt - Math.min(0.008, item.durSec * 0.25));
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(item.f, startAt);
+        gain.gain.setValueAtTime(0, startAt);
+        gain.gain.linearRampToValueAtTime(peakGain, attackEnd);
+        gain.gain.setValueAtTime(peakGain, releaseStart);
+        gain.gain.linearRampToValueAtTime(0, endAt);
+        osc.connect(gain);
+        gain.connect(masterGainNode);
+        osc.start(startAt);
+        osc.stop(endAt + 0.005);
+      }
+    }
+
+    function playTwoVoiceSong(melody, bass) {
+      if (!isAudioReady()) return false;
+      var baseTime = audioContext.currentTime + 0.05;
+      scheduleVoiceNotes(melody, "square", SFX_MELODY_VOLUME, baseTime);
+      scheduleVoiceNotes(bass, "triangle", SFX_BASS_VOLUME, baseTime);
+      return true;
+    }
+
+    function playCastleComplete() {
+      return playTwoVoiceSong(SMB_CASTLE_MELODY, SMB_CASTLE_BASS);
+    }
+
+    function playGameOver() {
+      return playTwoVoiceSong(SMB_GAME_OVER_MELODY, SMB_GAME_OVER_BASS);
+    }
+
+    /* Doble pew con los 3 escalones exactos del barrido de hardware NES. */
+    function playFireballDouble() {
+      if (!isAudioReady()) return false;
+      var ctx = audioContext;
+      var baseTime = ctx.currentTime + 0.03;
+      for (var shot = 0; shot < 2; shot++) {
+        var shotStart = baseTime + shot * FIREBALL_DOUBLE_GAP_SEC;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "square";
+        for (var s = 0; s < FIREBALL_PEW_STEPS.length; s++) {
+          osc.frequency.setValueAtTime(FIREBALL_PEW_STEPS[s].hz, shotStart + FIREBALL_PEW_STEPS[s].atSec);
+        }
+        var endAt = shotStart + FIREBALL_PEW_DURATION_SEC;
+        gain.gain.setValueAtTime(0, shotStart);
+        gain.gain.linearRampToValueAtTime(SFX_FIREBALL_VOLUME, shotStart + 0.003);
+        gain.gain.setValueAtTime(SFX_FIREBALL_VOLUME, endAt - 0.012);
+        gain.gain.linearRampToValueAtTime(0, endAt);
+        osc.connect(gain);
+        gain.connect(masterGainNode);
+        osc.start(shotStart);
+        osc.stop(endAt + 0.005);
+      }
+      return true;
+    }
+
+    function unlockAlarmAudio() {
+      var ctx = ensureAudioContext();
+      if (!ctx) return;
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume().then(function () {
+          if (isAudioReady()) evaluateAndEmitAlarmCues();
+        }).catch(function () {});
+      }
+    }
+
+    /* ---------- Service worker y toast nativo de 5 minutos ---------- */
+
+    function ensureServiceWorker() {
+      if (!navigator.serviceWorker || typeof navigator.serviceWorker.register !== "function") {
+        return Promise.resolve(null);
+      }
+      if (!swRegistrationPromise) {
+        var scriptPath = serviceWorkerScriptPath(window.location.pathname || "");
+        swRegistrationPromise = navigator.serviceWorker.register(scriptPath).then(function () {
+          return navigator.serviceWorker.ready;
+        }).catch(function () {
+          swRegistrationPromise = null;
+          return null;
+        });
+      }
+      return swRegistrationPromise;
+    }
+
+    function notificationPermissionGranted() {
+      return Boolean(("Notification" in window) && window.Notification.permission === "granted");
+    }
+
+    function chronometerPageTargetUrl() {
+      var path = window.location.pathname || "";
+      var prefix = /(^|\/)pages\//.test(path) ? "../" : "";
+      var langMatch = /[?&]lang=([a-zA-Z]{2})/.exec(window.location.search || "");
+      var suffix = langMatch ? "?lang=" + langMatch[1].toLowerCase() : "";
+      var relative = prefix + "pages/chronometer.html" + suffix;
+      try {
+        return new URL(relative, window.location.href).href;
+      } catch (error) {
+        return relative;
+      }
+    }
+
+    function showAlarmToast(item) {
+      if (!notificationPermissionGranted()) return;
+      var content = buildAlarmAlertContent(
+        reasonTextFor("alarm", item.reasonKey),
+        item.remainingSeconds,
+        T.chronometerAlarmAlertTitle || "Alarma"
+      );
+      var title = "UXM · " + content.title;
+      var options = {
+        body: content.body,
+        tag: "uxm-chronometer-" + item.slotId,
+        data: { url: chronometerPageTargetUrl() }
+      };
+
+      function fallbackNotification() {
+        try {
+          var notification = new window.Notification(title, options);
+          notification.onclick = function () {
+            try { window.focus(); } catch (error) {}
+            notification.close();
+          };
+        } catch (error) {
+          /* En navegadores sin constructor directo solo actua showNotification via SW. */
+        }
+      }
+
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.register === "function") {
+        ensureServiceWorker().then(function (registration) {
+          if (registration && typeof registration.showNotification === "function") {
+            return registration.showNotification(title, options).catch(fallbackNotification);
+          }
+          fallbackNotification();
+          return undefined;
+        }).catch(fallbackNotification);
+      } else {
+        fallbackNotification();
+      }
+    }
+
+    /* Marca antes de emitir; si no hay permiso o audio listo no roba el aviso de otra pestaña. */
+    function evaluateAndEmitAlarmCues() {
+      var now = Date.now();
+      collectDueAlarmCues(slots, now).forEach(function (cue) {
+        var patch = {};
+        if (cue.type === "fireball") {
+          patch.fireballStepIndex = cue.stepIndex;
+        } else if (cue.type === "activation") {
+          patch.activationSoundEndAtMs = cue.endAtMs;
+        } else if (cue.type === "finish") {
+          patch.finishSoundEndAtMs = cue.endAtMs;
+          patch.activationSoundEndAtMs = cue.endAtMs;
+        } else {
+          return;
+        }
+        /* Si el sonido esta activado pero la pestaña aun no desbloqueo AudioContext por falta de
+           gesto, no marcamos: otra pestaña con sonido listo puede emitirlo y se emite al desbloquear. */
+        if (soundEnabled && !isAudioReady()) return;
+        if (!markSlotCueState(cue.slotId, cue.endAtMs, patch)) return;
+        if (!soundEnabled) return;
+        if (cue.type === "fireball") playFireballDouble();
+        else if (cue.type === "activation") playCastleComplete();
+        else if (cue.type === "finish") playGameOver();
+      });
+
+      if (notificationPermissionGranted()) {
+        selectDueAlarmToasts(slots, now).forEach(function (item) {
+          if (!markSlotCueState(item.slotId, item.endAtMs, { notifiedEndAtMs: item.endAtMs })) return;
+          showAlarmToast(item);
+        });
+      }
+    }
+
+    /* ---------- Permiso de notificaciones y barra (solo pagina Chronometer) ---------- */
+
+    function updateAlertsBar() {
+      if (!alertsBarRefs || !hasChronometerPage) return;
+      var perm = ("Notification" in window) ? window.Notification.permission : "denied";
+      var statusText = T.chronometerNotifyStatusPending || "Permite las notificaciones";
+      if (perm === "granted") statusText = T.chronometerNotifyStatusActive || "Avisos activados";
+      else if (perm !== "default") statusText = T.chronometerNotifyStatusBlocked || "Notificaciones bloqueadas";
+      setTextIfChanged(alertsBarRefs.status, statusText);
+      setHiddenIfChanged(alertsBarRefs.enableBtn, perm !== "default");
+
+      setTextIfChanged(
+        alertsBarRefs.soundBtn,
+        soundEnabled ? (T.chronometerSoundOn || "Sonido: activado") : (T.chronometerSoundOff || "Sonido: silenciado")
+      );
+      setClassIfChanged(alertsBarRefs.soundBtn, "is-muted", !soundEnabled);
+      if (alertsBarRefs.soundBtn.getAttribute("aria-pressed") !== String(soundEnabled)) {
+        alertsBarRefs.soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+      }
+    }
+
+    function buildAlertsBar() {
+      if (!hasChronometerPage || alertsBarRefs) return;
+      var bar = document.createElement("div");
+      bar.className = "chronometer-alerts-bar";
+      bar.id = "chronometerAlertsBar";
+
+      var status = document.createElement("p");
+      status.className = "chronometer-alerts-status";
+      status.id = "chronometerAlertsStatus";
+      status.setAttribute("aria-live", "polite");
+      bar.appendChild(status);
+
+      var enableBtn = document.createElement("button");
+      enableBtn.type = "button";
+      enableBtn.className = "chronometer-enable-notify-btn";
+      enableBtn.id = "chronometerEnableNotifyBtn";
+      enableBtn.textContent = T.chronometerEnableNotifyBtn || "Activar notificaciones";
+      bar.appendChild(enableBtn);
+
+      var soundBtn = document.createElement("button");
+      soundBtn.type = "button";
+      soundBtn.className = "chronometer-sound-toggle";
+      soundBtn.id = "chronometerSoundToggle";
+      soundBtn.setAttribute("aria-pressed", "true");
+      bar.appendChild(soundBtn);
+
+      sectionEl.insertBefore(bar, sectionEl.firstChild);
+      alertsBarRefs = { bar: bar, status: status, enableBtn: enableBtn, soundBtn: soundBtn };
+
+      enableBtn.addEventListener("click", function () {
+        unlockAlarmAudio();
+        requestNotificationsPermission();
+      });
+
+      soundBtn.addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
+        saveState("soundEnabled");
+        updateAlertsBar();
+        if (soundEnabled) {
+          unlockAlarmAudio();
+          if (!isAudioReady()) {
+            var ctx = ensureAudioContext();
+            if (ctx && typeof ctx.resume === "function") {
+              ctx.resume().then(function () {
+                if (soundEnabled && isAudioReady()) playFireballDouble();
+              }).catch(function () {});
+            }
+          } else {
+            playFireballDouble();
+          }
+        }
+      });
+    }
+
+    function requestNotificationsPermission() {
+      if (!hasChronometerPage) return;
+      if (!("Notification" in window) || typeof window.Notification.requestPermission !== "function") {
+        updateAlertsBar();
+        return;
+      }
+      if (window.Notification.permission !== "default") {
+        updateAlertsBar();
+        return;
+      }
+      var handled = function () {
+        if (notificationPermissionGranted()) ensureServiceWorker();
+        updateAlertsBar();
+      };
+      try {
+        var result = window.Notification.requestPermission(handled);
+        if (result && typeof result.then === "function") {
+          result.then(handled).catch(function () { updateAlertsBar(); });
+        }
+      } catch (error) {
+        updateAlertsBar();
+      }
+    }
+
+    /* Se instala una sola vez y exclusivamente en pages/chronometer.html. */
+    function setupChronometerAlertsUI() {
+      if (!hasChronometerPage) return;
+      buildAlertsBar();
+      updateAlertsBar();
+
+      var gestureHandled = false;
+      function onFirstChronometerGesture() {
+        if (gestureHandled) return;
+        gestureHandled = true;
+        sectionEl.removeEventListener("click", onFirstChronometerGesture);
+        sectionEl.removeEventListener("keydown", onFirstChronometerGesture);
+        unlockAlarmAudio();
+        requestNotificationsPermission();
+      }
+      sectionEl.addEventListener("click", onFirstChronometerGesture);
+      sectionEl.addEventListener("keydown", onFirstChronometerGesture);
+
+      /* En la pagina Chronometer preparamos el Service Worker local desde el inicio. */
+      ensureServiceWorker();
     }
 
     /* El reloj solo necesita intervalo si hay cuentas activas o cuentas extra de alarma bajando. */
@@ -975,6 +1605,7 @@
 
     function tick() {
       renderAll();
+      evaluateAndEmitAlarmCues();
       syncInterval();
     }
 
@@ -998,6 +1629,17 @@
         selectedPlayerId = playerSelect.value;
         saveState("playerId");
       });
+      setupChronometerAlertsUI();
+    } else {
+      /* Fuera de Chronometer jamas se pide permiso de notificaciones: solo se desbloquea audio al clic. */
+      var audioUnlockOnce = function () {
+        document.removeEventListener("click", audioUnlockOnce);
+        document.removeEventListener("keydown", audioUnlockOnce);
+        unlockAlarmAudio();
+      };
+      document.addEventListener("click", audioUnlockOnce);
+      document.addEventListener("keydown", audioUnlockOnce);
+      if (notificationPermissionGranted()) ensureServiceWorker();
     }
 
     measureTopbar();
@@ -1029,6 +1671,7 @@
 
     restoreState();
     renderAll();
+    evaluateAndEmitAlarmCues();
     syncInterval();
     if (hasChronometerPage) loadPlayerDictionary();
   }

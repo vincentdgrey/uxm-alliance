@@ -1585,10 +1585,10 @@ test("el selector de idioma declara un fondo claro explícito", () => {
 
 test("todas las traducciones usan el copyright corporativo solicitado", () => {
   const i18n = read("js/i18n.js");
-  const matches = i18n.match(/copyright:"[^"]+"/g) || [];
+  const matches = i18n.match(/copyright:\s*"[^"]+"/g) || [];
   assert.ok(matches.length >= 9);
   for (const value of matches) {
-    assert.equal(value, 'copyright:"© 2026 UXM – Under Xtreme Madness Alliance"');
+    assert.equal(value.replace(/^copyright:\s*/, ""), '"© 2026 UXM – Under Xtreme Madness Alliance"');
   }
 });
 
@@ -2497,13 +2497,13 @@ test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los doce id
   assert.match(js, /\{ file: "strategy\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
 
   for (const language of languages) {
-    const block = new RegExp(`${language}:\\s*\\{[\\s\\S]*?navKingdom:"([^"]+)"`).exec(i18n);
+    const block = new RegExp(`${language}:\\s*\\{[\\s\\S]*?navKingdom:\\s*"([^"]+)"`).exec(i18n);
     assert.ok(block, "falta navKingdom en " + language);
     assert.ok(block[1].length > 0, language + " necesita un nombre de entrada de menu");
   }
 
-  assert.match(i18n, /navStrategy:"Biblioteca Estratégica"/);
-  assert.doesNotMatch(i18n, /navStrategy:"Estrategia"/);
+  assert.match(i18n, /navStrategy:\s*"Biblioteca Estratégica"/);
+  assert.doesNotMatch(i18n, /navStrategy:\s*"Estrategia"/);
 });
 
 test("la hoja de estilos comparte el fondo tematico de la subpagina Reino", () => {
