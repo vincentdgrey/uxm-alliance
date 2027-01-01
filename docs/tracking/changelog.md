@@ -1,5 +1,22 @@
 # Changelog
 
+## [261230b] - 2026-12-30
+
+### Changed (URLs y nombres de archivos en inglés)
+- Se renombran seis subpáginas a slugs en inglés `kebab-case`, conservando intactos sus textos visibles, clases `.subpage-*` y claves `nav*`/`page*`: `contacto.html` → `contact.html`, `actividades-diarias.html` → `daily-activities.html`, `estrategia.html` → `strategy.html`, `normas-uxm.html` → `rules.html`, `reino.html` → `kingdom.html` y `video-tutoriales.html` → `tutorials.html`.
+- Los CSS y JS propios adoptan el basename del HTML (`daily-activities.css`, `daily-activities.js`, `strategy.css`, `strategy.js`, `kingdom.css`, `kingdom.js`, `tutorials.js`) y el módulo 3D pasa a `js/kingdom-castle.js`; `css/style.css` sigue compartida sin renombrar y las carpetas `js/i18n/<slug>/` adoptan los seis slugs nuevos. Los fondos `media/subpages/*.svg` conservan sus nombres (incluido `reino.svg` compartido con HERO UPGRADE).
+- Todos los enlaces internos (`js/app.js`, `PAGES`, botones de portada, marcadores con `?group=`, anclas `#learningPriority`/`#tips`/`#events`, enlace A9 en los doce idiomas de `js/i18n/rules/i18n.js`) y las URLs absolutas de `db/library/rookie/rules.json` y `db/library/rookie/onboarding.json` apuntan directamente a las nuevas rutas.
+- Solo `pages/actividades-diarias.html` conserva un stub de redirección a `daily-activities.html` (`location.replace` con `location.search` y `location.hash`, `meta refresh`, `canonical`, `noindex` y enlace de respaldo, sin `app.js` ni contador de visitas). Las otras cinco URLs antiguas dejan de existir y devuelven 404.
+- `AGENTS.md` actualiza sus punteros a `js/daily-activities.js` y `js/kingdom-castle.js`; `docs/core/project-rules.md` se sincroniza con los nuevos slugs y con el comportamiento manual vigente de Contacto y de estilos compartidos.
+
+### Fixed (datos y pruebas preexistentes)
+- Se restaura `db/kvk/kvk-283-261128.json` con el ranking personal (100 jugadores, claves `opponents`/`event_date`/`ranking` y `Player`) que espera `js/kingdom.js` (antes `js/reino.js`) y que dejaba la tabla en 0 filas; los 85 registros de pérdidas de poder que ocupaban ese nombre se preservan en `db/kvk/kvk-283-might-261128.json` fuera de `db/kvk/index.json`.
+- Se alinean aserciones desincronizadas con el código manual vigente: `UNDEAD`/`US` programado el martes en `DAILY` (`tests/activity-points.test.cjs`), 31 edificios indexados (`tests/hero-upgrade.test.cjs`), enlace de Contacto en pestaña nueva sin `iframe`, enlaces A4–A9 leídos desde i18n, espacios tras `:` en Normas y estilos manuales de `css/style.css` (`tests/ui-contract.test.cjs`).
+
+### Tests
+- Se añade `tests/page-slugs.test.cjs` (páginas canónicas, assets locales existentes, orden i18n, `PAGES` sin duplicados ni rutas inexistentes, stub único y ausencia de los archivos retirados) y se elimina el acceso por índice `cssFiles[3]` en `tests/naming-convention.test.cjs`.
+- Se renombran `tests/strategy-library.test.cjs` → `tests/strategy.test.cjs` y `tests/reino-war-ranking.test.cjs` → `tests/kingdom-war-ranking.test.cjs` (con su arnés `tests/helpers/reino-dom-harness.cjs` → `tests/helpers/kingdom-dom-harness.cjs`).
+
 ## [261230a] - 2026-12-30
 
 ### Added (idioma ucraniano)
