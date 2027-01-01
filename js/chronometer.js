@@ -4,12 +4,21 @@
 
   /* ---------- Constantes y definiciones puras ---------- */
   var MAX_HOURS = 100;
+  var ALARM_MAX_HOURS = 23;
   var MAX_MINUTE_SECOND = 59;
   var MAX_TOTAL_SECONDS = MAX_HOURS * 3600 + MAX_MINUTE_SECOND * 60 + MAX_MINUTE_SECOND;
-  var ALERT_THRESHOLD_SECONDS = 600; /* 10 minutos */
+  var MAX_DAY_SECONDS = ALARM_MAX_HOURS * 3600 + MAX_MINUTE_SECOND * 60 + MAX_MINUTE_SECOND;
+  var ALERT_THRESHOLD_SECONDS = 300; /* 5 minutos antes de finalizar */
+  var EXTRA_ALARM_SECONDS = 300; /* 5 minutos de cuenta posterior a la alarma */
   var BANNER_HEIGHT_PX = 32;
   var PLAYER_NAME_MAX_LENGTH = 40;
-  var STORAGE_KEY = "uxmChronometerStateV1";
+  var PLAYER_ID_MAX_LENGTH = 30;
+  var STORAGE_KEY = "uxmChronometerStateV2";
+  var PLAYERS_DICTIONARY_URL = "../db/alliance/dictionary/dictionary-players.json";
+
+  var TIMER_PREFIX = "T-";
+  var ALARM_PREFIX = "⚐ ";
+  var EXTRA_PREFIX = "+ ";
 
   var TIMER_REASON_KEYS = ["opsSecPersonal", "opsSecAllianceHelp", "caravanRegular", "caravanCommercial"];
   var ALARM_REASON_KEYS = ["bonus50Construction", "bonus50Research", "bonus25Soldiers", "bonus100Production", "bonus60Multiple"];
@@ -31,6 +40,10 @@
 
   function pad2(n) {
     return n < 10 ? "0" + n : String(n);
+  }
+
+  function trimString(value) {
+    return String(value == null ? "" : value).replace(/^\s+|\s+$/g, "");
   }
 
   function toWholeNumber(value) {
@@ -77,9 +90,11 @@
   }
 
   /* Ajuste por componente de una unidad (rueda o flechas) con acarreo y topes.
-     En el tope maximo el incremento se queda en el valor actual (nunca retrocede). */
-  function stepTimeParts(parts, unit, delta) {
-    var base = normalizeTimeParts(parts);
+     En el tope maximo el incremento se queda en el valor actual (nunca retrocede).
+     maxHour es opcional: 100 en temporizadores y 23 en Hora de Activacion. */
+  function stepTimeParts(parts, unit, delta, maxHour) {
+    var hourLimit = clampInt(maxHour == null ? MAX_HOURS : maxHour, 0, MAX_HOURS);
+    var base = secondsToParts(clampInt(partsToSeconds(parts), 0, hourLimit * 3600 + MAX_MINUTE_SECOND * 60 + MAX_MINUTE_SECOND));
     var change = Number(delta);
     if (!isFinite(change) || change === 0) return base;
     var up = change > 0;
@@ -89,14 +104,14 @@
     var s = base.seconds;
 
     if (unit === "hours") {
-      h = clampInt(h + (up ? 1 : -1), 0, MAX_HOURS);
+      h = clampInt(h + (up ? 1 : -1), 0, hourLimit);
       return { hours: h, minutes: m, seconds: s };
     }
 
     if (unit === "minutes") {
       if (up) {
         if (m + 1 <= MAX_MINUTE_SECOND) m += 1;
-        else if (h < MAX_HOURS) { m = 0; h += 1; }
+        else if (h < hourLimit) { m = 0; h += 1; }
       } else {
         if (m - 1 >= 0) m -= 1;
         else if (h > 0) { m = MAX_MINUTE_SECOND; h -= 1; }
@@ -108,7 +123,7 @@
       if (up) {
         if (s + 1 <= MAX_MINUTE_SECOND) s += 1;
         else if (m < MAX_MINUTE_SECOND) { s = 0; m += 1; }
-        else if (h < MAX_HOURS) { s = 0; m = 0; h += 1; }
+        else if (h < hourLimit) { s = 0; m = 0; h += 1; }
       } else {
         if (s - 1 >= 0) s -= 1;
         else if (m > 0) { s = MAX_MINUTE_SECOND; m -= 1; }
@@ -120,13 +135,44 @@
     return base;
   }
 
+  /* Hora del dia [00:00:00, 23:59:59] para la Hora de Activacion de alarmas. */
+  function normalizeAlarmTimeParts(parts) {
+    var total = clampInt(partsToSeconds(parts), 0, MAX_DAY_SECONDS);
+    return secondsToParts(total);
+  }
+
+  /* Proxima ocurrencia en hora local del dispositivo: hoy a HH:MM:SS si aun no paso;
+     si ya paso (o coincide con el instante actual), manana a esa misma hora. */
+  function nextLocalActivationTimestamp(parts, nowMs) {
+    var now = Number(nowMs);
+    if (!isFinite(now)) return 0;
+    var normalized = normalizeAlarmTimeParts(parts);
+    var ref = new Date(now);
+    var candidate = new Date(
+      ref.getFullYear(), ref.getMonth(), ref.getDate(),
+      normalized.hours, normalized.minutes, normalized.seconds, 0
+    );
+    if (candidate.getTime() <= now) {
+      candidate.setDate(candidate.getDate() + 1);
+    }
+    return candidate.getTime();
+  }
+
+  function timeOfDayPartsFromTimestamp(endAtMs) {
+    var time = Number(endAtMs);
+    if (!isFinite(time) || time <= 0) return { hours: 0, minutes: 0, seconds: 0 };
+    var date = new Date(time);
+    return { hours: date.getHours(), minutes: date.getMinutes(), seconds: date.getSeconds() };
+  }
+
   function formatHms(totalSeconds) {
     var parts = secondsToParts(totalSeconds);
     return pad2(parts.hours) + ":" + pad2(parts.minutes) + ":" + pad2(parts.seconds);
   }
 
-  function formatCountdown(totalSeconds) {
-    return "T-" + formatHms(totalSeconds);
+  /* Temporizador usa "T-" y alarma usa "⚐ " con espacio. */
+  function formatCountdown(totalSeconds, kind) {
+    return (kind === "alarm" ? ALARM_PREFIX : TIMER_PREFIX) + formatHms(totalSeconds);
   }
 
   function remainingSeconds(endAtMs, nowMs) {
@@ -137,28 +183,94 @@
     return remaining > 0 ? remaining : 0;
   }
 
+  /* Fase de una ranura derivada de endAtMs (0 = reposo/sin aviso pendiente). */
+  function slotPhase(endAtMs, nowMs) {
+    var end = Number(endAtMs);
+    var now = Number(nowMs);
+    if (!isFinite(end) || end <= 0 || !isFinite(now)) return "idle";
+    return end > now ? "running" : "done";
+  }
+
   function isAlertWindow(remainingSec) {
     return remainingSec > 0 && remainingSec <= ALERT_THRESHOLD_SECONDS;
+  }
+
+  function extraAlarmRemainingSeconds(endAtMs, nowMs) {
+    return remainingSeconds(Number(endAtMs) + EXTRA_ALARM_SECONDS * 1000, nowMs);
+  }
+
+  /* Formato "+ HH:MM:SS" de la cuenta posterior a la alarma (de 00:05:00 a 00:00:00). */
+  function formatExtraCountdown(extraRemainingSec) {
+    var total = clampInt(extraRemainingSec, 0, EXTRA_ALARM_SECONDS);
+    return EXTRA_PREFIX + formatHms(total);
+  }
+
+  /* Hora local de activacion de la alarma en formato "⚐ HH:MM:SS". */
+  function formatAlarmClock(endAtMs) {
+    var time = Number(endAtMs);
+    if (!isFinite(time) || time <= 0) return ALARM_PREFIX + "00:00:00";
+    var date = new Date(time);
+    return ALARM_PREFIX + pad2(date.getHours()) + ":" + pad2(date.getMinutes()) + ":" + pad2(date.getSeconds());
+  }
+
+  /* Cierre por clic/teclado: temporizador al terminar; alarma solo tras sus 5 min extra. */
+  function canDismissSlot(kind, endAtMs, nowMs) {
+    if (slotPhase(endAtMs, nowMs) !== "done") return false;
+    if (kind === "alarm") return extraAlarmRemainingSeconds(endAtMs, nowMs) === 0;
+    return true;
+  }
+
+  function formatAlarmRunningDetail(remainingSec, reasonText) {
+    var reason = reasonText == null ? "" : String(reasonText);
+    return formatHms(remainingSec) + " · " + reason;
   }
 
   function formatDetailLine(kind, playerName, reasonText) {
     var reason = reasonText == null ? "" : String(reasonText);
     if (kind === "alarm") return reason;
-    var name = playerName == null ? "" : String(playerName).replace(/^\s+|\s+$/g, "");
+    var name = trimString(playerName);
     return "Player " + (name || "-") + ": " + reason;
   }
 
-  function formatBannerText(countdownText, detailText) {
-    return countdownText + " · " + detailText;
+  function formatBannerText(timeText, detailText) {
+    return timeText + " · " + detailText;
+  }
+
+  /* Diccionario de jugadores { name, player_id } -> [{ name, playerId }] conservando orden. */
+  function normalizePlayerDictionary(raw) {
+    var list = [];
+    var seen = {};
+    if (!Array.isArray(raw)) return list;
+
+    raw.forEach(function (entry) {
+      if (!entry || typeof entry !== "object") return;
+      if (typeof entry.name !== "string" || !trimString(entry.name)) return;
+      var playerId = trimString(entry.player_id).slice(0, PLAYER_ID_MAX_LENGTH);
+      if (!playerId || playerId === "undefined" || playerId === "null") return;
+      if (Object.prototype.hasOwnProperty.call(seen, playerId)) return;
+      seen[playerId] = true;
+      list.push({ name: entry.name, playerId: playerId });
+    });
+
+    return list;
+  }
+
+  function findPlayerName(players, playerId) {
+    var pid = trimString(playerId);
+    if (!pid || !Array.isArray(players)) return "";
+    for (var i = 0; i < players.length; i++) {
+      if (players[i] && players[i].playerId === pid) return players[i].name;
+    }
+    return "";
   }
 
   /* Valida y limpia el estado recuperado de localStorage. */
   function sanitizeStoredState(raw, nowMs) {
-    var clean = { playerName: "", slots: {} };
+    var clean = { playerId: "", slots: {} };
     if (!raw || typeof raw !== "object") return clean;
 
-    if (typeof raw.playerName === "string") {
-      clean.playerName = raw.playerName.slice(0, PLAYER_NAME_MAX_LENGTH);
+    if (typeof raw.playerId === "string") {
+      clean.playerId = trimString(raw.playerId).slice(0, PLAYER_ID_MAX_LENGTH);
     }
 
     var rawSlots = raw.slots;
@@ -170,7 +282,7 @@
       if (!entry || typeof entry !== "object") return;
       var endAtMs = Number(entry.endAtMs);
       if (!isFinite(endAtMs) || endAtMs <= 0) return;
-      /* Olvida cuentas que terminaron hace mas de 24 horas. */
+      /* Olvida avisos que terminaron hace mas de 24 horas. */
       if (isFinite(referenceNow) && referenceNow > 0 && endAtMs + 86400000 < referenceNow) return;
 
       var fallbackConfigured = (isFinite(referenceNow) && referenceNow > 0) ? remainingSeconds(endAtMs, referenceNow) : 0;
@@ -179,7 +291,8 @@
         endAtMs: endAtMs,
         configuredSeconds: configured,
         reasonKey: isAllowedReasonKey(def.kind, entry.reasonKey) ? entry.reasonKey : def.defaultReasonKey,
-        playerName: typeof entry.playerName === "string" ? entry.playerName.slice(0, PLAYER_NAME_MAX_LENGTH) : ""
+        startedPlayerId: typeof entry.startedPlayerId === "string" ? trimString(entry.startedPlayerId).slice(0, PLAYER_ID_MAX_LENGTH) : "",
+        startedPlayerName: typeof entry.startedPlayerName === "string" ? entry.startedPlayerName.slice(0, PLAYER_NAME_MAX_LENGTH) : ""
       };
     });
 
@@ -190,12 +303,19 @@
   if (typeof window !== "undefined") {
     window.UxmChronometer = {
       MAX_HOURS: MAX_HOURS,
+      ALARM_MAX_HOURS: ALARM_MAX_HOURS,
       MAX_MINUTE_SECOND: MAX_MINUTE_SECOND,
       MAX_TOTAL_SECONDS: MAX_TOTAL_SECONDS,
       ALERT_THRESHOLD_SECONDS: ALERT_THRESHOLD_SECONDS,
+      EXTRA_ALARM_SECONDS: EXTRA_ALARM_SECONDS,
       BANNER_HEIGHT_PX: BANNER_HEIGHT_PX,
       PLAYER_NAME_MAX_LENGTH: PLAYER_NAME_MAX_LENGTH,
+      PLAYER_ID_MAX_LENGTH: PLAYER_ID_MAX_LENGTH,
       STORAGE_KEY: STORAGE_KEY,
+      PLAYERS_DICTIONARY_URL: PLAYERS_DICTIONARY_URL,
+      TIMER_PREFIX: TIMER_PREFIX,
+      ALARM_PREFIX: ALARM_PREFIX,
+      EXTRA_PREFIX: EXTRA_PREFIX,
       TIMER_REASON_KEYS: TIMER_REASON_KEYS,
       ALARM_REASON_KEYS: ALARM_REASON_KEYS,
       SLOT_DEFS: SLOT_DEFS,
@@ -203,13 +323,24 @@
       partsToSeconds: partsToSeconds,
       secondsToParts: secondsToParts,
       normalizeTimeParts: normalizeTimeParts,
+      normalizeAlarmTimeParts: normalizeAlarmTimeParts,
       stepTimeParts: stepTimeParts,
+      nextLocalActivationTimestamp: nextLocalActivationTimestamp,
+      timeOfDayPartsFromTimestamp: timeOfDayPartsFromTimestamp,
       formatHms: formatHms,
       formatCountdown: formatCountdown,
       remainingSeconds: remainingSeconds,
+      slotPhase: slotPhase,
       isAlertWindow: isAlertWindow,
+      extraAlarmRemainingSeconds: extraAlarmRemainingSeconds,
+      formatExtraCountdown: formatExtraCountdown,
+      formatAlarmClock: formatAlarmClock,
+      canDismissSlot: canDismissSlot,
+      formatAlarmRunningDetail: formatAlarmRunningDetail,
       formatDetailLine: formatDetailLine,
       formatBannerText: formatBannerText,
+      normalizePlayerDictionary: normalizePlayerDictionary,
+      findPlayerName: findPlayerName,
       sanitizeStoredState: sanitizeStoredState
     };
   }
@@ -231,19 +362,37 @@
     if (el.classList.contains(className) !== enabled) el.classList.toggle(className, enabled);
   }
 
+  function setHiddenIfChanged(el, hidden) {
+    if (el && el.hidden !== hidden) el.hidden = hidden;
+  }
+
+  function setDoneInteractivity(el, enabled) {
+    if (!el) return;
+    if (enabled) {
+      /* Sin aria-label: el nombre accesible es el propio texto del aviso. */
+      if (el.getAttribute("role") !== "button") el.setAttribute("role", "button");
+      if (el.getAttribute("tabindex") !== "0") el.setAttribute("tabindex", "0");
+      return;
+    }
+    if (el.hasAttribute("role")) el.removeAttribute("role");
+    if (el.hasAttribute("tabindex")) el.removeAttribute("tabindex");
+  }
+
   function resolveTexts() {
     var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     if (window.I18N && window.I18N[lang]) return window.I18N[lang];
     return (window.I18N && window.I18N.en) || {};
   }
 
+  /* Devuelve undefined si el almacenamiento esta bloqueado o el JSON es ilegible, para
+     distinguirlo de ausencia real de clave (null) al sincronizar entre pestañas. */
   function readStoredRaw() {
     try {
-      if (!window.localStorage) return null;
+      if (!window.localStorage) return undefined;
       var raw = window.localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch (error) {
-      return null;
+      return undefined;
     }
   }
 
@@ -257,10 +406,22 @@
 
   function initChronometer() {
     var sectionEl = byId("toolsTimeSection");
-    var displayGrid = byId("chronometerDisplayGrid");
+    var displayWrapper = byId("toolsTimeDisplay");
+    var alarmDisplaysEl = byId("chronometerAlarmDisplays");
+    var timerDisplaysEl = byId("chronometerTimerDisplays");
+    var playerSelect = byId("chronometerPlayerName");
+    /* Tarjetas y displays solo existen en pages/chronometer.html; los banners van en todo el sitio. */
+    var hasChronometerPage = Boolean(
+      sectionEl && displayWrapper && alarmDisplaysEl && timerDisplaysEl && playerSelect
+    );
+
     var bannersEl = byId("chronometerBanners");
-    var playerInput = byId("chronometerPlayerName");
-    if (!sectionEl || !displayGrid || !bannersEl || !playerInput) return;
+    if (!bannersEl) {
+      bannersEl = document.createElement("div");
+      bannersEl.id = "chronometerBanners";
+      bannersEl.className = "chronometer-banners";
+      document.body.appendChild(bannersEl);
+    }
 
     var T = resolveTexts();
     var timerReasons = T.chronometerTimerReasons || {};
@@ -269,6 +430,8 @@
     var bannerRefs = {};
     var intervalId = null;
     var cachedTopbarHeight = 54;
+    var players = [];
+    var selectedPlayerId = "";
 
     function reasonTextFor(kind, reasonKey) {
       var dict = kind === "alarm" ? alarmReasons : timerReasons;
@@ -276,12 +439,58 @@
       return reasonKey;
     }
 
-    function applyPageLeadAndLabels() {
-      var lead = byId("pageLead");
-      if (lead && T.pageChronometerLead) lead.textContent = T.pageChronometerLead;
-      var playerLabel = byId("chronometerPlayerLabel");
-      setTextIfChanged(playerLabel, T.chronometerPlayerLabel || "");
-      playerInput.placeholder = T.chronometerPlayerPlaceholder || "";
+    function applyPageLabels() {
+      if (!hasChronometerPage) return;
+      setTextIfChanged(byId("chronometerPlayerLabel"), T.chronometerPlayerLabel || "");
+      ensurePlaceholderOption();
+    }
+
+    function ensurePlaceholderOption() {
+      if (!playerSelect) return;
+      var placeholderOption = playerSelect.options && playerSelect.options.length > 0 ? playerSelect.options[0] : null;
+      if (!placeholderOption || placeholderOption.value !== "") {
+        placeholderOption = document.createElement("option");
+        placeholderOption.value = "";
+        playerSelect.insertBefore(placeholderOption, playerSelect.firstChild);
+      }
+      setTextIfChanged(placeholderOption, T.chronometerPlayerPlaceholder || "");
+    }
+
+    function populatePlayerOptions() {
+      playerSelect.textContent = "";
+      var placeholderOption = document.createElement("option");
+      placeholderOption.value = "";
+      placeholderOption.textContent = T.chronometerPlayerPlaceholder || "";
+      playerSelect.appendChild(placeholderOption);
+
+      players.forEach(function (player) {
+        var option = document.createElement("option");
+        option.value = player.playerId;
+        option.textContent = player.name;
+        playerSelect.appendChild(option);
+      });
+
+      playerSelect.value = selectedPlayerId;
+      /* Si el id guardado ya no esta en el diccionario o fallo la carga, se ve el placeholder. */
+      if (playerSelect.selectedIndex < 0) playerSelect.selectedIndex = 0;
+      selectedPlayerId = playerSelect.value;
+    }
+
+    function loadPlayerDictionary() {
+      if (typeof window.fetch !== "function") return;
+      window.fetch(PLAYERS_DICTIONARY_URL, { cache: "no-cache" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          players = normalizePlayerDictionary(data);
+          populatePlayerOptions();
+          renderAll();
+        })
+        .catch(function () {
+          /* Sin diccionario el select conserva su opcion vacia y los conteos siguen operativos. */
+        });
     }
 
     function readPartsFromInputs(inputs) {
@@ -298,10 +507,32 @@
       inputs.seconds.value = String(parts.seconds);
     }
 
+    function buildBanner(slot) {
+      var bannerItem = document.createElement("div");
+      bannerItem.className = "chronometer-banner-item";
+      bannerItem.id = "chronometer-banner-" + slot.id;
+      bannerItem.hidden = true;
+      var bannerText = document.createElement("span");
+      bannerText.className = "chronometer-banner-text";
+      bannerItem.appendChild(bannerText);
+      bannersEl.appendChild(bannerItem);
+      attachDismissHandlers(bannerItem, slot);
+
+      bannerRefs[slot.id] = {
+        item: bannerItem,
+        text: bannerText,
+        lastTop: ""
+      };
+    }
+
     function buildSlotCard(slot) {
       var listId = slot.kind === "alarm" ? "chronometerAlarmsList" : "chronometerTimersList";
       var listEl = byId(listId);
       if (!listEl) return;
+
+      var isAlarm = slot.kind === "alarm";
+      var maxHour = isAlarm ? ALARM_MAX_HOURS : MAX_HOURS;
+      var normalizeParts = isAlarm ? normalizeAlarmTimeParts : normalizeTimeParts;
 
       var card = document.createElement("article");
       card.className = "chronometer-card";
@@ -334,7 +565,7 @@
         input.className = "chronometer-time-input";
         input.id = inputId;
         input.min = "0";
-        input.max = String(unit.max);
+        input.max = String(unit.key === "hours" ? maxHour : unit.max);
         input.step = "1";
         input.value = "0";
         input.setAttribute("inputmode", "numeric");
@@ -344,30 +575,26 @@
              tarjeta sin foco la pagina se desplaza con naturalidad. */
           if (evt.deltaY === 0 || document.activeElement !== input) return;
           evt.preventDefault();
-          var next = stepTimeParts(readPartsFromInputs(inputs), unit.key, evt.deltaY < 0 ? 1 : -1);
+          var next = stepTimeParts(readPartsFromInputs(inputs), unit.key, evt.deltaY < 0 ? 1 : -1, maxHour);
           writePartsToInputs(inputs, next);
-          renderAll();
         }, { passive: false });
 
         input.addEventListener("keydown", function (evt) {
           if (evt.key === "ArrowUp" || evt.key === "ArrowDown") {
             evt.preventDefault();
-            var next = stepTimeParts(readPartsFromInputs(inputs), unit.key, evt.key === "ArrowUp" ? 1 : -1);
+            var next = stepTimeParts(readPartsFromInputs(inputs), unit.key, evt.key === "ArrowUp" ? 1 : -1, maxHour);
             writePartsToInputs(inputs, next);
-            renderAll();
             return;
           }
           if (evt.key === "Enter") {
             evt.preventDefault();
-            writePartsToInputs(inputs, normalizeTimeParts(readPartsFromInputs(inputs)));
+            writePartsToInputs(inputs, normalizeParts(readPartsFromInputs(inputs)));
             input.blur();
-            renderAll();
           }
         });
 
         input.addEventListener("change", function () {
-          writePartsToInputs(inputs, normalizeTimeParts(readPartsFromInputs(inputs)));
-          renderAll();
+          writePartsToInputs(inputs, normalizeParts(readPartsFromInputs(inputs)));
         });
 
         inputs[unit.key] = input;
@@ -375,7 +602,23 @@
         field.appendChild(input);
         timeGroup.appendChild(field);
       });
-      card.appendChild(timeGroup);
+
+      if (isAlarm) {
+        /* Hora de Activacion local (HH:MM:SS del dia), no duracion: se indica sobre el grupo. */
+        var timeBlock = document.createElement("div");
+        timeBlock.className = "chronometer-time-block";
+        var groupLabel = document.createElement("p");
+        groupLabel.className = "chronometer-group-label";
+        groupLabel.id = "chronometer-group-label-" + slot.id;
+        groupLabel.textContent = T.chronometerActivationTimeLabel || "Hora de Activación";
+        timeGroup.setAttribute("role", "group");
+        timeGroup.setAttribute("aria-labelledby", groupLabel.id);
+        timeBlock.appendChild(groupLabel);
+        timeBlock.appendChild(timeGroup);
+        card.appendChild(timeBlock);
+      } else {
+        card.appendChild(timeGroup);
+      }
 
       var reasonField = document.createElement("div");
       reasonField.className = "chronometer-reason-field";
@@ -398,7 +641,7 @@
       select.value = slot.reasonKey;
       select.addEventListener("change", function () {
         if (isAllowedReasonKey(slot.kind, select.value)) slot.reasonKey = select.value;
-        saveState();
+        saveState(slot.id);
         renderAll();
       });
 
@@ -414,7 +657,7 @@
       startBtn.id = "chronometer-start-" + slot.id;
       startBtn.textContent = T.chronometerStart || "Iniciar";
       startBtn.addEventListener("click", function () {
-        onStart(slot);
+        onPrimaryAction(slot);
       });
       actions.appendChild(startBtn);
       card.appendChild(actions);
@@ -422,25 +665,18 @@
       listEl.appendChild(card);
 
       var displayItem = document.createElement("div");
-      displayItem.className = "chronometer-display-item";
+      displayItem.className = slot.kind === "alarm" ? "chronometer-display-alarm" : "chronometer-display-timer";
       displayItem.id = "chronometer-display-" + slot.id;
+      displayItem.hidden = true;
       var displayTime = document.createElement("p");
       displayTime.className = "chronometer-display-time";
-      displayTime.setAttribute("role", "timer");
       var displayDetail = document.createElement("p");
       displayDetail.className = "chronometer-display-detail";
       displayItem.appendChild(displayTime);
       displayItem.appendChild(displayDetail);
-      displayGrid.appendChild(displayItem);
-
-      var bannerItem = document.createElement("div");
-      bannerItem.className = "chronometer-banner-item";
-      bannerItem.id = "chronometer-banner-" + slot.id;
-      bannerItem.hidden = true;
-      var bannerText = document.createElement("span");
-      bannerText.className = "chronometer-banner-text";
-      bannerItem.appendChild(bannerText);
-      bannersEl.appendChild(bannerItem);
+      if (slot.kind === "alarm") alarmDisplaysEl.appendChild(displayItem);
+      else timerDisplaysEl.appendChild(displayItem);
+      attachDismissHandlers(displayItem, slot);
 
       refs[slot.id] = {
         card: card,
@@ -451,11 +687,18 @@
         displayTime: displayTime,
         displayDetail: displayDetail
       };
-      bannerRefs[slot.id] = {
-        item: bannerItem,
-        text: bannerText,
-        lastTop: ""
-      };
+    }
+
+    function attachDismissHandlers(el, slot) {
+      el.addEventListener("click", function () {
+        dismissIfDone(slot, false);
+      });
+      el.addEventListener("keydown", function (evt) {
+        if ((evt.key === "Enter" || evt.key === " ") && canDismissSlot(slot.kind, slot.endAtMs, Date.now())) {
+          evt.preventDefault();
+          dismissIfDone(slot, true);
+        }
+      });
     }
 
     function measureTopbar() {
@@ -466,19 +709,31 @@
       }
     }
 
-    function saveState() {
+    function snapshotOf(slot) {
+      return {
+        endAtMs: slot.endAtMs,
+        configuredSeconds: slot.configuredSeconds,
+        reasonKey: slot.reasonKey,
+        startedPlayerId: slot.startedPlayerId,
+        startedPlayerName: slot.startedPlayerName
+      };
+    }
+
+    /* Guardado fusionado: solo sobrescribe la ranura modificada (o playerId) y conserva
+       de localStorage las demas ranuras/playerId para no pisar cambios de otras pestañas. */
+    function saveState(changedSlotId) {
+      var raw = readStoredRaw();
+      var storedClean = (raw && typeof raw === "object") ? sanitizeStoredState(raw, Date.now()) : null;
       var slotData = {};
-      SLOT_DEFS.forEach(function (def) {
-        var slot = slotById(def.id);
-        slotData[def.id] = {
-          endAtMs: slot.endAtMs,
-          configuredSeconds: slot.configuredSeconds,
-          reasonKey: slot.reasonKey,
-          playerName: slot.startedPlayerName
-        };
+      slots.forEach(function (slot) {
+        if (slot.id === changedSlotId || !storedClean) {
+          slotData[slot.id] = snapshotOf(slot);
+        } else if (storedClean.slots[slot.id]) {
+          slotData[slot.id] = storedClean.slots[slot.id];
+        }
       });
       writeStoredRaw({
-        playerName: playerInput.value,
+        playerId: storedClean && changedSlotId !== "playerId" ? storedClean.playerId : selectedPlayerId,
         slots: slotData
       });
     }
@@ -491,150 +746,248 @@
         reasonKey: def.defaultReasonKey,
         endAtMs: 0,
         configuredSeconds: 0,
+        startedPlayerId: "",
         startedPlayerName: ""
       };
     });
 
-    function slotById(id) {
-      for (var i = 0; i < slots.length; i++) {
-        if (slots[i].id === id) return slots[i];
-      }
-      return slots[0];
+    function resetSlot(slot) {
+      slot.endAtMs = 0;
+      slot.configuredSeconds = 0;
+      slot.startedPlayerId = "";
+      slot.startedPlayerName = "";
     }
 
-    function restoreState() {
-      var now = Date.now();
-      var clean = sanitizeStoredState(readStoredRaw(), now);
-      if (clean.playerName) playerInput.value = clean.playerName;
-      Object.keys(clean.slots).forEach(function (id) {
-        var saved = clean.slots[id];
-        var slot = slotById(id);
+    function applyCleanState(clean) {
+      selectedPlayerId = clean.playerId;
+      slots.forEach(function (slot) {
+        var saved = clean.slots[slot.id];
+        if (!saved) {
+          resetSlot(slot);
+          return;
+        }
         slot.endAtMs = saved.endAtMs;
         slot.configuredSeconds = saved.configuredSeconds;
         slot.reasonKey = saved.reasonKey;
-        slot.startedPlayerName = saved.playerName;
-        if (refs[id]) {
-          refs[id].select.value = saved.reasonKey;
-          /* Precarga los inputs con la duracion original de la cuenta restaurada. */
-          if (saved.endAtMs > now && saved.configuredSeconds > 0) {
-            writePartsToInputs(refs[id].inputs, secondsToParts(saved.configuredSeconds));
-          }
-        }
+        slot.startedPlayerId = saved.startedPlayerId;
+        slot.startedPlayerName = saved.startedPlayerName;
       });
     }
 
-    function onStart(slot) {
-      var ref = refs[slot.id];
-      if (!ref) return;
-
-      var normalized = normalizeTimeParts(readPartsFromInputs(ref.inputs));
-      writePartsToInputs(ref.inputs, normalized);
-      var totalSec = partsToSeconds(normalized);
-
-      if (totalSec === 0) {
-        /* Iniciar con 00:00:00 detiene una cuenta activa y la deja en cero. */
-        slot.endAtMs = 0;
-        slot.configuredSeconds = 0;
-        slot.startedPlayerName = "";
-      } else {
-        slot.reasonKey = isAllowedReasonKey(slot.kind, ref.select.value) ? ref.select.value : slot.reasonKey;
-        slot.configuredSeconds = totalSec;
-        slot.endAtMs = Date.now() + totalSec * 1000;
-        slot.startedPlayerName = slot.kind === "timer" ? playerInput.value : "";
+    /* Refleja el estado en tarjetas/displays sin pisar el campo que el usuario esta editando. */
+    function syncCardInputsFromSlots(skipFocused) {
+      if (!hasChronometerPage) return;
+      slots.forEach(function (slot) {
+        var ref = refs[slot.id];
+        if (!ref) return;
+        ref.select.value = slot.reasonKey;
+        if (slot.endAtMs > 0) {
+          var parts = slot.kind === "alarm"
+            ? timeOfDayPartsFromTimestamp(slot.endAtMs)
+            : secondsToParts(slot.configuredSeconds);
+          ["hours", "minutes", "seconds"].forEach(function (key) {
+            if (skipFocused && document.activeElement === ref.inputs[key]) return;
+            ref.inputs[key].value = String(parts[key]);
+          });
+        }
+      });
+      if (playerSelect && (!skipFocused || document.activeElement !== playerSelect)) {
+        playerSelect.value = selectedPlayerId;
+        if (playerSelect.selectedIndex < 0) playerSelect.selectedIndex = 0;
       }
-
-      saveState();
-      renderAll();
-      ensureInterval();
     }
 
-    function hasAnyRunningSlot(now) {
+    function restoreState() {
+      applyCleanState(sanitizeStoredState(readStoredRaw(), Date.now()));
+      syncCardInputsFromSlots(false);
+    }
+
+    /* Sincroniza desde localStorage salvo que este bloqueado o ilegible (undefined):
+       en ese caso las cuentas en memoria deben seguir funcionando al cambiar de pestaña. */
+    function syncFromStorage() {
+      var raw = readStoredRaw();
+      if (raw === undefined) return;
+      applyCleanState(sanitizeStoredState(raw, Date.now()));
+      syncCardInputsFromSlots(true);
+      renderAll();
+      syncInterval();
+    }
+
+    /* Boton principal: en reposo Iniciar; con aviso activo o final Cancelar. */
+    function onPrimaryAction(slot) {
+      var now = Date.now();
+      if (slotPhase(slot.endAtMs, now) !== "idle") {
+        resetSlot(slot);
+        saveState(slot.id);
+        renderAll();
+        syncInterval();
+        return;
+      }
+
+      var ref = refs[slot.id];
+      if (!ref) return;
+      slot.reasonKey = isAllowedReasonKey(slot.kind, ref.select.value) ? ref.select.value : slot.reasonKey;
+
+      if (slot.kind === "alarm") {
+        /* La alarma programa su proxima Hora de Activacion local aunque sea 00:00:00. */
+        var alarmParts = normalizeAlarmTimeParts(readPartsFromInputs(ref.inputs));
+        writePartsToInputs(ref.inputs, alarmParts);
+        slot.configuredSeconds = partsToSeconds(alarmParts);
+        slot.endAtMs = nextLocalActivationTimestamp(alarmParts, now);
+        slot.startedPlayerId = "";
+        slot.startedPlayerName = "";
+      } else {
+        var timerParts = normalizeTimeParts(readPartsFromInputs(ref.inputs));
+        writePartsToInputs(ref.inputs, timerParts);
+        var totalSec = partsToSeconds(timerParts);
+        if (totalSec <= 0) return;
+        slot.configuredSeconds = totalSec;
+        slot.endAtMs = now + totalSec * 1000;
+        slot.startedPlayerId = selectedPlayerId;
+        slot.startedPlayerName = findPlayerName(players, selectedPlayerId);
+      }
+
+      saveState(slot.id);
+      renderAll();
+      syncInterval();
+    }
+
+    /* Cierre por clic/teclado solo cuando canDismissSlot lo permite (tras los 5 min en alarma). */
+    function dismissIfDone(slot, fromKeyboard) {
+      if (!canDismissSlot(slot.kind, slot.endAtMs, Date.now())) return;
+      resetSlot(slot);
+      saveState(slot.id);
+      renderAll();
+      /* Devuelve el foco a un control visible en lugar de perderlo al ocultarse el aviso. */
+      var ref = refs[slot.id];
+      if (ref && ref.startBtn && typeof ref.startBtn.focus === "function") {
+        ref.startBtn.focus();
+      } else if (fromKeyboard) {
+        var navToggle = byId("navToggle");
+        if (navToggle && typeof navToggle.focus === "function") navToggle.focus();
+      }
+      syncInterval();
+    }
+
+    /* El reloj solo necesita intervalo si hay cuentas activas o cuentas extra de alarma bajando. */
+    function needsInterval(now) {
       for (var i = 0; i < slots.length; i++) {
-        if (slots[i].endAtMs > 0 && remainingSeconds(slots[i].endAtMs, now) > 0) return true;
+        var slot = slots[i];
+        var phase = slotPhase(slot.endAtMs, now);
+        if (phase === "running") return true;
+        if (slot.kind === "alarm" && phase === "done" && extraAlarmRemainingSeconds(slot.endAtMs, now) > 0) return true;
       }
       return false;
     }
 
     function renderAll() {
       var now = Date.now();
-      var activeIndex = 0;
+      var visibleCount = 0;
+      var bannerIndex = 0;
+      var cancelText = T.chronometerCancel || "Cancelar";
+      var completedText = T.chronometerCompleted || "COMPLETADO";
 
       slots.forEach(function (slot) {
         var ref = refs[slot.id];
-        if (!ref) return;
+        var banner = bannerRefs[slot.id];
 
-        var hasStarted = slot.endAtMs > 0;
-        var rem = hasStarted ? remainingSeconds(slot.endAtMs, now) : 0;
-        var isActive = hasStarted && rem > 0;
-        var alert = isActive && isAlertWindow(rem);
+        var phase = slotPhase(slot.endAtMs, now);
+        var isIdle = phase === "idle";
+        var isRunning = phase === "running";
+        var isDone = phase === "done";
+        var rem = isRunning ? remainingSeconds(slot.endAtMs, now) : 0;
+        var isAlert = isRunning && isAlertWindow(rem);
+        var isTimerDone = isDone && slot.kind === "timer";
+        var isAlarmDone = isDone && slot.kind === "alarm";
+        var dismissible = canDismissSlot(slot.kind, slot.endAtMs, now);
+        var reasonText = reasonTextFor(slot.kind, slot.reasonKey);
 
-        var displaySec = rem;
-        var detailReason = slot.reasonKey;
-        var detailPlayer = slot.startedPlayerName;
+        var timeText = "";
+        var detailText = "";
+        var bannerLine = "";
 
-        if (!hasStarted) {
-          /* Antes del primer Iniciar, el display previsualiza lo configurado. */
-          displaySec = partsToSeconds(normalizeTimeParts(readPartsFromInputs(ref.inputs)));
-          detailReason = isAllowedReasonKey(slot.kind, ref.select.value) ? ref.select.value : slot.reasonKey;
-          detailPlayer = slot.kind === "timer" ? playerInput.value : "";
-        } else if (!isActive) {
-          displaySec = 0;
+        if (slot.kind === "timer") {
+          var timerName = findPlayerName(players, slot.startedPlayerId) || slot.startedPlayerName;
+          timeText = isDone ? completedText : formatCountdown(rem, "timer");
+          detailText = formatDetailLine("timer", timerName, reasonText);
+          bannerLine = formatBannerText(timeText, detailText);
+        } else if (isDone) {
+          timeText = formatExtraCountdown(extraAlarmRemainingSeconds(slot.endAtMs, now));
+          detailText = reasonText;
+          bannerLine = formatBannerText(timeText, detailText);
+        } else {
+          timeText = formatAlarmClock(slot.endAtMs);
+          detailText = formatAlarmRunningDetail(rem, reasonText);
+          bannerLine = formatBannerText(formatCountdown(rem, "alarm"), reasonText);
         }
 
-        var countdownText = formatCountdown(displaySec);
-        var detailText = formatDetailLine(slot.kind, detailPlayer, reasonTextFor(slot.kind, detailReason));
-
-        setTextIfChanged(ref.displayTime, countdownText);
-        setTextIfChanged(ref.displayDetail, detailText);
-        setClassIfChanged(ref.displayItem, "is-alert", alert);
-        setClassIfChanged(ref.card, "is-running", isActive);
-        setClassIfChanged(ref.card, "is-alert", alert);
-
-        var banner = bannerRefs[slot.id];
-        if (!banner) return;
-
-        if (isActive) {
-          banner.item.hidden = false;
-          var topValue = String(Math.round(cachedTopbarHeight + activeIndex * BANNER_HEIGHT_PX)) + "px";
-          if (banner.lastTop !== topValue) {
-            banner.item.style.top = topValue;
-            banner.lastTop = topValue;
+        if (ref) {
+          setHiddenIfChanged(ref.displayItem, isIdle);
+          setClassIfChanged(ref.displayItem, "is-alert", isAlert);
+          setClassIfChanged(ref.displayItem, "is-completed", isTimerDone);
+          setClassIfChanged(ref.displayItem, "is-alarm-finished", isAlarmDone);
+          setClassIfChanged(ref.displayItem, "is-dismissible", dismissible);
+          setDoneInteractivity(ref.displayItem, dismissible);
+          if (!isIdle) {
+            setTextIfChanged(ref.displayTime, timeText);
+            setTextIfChanged(ref.displayDetail, detailText);
+            visibleCount++;
           }
-          setClassIfChanged(banner.item, "is-alert", alert);
-          setTextIfChanged(banner.text, formatBannerText(countdownText, detailText));
-          activeIndex++;
-        } else if (!banner.item.hidden) {
-          banner.item.hidden = true;
+
+          setClassIfChanged(ref.card, "is-running", isRunning);
+          setClassIfChanged(ref.card, "is-alert", isAlert);
+          setTextIfChanged(ref.startBtn, isIdle ? (T.chronometerStart || "Iniciar") : cancelText);
+          setClassIfChanged(ref.startBtn, "is-danger", !isIdle);
+        }
+
+        if (banner) {
+          setHiddenIfChanged(banner.item, isIdle);
+          setClassIfChanged(banner.item, "is-alert", isAlert);
+          setClassIfChanged(banner.item, "is-completed", isTimerDone);
+          setClassIfChanged(banner.item, "is-alarm-finished", isAlarmDone);
+          setClassIfChanged(banner.item, "is-dismissible", dismissible);
+          setDoneInteractivity(banner.item, dismissible);
+          if (!isIdle) {
+            var topValue = String(Math.round(cachedTopbarHeight + bannerIndex * BANNER_HEIGHT_PX)) + "px";
+            if (banner.lastTop !== topValue) {
+              banner.item.style.top = topValue;
+              banner.lastTop = topValue;
+            }
+            setTextIfChanged(banner.text, bannerLine);
+            bannerIndex++;
+          }
         }
       });
+
+      if (displayWrapper) setHiddenIfChanged(displayWrapper, visibleCount === 0);
     }
 
     function tick() {
       renderAll();
-      if (!hasAnyRunningSlot(Date.now())) {
-        if (intervalId !== null) {
-          window.clearInterval(intervalId);
-          intervalId = null;
-        }
-        saveState();
+      syncInterval();
+    }
+
+    function syncInterval() {
+      if (needsInterval(Date.now())) {
+        if (intervalId === null) intervalId = window.setInterval(tick, 1000);
+      } else if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
       }
     }
 
-    function ensureInterval() {
-      if (intervalId !== null) return;
-      if (!hasAnyRunningSlot(Date.now())) return;
-      intervalId = window.setInterval(tick, 1000);
-    }
-
-    applyPageLeadAndLabels();
+    applyPageLabels();
     SLOT_DEFS.forEach(function (def, i) {
-      buildSlotCard(slots[i]);
+      buildBanner(slots[i]);
+      if (hasChronometerPage) buildSlotCard(slots[i]);
     });
 
-    playerInput.addEventListener("input", function () {
-      saveState();
-      renderAll();
-    });
+    if (hasChronometerPage) {
+      playerSelect.addEventListener("change", function () {
+        selectedPlayerId = playerSelect.value;
+        saveState("playerId");
+      });
+    }
 
     measureTopbar();
     if (typeof window.ResizeObserver === "function") {
@@ -655,14 +1008,18 @@
       measureTopbar();
       renderAll();
     });
+    window.addEventListener("storage", function (evt) {
+      if (evt.key !== STORAGE_KEY && evt.key !== null) return;
+      syncFromStorage();
+    });
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) renderAll();
+      if (!document.hidden) syncFromStorage();
     });
 
-    measureTopbar();
     restoreState();
     renderAll();
-    ensureInterval();
+    syncInterval();
+    if (hasChronometerPage) loadPlayerDictionary();
   }
 
   if (document.readyState === "loading") {

@@ -8,6 +8,7 @@
         integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/chronometer.css">
+  <script src="../js/visit-tracker.js" defer></script>
 </head>
 <body>
   <nav class="navbar topbar" aria-label="Main navigation">
@@ -48,8 +49,11 @@
     <section class="block-content-info">
       <p class="message-info" id="toolsTimeBuildMessage" data-i18n-text="toolsTimeBuildMessage">Selecciona los tiempos programados que te asignaron por ministerio, para contar con una alerta visual mejorada y no pierdas tus valiosos 5 minutos de bono de aceleración</p>
       
-      <div class="toolsTime-display" id="toolsTimeDisplay">
-        <div id="chronometerDisplayGrid" class="chronometer-display-grid"></div>
+      <div class="toolsTime-display" id="toolsTimeDisplay" hidden>
+        <div class="chronometer-display-columns">
+          <div id="chronometerAlarmDisplays" class="chronometer-display-column chronometer-display-column-alarms"></div>
+          <div id="chronometerTimerDisplays" class="chronometer-display-column chronometer-display-column-timers"></div>
+        </div>
       </div>
 
       <div class="toolsTime-section" id="toolsTimeSection">
@@ -63,7 +67,9 @@
             <h3 id="chronometerTimersTitle" class="subtitle-info chronometer-column-title" data-i18n="chronometerTimersTitle">Temporizadores (3)</h3>
             <div class="chronometer-player-field">
               <label id="chronometerPlayerLabel" class="chronometer-field-label" for="chronometerPlayerName" data-i18n-text="chronometerPlayerLabel">Jugador</label>
-              <input type="text" id="chronometerPlayerName" class="chronometer-player-input" maxlength="40" autocomplete="off">
+              <select id="chronometerPlayerName" class="chronometer-player-select">
+                <option value=""></option>
+              </select>
             </div>
             <div id="chronometerTimersList" class="chronometer-card-list"></div>
           </section>

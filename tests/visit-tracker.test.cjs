@@ -18,7 +18,8 @@ const pageFiles = [
   { file: "pages/hero-upgrade.html", src: "../js/visit-tracker.js" },
   { file: "pages/tutorials.html", src: "../js/visit-tracker.js" },
   { file: "pages/kingdom.html", src: "../js/visit-tracker.js" },
-  { file: "pages/contact.html", src: "../js/visit-tracker.js" }
+  { file: "pages/contact.html", src: "../js/visit-tracker.js" },
+  { file: "pages/chronometer.html", src: "../js/visit-tracker.js" }
 ];
 
 function makeStorage(initial) {
@@ -154,7 +155,7 @@ async function runFullPage(options = {}) {
 
 /* ---------- Inclusion en HTML ---------- */
 
-test("las nueve paginas del sitio cargan visit-tracker.js con defer en el head", () => {
+test("las diez paginas del sitio cargan visit-tracker.js con defer en el head", () => {
   for (const item of pageFiles) {
     const html = read(item.file);
     const head = html.slice(html.indexOf("<head>"), html.indexOf("</head>"));
