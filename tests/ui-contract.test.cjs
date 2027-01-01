@@ -8,11 +8,11 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pageI18n = {
   home: "js/i18n/index/i18n.js",
-  daily: "js/i18n/actividades-diarias/i18n.js",
-  kingdom: "js/i18n/reino/i18n.js",
-  rules: "js/i18n/normas-uxm/i18n.js",
-  tutorials: "js/i18n/video-tutoriales/i18n.js",
-  strategy: "js/i18n/estrategia/i18n.js",
+  daily: "js/i18n/daily-activities/i18n.js",
+  kingdom: "js/i18n/kingdom/i18n.js",
+  rules: "js/i18n/rules/i18n.js",
+  tutorials: "js/i18n/tutorials/i18n.js",
+  strategy: "js/i18n/strategy/i18n.js",
   contact: "js/i18n/contact/i18n.js"
 };
 const readI18n = (...files) => files.map(read).join("\n");
@@ -54,8 +54,8 @@ test("la sección informativa incluye botones de YouTube, Normas UXM y Actividad
   const i18n = loadI18n("js/i18n.js", pageI18n.home);
   assert.match(js, /buildInfoButtons/);
   assert.match(js, /youtube\.com\/@VincentDantesGrey\/videos/);
-  assert.match(js, /normas-uxm\.html/);
-  assert.match(js, /actividades-diarias\.html/);
+  assert.match(js, /rules\.html/);
+  assert.match(js, /daily-activities\.html/);
   assert.doesNotMatch(js, /127\.0\.0\.1/);
   assert.equal(i18n.es.youtubeLabel, "YouTube");
   assert.equal(i18n.es.rulesLabel, "Normas UXM");
@@ -90,7 +90,7 @@ test("el bloque de video tutorial usa YouTube vertical y botones flexibles", () 
   assert.match(css, /\.component-buttons\s*\{[^}]*max-width:\s*40%/s);
   assert.match(css, /@media\s*\(max-width:\s*640px\)/);
   assert.match(js, /VIDEO_TUTORIAL_SECTIONS/);
-  assert.match(js, /pageUrl\("video-tutoriales\.html"\)/);
+  assert.match(js, /pageUrl\("tutorials\.html"\)/);
   assert.match(js, /#"\s*\+\s*section\.id/);
 });
 
@@ -99,11 +99,11 @@ test("los botones enlazan las tres secciones de tutoriales con idioma y ancla", 
   assert.match(js, /id:\s*"learningPriority"/);
   assert.match(js, /id:\s*"tips"/);
   assert.match(js, /id:\s*"events"/);
-  assert.match(js, /withLang\(pageUrl\("video-tutoriales\.html"\), LANG\)/);
+  assert.match(js, /withLang\(pageUrl\("tutorials\.html"\), LANG\)/);
 });
 
 test("la subpágina de tutoriales usa banners y anclas únicas", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const css = read("css/style.css");
   assert.match(html, /id="learningPriority"/);
   assert.match(html, /id="tips"/);
@@ -114,7 +114,7 @@ test("la subpágina de tutoriales usa banners y anclas únicas", () => {
 });
 
 test("las tarjetas de video tutorial se identifican de forma única", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.equal((html.match(/class="card-video"/g) || []).length, 10);
   const ids = [...html.matchAll(/id="(desc-video-[^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, 10);
@@ -125,14 +125,14 @@ test("las tarjetas de video tutorial se identifican de forma única", () => {
 });
 
 test("las tarjetas no usan elementos video con paginas de YouTube", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.doesNotMatch(html, /<video[^>]*youtube\.com\/watch/s);
   assert.doesNotMatch(html, /<video[^>]*src=/s);
   assert.equal((html.match(/<video/gi) || []).length, 0);
 });
 
 test("cada tarjeta declara su video, miniatura y controles", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   assert.equal((html.match(/class="card-video-media"/g) || []).length, 10);
   assert.equal((html.match(/class="card-video-thumb"/g) || []).length, 10);
   assert.equal((html.match(/class="card-video-play"/g) || []).length, 10);
@@ -157,7 +157,7 @@ test("las tarjetas se muestran de a dos por ancho y se apilan en movil", () => {
 });
 
 test("el reproductor se crea bajo demanda y exige un clic para el audio", () => {
-  const js = read("js/video-cards.js");
+  const js = read("js/tutorials.js");
   assert.match(js, /https:\/\/www\.youtube\.com\/iframe_api/);
   assert.match(js, /autoplay:\s*1/);
   assert.match(js, /mute:\s*1/);
@@ -172,18 +172,18 @@ test("el reproductor se crea bajo demanda y exige un clic para el audio", () => 
 });
 
 test("el script de tarjetas se carga despues de i18n y de app", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const cardsPos = html.indexOf('src="../js/video-cards.js"');
+  const cardsPos = html.indexOf('src="../js/tutorials.js"');
   assert.ok(i18nPos >= 0 && appPos >= 0 && cardsPos >= 0);
   assert.ok(i18nPos < appPos, "i18n.js debe cargarse antes que app.js");
-  assert.ok(appPos < cardsPos, "video-cards.js debe cargarse despues de app.js");
-  assert.ok(fs.existsSync(path.join(root, "js/video-cards.js")));
+  assert.ok(appPos < cardsPos, "tutorials.js debe cargarse despues de app.js");
+  assert.ok(fs.existsSync(path.join(root, "js/tutorials.js")));
 });
 
 test("las descripciones de las tarjetas se traducen con data-i18n-text", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const js = read("js/app.js");
   const i18n = readI18n(pageI18n.tutorials);
   assert.equal((html.match(/data-i18n-text="videoTutorial/g) || []).length, 10);
@@ -202,7 +202,7 @@ test("las descripciones de las tarjetas se traducen con data-i18n-text", () => {
 });
 
 test("los encabezados de tutoriales se traducen con claves propias", () => {
-  const html = read("pages/video-tutoriales.html");
+  const html = read("pages/tutorials.html");
   const i18n = readI18n(pageI18n.tutorials);
   assert.match(html, /id="learningPriority" data-i18n="tutorialLearningPriorityTitle"/);
   assert.match(html, /id="tips" data-i18n="tutorialTipsTitle"/);
@@ -234,7 +234,7 @@ test("el banner de subpágina comparte estilo con el divisor y ocupa todo el anc
 });
 
 test("el banner de subpágina usa un contenedor dedicado fuera del bloque informativo", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const css = read("css/style.css");
   assert.match(html, /<section class="subpage-banner">\s*<h3 class="subtitle-info banner-subpage"/);
   assert.match(css, /\.subpage-banner \.banner-subpage\s*\{[^}]*margin:\s*0/s);
@@ -259,13 +259,13 @@ test("el título de subpágina usa el color gris claro solicitado", () => {
 
 test("todas las subpáginas usan el estándar de portada subpage-content", () => {
   const pages = [
-    { file: "pages/actividades-diarias.html", theme: "subpage-daily", initial: "A" },
-    { file: "pages/reino.html", theme: "subpage-kingdom", initial: "R" },
+    { file: "pages/daily-activities.html", theme: "subpage-daily", initial: "A" },
+    { file: "pages/kingdom.html", theme: "subpage-kingdom", initial: "R" },
     { file: "pages/alliance.html", theme: "subpage-alliance", initial: "A" },
     { file: "pages/hero-upgrade.html", theme: "subpage-hero-upgrade", initial: "H" },
-    { file: "pages/normas-uxm.html", theme: "subpage-rules", initial: "N" },
-    { file: "pages/video-tutoriales.html", theme: "subpage-tutorials", initial: "V" },
-    { file: "pages/estrategia.html", theme: "subpage-strategy", initial: "B" },
+    { file: "pages/rules.html", theme: "subpage-rules", initial: "N" },
+    { file: "pages/tutorials.html", theme: "subpage-tutorials", initial: "V" },
+    { file: "pages/strategy.html", theme: "subpage-strategy", initial: "B" },
     { file: "pages/contact.html", theme: "subpage-contact", initial: "C" }
   ];
 
@@ -345,16 +345,16 @@ test("los bloques informativos se centran solo con center-content y usan padding
 });
 
 test("actividades diarias incluye el calendario de batalla de supervivencia", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   assert.match(html, /<div class="battle-content">[\s\S]*?<table class="bs-schedule">[\s\S]*?<tbody id="bs-body"><\/tbody>[\s\S]*?<\/div>/);
   assert.match(html, /id="bs-tzinfo"/);
 });
 
 test("la subpagina carga un unico script propio y su hoja de estilos", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
 
-  assert.match(html, /<script src="\.\.\/js\/activities-daily\.js"><\/script>/);
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/activities-daily\.css">/);
+  assert.match(html, /<script src="\.\.\/js\/daily-activities\.js"><\/script>/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/daily-activities\.css">/);
 
   /* Los scripts reemplazados no deben volver a referenciarse. */
   assert.doesNotMatch(html, /battle-survival-schedule\.js/);
@@ -365,18 +365,18 @@ test("la subpagina carga un unico script propio y su hoja de estilos", () => {
   assert.doesNotMatch(html, /ACTIVITIES\s*=\s*\[/);
   assert.doesNotMatch(html, /<style/);
 
-  assert.ok(fs.existsSync(path.join(root, "js/activities-daily.js")));
-  assert.ok(fs.existsSync(path.join(root, "css/activities-daily.css")));
+  assert.ok(fs.existsSync(path.join(root, "js/daily-activities.js")));
+  assert.ok(fs.existsSync(path.join(root, "css/daily-activities.css")));
 });
 
 test("estrategia carga su hoja de estilos propia después de la compartida", () => {
-  const html = read("pages/estrategia.html");
+  const html = read("pages/strategy.html");
   const sharedPos = html.indexOf('href="../css/style.css"');
-  const strategyPos = html.indexOf('href="../css/estrategia.css"');
+  const strategyPos = html.indexOf('href="../css/strategy.css"');
 
   assert.ok(sharedPos >= 0 && strategyPos >= 0);
-  assert.ok(sharedPos < strategyPos, "estrategia.css debe cargarse después de style.css");
-  assert.ok(fs.existsSync(path.join(root, "css/estrategia.css")));
+  assert.ok(sharedPos < strategyPos, "strategy.css debe cargarse después de style.css");
+  assert.ok(fs.existsSync(path.join(root, "css/strategy.css")));
 });
 
 test("los scripts de calendario sustituidos ya no existen", () => {
@@ -385,18 +385,18 @@ test("los scripts de calendario sustituidos ya no existen", () => {
 });
 
 test("el script se carga despues de i18n y de app", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const dailyPos = html.indexOf('src="../js/activities-daily.js"');
+  const dailyPos = html.indexOf('src="../js/daily-activities.js"');
   assert.ok(i18nPos >= 0 && appPos >= 0 && dailyPos >= 0);
   assert.ok(i18nPos < appPos, "i18n.js debe cargarse antes que app.js");
-  assert.ok(appPos < dailyPos, "activities-daily.js debe cargarse despues de app.js");
+  assert.ok(appPos < dailyPos, "daily-activities.js debe cargarse despues de app.js");
 });
 
 test("los estilos del calendario viven en su propia hoja y no se inyectan", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El script ya no crea ni inyecta elementos de estilo. */
   assert.doesNotMatch(js, /var\s+CSS\s*=/);
@@ -415,15 +415,15 @@ test("los estilos del calendario viven en su propia hoja y no se inyectan", () =
 });
 
 test("el calendario no declara subtitulo propio", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   assert.doesNotMatch(html, /bs-subtitle/);
   assert.doesNotMatch(js, /bs-subtitle/);
 });
 
 test("las traducciones del calendario viven en el archivo i18n de actividades", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   const i18n = readI18n(pageI18n.daily);
   assert.doesNotMatch(html, /var I18N\s*=\s*\{/);
   assert.doesNotMatch(js, /var I18N\s*=\s*\{/);
@@ -441,7 +441,7 @@ test("las traducciones del calendario viven en el archivo i18n de actividades", 
 });
 
 test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18n = readI18n(pageI18n.daily);
 
   assert.match(html, /id="survivalMessage" data-i18n-text="survivalMessage"/);
@@ -455,7 +455,7 @@ test("los mensajes de supervivencia y de duelo de alianzas se traducen en todos 
 });
 
 test("los titulos del duelo de alianzas muestran el reset local en formato YYYY.MM.DD HH:mm", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /function phaseTitle\(noday\)/);
   assert.match(js, /function resetTitle\(resetMs\)/);
@@ -474,7 +474,7 @@ test("los titulos del duelo de alianzas muestran el reset local en formato YYYY.
 });
 
 test("el titulo del duelo de alianzas alinea la fase a la izquierda y el reset a la derecha", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /\.ad-item-title \{[^}]*display:\s*flex/s);
   assert.match(css, /\.ad-item-title \{[^}]*align-items:\s*center/s);
@@ -486,8 +486,8 @@ test("el titulo del duelo de alianzas alinea la fase a la izquierda y el reset a
 });
 
 test("solo el contador de fase usa color propio y el titulo mantiene el gris claro", () => {
-  const css = read("css/activities-daily.css");
-  const js = read("js/activities-daily.js");
+  const css = read("css/daily-activities.css");
+  const js = read("js/daily-activities.js");
 
   assert.match(css, /\.ad-title-phase \{[^}]*text-align:\s*left/s);
   assert.match(css, /\.ad-countdown \{[^}]*color:\s*#ffffffad/s);
@@ -502,7 +502,7 @@ test("solo el contador de fase usa color propio y el titulo mantiene el gris cla
 });
 
 test("las dos tablas usan la fuente compartida del sitio y conservan las negritas", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   const styleCss = read("css/style.css");
 
   /* La fuente se sirve de forma local, sin depender de la red. */
@@ -528,8 +528,8 @@ test("las dos tablas usan la fuente compartida del sitio y conservan las negrita
 
 test("la tabla del calendario conserva el comportamiento responsivo original", () => {
   const css = read("css/style.css");
-  const dailyCss = read("css/activities-daily.css");
-  const js = read("js/activities-daily.js");
+  const dailyCss = read("css/daily-activities.css");
+  const js = read("js/daily-activities.js");
 
   assert.doesNotMatch(css, /\.battle-content \.bs-schedule\s*\{/);
   assert.doesNotMatch(dailyCss, /\.battle-content \.bs-schedule\s*\{/);
@@ -540,7 +540,7 @@ test("la tabla del calendario conserva el comportamiento responsivo original", (
 });
 
 test("el encabezado del cronograma de batalla se traduce en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const js = read("js/app.js");
   const i18n = readI18n(pageI18n.daily);
   assert.match(html, /data-i18n="scheduleBattleSurvival"/);
@@ -556,9 +556,9 @@ test("el encabezado del cronograma de batalla se traduce en todos los idiomas", 
 });
 
 test("actividades diarias incluye el calendario de duelo de alianzas sin informacion de zona horaria", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   assert.match(html, /<div class="duel-alliance-content">[\s\S]*?<div id="ad-lists" class="duel-alliance-table"><\/div>[\s\S]*?<\/div>/);
   assert.doesNotMatch(html, /id="ad-tzinfo"/);
@@ -567,7 +567,7 @@ test("actividades diarias incluye el calendario de duelo de alianzas sin informa
 });
 
 test("el duelo de alianzas vincula sus tareas con los horarios de battle survival", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /a && a\.codebs/);
   assert.match(js, /slotsByCodebs/);
@@ -584,7 +584,7 @@ test("el duelo de alianzas vincula sus tareas con los horarios de battle surviva
 });
 
 test("el contador del duelo de alianzas usa server_time con server_duration", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La hora propia del servidor tiene prioridad sobre el vinculo codebs. */
   assert.match(js, /function parseClock\(value\)/);
@@ -601,7 +601,7 @@ test("el contador del duelo de alianzas usa server_time con server_duration", ()
 });
 
 test("los datos de los cronogramas viven en el script unificado y no dependen de red", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.doesNotMatch(js, /\bfetch\s*\(/);
   assert.doesNotMatch(js, /XMLHttpRequest/);
@@ -617,7 +617,7 @@ test("los datos de los cronogramas viven en el script unificado y no dependen de
 });
 
 test("las variables de datos son la fuente de verdad y estan completas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   const readArray = (name) => {
     const start = js.indexOf("var " + name + " = [");
@@ -682,7 +682,7 @@ test("las variables de datos son la fuente de verdad y estan completas", () => {
 });
 
 test("los datos de los cronogramas mantienen su integridad referencial", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   const readArray = (name) => {
     const start = js.indexOf("var " + name + " = [");
@@ -757,7 +757,7 @@ test("los datos de los cronogramas mantienen su integridad referencial", () => {
 });
 
 test("los iconos de actividad admiten las extensiones png y webp", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const fs = require("node:fs");
   const path = require("node:path");
 
@@ -801,12 +801,12 @@ test("los iconos de actividad admiten las extensiones png y webp", () => {
 });
 
 test("los horarios de los datos siguen expresados en UTC-2", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   assert.match(js, /var SRC_TO_UTC_MS = 2 \* 3600 \* 1000/);
 });
 
 test("el encabezado y las tablas del duelo de alianzas se traducen en todos los idiomas", () => {
-  const html = read("pages/actividades-diarias.html");
+  const html = read("pages/daily-activities.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   assert.match(html, /id="textAD" data-i18n="scheduleAllianceDuel"/);
@@ -851,8 +851,8 @@ test("los encabezados del duelo de alianzas tienen cinco columnas en los 12 idio
 });
 
 test("la tabla del duelo de alianzas usa cinco columnas con la imagen de la tarea", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Orden de las columnas: hora, icono, tarea, recurso, evento. */
   assert.match(js, /appendCell\(tr, timeTxt, "ad-time"\)/);
@@ -879,9 +879,9 @@ test("la tabla del duelo de alianzas usa cinco columnas con la imagen de la tare
 });
 
 test("los puntos se integran en la columna Tarea con la nota minima", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
-  const html = read("pages/actividades-diarias.html");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
+  const html = read("pages/daily-activities.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   /* Signo "+", un decimal y separador de miles "'" agregado al renderizar.
@@ -917,8 +917,8 @@ test("los puntos se integran en la columna Tarea con la nota minima", () => {
 });
 
 test("el grupo Battle Survival escribe la actividad en curso y las que quedan del dia", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Solo las actividades cuyo codigo empieza por BS se agregan. */
   assert.match(js, /var BS_CODE_PREFIX = "BS"/);
@@ -951,8 +951,8 @@ test("el grupo Battle Survival escribe la actividad en curso y las que quedan de
 });
 
 test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
 
   /* La proxima SOLDIER se busca despues de la franja en curso, con una
@@ -1032,7 +1032,7 @@ test("el consejo de tiempo de entrenamiento se integra en la tarea DYSOLDIER", (
 });
 
 test("el encabezado y el separador del dia actual usan el verde de batalla", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   /* El dia actual pinta el encabezado y el separador con #1d6e12. */
   assert.match(css, /\.ad-item\.ad-today \.ad-schedule thead th \{[^}]*background:\s*#1d6e12[^}]*border-bottom-color:\s*#1d6e12/s);
@@ -1051,7 +1051,7 @@ test("el encabezado y el separador del dia actual usan el verde de batalla", () 
 });
 
 test("el grupo Battle Survival se separa con la clase de separador de eventos", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* El separador se asigna a la ultima fila de cada cuerpo que tiene
      otro grupo detras, de forma generica para todos los grupos. */
@@ -1061,8 +1061,8 @@ test("el grupo Battle Survival se separa con la clase de separador de eventos", 
 });
 
 test("el contador BS muestra la hora de termino y el restante en la columna Recurso", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El estado vinculado expone el tiempo restante de la duracion. */
   assert.match(js, /remainingSec: LINKED_DEFAULT_DURATION - elapsed/);
@@ -1098,8 +1098,8 @@ test("el contador BS muestra la hora de termino y el restante en la columna Recu
 });
 
 test("la hora de termino usa la clase propia y la bandera monocroma", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* La bandera monocroma hereda el color del nodo que la contiene. */
   assert.match(js, /var BS_FINISH_ICON = "⚑/);
@@ -1114,7 +1114,7 @@ test("la hora de termino usa la clase propia y la bandera monocroma", () => {
 });
 
 test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el contador", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La hora de inicio se formatea en HH:MM con la zona horaria del
      navegador, a partir del instante en UTC-2. */
@@ -1138,7 +1138,7 @@ test("las cuentas regresivas del dia actual muestran la hora de inicio bajo el c
 });
 
 test("la tarea que se repite varias veces se muestra como una sola fila", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* La actividad repetida se declara en el codigo y sus filas se consolidan
      al agrupar por evento. */
@@ -1156,8 +1156,8 @@ test("la tarea que se repite varias veces se muestra como una sola fila", () => 
 });
 
 test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   assert.match(js, /var BS_STAR = "★"/);
   assert.match(js, /function appendStars\(cell, text\)/);
@@ -1167,8 +1167,8 @@ test("la estrella de las tareas de Battle Survival se pinta en rojo", () => {
 });
 
 test("las tablas del duelo de alianzas comparten ancho y anchos de columna", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* Todas las tablas reciben el mismo colgroup. */
   assert.match(js, /var AD_COLUMNS = \[/);
@@ -1202,8 +1202,8 @@ test("las tablas del duelo de alianzas comparten ancho y anchos de columna", () 
 });
 
 test("el duelo de alianzas agrupa por evento segun EVENT_CODE y muestra iconos de tarea", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* El orden de los grupos lo define el valor view de EVENT_CODE. */
   assert.match(js, /var orderedEvents = EVENT_CODE\.slice\(\)\.sort\(function \(a, b\) \{/);
@@ -1232,7 +1232,7 @@ test("el duelo de alianzas agrupa por evento segun EVENT_CODE y muestra iconos d
 });
 
 test("los eventos de battle survival se traducen y los resaltados no dependen del idioma", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1255,7 +1255,7 @@ test("los eventos de battle survival se traducen y los resaltados no dependen de
 });
 
 test("los estilos manuales del titulo del duelo de alianzas se conservan", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   /* Valores definidos manualmente por el usuario. */
   assert.match(css, /\.ad-item-title \{[^}]*font-size:\s*1\.2rem/s);
@@ -1277,8 +1277,8 @@ test("el texto introductorio de actividades diarias explica el contenido de la p
 });
 
 test("el calendario no altera el titulo ni el idioma de la pagina", () => {
-  const html = read("pages/actividades-diarias.html");
-  const js = read("js/activities-daily.js");
+  const html = read("pages/daily-activities.html");
+  const js = read("js/daily-activities.js");
   assert.doesNotMatch(html, /document\.title\s*=/);
   assert.doesNotMatch(html, /document\.documentElement\.lang\s*=/);
   assert.doesNotMatch(js, /document\.title\s*=/);
@@ -1287,7 +1287,7 @@ test("el calendario no altera el titulo ni el idioma de la pagina", () => {
 });
 
 test("los dos cronogramas comparten un unico temporizador", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const intervals = js.match(/setInterval\s*\(/g) || [];
   assert.equal(intervals.length, 1, "debe existir un solo setInterval");
   assert.match(js, /function initBattleSurvival\(\)/);
@@ -1718,7 +1718,7 @@ test("las introducciones de subpágina anuncian el contenido real de cada págin
 /* ---------- Normas UXM ---------- */
 
 test("los encabezados de las normas se traducen con claves propias", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
   const i18n = loadI18n("js/i18n.js", pageI18n.rules);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1738,7 +1738,7 @@ test("los encabezados de las normas se traducen con claves propias", () => {
 });
 
 test("cada bloque de las normas declara su clave de traducción", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
 
   assert.match(html, /<div class="kingdom-content">[\s\S]*?data-i18n-text="rulesKingdomK1"[\s\S]*?data-i18n-text="rulesKingdomK2"/);
   assert.match(html, /<div class="alliance-content">[\s\S]*?data-i18n-text="rulesAllianceA1"[\s\S]*?data-i18n-text="rulesAllianceA11"/);
@@ -1749,7 +1749,7 @@ test("cada bloque de las normas declara su clave de traducción", () => {
 });
 
 test("las reglas de la alianza se numeran de A1 a A11 sin repeticiones", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
 
   const labels = [...html.matchAll(/<dt>(A\d+)\.<\/dt>/g)].map((m) => m[1]);
   const expected = Array.from({ length: 11 }, (_, i) => `A${i + 1}`);
@@ -1759,7 +1759,7 @@ test("las reglas de la alianza se numeran de A1 a A11 sin repeticiones", () => {
 });
 
 test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enlaces", () => {
-  const html = read("pages/normas-uxm.html");
+  const html = read("pages/rules.html");
   const js = read("js/app.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.rules);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
@@ -1791,7 +1791,7 @@ test("las reglas con enlaces se localizan con data-i18n-html y conservan sus enl
   assert.ok(i18n.es.rulesAllianceA6.includes("https://www.youtube.com/watch?v=dSniK89OYKk"));
 
   /* El enlace interno a los tutoriales vive en i18n y es relativo para GitHub Pages. */
-  assert.ok(i18n.es.rulesAllianceA9.includes("href='video-tutoriales.html'"));
+  assert.ok(i18n.es.rulesAllianceA9.includes("href='tutorials.html'"));
 });
 
 test("las reglas y los roles se localizan en los 12 idiomas", () => {
@@ -1886,7 +1886,7 @@ test("la portada reserva el bloque de marcadores de la biblioteca estrategica", 
 
   assert.match(html, /<div class="block-bookmarks" id="strategyBookmarks"><\/div>/);
   /* La hoja de la biblioteca aporta el estilo minimalista de los grupos. */
-  assert.match(html, /<link rel="stylesheet" href="css\/estrategia\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="css\/strategy\.css">/);
 });
 
 test("la portada ofrece un boton general y grupos automaticos de la biblioteca", () => {
@@ -1894,7 +1894,7 @@ test("la portada ofrece un boton general y grupos automaticos de la biblioteca",
 
   assert.match(js, /function buildStrategyBookmarks\(container\)/);
   assert.match(js, /btn-outline btn-info-rules/);
-  assert.match(js, /withLang\(pageUrl\("estrategia\.html"\), LANG\)/);
+  assert.match(js, /withLang\(pageUrl\("strategy\.html"\), LANG\)/);
   assert.match(js, /search-engine-topics-list/);
   assert.match(js, /search-engine-topic/);
   /* El grupo viaja en la URL hacia la subpagina. */
@@ -1926,7 +1926,7 @@ test("los estilos de los marcadores centran el boton y la lista de grupos", () =
 /* ---------- Traducciones de actividades, fases y eventos ---------- */
 
 test("las actividades, fases y eventos del duelo de alianzas se traducen en los 12 idiomas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
   const i18n = loadI18n("js/i18n.js", pageI18n.daily);
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
@@ -1961,7 +1961,7 @@ test("las actividades, fases y eventos del duelo de alianzas se traducen en los 
 });
 
 test("el render del duelo de alianzas usa las traducciones con respaldo canonico en español", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   /* El ingles actua como respaldo antes de recurrir al texto canonico. */
   assert.match(js, /var T_EN = window\.I18N\[FALLBACK_LANG\] \|\| T/);
@@ -1981,7 +1981,7 @@ test("el render del duelo de alianzas usa las traducciones con respaldo canonico
 });
 
 test("las fases y los eventos se muestran traducidos en el duelo de alianzas", () => {
-  const js = read("js/activities-daily.js");
+  const js = read("js/daily-activities.js");
 
   assert.match(js, /return ph \? phaseText\(ph\) : NO_PHASE_TITLE/);
   assert.match(js, /var localized = T\.adEvents && T\.adEvents\[r\.event\]/);
@@ -1991,8 +1991,8 @@ test("las fases y los eventos se muestran traducidos en el duelo de alianzas", (
 /* ---------- Aviso de cierre inminente ---------- */
 
 test("el contador de la proxima actividad se avisa cuando falta una hora o menos", () => {
-  const js = read("js/activities-daily.js");
-  const css = read("css/activities-daily.css");
+  const js = read("js/daily-activities.js");
+  const css = read("css/daily-activities.css");
 
   /* La ventana de aviso es de una hora. */
   assert.match(js, /var ALERT_WINDOW_SEC = 3600/);
@@ -2039,7 +2039,7 @@ test("el contador de la proxima actividad se avisa cuando falta una hora o menos
 
 /* ---------- Comportamiento dinamico del aviso ---------- */
 
-/* Minimal DOM para ejecutar js/activities-daily.js en un instante concreto.
+/* Minimal DOM para ejecutar js/daily-activities.js en un instante concreto.
    className y classList se mantienen sincronizados, como en el navegador. */
 function renderBattleSurvival(nowMs) {
   const vm = require("node:vm");
@@ -2096,7 +2096,7 @@ function renderBattleSurvival(nowMs) {
     document: doc,
     window: {
       I18N: null,
-      location: { pathname: "/pages/actividades-diarias.html", search: "" },
+      location: { pathname: "/pages/daily-activities.html", search: "" },
       setTimeout, clearTimeout
     },
     Date: class extends RealDate {
@@ -2113,7 +2113,7 @@ function renderBattleSurvival(nowMs) {
 
   vm.runInContext(read("js/i18n.js"), ctx);
   vm.runInContext(read(pageI18n.daily), ctx);
-  vm.runInContext(read("js/activities-daily.js"), ctx);
+  vm.runInContext(read("js/daily-activities.js"), ctx);
 
   const rows = [];
   (function walk(node) {
@@ -2237,30 +2237,30 @@ test("solo los japones y los chinos contienen caracteres CJK", () => {
 /* ---------- Subpagina Reino ---------- */
 
 test("reino carga su hoja de estilos propia después de la compartida", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
   const sharedPos = html.indexOf('href="../css/style.css"');
-  const kingdomPos = html.indexOf('href="../css/reino.css"');
+  const kingdomPos = html.indexOf('href="../css/kingdom.css"');
 
   assert.ok(sharedPos >= 0 && kingdomPos >= 0);
-  assert.ok(sharedPos < kingdomPos, "reino.css debe cargarse después de style.css");
-  assert.ok(fs.existsSync(path.join(root, "css/reino.css")));
+  assert.ok(sharedPos < kingdomPos, "kingdom.css debe cargarse después de style.css");
+  assert.ok(fs.existsSync(path.join(root, "css/kingdom.css")));
 });
 
 test("reino carga su script despues de i18n y de app", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
   const i18nPos = html.indexOf('src="../js/i18n.js"');
-  const pagePos = html.indexOf('src="../js/i18n/reino/i18n.js"');
+  const pagePos = html.indexOf('src="../js/i18n/kingdom/i18n.js"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const kingdomPos = html.indexOf('src="../js/reino.js"');
+  const kingdomPos = html.indexOf('src="../js/kingdom.js"');
 
   assert.ok(i18nPos >= 0 && pagePos >= 0 && appPos >= 0 && kingdomPos >= 0);
   assert.ok(i18nPos < pagePos, "el i18n de la pagina debe cargarse antes");
   assert.ok(pagePos < appPos, "app.js debe cargarse despues del i18n de la pagina");
-  assert.ok(appPos < kingdomPos, "reino.js debe cargarse despues de app.js");
+  assert.ok(appPos < kingdomPos, "kingdom.js debe cargarse despues de app.js");
 });
 
 test("reino declara las tres secciones informativas del reino", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /id="textKingdomInfo"/);
   assert.match(html, /id="textKingdomWar"/);
@@ -2271,8 +2271,8 @@ test("reino declara las tres secciones informativas del reino", () => {
 });
 
 test("reino ya no declara las secciones de territorios, ubicacion y consejos", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom.js");
 
   for (const removed of [
     "textKingdomTerritories", "kingdomTerritoryMessage", "kingdomTerritoryEmpty",
@@ -2281,13 +2281,13 @@ test("reino ya no declara las secciones de territorios, ubicacion y consejos", (
     "kingdomAllianceCoords", "kingdomAllianceReference",
     "textKingdomTips", "kingdomTipsMessage", "kingdomTipsList", "kingdomTipsEmpty"
   ]) {
-    assert.ok(!html.includes(removed), "reino.html no debe declarar " + removed);
-    assert.ok(!js.includes(removed), "reino.js no debe usar " + removed);
+    assert.ok(!html.includes(removed), "kingdom.html no debe declarar " + removed);
+    assert.ok(!js.includes(removed), "kingdom.js no debe usar " + removed);
   }
 });
 
 test("la clasificacion de Guerra de Reinos ofrece selector de evento y filtro de reino", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /<select[^>]*id="kingdomWarEvent"/);
   assert.match(html, /<select[^>]*id="kingdomWarKingdomFilter"/);
@@ -2301,7 +2301,7 @@ test("la clasificacion de Guerra de Reinos ofrece selector de evento y filtro de
 });
 
 test("la tabla de clasificacion ordena las columnas por rango, reino, alianza, jugador y puntos", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   const order = ["kingdomWarThRank", "kingdomWarThKingdom", "kingdomWarThAlliance", "kingdomWarThPlayer", "kingdomWarThPoints"];
   const positions = order.map((id) => html.indexOf('id="' + id + '"'));
@@ -2313,16 +2313,16 @@ test("la tabla de clasificacion ordena las columnas por rango, reino, alianza, j
 });
 
 test("reino ya no ofrece el check de agrupacion por Reino", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom.js");
 
-  assert.ok(!html.includes("kingdomWarGroupKingdom"), "reino.html no debe declarar el check por Reino");
-  assert.ok(!js.includes("kingdomWarGroupKingdom"), "reino.js no debe usar el check por Reino");
-  assert.ok(!js.includes("GROUP_KINGDOM"), "reino.js no debe declarar la agrupacion por Reino");
+  assert.ok(!html.includes("kingdomWarGroupKingdom"), "kingdom.html no debe declarar el check por Reino");
+  assert.ok(!js.includes("kingdomWarGroupKingdom"), "kingdom.js no debe usar el check por Reino");
+  assert.ok(!js.includes("GROUP_KINGDOM"), "kingdom.js no debe declarar la agrupacion por Reino");
 });
 
 test("el filtro de reino ofrece ambos, oponente y nuestro reino", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /var FILTER_BOTH = "both"/);
   assert.match(js, /var FILTER_OPPONENT = "opponent"/);
@@ -2331,7 +2331,7 @@ test("el filtro de reino ofrece ambos, oponente y nuestro reino", () => {
 });
 
 test("la agrupacion por Alianza suma puntos y cuenta jugadores dentro de cada Reino", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /row\.kingdom \+ "\|" \+ row\.alliance/);
   assert.match(js, /index\[key\]\.points \+= row\.points/);
@@ -2340,7 +2340,7 @@ test("la agrupacion por Alianza suma puntos y cuenta jugadores dentro de cada Re
 });
 
 test("la clasificacion se carga desde db/kvk con un indice de eventos", () => {
-  const js = read("js/reino.js");
+  const js = read("js/kingdom.js");
 
   assert.match(js, /var KVK_BASE = "\.\.\/db\/kvk\/"/);
   assert.match(js, /var KVK_INDEX = KVK_BASE \+ "index\.json"/);
@@ -2348,28 +2348,28 @@ test("la clasificacion se carga desde db/kvk con un indice de eventos", () => {
 });
 
 test("el plano 3D de la Ciudad Real se monta en su contenedor propio", () => {
-  const html = read("pages/reino.html");
+  const html = read("pages/kingdom.html");
 
   assert.match(html, /<div class="kingdom-render" id="kingdomRender">/);
   assert.match(html, /id="kingdomRenderFallback"/);
   assert.match(html, /id="kingdomRenderDescription"/);
   assert.match(html, /id="kingdomRenderTop"/);
   assert.match(html, /id="kingdomRenderReset"/);
-  assert.ok(fs.existsSync(path.join(root, "js/reino-castle.js")));
+  assert.ok(fs.existsSync(path.join(root, "js/kingdom-castle.js")));
 });
 
 test("reino carga Three.js mediante import map y su modulo despues de app", () => {
-  const html = read("pages/reino.html");
-  const js = read("js/reino-castle.js");
+  const html = read("pages/kingdom.html");
+  const js = read("js/kingdom-castle.js");
 
   const mapPos = html.indexOf('type="importmap"');
   const appPos = html.indexOf('src="../js/app.js"');
-  const castlePos = html.indexOf('src="../js/reino-castle.js"');
+  const castlePos = html.indexOf('src="../js/kingdom-castle.js"');
 
   assert.ok(mapPos >= 0, "reino debe declarar un import map");
   assert.ok(castlePos >= 0, "reino debe cargar su modulo 3D");
   assert.ok(mapPos < castlePos, "el import map debe precede al modulo 3D");
-  assert.ok(appPos < castlePos, "reino-castle.js debe cargarse despues de app.js");
+  assert.ok(appPos < castlePos, "kingdom-castle.js debe cargarse despues de app.js");
 
   assert.match(html, /"three":\s*"https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\/build\/three\.module\.js"/);
   assert.match(html, /"three\/addons\/":\s*"https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\/examples\/jsm\/"/);
@@ -2380,7 +2380,7 @@ test("reino carga Three.js mediante import map y su modulo despues de app", () =
 });
 
 test("la Ciudad Real tiene cuatro torretas con la Torre Norte al noreste", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const towers = js.match(/\{ id: "(west|north|east|south)", labelKey: "kingdomTower\w+", x: -?\d+, z: -?\d+ \}/g) || [];
 
   assert.equal(towers.length, 4, "debe haber cuatro torres");
@@ -2391,7 +2391,7 @@ test("la Ciudad Real tiene cuatro torretas con la Torre Norte al noreste", () =>
 });
 
 test("los santuarios se configuran con variante, nivel y posicion", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const sanctuaries = js.match(/\{ id: "sanctuary-\w+", nameKey: "kingdomSanctuary\w+", variant: "(blue|white)", level: \d+, x: -?\d+, z: -?\d+ \}/g) || [];
 
   assert.ok(sanctuaries.length >= 2, "deben existir los santuarios de ejemplo");
@@ -2399,7 +2399,7 @@ test("los santuarios se configuran con variante, nivel y posicion", () => {
 });
 
 test("las torretas son cilindricas y el castillo no tiene muros", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const towerBlock = /function buildTower\(color\) \{([\s\S]*?)\n\}/.exec(js);
 
   assert.ok(towerBlock, "debe existir buildTower");
@@ -2414,7 +2414,7 @@ test("las torretas son cilindricas y el castillo no tiene muros", () => {
 });
 
 test("el terreno usa lodo central y cesped con veinte celdas por lado", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
 
   assert.match(js, /const GRASS_CELLS = 20;/);
   assert.match(js, /const GRASS_HALF = MUD_HALF \+ GRASS_CELLS \* CELL_SIZE;/);
@@ -2425,7 +2425,7 @@ test("el terreno usa lodo central y cesped con veinte celdas por lado", () => {
 });
 
 test("las vistas mantienen el norte hacia arriba", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
 
   assert.match(js, /const upTop = new THREE\.Vector3\(0, 0, -1\)/, "la vista superior orienta el norte arriba");
   assert.match(js, /const topPosition = new THREE\.Vector3\(0, 74, 0\.001\)/, "la vista superior es cenital");
@@ -2436,7 +2436,7 @@ test("las vistas mantienen el norte hacia arriba", () => {
 });
 
 test("la Ciudad Real tiene mas detalle que un bloque simple", () => {
-  const js = read("js/reino-castle.js");
+  const js = read("js/kingdom-castle.js");
   const castleBlock = /function buildCastle\(\) \{([\s\S]*?)\n\}\n/.exec(js);
 
   assert.ok(castleBlock, "debe existir buildCastle");
@@ -2493,8 +2493,8 @@ test("el menu ofrece la entrada Reino y la Biblioteca Estrategica en los doce id
   const i18n = read("js/i18n.js");
   const languages = ["es", "en", "pt", "it", "de", "fr", "ja", "ru", "zh", "tr", "pl", "uk"];
 
-  assert.match(js, /\{ file: "reino\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
-  assert.match(js, /\{ file: "estrategia\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
+  assert.match(js, /\{ file: "kingdom\.html",\s*key: "navKingdom",\s*titleKey: "pageKingdomTitle" \}/);
+  assert.match(js, /\{ file: "strategy\.html",\s*key: "navStrategy",\s*titleKey: "pageStrategyTitle" \}/);
 
   for (const language of languages) {
     const block = new RegExp(`${language}:\\s*\\{[\\s\\S]*?navKingdom:"([^"]+)"`).exec(i18n);

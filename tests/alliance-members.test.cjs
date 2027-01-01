@@ -818,7 +818,7 @@ test("todas las tablas comparten la fuente legible y el alto de linea", () => {
 });
 
 test("los encabezados de tabla no usan la fuente decorativa Cinzel", () => {
-  for (const file of ["css/style.css", "css/alliance.css", "css/reino.css", "css/hero-upgrade.css"]) {
+  for (const file of ["css/style.css", "css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css"]) {
     const css = read(file);
     const headers = css.match(/[^{}]*thead[^{}]*\{[^}]*\}/g) || [];
     for (const rule of headers) {
@@ -828,7 +828,7 @@ test("los encabezados de tabla no usan la fuente decorativa Cinzel", () => {
 });
 
 test("las tablas no usan bandas grises de cebra", () => {
-  for (const file of ["css/alliance.css", "css/reino.css", "css/hero-upgrade.css"]) {
+  for (const file of ["css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css"]) {
     const css = read(file);
     const stripes = css.match(/tbody tr:nth-child\(even\)\s*\{[^}]*\}/g) || [];
     for (const rule of stripes) {
@@ -839,7 +839,7 @@ test("las tablas no usan bandas grises de cebra", () => {
 });
 
 test("los encabezados de tabla no conservan el fondo gris anterior", () => {
-  for (const file of ["css/alliance.css", "css/reino.css", "css/hero-upgrade.css"]) {
+  for (const file of ["css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css"]) {
     const css = read(file);
     const headers = css.match(/[^{}]*thead[^{}]*\{[^}]*\}/g) || [];
     for (const rule of headers) {
@@ -849,7 +849,7 @@ test("los encabezados de tabla no conservan el fondo gris anterior", () => {
 });
 
 test("las celdas de tabla declaran line-height 1", () => {
-  for (const file of ["css/alliance.css", "css/reino.css", "css/hero-upgrade.css"]) {
+  for (const file of ["css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css"]) {
     const css = read(file);
     const cells = css.match(/[^{}]*tbody td\s*\{[^}]*\}/g) || [];
     for (const rule of cells) {
@@ -962,7 +962,7 @@ test("el icono del menu de la Alianza conserva sus tres lineas", () => {
 });
 
 test("las celdas de Actividades Diarias usan line-height 1.1", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   assert.match(css, /\.bs-schedule td\s*\{[^}]*line-height:\s*1\.1/s);
   assert.match(css, /\.ad-schedule td\s*\{[^}]*line-height:\s*1\.1/s);

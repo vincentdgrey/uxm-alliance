@@ -8,14 +8,15 @@
 
   /* ---------- Páginas del menú ---------- */
   var PAGES = [
-    { file: "normas-uxm.html",          key: "navRules",  titleKey: "pageRulesTitle" },
-    { file: "actividades-diarias.html", key: "navDaily",  titleKey: "pageDailyTitle" },
+    { file: "rules.html",          key: "navRules",  titleKey: "pageRulesTitle" },
+    { file: "daily-activities.html", key: "navDaily",  titleKey: "pageDailyTitle" },
     { file: "alliance.html",             key: "navAlliance", titleKey: "pageAllianceTitle" },
-    { file: "estrategia.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
+    { file: "strategy.html",          key: "navStrategy", titleKey: "pageStrategyTitle" },
     { file: "hero-upgrade.html",        key: "navHeroUpgrade", titleKey: "pageHeroUpgradeTitle" },
-    { file: "video-tutoriales.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
-    { file: "reino.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
-    { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" }
+    { file: "tutorials.html",    key: "navTutorials", titleKey: "pageTutorialsTitle" },
+    { file: "kingdom.html",               key: "navKingdom", titleKey: "pageKingdomTitle" },
+    { file: "contact.html",             key: "navContact", titleKey: "pageContactTitle" },
+    { file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }
   ];
 
   /* ---------- Utilidades ---------- */
@@ -240,13 +241,13 @@
 
     var rulesButton = document.createElement("a");
     rulesButton.className = "btn-outline btn-info-rules";
-    rulesButton.href = withLang(pageUrl("normas-uxm.html"), LANG);
+    rulesButton.href = withLang(pageUrl("rules.html"), LANG);
     rulesButton.textContent = T.rulesLabel;
     container.appendChild(rulesButton);
 
     var dailyButton = document.createElement("a");
     dailyButton.className = "btn-outline btn-info-rules";
-    dailyButton.href = withLang(pageUrl("actividades-diarias.html"), LANG);
+    dailyButton.href = withLang(pageUrl("daily-activities.html"), LANG);
     dailyButton.textContent = T.navDaily;
     container.appendChild(dailyButton);
   }
@@ -265,7 +266,7 @@
     VIDEO_TUTORIAL_SECTIONS.forEach(function (section) {
       var button = document.createElement("a");
       button.className = "btn-outline btn-info-rules";
-      button.href = withLang(pageUrl("video-tutoriales.html"), LANG) + "#" + section.id;
+      button.href = withLang(pageUrl("tutorials.html"), LANG) + "#" + section.id;
       button.textContent = T[section.labelKey] || section.id;
       container.appendChild(button);
     });
@@ -309,7 +310,7 @@
 
     var strategyButton = document.createElement("a");
     strategyButton.className = "btn-outline btn-info-rules";
-    strategyButton.href = withLang(pageUrl("estrategia.html"), LANG);
+    strategyButton.href = withLang(pageUrl("strategy.html"), LANG);
     strategyButton.textContent = T.navStrategy;
     buttonBox.appendChild(strategyButton);
 
@@ -324,7 +325,7 @@
       groups.forEach(function (group) {
         var link = document.createElement("a");
         link.className = "search-engine-topic";
-        link.href = withLang(pageUrl("estrategia.html") + "?group=" + encodeURIComponent(group.id), LANG);
+        link.href = withLang(pageUrl("strategy.html") + "?group=" + encodeURIComponent(group.id), LANG);
         link.textContent = group.title;
         groupBox.appendChild(link);
       });

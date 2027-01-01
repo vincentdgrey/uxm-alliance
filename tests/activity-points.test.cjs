@@ -100,7 +100,7 @@ function render(nowMs) {
     document: doc,
     window: {
       I18N: null,
-      location: { pathname: "/pages/actividades-diarias.html", search: "" },
+      location: { pathname: "/pages/daily-activities.html", search: "" },
       setTimeout, clearTimeout
     },
     Date: class extends RealDate {
@@ -120,8 +120,8 @@ function render(nowMs) {
   vm.createContext(ctx);
 
   vm.runInContext(read("js/i18n.js"), ctx);
-  vm.runInContext(read("js/i18n/actividades-diarias/i18n.js"), ctx);
-  vm.runInContext(read("js/activities-daily.js"), ctx);
+  vm.runInContext(read("js/i18n/daily-activities/i18n.js"), ctx);
+  vm.runInContext(read("js/daily-activities.js"), ctx);
 
   return {
     lists: byId["ad-lists"],
@@ -158,7 +158,7 @@ function pointOf(row) {
    Replica el formato del render: signo "+", un decimal y separador de
    miles "'" agregado solo a la parte entera. */
 function expectedPoint(code) {
-  const source = read("js/activities-daily.js");
+  const source = read("js/daily-activities.js");
   const match = source.match(new RegExp("\\{ \"code\": \"" + code + "\"[^}]*\\}"));
   assert.ok(match, "debe existir la actividad " + code);
   const raw = match[0].match(/"point":\s*"?([^",}]+)"?/);
@@ -360,7 +360,7 @@ test("los grupos de eventos siguen el orden view de EVENT_CODE", () => {
 });
 
 test("el orden de los cuerpos respeta el valor view de la fuente de verdad", () => {
-  const source = read("js/activities-daily.js");
+  const source = read("js/daily-activities.js");
   const match = source.match(/var EVENT_CODE = (\[[\s\S]*?\n  \]);/);
   assert.ok(match, "debe existir EVENT_CODE");
   const context = {};
@@ -803,7 +803,7 @@ test("las actividades OFF marcan la fila completa como proxima", () => {
 });
 
 test("el estilo de las actividades OFF alcanza Tarea, Recurso y Evento, no Contador ni Icono", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
 
   const rule = css.match(/\.ad-schedule tbody tr\.ad-off-task[^{]*\{[^}]*\}/s);
   assert.ok(rule, "debe existir la regla de las actividades OFF");
@@ -1183,7 +1183,7 @@ test("el evento Asedio de No Muertos ocupa su propio cuerpo de tabla el martes",
   assert.ok(events.includes("US"), "debe existir un cuerpo propio para el evento US");
 
   /* El evento US se ubica segun su valor view, antes que el grupo BS. */
-  const source = read("js/activities-daily.js");
+  const source = read("js/daily-activities.js");
   const match = source.match(/var EVENT_CODE = (\[[\s\S]*?\n  \]);/);
   const context = {};
   vm.createContext(context);

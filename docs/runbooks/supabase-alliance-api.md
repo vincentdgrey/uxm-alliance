@@ -167,7 +167,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST \
   -d '{"page_url":"prueba"}'
 ```
 
-Debe responder `401` o `403`.
+Debe responder `401` o `403` **siempre**, incluso con el registro de visitas activo:
+las visitas del sitio se insertan a través de la RPC `public.register_uxm_visit(...)`
+(sección 13), nunca con un `POST` directo a la tabla.
 
 > `GET /rest/v1/` (la raíz OpenAPI) solo acepta Secret Keys. Para comprobar que la
 > Publishable Key funciona, usa una ruta de tabla o la RPC.
@@ -394,6 +396,7 @@ antiguos: no hay copia local de respaldo.
 | Secret Key del workflow | Solo si se filtra | Supabase → API Keys → revocar y crear otra; actualizar el secret de GitHub. |
 | Publishable Key | Nunca es necesario | Es pública. Si se expone, revisa permisos, no la clave. |
 | Permisos de la RPC | Cambios de esquema | Reaplica `db/supabase/alliance-public-api.sql`. |
+| Permisos de la RPC de visitas | Cambios en `visitors` o función | Reaplica `db/supabase/visitors-api.sql`. |
 | `service_role` en la API | Nunca | Los workflows usan la Secret Key desde GitHub Secrets. |
 
 Revisa periódicamente **Supabase → Advisors → Security** y comprueba que no aparecen
@@ -411,3 +414,127 @@ afectar a los workflows:
 ```sql
 revoke execute on function public.get_uxm_alliance_page() from anon;
 ```
+
+---
+
+## 13. Registro de visitas diarias en `visitors`
+
+- Script SQL: `db/supabase/visitors-api.sql` (idempotente).
+- Código del navegador: `js/visit-tracker.js` (cargado con `defer` en `index.html` y las 8 subpáginas de `PAGES`).
+- Función RPC: `public.register_uxm_visit(text, text, text, text, text, text, text)` (`returns void`).
+- Tabla destino: `public.visitors` (ya creada; `uuid` y `created_at` usan sus defaults).
+
+### 13.1 Modelo de seguridad
+
+La tabla **no se abre al navegador**:
+
+- RLS activo y `revoke all on table public.visitors from anon, authenticated`.
+- Ni `anon`, ni `authenticated` ni `uxm_rpc_owner` tienen `SELECT` sobre `visitors`: **las visitas solo se pueden consultar desde el SQL Editor** (rol `postgres`) o con `service_role` en entornos server-side. No se guarda la dirección IP.
+- `uxm_rpc_owner` tiene únicamente `INSERT` sobre `(page_url, referrer, language, country, browser, device, os, path)` y la política `uxm_rpc_insert_visitors` (`with check (true)`).
+- La RPC es `SECURITY DEFINER` con `set search_path = ''` y `statement_timeout = '5s'`, creada bajo `SET ROLE uxm_rpc_owner` siguiendo el mismo despliegue idempotente de la sección 2. `EXECUTE` queda concedido solo a `anon`.
+- La RPC sanea longitudes y vacíos en servidor, exige un `path` que empiece por `/` y obtiene `country` de la cabecera **`cf-ipcountry`** (Cloudflare) mediante `current_setting('request.headers', true)`. El cliente solo envía `p_page_url`, `p_referrer`, `p_language`, `p_path`, `p_browser`, `p_device` y `p_os`.
+- Es compatible con reaplicar `alliance-public-api.sql` en cualquier orden: ninguno revoca la RPC del otro ni borra la política `uxm_rpc_insert_visitors`.
+
+### 13.2 Aplicar el SQL
+
+1. Asegúrate de haber aplicado antes `db/supabase/alliance-public-api.sql` (crea el rol `uxm_rpc_owner`, aunque `visitors-api.sql` también lo crea si faltara).
+2. Supabase → **SQL Editor** → **New query**.
+3. Pega completo el contenido de `db/supabase/visitors-api.sql` y pulsa **Run**.
+   - El script termina con `notify pgrst, 'reload schema';` para que PostgREST reconozca la función al instante y no devuelva `PGRST202`.
+4. Comprueba permisos y propietario en el SQL Editor:
+
+```sql
+select
+  has_table_privilege('anon', 'public.visitors', 'SELECT') as anon_select,
+  has_table_privilege('anon', 'public.visitors', 'INSERT') as anon_insert,
+  has_function_privilege(
+    'anon',
+    'public.register_uxm_visit(text,text,text,text,text,text,text)',
+    'EXECUTE'
+  ) as anon_rpc_execute,
+  (
+    select r.rolname
+    from pg_proc p
+    join pg_roles r on r.oid = p.proowner
+    where p.oid = to_regprocedure('public.register_uxm_visit(text,text,text,text,text,text,text)')
+  ) as owner;
+```
+
+Debe devolver `anon_select = false`, `anon_insert = false`, `anon_rpc_execute = true` y `owner = uxm_rpc_owner`.
+
+### 13.3 Verificar por HTTP (sin Secret Key)
+
+Con `SUPABASE_URL` y `PUBLISHABLE_KEY` definidos como en la sección 4:
+
+**a) La RPC responde con éxito (`200` o `204`, sin filas devueltas):**
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+  "$SUPABASE_URL/rest/v1/rpc/register_uxm_visit" \
+  -H "apikey: $PUBLISHABLE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "p_page_url": "https://vincentdgrey.github.io/uxm-alliance/",
+    "p_referrer": "",
+    "p_language": "es-ES",
+    "p_path": "/uxm-alliance/",
+    "p_browser": "Chrome 131",
+    "p_device": "desktop",
+    "p_os": "Windows"
+  }'
+```
+
+> Nota: `curl` desde tu equipo no pasa por el navegador, pero **sí pasa por Cloudflare**,
+> por lo que `country` debería registrarse con el país de tu IP en este `POST`.
+
+**b) La tabla directa sigue cerrada (ambas deben dar `401` o `403`):**
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' \
+  "$SUPABASE_URL/rest/v1/visitors?select=*" \
+  -H "apikey: $PUBLISHABLE_KEY"
+
+curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+  "$SUPABASE_URL/rest/v1/visitors" \
+  -H "apikey: $PUBLISHABLE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"page_url":"prueba"}'
+```
+
+**c) Las filas se han insertado (en SQL Editor):**
+
+```sql
+select created_at, path, language, country, browser, device, os
+from public.visitors
+order by created_at desc
+limit 10;
+```
+
+`country` es el código de dos letras en mayúsculas de `cf-ipcountry` (`ES`, `MX`, `AR`, …;
+`XX` si Cloudflare lo marca como desconocido). Si todas las filas reales llegan con
+`country = NULL`, el gateway del proyecto no está reenviando `cf-ipcountry` a
+PostgREST: avísalo para decidir un respaldo.
+
+### 13.4 Verificar en el navegador
+
+1. Abre el sitio en una pestaña normal y luego en otra página interna el mismo día.
+2. En **Network → Fetch/XHR** verás **una sola** petición `register_uxm_visit` **después** del evento `load` (filtra por `register_uxm_visit`; puede ir precedida de un preflight `OPTIONS` de CORS).
+3. Recargar o navegar entre páginas el mismo día ya **no** genera más peticiones de registro (marca `uxmVisitTrackedDay` en `localStorage`). El contador del pie `#visitCounter` sigue contando en local por sesión de 30 min, de forma independiente.
+4. Si abres DevTools → Application → Local Storage y borras `uxmVisitTrackedDay` (o cambias de día), la siguiente recarga vuelve a registrar una visita.
+
+### 13.5 Desactivar temporalmente o mitigar abuso
+
+Para dejar de aceptar registros sin borrar datos ni tocar permisos de la tabla:
+
+```sql
+revoke execute on function public.register_uxm_visit(text,text,text,text,text,text,text) from anon;
+notify pgrst, 'reload schema';
+```
+
+Para reactivarlo, reaplica `db/supabase/visitors-api.sql`.
+
+> **Límite del dedup en cliente:** la marca en `localStorage` limita a los navegadores
+> reales a 1 fila/día, pero cualquier bot que conozca la Publishable Key puede llamar
+> a la RPC directamente e insertar filas (solo escritura acotada, nunca lectura ni
+> borrado). Si observas spam, se puede añadir una tabla privada de rate-limit por hash
+> de `cf-connecting-ip` en la RPC o mover la escritura a una Edge Function con límite.

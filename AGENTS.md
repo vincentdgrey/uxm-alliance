@@ -15,8 +15,8 @@ Static website on GitHub Pages. The site root is the repository root. No build s
 | Domain | Where |
 |---|---|
 | Manual site code | `index.html`, `pages/*.html`, `css/style.css`, `js/app.js`, `js/i18n.js`, `js/i18n/<page>/i18n.js` |
-| Daily activities | variables in `js/activities-daily.js` |
-| 3D castle | `TOWERS`, `SANCTUARIES` in `js/reino-castle.js` |
+| Daily activities | variables in `js/daily-activities.js` |
+| 3D castle | `TOWERS`, `SANCTUARIES` in `js/kingdom-castle.js` |
 | Alliance bonuses | `window.ALLIANCE_BONUSES` in `js/alliance-bonuses.js` (texts in `js/i18n/index/i18n.js`) |
 | Strategy library, KvK, research, buildings, player levels | `db/library/`, `db/kvk/`, `db/research/`, `db/buildings/`, `db/player/` (rules in `db/AGENTS.md`) |
 | Alliance members and duel | Supabase RPC `public.get_uxm_alliance_page()` |

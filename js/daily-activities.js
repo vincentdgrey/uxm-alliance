@@ -1,10 +1,10 @@
 /* Actividades Diarias: cronogramas de Batalla de Supervivencia y Duelo de Alianzas.
-   Script unico de la subpagina pages/actividades-diarias.html.
+   Script unico de la subpagina pages/daily-activities.html.
 
-   Depende de js/i18n.js y js/i18n/actividades-diarias/i18n.js (window.I18N)
+   Depende de js/i18n.js y js/i18n/daily-activities/i18n.js (window.I18N)
    y del idioma que fija js/app.js en <html data-lang>. No modifica el titulo
    ni el idioma de la pagina.
-   Los estilos viven en css/activities-daily.css. */
+   Los estilos viven en css/daily-activities.css. */
 (function () {
   "use strict";
 
@@ -673,7 +673,7 @@
     PHASES.forEach(function (p) { phaseMap[p.phase] = p.desc; });
 
     /* ---------- Traducciones de actividades, fases y eventos ---------- */
-    /* Los mapas viven en js/i18n/actividades-diarias/i18n.js. El español es
+    /* Los mapas viven en js/i18n/daily-activities/i18n.js. El español es
        la fuente de verdad y el ingles actua como respaldo cuando una
        traduccion no esta disponible. */
 

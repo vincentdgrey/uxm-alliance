@@ -222,10 +222,10 @@ test("el texto del aviso de scroll existe en los doce idiomas", () => {
 
 test("cada tabla con ancho minimo declara su contenedor de scroll", () => {
   const pages = [
-    { css: "css/activities-daily.css", wrap: ".bs-wrap", table: ".bs-schedule" },
-    { css: "css/activities-daily.css", wrap: ".ad-wrap", table: ".ad-schedule" },
+    { css: "css/daily-activities.css", wrap: ".bs-wrap", table: ".bs-schedule" },
+    { css: "css/daily-activities.css", wrap: ".ad-wrap", table: ".ad-schedule" },
     { css: "css/alliance.css", wrap: ".alliance-table-wrap", table: ".alliance-table" },
-    { css: "css/reino.css", wrap: ".kingdom-table-wrap", table: ".kingdom-table" },
+    { css: "css/kingdom.css", wrap: ".kingdom-table-wrap", table: ".kingdom-table" },
     { css: "css/hero-upgrade.css", wrap: ".hero-upgrade-table-wrap", table: ".hero-upgrade-table" }
   ];
   for (const page of pages) {
@@ -236,19 +236,19 @@ test("cada tabla con ancho minimo declara su contenedor de scroll", () => {
 });
 
 test("el plano 3D no bloquea el desplazamiento vertical de la pagina", () => {
-  const css = read("css/reino.css");
+  const css = read("css/kingdom.css");
   const body = ruleBody(css, "\\.kingdom-render canvas");
   assert.doesNotMatch(body, /touch-action:\s*none/);
 });
 
 test("los titulos de las fases del duelo de alianzas pueden repartirse en varias lineas", () => {
-  const css = read("css/activities-daily.css");
+  const css = read("css/daily-activities.css");
   const body = ruleBody(css, "\\.ad-item-title");
   assert.match(body, /flex-wrap:\s*wrap/);
 });
 
 test("el sitio no usa 100vw para el contenido, que desborda la barra de scroll", () => {
-  const files = ["css/style.css", "css/alliance.css", "css/reino.css", "css/hero-upgrade.css", "css/activities-daily.css", "css/estrategia.css"];
+  const files = ["css/style.css", "css/alliance.css", "css/kingdom.css", "css/hero-upgrade.css", "css/daily-activities.css", "css/strategy.css"];
   for (const file of files) {
     const css = read(file);
     assert.doesNotMatch(css, /width:\s*100vw/, file + " no debe declarar width: 100vw");
@@ -258,13 +258,13 @@ test("el sitio no usa 100vw para el contenido, que desborda la barra de scroll",
 test("la portada declara la metaetiqueta viewport con el ancho del dispositivo", () => {
   const pages = [
     "index.html",
-    "pages/actividades-diarias.html",
+    "pages/daily-activities.html",
     "pages/alliance.html",
-    "pages/reino.html",
+    "pages/kingdom.html",
     "pages/hero-upgrade.html",
-    "pages/estrategia.html",
-    "pages/video-tutoriales.html",
-    "pages/normas-uxm.html",
+    "pages/strategy.html",
+    "pages/tutorials.html",
+    "pages/rules.html",
     "pages/contact.html"
   ];
   for (const page of pages) {

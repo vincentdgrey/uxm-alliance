@@ -10,9 +10,9 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 
 | Ámbito | Fuente de verdad | Regla de sincronización |
 |---|---|---|
-| Datos del juego | Variables de `js/activities-daily.js` (`ACTIVITIES`, `CALENDAR`, `ACTIVITY_CODE`, `EVENT_CODE`, `PHASES`, `DAILY`) | Editar las variables del script. Los archivos `db/*.json` son obsoletos y no los carga el sitio. |
+| Datos del juego | Variables de `js/daily-activities.js` (`ACTIVITIES`, `CALENDAR`, `ACTIVITY_CODE`, `EVENT_CODE`, `PHASES`, `DAILY`) | Editar las variables del script. Los archivos `db/*.json` son obsoletos y no los carga el sitio. |
 | Datos de los bonos de la Alianza | `window.ALLIANCE_BONUSES` de `js/alliance-bonuses.js` | Editar el array de datos. Los textos traducibles permanecen en `js/i18n/index/i18n.js`. |
-| Sitio web | Código manual actual en `index.html`, `pages/*.html`, `css/style.css`, `css/activities-daily.css`, `js/app.js`, `js/i18n.js`, `js/i18n/<página>/i18n.js` y `js/activities-daily.js` | Cada cambio manual del usuario se conserva y se incorpora a estas reglas. |
+| Sitio web | Código manual actual en `index.html`, `pages/*.html`, `css/style.css`, `css/daily-activities.css`, `js/app.js`, `js/i18n.js`, `js/i18n/<slug>/i18n.js` y `js/daily-activities.js` | Cada cambio manual del usuario se conserva y se incorpora a estas reglas. |
 
 **Regla de cambios manuales:** cuando el usuario informa que realizó cambios manuales en HTML, CSS, JavaScript o traducciones, el agente debe revisar el diff, respetarlos sin revertirlos ni sobrescribirlos y actualizar este documento para que describa el código vigente. Si una regla anterior contradice al código manual, prevalece el código manual y la regla obsoleta debe corregirse.
 
@@ -21,39 +21,44 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | Archivo | Descripción |
 |---|---|
 | `index.html` | Página principal (Home), en la raíz del repositorio |
-| `pages/actividades-diarias.html` | Actividades Diarias |
-| `pages/reino.html` | Reino |
+| `pages/daily-activities.html` | Actividades Diarias |
+| `pages/kingdom.html` | Reino |
 | `pages/alliance.html` | Alianza |
 | `pages/hero-upgrade.html` | HERO UPGRADE (Mejora de Héroe) |
-| `pages/normas-uxm.html` | Normas UXM |
-| `pages/video-tutoriales.html` | Video Tutoriales |
-| `pages/estrategia.html` | Estrategia |
-| `pages/contacto.html` | Contacto |
-| `css/style.css` | Estilos del sitio (se carga después de Bootstrap) |
-| `css/activities-daily.css` | Estilos propios de los cronogramas (solo en actividades diarias) |
-| `css/reino.css` | Estilos propios de la subpágina Reino (solo en Reino) |
+| `pages/rules.html` | Normas UXM |
+| `pages/tutorials.html` | Video Tutoriales |
+| `pages/strategy.html` | Estrategia |
+| `pages/contact.html` | Contacto |
+| `pages/chronometer.html` | Chronometer (temporizadores y alarmas; última entrada de `PAGES` en el menú lateral) |
+| `css/style.css` | Estilos del sitio (se carga después de Bootstrap) e incluye los estilos globales de los banners de Chronometer |
+| `css/daily-activities.css` | Estilos propios de los cronogramas (solo en actividades diarias) |
+| `css/kingdom.css` | Estilos propios de la subpágina Reino (solo en Reino) |
 | `css/alliance.css` | Estilos propios de la subpágina Alianza (solo en Alianza) |
 | `css/hero-upgrade.css` | Estilos propios de la subpágina HERO UPGRADE (solo en HERO UPGRADE) |
-| `css/estrategia.css` | Estilos propios de la Biblioteca Estratégica (solo en Estrategia) |
+| `css/chronometer.css` | Estilos propios de la interfaz de la subpágina Chronometer (solo en `pages/chronometer.html`; los banners están en `style.css`) |
+| `css/strategy.css` | Estilos de la Biblioteca Estratégica (en `pages/strategy.html` y en la lista de grupos de `index.html`) |
 | `js/i18n.js` | Núcleo común de textos por idioma (12 idiomas) |
 | `js/i18n/index/i18n.js` | Textos i18n propios de la portada |
-| `js/i18n/actividades-diarias/i18n.js` | Textos i18n propios de Actividades Diarias |
-| `js/i18n/reino/i18n.js` | Textos i18n propios de Reino |
+| `js/i18n/daily-activities/i18n.js` | Textos i18n propios de Actividades Diarias |
+| `js/i18n/kingdom/i18n.js` | Textos i18n propios de Reino |
 | `js/i18n/alliance/i18n.js` | Textos i18n propios de Alianza |
 | `js/i18n/hero-upgrade/i18n.js` | Textos i18n propios de HERO UPGRADE |
-| `js/i18n/normas-uxm/i18n.js` | Textos i18n propios de Normas UXM |
-| `js/i18n/video-tutoriales/i18n.js` | Textos i18n propios de Video Tutoriales |
-| `js/i18n/estrategia/i18n.js` | Textos i18n propios de Estrategia |
-| `js/i18n/contacto/i18n.js` | Textos i18n propios de Contacto |
+| `js/i18n/rules/i18n.js` | Textos i18n propios de Normas UXM |
+| `js/i18n/tutorials/i18n.js` | Textos i18n propios de Video Tutoriales |
+| `js/i18n/strategy/i18n.js` | Textos i18n propios de Estrategia |
+| `js/i18n/contact/i18n.js` | Textos i18n propios de Contacto |
+| `js/i18n/chronometer/i18n.js` | Textos i18n propios de Chronometer (12 idiomas) |
 | `js/app.js` | Lógica del sitio: navegación, idiomas, contenido y video |
 | `js/alliance-bonuses.js` | Datos de los bonos de la Alianza (`window.ALLIANCE_BONUSES`) |
-| `js/activities-daily.js` | Script único de la subpágina de actividades diarias: datos, cronogramas y utilidades |
-| `js/reino.js` | Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto `KINGDOM`) |
-| `js/reino-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
+| `js/daily-activities.js` | Script único de la subpágina de actividades diarias: datos, cronogramas y utilidades |
+| `js/kingdom.js` | Datos del Reino y renderizado de la clasificación de Guerra de Reinos (objeto `KINGDOM`) |
+| `js/kingdom-castle.js` | Plano 3D de la Ciudad Real de la subpágina Reino (módulo ES con Three.js) |
 | `js/alliance.js` | Subpágina Alianza: tabla de miembros ordenable, vinculación con los puntos del Duelo de Alianza y fechas de actualización |
 | `js/hero-upgrade.js` | Ruta Investigación de HERO UPGRADE: menú de niveles, tabla de tecnologías a actualizar y persistencia local |
-| `js/strategy-library.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
-| `js/video-cards.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
+| `js/chronometer.js` | Lógica de Chronometer: funciones puras (`window.UxmChronometer`), tarjetas y displays (solo en su página), banners globales en las 10 páginas completas y persistencia local |
+| `js/strategy.js` | Buscador, árbol de temas y renderizado de la Biblioteca Estratégica |
+| `js/tutorials.js` | Tarjetas de video de YouTube (solo en video tutoriales) |
+| `js/visit-tracker.js` | Registro diario de visitas en Supabase vía RPC (diferido, independiente y silencioso ante fallos) |
 | `media/subpages/*.svg` | Fondos temáticos de las portadas de subpágina |
 | `db/library/*.json` | Temas de la Biblioteca Estratégica e índice manual |
 | `db/kvk/*.json` | Eventos de Guerra de Reinos e índice manual |
@@ -62,6 +67,9 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 | `db/buildings/*.json` | Niveles de edificios e índice manual (HERO UPGRADE) |
 | `db/player/research.json` | Niveles del jugador base para la Ruta Investigación (HERO UPGRADE) |
 | `tests/ui-contract.test.cjs` | Contrato funcional y visual del sitio |
+| `tests/page-slugs.test.cjs` | Slugs canónicos, existencia de assets locales, `PAGES` válido y contrato del stub único de redirección |
+| `tests/chronometer.test.cjs` | Contrato puro de acarreo/límites/hora de activación/formato/`canDismissSlot`/persistencia y contratos estáticos de páginas (10 con banners globales y stub exento), CSS e i18n de Chronometer |
+| `tests/visit-tracker.test.cjs` | Contrato del tracker de visitas en Supabase, deduplicación diaria, resiliencia y seguridad de su RPC |
 
 **Todas las subpáginas viven en `./pages/`.** Solo `index.html` permanece en la raíz.
 
@@ -71,6 +79,16 @@ UXM Alliance es un sitio web estático publicado en GitHub Pages. La portada viv
 - Desde `./pages/`: los recursos son `../css/...` y `../js/...`; los enlaces entre subpáginas son `<archivo>.html` y el Home es `../index.html`.
 - `js/app.js` resuelve la profundidad en tiempo de ejecución con `inPagesDir()`, `basePath()` y `pageUrl()`. No usar rutas absolutas (`/pages/...`), porque romperían en los sitios de proyecto de GitHub Pages.
 - El cambio de idioma conserva la página actual añadiendo `?lang=<código>`.
+
+### Redirección de la URL antigua de Actividades Diarias
+
+- Es la **única** URL antigua que conserva redirección: `pages/actividades-diarias.html` redirige a `daily-activities.html` (ruta relativa en el mismo directorio `pages/`).
+- Las otras cinco URLs antiguas renombradas (`contacto.html`, `estrategia.html`, `normas-uxm.html`, `reino.html` y `video-tutoriales.html`) **no tienen stub**: su archivo ya no existe y GitHub Pages responde 404. Todos los enlaces internos apuntan directamente a las URLs nuevas.
+- El stub usa `window.location.replace("daily-activities.html" + window.location.search + window.location.hash)` para reenviar `?lang=`, cualquier query y el `#hash` sin dejar la URL antigua en el historial del botón Atrás.
+- Como respaldo sin JavaScript incluye `<meta http-equiv="refresh" content="0; url=daily-activities.html">` y un `<a href="daily-activities.html">` visible (sin JS, el `meta refresh` no puede reenviar query ni hash). Además declara `<link rel="canonical">` con la URL absoluta nueva y `<meta name="robots" content="noindex,follow">`.
+- El stub es deliberadamente mínimo: **no** carga `app.js`, `i18n.js`, hojas de estilo ni scripts de página, no ejecuta la interfaz ni incrementa el contador de visitas, y no hace peticiones externas.
+- Los stubs de redirección **no** se incluyen en las listas de páginas completas de las suites (`visit-counter`, `naming-convention`, `responsive-layout`, `i18n-structure`, etc.); su contrato y la inexistencia de los archivos retirados se verifican en `tests/page-slugs.test.cjs`.
+- GitHub Pages es hosting estático: esta redirección se ejecuta en el navegador (no es un HTTP 301 de servidor).
 
 ### Bootstrap 6 (CDN obligatorio)
 
@@ -93,17 +111,18 @@ Reglas:
 ### Internacionalización
 
 - `js/i18n.js` define el núcleo común de 12 idiomas: `es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl` y `uk`.
-- Cada página carga el núcleo y después su archivo `js/i18n/<página>/i18n.js`, que amplía `window.I18N` con sus textos propios. El orden es siempre núcleo i18n → i18n de página → `js/app.js` → script propio de página.
+- Cada página carga el núcleo y después su archivo `js/i18n/<slug>/i18n.js`, que amplía `window.I18N` con sus textos propios. El orden es siempre núcleo i18n → i18n de página → `js/app.js` → script(s) propio(s) de página (en las 10 páginas completas `js/chronometer.js` va inmediatamente después de `js/app.js`).
+- Los textos que necesitan los **banners globales** de Chronometer en cualquier página viven en el núcleo `js/i18n.js` (no en el i18n de página), para no tener que cargar `i18n/chronometer/i18n.js` fuera de Chronometer: `chronometerTimerReasons`, `chronometerAlarmReasons` y `chronometerCompleted` («COMPLETADO»), además de `navChronometer` para el menú lateral. Las claves propias de las tarjetas/controles (`pageChronometerTitle`, `pageChronometerLead`, `chronometerActivationTimeLabel`, `chronometerStart`, `chronometerCancel`, etc.) están solo en `js/i18n/chronometer/i18n.js` sin duplicar las del núcleo.
 - Las ediciones manuales de `texts.es` se conservan literalmente y constituyen la base para propagar los cambios a los demás idiomas. Una regeneración automática no debe sobrescribir esos textos.
 - El idioma se resuelve con `?lang=<código>`; si no existe, se usa `navigator.language` y, como último recurso, inglés (`DEFAULT_LANG = "en"`).
 - **El polaco (`pl`) se integra con la lógica de detección existente**: no requiere una lista cerrada de idiomas en el código. `resolveLang()` reduce el idioma del navegador a su código de dos letras (`pl-PL` → `pl`) y valida contra `window.I18N`; si existe el bloque, se usa. El parámetro `?lang=pl` tiene prioridad. El selector de idiomas enumera `Object.keys(window.I18N)`, por lo que **Polski** aparece automáticamente. Añadir un idioma no obliga a modificar `resolveLang()`.
 - El bloque `pl` del núcleo declara `name: "Polski"` y el polaco usa el nombre de su propio idioma en el selector, igual que el resto.
-- El polaco no usa caracteres CJK ni cirílicos. La letra `ł` (l con crossed) no se descompone con Unicode NFD, por lo que `normalize()` de `js/strategy-library.js` la sustituye de forma explícita por `l` antes de eliminar los diacríticos combinantes. Así, una búsqueda por `lodz` encuentra `Łódź`.
+- El polaco no usa caracteres CJK ni cirílicos. La letra `ł` (l con crossed) no se descompone con Unicode NFD, por lo que `normalize()` de `js/strategy.js` la sustituye de forma explícita por `l` antes de eliminar los diacríticos combinantes. Así, una búsqueda por `lodz` encuentra `Łódź`.
 - **El ucraniano (`uk`) se integra con la misma lógica de detección existente**: no requiere cambios en `resolveLang()` ni en `js/app.js`. `resolveLang()` reduce `uk` o `uk-UA` del navegador a `uk` y valida contra `window.I18N`; `?lang=uk` tiene prioridad y el selector de idiomas muestra **Українська** automáticamente al enumerar `Object.keys(window.I18N)`. El bloque `uk` del núcleo declara `name: "Українська"`.
 - El alemán (`de`) ya está implementado en el núcleo y en las páginas del sitio; el resumen de idiomas incluye tanto `de` como `uk`, por lo que el sitio dispone de **doce idiomas** (`es`, `en`, `pt`, `it`, `de`, `fr`, `ja`, `ru`, `zh`, `tr`, `pl`, `uk`).
-- El ucraniano traduce todas las claves del núcleo, de los nueve archivos `js/i18n/<página>/i18n.js` y de la biblioteca (`db/library/`) con el español como fuente, sin depender del relleno desde `es` de `alliance/i18n.js`. En `uk` los marcadores (`{n}`, `{count}`, `{time}`, `{train-time}` —siempre al inicio de `DYSOLDIER.objective`—, `{countdown-end}`, `{players}`, `{points}`, `{date}` y `{technologies}`), las URLs, las etiquetas `<a>` y los valores del juego se conservan igual que en el resto de idiomas.
+- El ucraniano traduce todas las claves del núcleo, de los nueve archivos `js/i18n/<slug>/i18n.js` cubiertos por `tests/i18n-ukrainian.test.cjs` (el bloque `uk` de `chronometer/i18n.js` y sus claves compartidas del núcleo se verifican en `tests/chronometer.test.cjs`, además de las reglas de núcleo `uk`/`pl` de los tests de i18n) y de la biblioteca (`db/library/`) con el español como fuente, sin depender del relleno desde `es` de `alliance/i18n.js`. En `uk` los marcadores (`{n}`, `{count}`, `{time}`, `{train-time}` —siempre al inicio de `DYSOLDIER.objective`—, `{countdown-end}`, `{players}`, `{points}`, `{date}` y `{technologies}`), las URLs, las etiquetas `<a>` y los valores del juego se conservan igual que en el resto de idiomas.
 - El ucraniano usa cirílico (incluidas `і`, `ї`, `є` y `ґ`) en sus textos lingüísticos y no contiene caracteres CJK. La clase `Montaraz` se nombra «Рейнджер» de forma consistente en `DEMONW` y `DEMONR`. Estas reglas y las de `uk` en la biblioteca se verifican en `tests/i18n-ukrainian.test.cjs`.
-- Al añadir o modificar un idioma, deben actualizarse las listas de `languages` de las pruebas (`i18n-structure`, `i18n-unicode`, `strategy-library`, `visit-counter`, `ui-contract`, `alliance-members`) y los conteos de traducciones por idioma (`ui-contract`, `hero-upgrade`, `strategy-library`, `visit-counter`, `responsive-layout`). El ucraniano cuenta además con el contrato propio de `tests/i18n-ukrainian.test.cjs`.
+- Al añadir o modificar un idioma, deben actualizarse las listas de `languages` de las pruebas (`i18n-structure`, `i18n-unicode`, `strategy`, `visit-counter`, `ui-contract`, `alliance-members`) y los conteos de traducciones por idioma (`ui-contract`, `hero-upgrade`, `strategy`, `visit-counter`, `responsive-layout`). El ucraniano cuenta además con el contrato propio de `tests/i18n-ukrainian.test.cjs`.
 - Cada traducción visible del sitio se controla mediante una clave de `window.I18N` y se aplica en `js/app.js` con `setText()` o una función equivalente.
 - Los identificadores HTML y las claves de traducción mantienen el mismo nombre cuando el contenido pertenece a una sección concreta: `warCryTitle`, `warCryMessage`, `tutoTitle`, `tutorialsMessage`, `strategyTitle`, `strategyMessage`, `allianceTitle`, `allianceMessage`, `bonusAlliance`, `bonusFastBuild`, `bonusResearchSpeedup`, `bonusCraftingSpeedup`, `bonusFastTraining`, `bonusRallyStats`, `bonusShardExchange` y `bonusInProgress`.
 - Las tres secciones nuevas de la portada se localizan con atributos, sin necesidad de `setText()`: `tutorialsMessage` y `strategyMessage` declaran `data-i18n-text`, y `strategyTitle` declara `data-i18n` para que reciba la inicial escarlata de `applySectionTitles()`. Sus textos españoles son los manuales vigentes de `index.html`.
@@ -111,7 +130,7 @@ Reglas:
 - `allianceMessage` de la portada usa el texto manual vigente de `index.html` como fuente y se traduce a los 12 idiomas. La subpágina de Actividades Diarias define una clave `allianceMessage` propia en su archivo i18n.
 - Las etiquetas de la tabla de bonos tienen su propia clave por fila, de modo que los porcentajes y las estrellas quedan fuera del ámbito de la traducción.
 - La clave `visitTitle` replica el encabezado de la sección de alianza y debe existir en los 12 idiomas, aunque hoy solo la consume la navegación.
-- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead` y `pageContactLead`, presentes en los 12 idiomas.
+- Las introducciones de cada subpágina (`#pageLead`) se resuelven a partir de `titleKey.replace("Title", "Lead")` en `js/app.js`, de modo que cada página usa su clave `page*Lead`: `pageDailyLead`, `pageRulesLead`, `pageTutorialsLead`, `pageStrategyLead`, `pageHeroUpgradeLead`, `pageKingdomLead`, `pageContactLead` y `pageChronometerLead`, presentes en los 12 idiomas.
 - Las introducciones describen el contenido real de la página: ninguna vuelve a usar el marcador «Próximamente».
 - La introducción de la subpágina Alianza es el texto manual vigente: «Por la sangre de nuestros Heroes, por el Coraje de nuestros Soldados, Morir con Honor! o Vivir en la Gloria!!!.». Se conserva literalmente en español y se propaga a los doce idiomas como `pageAllianceLead`.
 - Solo los bloques `ja` y `zh` contienen caracteres CJK. Los otros diez idiomas no deben incluir caracteres chinos ni japoneses: el contrato de pruebas lo verifica.
@@ -147,9 +166,11 @@ Todos los identificadores técnicos del sitio se escriben en inglés. Esta regla
 **Excepciones permitidas**
 
 - Los textos visibles, las traducciones y los comentarios pueden estar en español.
-- Las rutas publicadas, los nombres de archivo y las URLs no se renombran por idioma.
+- Los slugs publicados (`pages/*.html`), las carpetas `js/i18n/<slug>/` y los CSS/JS propios de cada página usan inglés `kebab-case` y corresponden al slug de la página: `contact`, `daily-activities`, `strategy`, `rules`, `kingdom` y `tutorials` (junto a los previos `index`, `alliance` y `hero-upgrade`).
+- Excepciones de recursos conservados: los archivos compartidos (`css/style.css`, `js/app.js`, `js/i18n.js`) no se renombran; `js/kingdom-castle.js` conserva un nombre propio de módulo complementario para no chocar con `js/kingdom.js`; los fondos `media/subpages/*.svg` conservan sus nombres de archivo actuales (incluido `reino.svg`, compartido con `.subpage-hero-upgrade`); las clases `.subpage-*` y las claves i18n `nav*`/`page*` ya están en inglés y no cambian al cambiar el slug.
 - Los códigos del juego (`BUILD`, `HEROE`, `KVK`, `P00`…), las claves de almacenamiento y las abreviaturas heredadas estables (`bs-`, `ad-`) se conservan.
 - Los `db/*.json` obsoletos no se modifican.
+- Excepción manual en `pages/chronometer.html`: las clases `toolsTime-display` y `toolsTime-section` se conservan en camelCase por edición manual del usuario y llevan además los IDs `toolsTimeDisplay` y `toolsTimeSection`. `css/chronometer.css` y `js/chronometer.js` no declaran clases camelCase: todas sus clases nuevas son `kebab-case` y estilizan también esos contenedores mediante sus IDs o clases internas.
 
 **Identificadores heredados corregidos**
 
@@ -233,6 +254,7 @@ Reglas:
 - El anillo de foco amarillo `#ffbf47` se mantiene visible sobre fondos azules.
 - Todos los botones y enlaces con apariencia de botón usan `border-radius: var(--button-radius)` (`4px`), con excepción de los enlaces del menú lateral, que usan un radio manual de `1px`.
 - El sitio usa `color-scheme: light` y fondos claros explícitos. Los fondos oscuros permitidos están definidos de forma expresa: menú lateral `rgba(0, 0, 0, .72)`, estado oscuro de la barra superior `rgba(8, 47, 58, .9)`, hero, overlay y backdrop.
+- **Regla global de `<option>` en `css/style.css`**: al final de la hoja común existe una regla global para todos los `<select>` nativos del sitio (sin tocar `:root` ni reglas previas): `select option { background-color: #fff; color: var(--text); }` y `select option:hover { background-color: var(--scarlet); color: #fff; }` usando el token escarlata global `--scarlet` (`#ff2400`). Afecta tanto a los 6 `<select>` de Chronometer (`#chronometerPlayerName` y los 5 de Motivo) como a los 2 de Reino (`#kingdomWarEvent` y `#kingdomWarKingdomFilter`). Nota técnica: en Chrome/Edge sobre Windows o macOS el desplegable abierto lo dibuja el sistema operativo y puede imponer su propio color de resaltado al pasar el puntero aunque la regla CSS exista; en Firefox y en entornos donde el navegador estiliza el popup con CSS se aplica `var(--scarlet)`.
 
 #### Portada de subpágina
 
@@ -275,10 +297,10 @@ Reglas:
   - El fondo oscuro es `rgba(8, 47, 58, .9)` (el tono petróleo de los covers), aplicado desde la propia regla `.topbar.topbar-dark` de `css/style.css` sin hojas ni estilos de componente nuevos, con transición de `background-color` desactivada bajo `prefers-reduced-motion: reduce`.
   - En este estado oscuro la marca `UXM` usa `#ccc` en subpáginas (`#fff` en `hover`/`focus-visible`) y conserva `var(--hot)` en la portada (`.home-topbar`). Las barras de la hamburguesa mantienen sus colores habituales.
 - `pointer-events: none` se aplica al navbar y a `.container-fluid` en ambos estados; solo el botón, la marca, el panel y el backdrop son interactivos.
-- El botón hamburguesa no tiene borde. Sus tres líneas son de `3px`, separadas `7px`, con `box-shadow` para mantener contraste sobre el video. En las subpáginas usan `#ccc`; en la portada usan `var(--hot)` (`#df1b1b`).
+- El botón hamburguesa tiene borde transparente de `1px` por defecto (`border: 1px solid transparent`). Sus tres líneas tienen `3px` de alto y `20px` de ancho, separadas `7px` (`gap`), con `box-shadow` para mantener contraste sobre el video. En las subpáginas usan `#ccc`; en la portada usan `var(--hot)` (`#df1b1b`).
 - En la portada, la marca **UXM** y las líneas de la hamburguesa usan `var(--hot)` (`#df1b1b`).
-- Al abrir el menú, las tres líneas cambian a `var(--scarlet)` (`#ff2400`) y la tercera se alarga desde el origen hasta quedar a `10px` del borde derecho del panel.
-- El fondo escarlata del botón aparece **solo con el menú cerrado**: la regla es `body:not(.nav-open) .nav-toggle:hover`. Con el menú desplegado, `.nav-open .nav-toggle` fuerza `background-color: transparent`, de modo que el botón vuelve a su color transparente aunque el puntero siga encima.
+- Al abrir el menú se alarga la **primera** línea (`.nav-open .nav-toggle-bars i:nth-child(1)`) con `width: var(--nav-toggle-line-end)` (`calc(var(--nav-panel-width) - var(--nav-toggle-line-origin) - 10px)`) desde el origen hasta quedar a `10px` del borde derecho del panel. En el CSS manual vigente la declaración de color `background: var(--scarlet)` de `.nav-open .nav-toggle-bars i` está comentada, por lo que las barras conservan su color base al abrir.
+- Al pasar el mouse **solo con el menú cerrado** (`body:not(.nav-open) .nav-toggle:hover`) se aplica `border: 1px solid var(--scarlet)`. Con el menú desplegado, `.nav-open .nav-toggle` (y `:hover`/`:focus-visible`) fuerza `background-color: transparent`, de modo que el botón vuelve a su fondo transparente aunque el puntero siga encima.
 - El aviso periódico de navegación se ha eliminado: ya no hay ningún punto ni animación que recorra el contorno del botón.
 - El color y la sombra son **compartidos** entre el texto `UXM` y las tres barras del botón. Se centralizan en la variable `--nav-uxm-shadow`, con un valor contextual: `0 1px 3px rgba(8, 47, 58, .65)` por defecto y `0 1px 3px rgba(8, 47, 58, .9)` en la portada, declarada en `.home-topbar`. El texto `UXM` la aplica como `text-shadow` y las barras como `box-shadow`.
 - El efecto se aplica **en todo el sitio**: la regla vive en la hoja compartida `css/style.css`, de modo que la portada y las subpáginas muestran el mismo comportamiento. No debe duplicarse en hojas por página.
@@ -296,8 +318,9 @@ Reglas:
 - El primer enlace es la portada y usa la clave `navHome`; la ruta relativa se calcula con `basePath()` y conserva `?lang=`. En `index.html` se marca como página activa.
 - Los `.nav-item` y sus enlaces ocupan todo el ancho disponible, sin borde ni aspecto de botón. En `hover` y `focus-visible` se rellenan progresivamente de rojo escarlata desde la izquierda, con texto blanco.
 - La página activa se marca con `.active`, `aria-current="page"` y un punto azul. Los enlaces del menú lateral usan `border-radius: 1px` (ajuste manual del usuario) y no redefinen el radio en el estado activo.
-- Los enlaces se generan con `?lang=` para conservar el idioma y apuntan a `index.html`, `actividades-diarias.html`, `estrategia.html`, `hero-upgrade.html`, `reino.html`, `normas-uxm.html`, `video-tutoriales.html` y `contacto.html`.
-- La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los doce idiomas. El archivo `estrategia.html` y la clave `pageStrategyTitle` no cambian.
+- Los enlaces se generan con `?lang=` para conservar el idioma. El primero es `index.html` y después se generan en el orden exacto de `PAGES` en `js/app.js`: `rules.html`, `daily-activities.html`, `alliance.html`, `strategy.html`, `hero-upgrade.html`, `tutorials.html`, `kingdom.html`, `contact.html` y, al final, `chronometer.html`. `PAGES` se corresponde con `currentFile()`, por lo que el slug es el que activa `.active` y carga título e introducción localizados.
+- La entrada de Chronometer se registra como `{ file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }`: `navChronometer` está en `js/i18n.js` («Chronometer» en español) y `pageChronometerTitle`/`pageChronometerLead` en `js/i18n/chronometer/i18n.js`, de modo que `app.js` aplica la inicial escarlata de `#heroTitle`, `#pageLead` y `document.title`.
+- La entrada de la Biblioteca Estratégica se muestra con el rótulo «Biblioteca Estratégica» en lugar de «Estrategia»: la clave `navStrategy` de `js/i18n.js` contiene ese texto en los doce idiomas. La entrada apunta a `strategy.html` y conserva `pageStrategyTitle` para el título de la página.
 - La entrada HERO UPGRADE se muestra con el rótulo traducido de la clave `navHeroUpgrade` («Mejora de Héroe» en español) y apunta a `hero-upgrade.html`.
 
 ## Secciones generales
@@ -365,7 +388,7 @@ Reglas:
 
 #### Tarjetas de video tutorial
 
-- La subpágina `pages/video-tutoriales.html` muestra sus videos en tarjetas `<div class="card-video">`, agrupadas en `<div class="tutorials-content">`.
+- La subpágina `pages/tutorials.html` muestra sus videos en tarjetas `<div class="card-video">`, agrupadas en `<div class="tutorials-content">`.
 - Cada tarjeta declara el video en `data-youtube-id="<ID de YouTube>"` y contiene:
   - `<div class="card-video-media">` con la miniatura `<img class="card-video-thumb">` y los controles.
   - `<button class="card-video-play">` para reproducir y `<button class="card-video-sound">` para activar el audio.
@@ -376,7 +399,7 @@ Reglas:
 - `.card-video-media` usa `aspect-ratio: 16 / 9` y oculta el contenido con `overflow: hidden`; el iframe del reproductor se posiciona de forma absoluta sobre él.
 - `.text-video-learning` es el texto descriptivo de la tarjeta, con `padding: 12px 14px 14px` y alineación izquierda.
 - El contenido se carga bajo demanda: la miniatura se muestra siempre con `loading="lazy"` y el iframe del reproductor se crea únicamente cuando el visitante interactúa con la tarjeta. Así no se cargan los 10 reproductores a la vez.
-- La lógica vive en `js/video-cards.js`, que se carga después de `js/app.js`. El script carga la API de YouTube (`https://www.youtube.com/iframe_api`) de forma diferida y solo una vez.
+- La lógica vive en `js/tutorials.js`, que se carga después de `js/app.js`. El script carga la API de YouTube (`https://www.youtube.com/iframe_api`) de forma diferida y solo una vez.
 - Comportamiento de reproducción:
   - Al pasar el mouse se crea el reproductor y se reproduce **silenciado** (`autoplay=1`, `mute=1`).
   - Al hacer clic en el control de sonido se habilita el audio (`unMute` y `setVolume(100)`) y se reproduce.
@@ -388,7 +411,7 @@ Reglas:
 
 ### Contenido común de las secciones
 
-- Los bloques comunes son `<section class="block-content-info">` y `<section class="block-content-featured">`. Ambos usan `margin: 40px auto`, `padding: 0 10%` y alineación izquierda por defecto.
+- Los bloques comunes son `<section class="block-content-info">` y `<section class="block-content-featured">`. Ambos usan `margin: var(--section-space) auto`, `padding: 0 var(--content-gutter)` y `text-align: left` por defecto.
 - `.center-content` centra visualmente el contenido y el subtítulo. Sin esa clase, `.subtitle-info` permanece alineado a la izquierda.
 - `.block-content-featured` usa fondo `#d3d3d3` y texto `#ccc` como contraste frente al bloque informativo.
 - Los subtítulos son `<h2 class="subtitle-info">` y usan Cinzel, texto `var(--concrete)`, sombra gris y primera letra escarlata mediante `.info-initial`. En la subpágina de tutoriales son `<h3 class="subtitle-info banner-divider">` por decisión manual del usuario.
@@ -397,10 +420,10 @@ Reglas:
 - `.message-welcome p` y `.message-war-cry p` eliminan el margen superior e inferior y usan `line-height: 1.7`. La arenga usa `white-space: pre-line` para conservar sus saltos de línea.
 - `.block-buttons` distribuye sus tres enlaces con `gap: 10%`:
   - YouTube: borde y texto `var(--scarlet)`, icono SVG y relleno animado; abre en pestaña nueva con `rel="noopener noreferrer"`.
-  - Normas UXM: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/normas-uxm.html` con `?lang=`. Nunca usar `127.0.0.1`.
-  - Actividades Diarias: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/actividades-diarias.html` con `?lang=`. Su etiqueta usa la clave i18n `navDaily`, traducida en los doce idiomas.
-- `.component-buttons` genera tres enlaces `btn-outline btn-info-rules` hacia `#learningPriority`, `#tips` y `#events` de `pages/video-tutoriales.html`, conservando `?lang=`.
-- `.ha-author` se muestra en cursiva, color `#7c7c7c`, alineado a la derecha y con `padding-bottom: 2px`. Su pseudoelemento `::after` dibuja el subrayado gris.
+  - Normas UXM: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/rules.html` con `?lang=`. Nunca usar `127.0.0.1`.
+  - Actividades Diarias: borde y texto `var(--primary-btn)`, relleno animado del mismo color y ruta relativa `pages/daily-activities.html` con `?lang=`. Su etiqueta usa la clave i18n `navDaily`, traducida en los doce idiomas.
+- `.component-buttons` genera tres enlaces `btn-outline btn-info-rules` hacia `#learningPriority`, `#tips` y `#events` de `pages/tutorials.html`, conservando `?lang=`.
+- `.ha-author` se muestra en cursiva (`font-style: italic`), color `#888`, alineado a la derecha (`text-align: right`), con `position: relative`, `width: fit-content`, `margin: 15px 0 0 auto` y `padding: 0 0 2px 5%`. Su pseudoelemento `.ha-author::after` se posiciona en absoluto (`right: 0`, `top: 30%`, `left: 0`) y muestra el texto decorativo `..........` en lugar de un `border-bottom`.
 - `.line-divider-scarlet` dibuja una línea `3px` de rojo escarlata, `width: 100%`, centrada y con `margin: 24px auto 0`.
 - `.banner-divider` convierte los subtítulos de la subpágina de tutoriales en banners con fondo `#ccc` y texto `#3d3d3d`, manteniendo la inicial escarlata.
 - `.banner-subpage` comparte el mismo estilo que `.banner-divider` (fondo `#ccc`, texto `#3d3d3d`, `padding: 12px 16px`, centrado, sin sombra e inicial escarlata) y se usa en los encabezados de sección de la subpágina de actividades diarias.
@@ -414,36 +437,36 @@ Reglas:
 - La sección de estrategia de `index.html` reserva `<div class="block-bookmarks" id="strategyBookmarks"></div>`. El nombre de la clase `block-bookmarks` sigue la convención `kebab-case` en inglés; la errata anterior (`block-booksmarks`) quedó corregida.
 - `js/app.js` genera su contenido con `buildStrategyBookmarks()`, que solo actúa si existe `#strategyBookmarks`.
 - El bloque contiene dos partes:
-  1. Un botón general con las clases `btn-outline btn-info-rules`, idénticas en estilo y animación a los botones de `#infoButtons`. Enlaza a `pages/estrategia.html` conservando `?lang=` y usa la traducción `navStrategy`.
-  2. Una lista minimalista `.search-engine-topics-list` con un enlace `.search-engine-topic` por **grupo** de la biblioteca, con el mismo tratamiento visual que los temas de acceso rápido de `pages/estrategia.html`.
-- La portada carga `css/estrategia.css` para reutilizar las reglas de `.search-engine-topics-list` y `.search-engine-topic` sin duplicarlas. `css/style.css` añade solo la disposición de `.block-bookmarks`: columna, centrado y separación de `18px`.
+  1. Un botón general con las clases `btn-outline btn-info-rules`, idénticas en estilo y animación a los botones de `#infoButtons`. Enlaza a `pages/strategy.html` conservando `?lang=` y usa la traducción `navStrategy`.
+  2. Una lista minimalista `.search-engine-topics-list` con un enlace `.search-engine-topic` por **grupo** de la biblioteca, con el mismo tratamiento visual que los temas de acceso rápido de `pages/strategy.html`.
+- La portada carga `css/strategy.css` para reutilizar las reglas de `.search-engine-topics-list` y `.search-engine-topic` sin duplicarlas. `css/style.css` añade solo la disposición de `.block-bookmarks`: columna, centrado y separación de `18px`.
 - La lista de grupos se obtiene en tiempo de ejecución:
   - Se carga `db/library/index.json` y luego **solo los manifiestos de grupo**, nunca los temas individuales. La subpágina de estrategia es la que descarga los temas.
   - Se ordenan por `order` y, a igualdad, por título localizado.
   - El texto de cada grupo es su `title` en el idioma activo, con `en` y `es` como respaldo, igual que en la biblioteca.
   - No hay grupos, títulos ni cantidades escritos en el código: para añadir un grupo basta crear su JSON y registrarlo en `db/library/index.json`.
-- Cada enlace de grupo apunta a `pages/estrategia.html?group=<id>&lang=<idioma>`. El identificador viaja codificado con `encodeURIComponent`.
+- Cada enlace de grupo apunta a `pages/strategy.html?group=<id>&lang=<idioma>`. El identificador viaja codificado con `encodeURIComponent`.
 - Si la biblioteca no carga, el botón general permanece disponible y la lista queda vacía. Si un solo grupo falla, los demás se muestran con normalidad.
-- La subpágina `pages/estrategia.html` admite el parámetro `?group=`: tras renderizar el árbol, `expandGroupFromUrl()` despliega únicamente el grupo indicado, sin seleccionar un tema ni ejecutar una búsqueda. Un identificador desconocido se ignora y el árbol mantiene su estado inicial contraído.
+- La subpágina `pages/strategy.html` admite el parámetro `?group=`: tras renderizar el árbol, `expandGroupFromUrl()` despliega únicamente el grupo indicado, sin seleccionar un tema ni ejecutar una búsqueda. Un identificador desconocido se ignora y el árbol mantiene su estado inicial contraído.
 - El parámetro `?group=` es complementario de `?lang=`: ambos conviven en la misma URL.
 
 ### Script único de Actividades Diarias
 
-- La subpágina `pages/actividades-diarias.html` carga el núcleo `js/i18n.js`, el archivo `js/i18n/actividades-diarias/i18n.js`, `js/app.js` y un **único script propio**: `js/activities-daily.js`, al final de `<body>`.
+- La subpágina `pages/daily-activities.html` carga el núcleo `js/i18n.js`, el archivo `js/i18n/daily-activities/i18n.js`, `js/app.js` y un **único script propio**: `js/daily-activities.js`, al final de `<body>`.
 - Este script sustituye a los anteriores `js/battle-survival-schedule.js` y `js/alliance-duel-schedule.js`, que fueron eliminados.
 - Su estructura interna es:
   1. **Datos fuente de verdad**: `ACTIVITIES`, `CALENDAR`, `ACTIVITY_CODE`, `EVENT_CODE`, `PHASES` y `DAILY`, declaradas una sola vez cada una y con los horarios en UTC-2.
   2. **Utilidades compartidas**: resolución del idioma, `pad`, `appendCell`, `tzLabel`, `tzName`, `renderTzInfo` y las constantes de desplazamiento horario, días de la semana y `ALERT_WINDOW_SEC` (ventana de aviso de la próxima actividad, `3600 s`).
   3. **Inicializadores independientes**: `initBattleSurvival()` y `initAllianceDuel()`. Cada uno comprueba sus elementos antes de actuar y devuelve su función de actualización o `null`.
 - Los dos cronogramas comparten **un único `setInterval`** de `1 s` que invoca las actualizaciones disponibles.
-- Los estilos de ambos cronogramas viven en `css/activities-daily.css`, que se carga después de `css/style.css`. El script ya no crea ni inyecta elementos `<style>`.
+- Los estilos de ambos cronogramas viven en `css/daily-activities.css`, que se carga después de `css/style.css`. El script ya no crea ni inyecta elementos `<style>`.
 - El script no usa `fetch` ni carga archivos JSON: los datos son literales dentro del propio archivo.
 - El script no modifica `document.title` ni `document.documentElement.lang`: la página anfitriona conserva su título y su idioma.
 - El idioma se toma de `<html data-lang>`, que fija `js/app.js`, con inglés como respaldo.
 
 ### Datos de actividades (fuente de verdad)
 
-- La fuente de verdad de los datos son las variables de `js/activities-daily.js`:
+- La fuente de verdad de los datos son las variables de `js/daily-activities.js`:
 
 | Variable | Registros | Contenido |
 |---|---|---|
@@ -455,7 +478,7 @@ Reglas:
 | `DAILY` | 7 | Programación diaria del Duelo de Alianzas agrupada por día (`noday`, `day`, `phase`, `events`) |
 
 - Los archivos `db/*.json` son **obsoletos**: se conservan como histórico, no los carga el sitio y no deben editarse ni usarse como referencia.
-- Excepciones activas: `db/library/` sí lo carga `js/strategy-library.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/reino.js` y es la fuente de verdad de la clasificación de Guerra de Reinos; `db/research/`, `db/buildings/` y `db/player/research.json` sí los carga `js/hero-upgrade.js` y son la fuente de verdad de la Ruta Investigación de HERO UPGRADE.
+- Excepciones activas: `db/library/` sí lo carga `js/strategy.js` y es la fuente de verdad de los temas de la Biblioteca Estratégica; `db/kvk/` sí lo carga `js/kingdom.js` y es la fuente de verdad de la clasificación de Guerra de Reinos; `db/research/`, `db/buildings/` y `db/player/research.json` sí los carga `js/hero-upgrade.js` y son la fuente de verdad de la Ruta Investigación de HERO UPGRADE.
 - La estructura `src/` también es obsoleta y no se enlaza.
 - Al modificar datos deben respetarse las referencias: todo `CALENDAR.codebs` existe en `ACTIVITIES`, todo `ACTIVITY_CODE.codebs` vacío o existente en `ACTIVITIES`, todo `DAILY.code_task` en `ACTIVITY_CODE`, todo `DAILY.event` en `EVENT_CODE` y toda fase usada en `PHASES`.
 
@@ -466,42 +489,42 @@ Reglas:
 - El nombre abreviado de `day` en las filas aplanadas se deriva siempre de `noday` mediante `DAY_ABBR` (`Sun`, `Mon`, …); la propiedad `day` del bloque de día (`SUN`, `MON`, …, incluido `TUR` en jueves) es informativa y `flattenDaily()` no la lee. La función `flattenDaily()` convierte la estructura agrupada en las filas planas que consume el renderizado, y su resultado se guarda en `DAILY_ROWS`.
 - `DAILY_ROWS` es la lista de filas que usa el renderizador: cada fila lleva `noday`, `day`, `phase`, `event` y los campos de la tarea.
 - **Consecuencia práctica**: para mover, corregir o reordenar una actividad existente basta editar el bloque de su día. El día, la fase y el nombre abreviado se ajustan solos.
-- Para **añadir una actividad nueva** hay que registrar además su ficha en `ACTIVITY_CODE` (icono y puntos) y sus textos en `js/i18n/actividades-diarias/i18n.js`. Esa separación es intencionada: el catálogo evita repetir icono y puntos cada vez que la actividad aparece en la semana.
+- Para **añadir una actividad nueva** hay que registrar además su ficha en `ACTIVITY_CODE` (icono y puntos) y sus textos en `js/i18n/daily-activities/i18n.js`. Esa separación es intencionada: el catálogo evita repetir icono y puntos cada vez que la actividad aparece en la semana.
 - `ACTIVITIES` y `CALENDAR` pertenecen al cronograma de Battle Survival y **no se tocan** al programar una actividad del Duelo de Alianzas. `EVENT_CODE` solo aporta el orden de los grupos de eventos y tampoco se modifica.
 
 #### Iconos de las actividades
 
 - El valor `ACTIVITY_CODE.icon` puede declarar su propia extensión (`.png` o `.webp`) u omitirla, en cuyo caso se resuelve con la extensión por defecto `.png`.
-- La resolución vive en `iconPath()` de `js/activities-daily.js`, con `ICON_EXTENSIONS = [".png", ".webp"]` e `ICON_DEFAULT_EXT = ".png"`.
+- La resolución vive en `iconPath()` de `js/daily-activities.js`, con `ICON_EXTENSIONS = [".png", ".webp"]` e `ICON_DEFAULT_EXT = ".png"`.
 - Los iconos que solo existen en WebP declaran la extensión de forma explícita, por ejemplo `shard-weapon.webp` y `shard-awakening.webp`. Así se evita una petición fallida antes de mostrar la imagen correcta.
 - La columna de imagen mantiene la clase `ad-task-icon`, el atributo `data-code` y el ocultado de la imagen cuando el archivo no existe.
 - Al añadir o modificar una entrada de `ACTIVITY_CODE`, `PHASES` o `EVENT_CODE` deben añadirse también sus traducciones en los 12 idiomas: una entrada sin traducir cae al inglés y, en el último caso, al texto canónico en español. Cada `code` de `ACTIVITY_CODE` debe estar en `adActivities` con `objective` y `resource`, cada fase normalizada en `adPhases` y cada `event` en `adEvents`.
-- La fuente de verdad de los textos de actividades es `texts.es.adActivities` de `js/i18n/actividades-diarias/i18n.js`. `ACTIVITY_CODE` conserva únicamente los datos estructurales (`group`, `icon`, `point` y `codebs`) y no duplica `objective` ni `resource`. Cuando el usuario modifique `texts.es`, sus valores prevalecen y se traducen a los otros once idiomas sin sobrescribir el español.
+- La fuente de verdad de los textos de actividades es `texts.es.adActivities` de `js/i18n/daily-activities/i18n.js`. `ACTIVITY_CODE` conserva únicamente los datos estructurales (`group`, `icon`, `point` y `codebs`) y no duplica `objective` ni `resource`. Cuando el usuario modifique `texts.es`, sus valores prevalecen y se traducen a los otros once idiomas sin sobrescribir el español.
 - Los horarios `DAILY.server_time` y las duraciones `DAILY.server_duration` se expresan en UTC-2 y en formato `hh:mm:ss`. Toda fila con `server_time` debe declarar también `server_duration`. Las duraciones se validan con el mismo reloj (`hh:mm:ss`, hasta `23:59:59`), por lo que una duración de 24 h se expresa con `server_time` y un final de día distinto.
 
 ### Cronograma de Batalla de Supervivencia
 
 - La subpágina de actividades diarias incluye el calendario de Batalla de Supervivencia dentro de `<div class="battle-content">`, en la sección `#textBS`.
-- La lógica vive en `initBattleSurvival()` de `js/activities-daily.js`.
-- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `bsHeaders` (cinco encabezados), `bsPast`, `bsCurrent` y `bsNext`, presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
+- La lógica vive en `initBattleSurvival()` de `js/daily-activities.js`.
+- Las traducciones del calendario viven exclusivamente en `js/i18n/daily-activities/i18n.js`: `bsHeaders` (cinco encabezados), `bsPast`, `bsCurrent` y `bsNext`, presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
 - Los nombres de los eventos de la columna Evento se traducen con la clave `bsEvents`, indexada por `codebs` (`BUILD`, `HEROE`, `RAVEN`, `SOLDIER`, `TECH`, `STANDBY`) y presente en los 12 idiomas. El valor inglés de `ACTIVITIES.event` queda como respaldo.
 - Los resaltados de la tabla no dependen del texto traducido: `bs-hl-track` se aplica a `RAVEN` y `HEROE`. `bs-hl-special` se aplica al código `SOLDIER` en las filas futuras y, además, al contador de la próxima actividad, para que el aviso de proximidad sea aplicable con independencia del evento.
 - La tabla conserva el comportamiento responsivo original: `.bs-schedule` usa `min-width: 640px` y `max-width: 900px`, y `.bs-wrap` aplica `overflow-x: auto` para el desplazamiento horizontal en pantallas pequeñas. La tabla no se estira al ancho de la página.
-- Las dos tablas de los cronogramas (`.bs-schedule` y `.ad-schedule`) usan la fuente **JetBrainsMono Thin** (`font-style: thin`, `font-weight: 100`), declarada mediante `@font-face` en `css/activities-daily.css` con el archivo local `media/fonts/JetBrainsMono-Thin.woff2`. Las tablas usan cifras tabulares (`font-variant-numeric: tabular-nums`) y no dependen de la red. La declaración local de Inter se conserva disponible, pero las tablas ya no la utilizan. Las negritas existentes de encabezados, eventos y filas destacadas se conservan con sus pesos `700` y `normal` originales.
+- Las dos tablas de los cronogramas (`.bs-schedule` y `.ad-schedule`) usan la fuente **JetBrainsMono Thin** (`font-style: thin`, `font-weight: 100`), declarada mediante `@font-face` en `css/daily-activities.css` con el archivo local `media/fonts/JetBrainsMono-Thin.woff2`. Las tablas usan cifras tabulares (`font-variant-numeric: tabular-nums`) y no dependen de la red. La declaración local de Inter se conserva disponible, pero las tablas ya no la utilizan. Las negritas existentes de encabezados, eventos y filas destacadas se conservan con sus pesos `700` y `normal` originales.
 - El calendario actualiza los contadores con un ciclo de `1 s`.
 - El subtítulo propio `bs-subtitle` se eliminó: el encabezado de la sección es el que identifica el cronograma.
 
 ### Cronograma de Duelo de Alianzas
 
 - La subpágina de actividades diarias incluye el calendario de Duelo de Alianzas dentro de `<div class="duel-alliance-content">`, en la sección `#textAD`.
-- La lógica vive en `initAllianceDuel()` de `js/activities-daily.js`.
-- Las traducciones del calendario viven exclusivamente en `js/i18n/actividades-diarias/i18n.js`: `scheduleAllianceDuel` (encabezado de sección) y `adHeaders` (cinco encabezados de tabla), presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
-- Los textos de las actividades, las fases y los eventos también se localizan en `js/i18n/actividades-diarias/i18n.js`, mediante tres mapas por idioma:
+- La lógica vive en `initAllianceDuel()` de `js/daily-activities.js`.
+- Las traducciones del calendario viven exclusivamente en `js/i18n/daily-activities/i18n.js`: `scheduleAllianceDuel` (encabezado de sección) y `adHeaders` (cinco encabezados de tabla), presentes en los 12 idiomas. El calendario no mantiene una tabla de traducciones propia.
+- Los textos de las actividades, las fases y los eventos también se localizan en `js/i18n/daily-activities/i18n.js`, mediante tres mapas por idioma:
   - `adActivities`: indexado por el `code` de `ACTIVITY_CODE` (68 registros activos), con los campos `objective` y `resource`. El mapa i18n declara **69 entradas**: las 68 activas más `CHEESE7`, traducción preparada y pendiente de integrar en los datos.
   - `adPhases`: indexado por la fase normalizada (`P00`-`P06`).
   - `adEvents`: indexado por el `event` de `EVENT_CODE` (`DY`, `AD`, `KVK`, `ROY`, `BS`, `EQ`, `BEX`, `CUM`, `US`), más `CHE` («Trampa del Queso»), pendiente de integrar en los datos.
 - **El orden canónico de `adActivities` y `adEvents` lo define el bloque español** (`texts.es`), no `ACTIVITY_CODE`. Los doce idiomas deben declarar las mismas claves en el mismo orden que el español; las pruebas comparan contra el canon español y verifican que todos los `code` de `ACTIVITY_CODE` esten cubiertos.
-- La resolucion de cada texto sigue el orden **idioma activo → inglés → texto canónico en español**. `js/activities-daily.js` lo aplica con `activityText(code, field)`, `phaseText(phase)` y `eventLabel(r)`. El inglés se toma de `window.I18N.en` mediante la constante `T_EN` y el español canónico de `window.I18N.es` mediante `T_ES`.
+- La resolucion de cada texto sigue el orden **idioma activo → inglés → texto canónico en español**. `js/daily-activities.js` lo aplica con `activityText(code, field)`, `phaseText(phase)` y `eventLabel(r)`. El inglés se toma de `window.I18N.en` mediante la constante `T_EN` y el español canónico de `window.I18N.es` mediante `T_ES`.
 - Los códigos, `codebs`, `icon` y `point` **no se traducen**: son identificadores estables del juego. Los `resource` vacíos en el texto canónico en español permanecen vacíos en los 12 idiomas.
 - Las definiciones vigentes de las operaciones UR en `texts.es.adActivities` son: `CRVNUR` → `Envía 4 Caravanas [UR], 1 a la vez con el escuadrón mas fuerte` con recurso `Caravanas`; `OPENUR` → `Ejecuta 7 Operaciones Encubiertas [UR], mínimo 6 [UR], la séptima más difícil opcional [SSR]` con recurso `Operaciones Encubiertas`. Las traducciones de `adActivities` en los 12 idiomas se ajustan a esas definiciones, con el español como fuente. Las cifras `4`, `7`, `6` y las marcas `[UR]` y `[SSR]` se conservan en todas las traducciones.
 - Las últimas ediciones manuales de `texts.es.adActivities` también son la fuente de verdad para las siguientes actividades: `ANTX` → `Consume Antitoxinas x660, priorizar primer escuadrón UR`; `HERBS` → `Recolecta Hierbas x60 en Jardín de Hierbas [8H 1.1M], Prioridad Baja Lv.10` con recurso `Jardín de Hierbas`; `DYHERBS` → `Oportunidad, Inicia la Recolección de Hierbas Lv.10 [8H 1.1M]` con recurso `Jardín de Hierbas`; `GRAIN` → `Recolecta Grano x100 en Granja [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Granja`; `DYGRAIN` → `Oportunidad, Inicia la Recolección de Grano Lv.10 [6.5H 2.2M]` con recurso `Granja`; `WOOD` → `Recolecta Madera x100 en Aserradero [6.5H 2.2M], Prioridad Alta Lv.10` con recurso `Aserradero`; `DYWOOD` → `Oportunidad, Inicia la Recolección de Madera Lv.10 [6.5H 2.2M]` con recurso `Aserradero`; `SCRAMBLE` → objetivo `100K Puntos de Honor, Captura/Defiende una Granja en el lodo` y recurso `Granjas de la Ciudad Real`; `KWAR` → objetivo `1.5M Puntos de Honor, Derrota/Pierde/Cura Soldados` y recurso `Guerra de Reinos (KvK)`; `CUMULUS` → objetivo `150K Cristales Purificados en Evento, 30min duración` y recurso `Cúmulos de Cristal`. Las cifras, el identificador `KvK` y los recursos vacíos deben conservarse en las traducciones.
@@ -527,7 +550,7 @@ Reglas:
   4. `Recurso`, con la traducción de `resource`.
   5. `Evento`, con la traducción del evento.
 - **El dato de Puntos ya no ocupa una columna propia**: se integra al final del texto de la columna `Tarea` mediante un elemento `<span class="ad-task-point">`, posicionado en la esquina inferior de la celda.
-  - El valor se obtiene del dato estructural `ACTIVITY_CODE.point` mediante `formatPoint()` de `js/activities-daily.js`.
+  - El valor se obtiene del dato estructural `ACTIVITY_CODE.point` mediante `formatPoint()` de `js/daily-activities.js`.
   - Si la actividad no declara `point`, o el valor está vacío o no es numérico, **no se añade ningún elemento**.
   - Si el valor es numérico se muestra con un signo `+` literal, un decimal y el separador de miles `'`: `2.5` → `+2.5`, `145` → `+145.0`, `30000` → `+30'000.0`, `2812.5` → `+2'812.5`.
   - **El dato fuente almacena `point` sin separador de miles y sin signo**: el `'` y el `+` los agrega el render, no los datos. El separador se aplica solo a la parte entera, después de fijar el decimal.
@@ -634,10 +657,10 @@ Reglas:
 - Los indicadores de atención de `DAILY.flag` y `DAILY.ani` son independientes y se aplican a columnas distintas:
   - `flag` afecta **solo a la columna Tarea**: se renderiza como la clase `ad-task-flag-<indicador>` en la celda `.ad-objective`.
   - `ani` afecta **solo a la columna Contador**: se renderiza como la clase `ad-counter-ani-<indicador>` en la celda `.ad-time` y únicamente en la tabla del día actual.
-  - El estado del contador (`ad-state-countdown`, `ad-state-progress` o `ad-state-normal`) se aplica a **todas** las filas, con independencia de si declaran `flag` o `ani`. `js/activities-daily.js` lo actualiza en el temporizador compartido mediante `applyCounterState()`.
+  - El estado del contador (`ad-state-countdown`, `ad-state-progress` o `ad-state-normal`) se aplica a **todas** las filas, con independencia de si declaran `flag` o `ani`. `js/daily-activities.js` lo actualiza en el temporizador compartido mediante `applyCounterState()`.
   - Una tarea sin `flag` ni `ani` no recibe ninguna clase de indicador, pero sí su clase de estado.
 - La fuente de verdad declara los indicadores por letra en minúsculas (`flag`: `A`, `I`, `W`, `S`; `ani`: `A`, `I`, `S`). El CSS usa la misma nomenclatura en `ad-task-flag-<indicador>` y `ad-counter-ani-<indicador>`. La numeración histórica `ad-flag-1` a `ad-flag-5` quedó obsoleta y fue eliminada junto con sus `@keyframes`. El indicador `X` se retiró: las actividades `OFF...` ya no lo usan y se distinguen por la clase de fila `ad-off-task`.
-- Los estilos de los indicadores viven en `css/activities-daily.css`:
+- Los estilos de los indicadores viven en `css/daily-activities.css`:
   - Columna Tarea (`flag`): `A` usa fondo `#8a000030` y texto `#7e0000`; `W` usa fondo `#ffee0030` y texto `#115a96`; `I` usa fondo `#80808030` y texto `#115a96`; `S` usa fondo `#006d0030` y texto `#015c01`. Todos llevan `border-radius: 4px`. Los fondos usan opacidad 30 (sufijo `30`) para que el texto de la tarea siga legible. El indicador `X` ya no existe.
   - Fila de actividad próxima (`ad-off-task`): fondo `#aaa` y texto `#fff` en las celdas Tarea, Recurso y Evento. No afecta al Contador ni al Icono.
   - Columna Contador (`ani`): `A` en cuenta atrás alterna `#ffee00` y `#ffee002f` con texto `#9b0000`; `A` en progreso usa fondo `#8a0000` → `#ff0000` con texto `#fffb00`; `I` usa base `#00578a` con texto `#fff` y, en progreso, alterna el fondo con `#00aeff`; `S` en progreso usa negrita y un texto verde `#00b100` ↔ `#333` intermitente.
@@ -662,7 +685,7 @@ Reglas:
 
 ### Redacciones manuales de `FALCON` y `DYFALCON`
 
-- La clave `FAQS` se renombró a `FALCON` en `ACTIVITY_CODE` y en los once idiomas de `js/i18n/actividades-diarias/i18n.js`.
+- La clave `FAQS` se renombró a `FALCON` en `ACTIVITY_CODE` y en los once idiomas de `js/i18n/daily-activities/i18n.js`.
 - Las redacciones manuales del español en `texts.es.adActivities` son la fuente de verdad y prevalecen sobre cualquier traducción previa:
   - `FALCON` → objetivo «Completa TODAS las Misiones del Halcón, 10 ó 11 cada 6 Horas», recurso «Torre del Halcón».
   - `DYFALCON` → objetivo «Inicia Misiones Halcón, mantiene en espera 35 ó 40, guardar para completar siguiente reinicio», recurso «Torre del Halcón».
@@ -704,11 +727,11 @@ Reglas:
 
 ### Estructura de la página
 
-- La subpágina `pages/reino.html` sigue el formato de Actividades Diarias: misma cabecera, menú lateral, portada de subpágina con inicial escarlata `R`, footer, selector de idiomas y Bootstrap por CDN.
-- Carga `../css/style.css` y después `../css/reino.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/reino/i18n.js`, `../js/app.js`, `../js/reino.js` y el módulo `../js/reino-castle.js`.
+- La subpágina `pages/kingdom.html` sigue el formato de Actividades Diarias: misma cabecera, menú lateral, portada de subpágina con inicial escarlata `R`, footer, selector de idiomas y Bootstrap por CDN.
+- Carga `../css/style.css` y después `../css/kingdom.css`. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/kingdom/i18n.js`, `../js/app.js`, `../js/kingdom.js` y el módulo `../js/kingdom-castle.js`.
 - Usa el tema `subpage-kingdom`, asociado al fondo `media/subpages/reino.svg` declarado en `css/style.css`.
-- El menú la registra en `js/app.js` como `{ file: "reino.html", key: "navKingdom", titleKey: "pageKingdomTitle" }`, detrás de Actividades Diarias. La clave `navKingdom` existe en los doce idiomas de `js/i18n.js`.
-- El título y la introducción de la página viven en `js/i18n/reino/i18n.js` con las claves `pageKingdomTitle` y `pageKingdomLead`, presentes en los doce idiomas.
+- El menú la registra en `js/app.js` como `{ file: "kingdom.html", key: "navKingdom", titleKey: "pageKingdomTitle" }`, entre `tutorials.html` y `contact.html` dentro de `PAGES`. La clave `navKingdom` existe en los doce idiomas de `js/i18n.js`.
+- El título y la introducción de la página viven en `js/i18n/kingdom/i18n.js` con las claves `pageKingdomTitle` y `pageKingdomLead`, presentes en los doce idiomas.
 
 ### Secciones
 
@@ -720,20 +743,21 @@ Reglas:
 
 ### Datos
 
-- Los datos del Reino viven en el objeto `KINGDOM` de `js/reino.js`:
+- Los datos del Reino viven en el objeto `KINGDOM` de `js/kingdom.js`:
   - `plans`: lista de objetos con `title`, `summary` y `steps`.
-- Los valores de Reino, Alianza y Coalición son literales en `pages/reino.html`, dentro de las tarjetas de **Información del Reino**: no se duplican en JavaScript.
-- Mientras una lista esté vacía, se muestra el estado «Información pendiente» (`kingdomPending`) en lugar de datos inventados. No se publican planes que no hayan sido confirmados por el usuario.
+- Los valores de Reino, Alianza y Coalición son literales en `pages/kingdom.html`, dentro de las tarjetas de **Información del Reino**: no se duplican en JavaScript.
+- Mientras `KINGDOM.plans` esté vacía se muestra el párrafo `#kingdomPlansEmpty` con la clave i18n `kingdomPlansEmpty` («Todavía no hay planes de batalla cargados.») en lugar de datos inventados. No se publican planes que no hayan sido confirmados por el usuario.
 - Al cargar contenido nuevo en `KINGDOM` no se modifica el HTML: basta con editar el objeto del script.
 
 ### Clasificación personal de Guerra de Reinos
 
 - La sección **Guerra de Reinos** muestra la clasificación personal de cada evento de KvK y vive en `db/kvk/`, una excepción activa al carácter histórico del resto de `db/`.
 - **Formato de los archivos**: `db/kvk/kvk-<reino>-<yymmdd>.json`. El `<reino>` es el reino contrincante (el nuestro es `277`) y `<yymmdd>` es la fecha del evento en forma corta. El ejemplo vigente es `kvk-283-261128.json`, que corresponde al evento del `2026-11-28` contra el reino `283`.
-- **Estructura del JSON**: el archivo es una lista de eventos. Cada evento declara `opponents` (reino contrincante), `event_date` (fecha `aaaa-mm-dd`) y `ranking` (lista de registros). Cada registro usa las claves del juego: `Clasificación`, `Player`, `Puntos`, `Alianza` y `Reino`. **Estas claves no se renombran**: son la fuente de verdad y `js/reino.js` las traduce a propiedades inglesas al leerlas.
+- **Estructura del JSON**: el archivo es una lista de eventos. Cada evento declara `opponents` (reino contrincante), `event_date` (fecha `aaaa-mm-dd`) y `ranking` (lista de registros). Cada registro usa las claves del juego: `Clasificación`, `Player`, `Puntos`, `Alianza` y `Reino`. **Estas claves no se renombran**: son la fuente de verdad y `js/kingdom.js` las traduce a propiedades inglesas al leerlas.
 - **El nombre del jugador se guarda limpio**: la propiedad `Player` no incluye el prefijo `[ALIANZA]` ni el sufijo `#REINO`, porque ambos datos ya están en `Alianza` y `Reino`. Solo se aplica `trim()` para quitar los espacios de los extremos; los espacios internos de un nombre compuesto se conservan. No se admite la clave antigua `Doctor`: un archivo que la use se considera con el esquema anterior.
 - **Índice**: `db/kvk/index.json` enumera los archivos disponibles con la misma forma que `db/library/index.json` (`{ "files": [...] }`). El sitio es estático y no puede enumerar una carpeta en tiempo de ejecución, así que **cada evento nuevo se registra en el índice**.
-- **Carga**: `js/reino.js` descarga el índice, valida el nombre de cada archivo con el patrón `kvk-(\d+)-(\d{6}).json` y los ordena por fecha descendente. Solo se descarga el JSON del evento seleccionado.
+- **Archivos auxiliares fuera del índice**: `db/kvk/kvk-283-might-261128.json` conserva un registro histórico de pérdidas de poder por alianza (esquema `opponent` + `might` con `initials`/`losses`) que **no** es el esquema de clasificación personal. No está listado en `db/kvk/index.json` y la página no lo carga; solo deben figurar en `index.json` archivos con el esquema `opponents`/`event_date`/`ranking` que lee `js/kingdom.js`.
+- **Carga**: `js/kingdom.js` descarga el índice, valida el nombre de cada archivo con el patrón `kvk-(\d+)-(\d{6}).json` y los ordena por fecha descendente. Solo se descarga el JSON del evento seleccionado.
 - **Selector de evento**: la etiqueta de cada opción es la fecha corta y el reino rival, con el formato `261128 #283`. Se selecciona por defecto el evento más reciente.
 - **Selector de reino** (`kingdomWarKingdomFilter`): filtra los registros del evento antes de cualquier agrupación, con tres opciones:
   - `Ambos` (`both`): los dos reinos del evento.
@@ -749,13 +773,13 @@ Reglas:
 - Al cambiar de evento se restablece el filtro a `Ambos` y se desactiva la agrupación, de modo que se muestran todos los registros del nuevo evento.
 - La tabla se pinta siempre con `textContent`: los datos del evento nunca se inyectan como HTML.
 - Estados previstos: `kingdomWarLoading` durante la carga, `kingdomWarEmpty` cuando no hay clasificaciones y `kingdomWarError` cuando el evento no se puede leer.
-- Los textos viven en `js/i18n/reino/i18n.js` en los doce idiomas: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupAlliance`, `kingdomWarKingdomFilterLabel`, `kingdomWarFilterBoth`, `kingdomWarFilterOpponent`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
+- Los textos viven en `js/i18n/kingdom/i18n.js` en los doce idiomas: `kingdomWarTitle`, `kingdomWarMessage`, `kingdomWarEventLabel`, `kingdomWarGroupAlliance`, `kingdomWarKingdomFilterLabel`, `kingdomWarFilterBoth`, `kingdomWarFilterOpponent`, `kingdomWarRank`, `kingdomWarPlayer`, `kingdomWarPoints`, `kingdomWarAlliance`, `kingdomWarKingdom`, `kingdomWarSummary`, `kingdomWarLoading`, `kingdomWarEmpty` y `kingdomWarError`.
 - La subpágina sí usa `fetch`, pero solo contra archivos locales del mismo sitio (el índice y el evento seleccionado), sin API externa ni CORS de terceros. El resto de la página sigue siendo estática.
 
 ### Plano 3D de la Ciudad Real
 
 - La subpágina Reino incluye un visor 3D interactivo dentro de la sección **Planes de Batalla**, montado en el contenedor `<div class="kingdom-render" id="kingdomRender">`. El bloque de controles y la descripción viven en `.kingdom-render-bar`, fuera del lienzo.
-- El visor lo construye `js/reino-castle.js`, un módulo ES independiente de `js/reino.js`. No usa `fetch` ni carga JSON: los datos son literales dentro del propio archivo.
+- El visor lo construye `js/kingdom-castle.js`, un módulo ES independiente de `js/kingdom.js`. No usa `fetch` ni carga JSON: los datos son literales dentro del propio archivo.
 - Dependencias externas por CDN, sin npm ni proceso de compilación:
   - `three` → `https://cdn.jsdelivr.net/npm/three@<versión>/build/three.module.js`.
   - `three/addons/` → `https://cdn.jsdelivr.net/npm/three@<versión>/examples/jsm/`.
@@ -775,7 +799,7 @@ Reglas:
   - La Torre Norte ocupa por tanto la esquina noreste del cuadrado.
 - Los santuarios (ciudades adicionales) se declaran en la constante `SANCTUARIES` con `id`, `nameKey`, `variant` (`blue` o `white`), `level`, `x` y `z`. Para anadir, quitar o reubicar uno basta con editar esa lista: el renderizado es genérico. Las variantes se modelan como formas angulares escalonadas, inspiradas en los iconos `media/draft/sanc-blue.png` y `media/draft/sanc-white.png`, que son solo referencia visual y no se cargan en la página.
 - Las referencias `media/draft/royal-city.png`, `media/draft/sanc-blue.png` y `media/draft/sanc-white.png` son material de diseño: el plano se genera con geometría de Three.js, no con imágenes planas.
-- Etiquetas: `CSS2DObject` para la Ciudad Real, las cuatro torres y cada santuario, más los ejes cardinales N, S, E y O. Los textos vienen de `js/i18n/reino/i18n.js` en los doce idiomas: `kingdomCastleName`, `kingdomTowerWest`, `kingdomTowerNorth`, `kingdomTowerEast`, `kingdomTowerSouth`, `kingdomSanctuaryBlue` y `kingdomSanctuaryWhite`.
+- Etiquetas: `CSS2DObject` para la Ciudad Real, las cuatro torres y cada santuario, más los ejes cardinales N, S, E y O. Los textos vienen de `js/i18n/kingdom/i18n.js` en los doce idiomas: `kingdomCastleName`, `kingdomTowerWest`, `kingdomTowerNorth`, `kingdomTowerEast`, `kingdomTowerSouth`, `kingdomSanctuaryBlue` y `kingdomSanctuaryWhite`.
 - Interacción: arrastrar para rotar, rueda o pinza para acercar y alejar, botón `kingdomRenderTop` para la vista superior y `kingdomRenderReset` para restablecer la perspectiva inicial. El renderizado es bajo demanda, se repinta con el evento `change` de los controles y no hay bucle de animación permanente.
 - **Orientación norte:** tanto la vista superior como la vista inicial conservan el norte hacia arriba. Cada vista fija su vector `camera.up`:
   - Vista superior: `up = (0, 0, -1)` y cámara en `(0, 74, 0.001)`, con el norte arriba y el este a la derecha.
@@ -1038,6 +1062,14 @@ Reglas:
 - La función devuelve únicamente datos públicos. No expone `uuid`, coordenadas `ll_x`/`ll_y`, avatar, `joined`, `rejoin_count`, la tabla `visitors` ni los historiales de `alliance_honor`.
 - CORS está disponible en la Data API de Supabase, pero **no es un control de autorización**. La Publishable Key tampoco evita el scraping: si en el futuro hace falta limitar el abuso de lecturas, la opción es una Edge Function o un proxy con rate limiting, nunca un secreto incrustado en JavaScript.
 - Queda pendiente una auditoría puntual del resto del esquema `public` (otras tablas y funciones heredadas) y del Security Advisor del panel: el script solo endurece las tablas que la Alianza usa.
+- La escritura de visitas en `public.visitors` se rige por `db/supabase/visitors-api.sql`:
+  - `public.visitors` mantiene **RLS activo** y `revoke all on table public.visitors from anon, authenticated`: nadie puede leer, insertar, actualizar ni borrar la tabla directamente por la Data API (`GET` o `POST` a `/rest/v1/visitors` deben seguir devolviendo `401` o `403`).
+  - La única vía de inserción pública es la RPC `public.register_uxm_visit(text,text,text,text,text,text,text)` (`returns void`, `security definer`, `set search_path = ''`, `set statement_timeout = '5s'`), creada bajo `uxm_rpc_owner` y con `EXECUTE` concedido **solo** a `anon` (revocado de `public` y `authenticated`).
+  - `uxm_rpc_owner` solo recibe `INSERT` sobre las columnas `(page_url, referrer, language, country, browser, device, os, path)` y la política `uxm_rpc_insert_visitors` (`for insert to uxm_rpc_owner with check (true)`). **No tiene `SELECT` sobre `visitors`**, por lo que la función no puede leer visitas existentes. `uuid` y `created_at` usan los defaults `gen_random_uuid()` y `now()` de la tabla.
+  - La RPC sanea en servidor (`btrim`, `left` con límite por columna, `nullif(..., '')` para guardar `NULL` en lugar de `""`) y solo acepta `path` que empiece por `/`; si no, retorna sin insertar y sin lanzar error.
+  - `country` se calcula **exclusivamente en servidor** desde la cabecera `cf-ipcountry` (inyectada por Cloudflare en el borde de Supabase y leída con `nullif(current_setting('request.headers', true), '')::jsonb`): debe cumplir `^[A-Za-z]{2}$` y se guarda en mayúsculas; si falta o no es válida queda `NULL`. El cliente nunca envía el país y la IP no se almacena en la tabla.
+  - Ambos scripts (`alliance-public-api.sql` y `visitors-api.sql`) son ortogonales e idempotentes: reaplicar uno no revoca la RPC del otro.
+  - Riesgo residual asumido: la Publishable Key es pública, por lo que un bot externo podría llamar a la RPC directamente e insertar filas (solo escritura de texto acotado; nunca lectura, borrado ni modificación). El límite de 1 fila/día en `localStorage` aplica a navegadores reales, no a clientes maliciosos.
 
 ### Aviso de la próxima actividad
 - El calendario de Batalla de Supervivencia avisa cuando la **próxima actividad** está por comenzar, sin añadir texto al contador.
@@ -1046,7 +1078,7 @@ Reglas:
 - El contador de esa fila recibe siempre `bs-hl-special` (`var counterSpecial = rel === 1 || (rel > 0 && slot.hlSpecial)`), de modo que el selector del aviso sea aplicable con independencia del evento. Las demás filas futuras conservan su resaltado anterior, ligado al código `SOLDIER`.
 - La marca se aplica sobre la **fila** mediante la clase `bs-imminent`, que `tick()` alterna en cada actualización con `classList.toggle()`. La clase desaparece en cuanto el contador sale de la ventana.
 - El aviso alcanza las tres primeras celdas de esa fila: `td.bs-counter` (Contador), `td.bs-status` (Estado) y `td.bs-event` (Evento). Las celdas `td.bs-activities` y `td.bs-server` quedan fuera del aviso y conservan su apariencia habitual.
-- El estilo vive en `css/activities-daily.css`: texto amarillo `#ffee00`, negrita y fondo que varía suavemente entre escarlata `var(--scarlet)` (`#ff2400`) y escarlata oscuro `#8f1200` mediante la animación `uxm-bs-counter-alert` de `1.8s`. Las tres celdas comparten una única regla, de modo que la animación va sincronizada. El selector usa la clase de la fila (`.bs-schedule tbody tr.bs-next.bs-row-third.bs-imminent > td.…`) y su especificidad supera a las de `.bs-row-third` y `.bs-hl-special`.
+- El estilo vive en `css/daily-activities.css`: texto amarillo `#ffee00`, negrita y fondo que varía suavemente entre escarlata `var(--scarlet)` (`#ff2400`) y escarlata oscuro `#8f1200` mediante la animación `uxm-bs-counter-alert` de `1.8s`. Las tres celdas comparten una única regla, de modo que la animación va sincronizada. El selector usa la clase de la fila (`.bs-schedule tbody tr.bs-next.bs-row-third.bs-imminent > td.…`) y su especificidad supera a las de `.bs-row-third` y `.bs-hl-special`.
 - El aviso no modifica el texto del contador: solo su apariencia. Con `prefers-reduced-motion: reduce` la animación se desactiva y se mantiene el fondo escarlata con el texto amarillo.
 
 ### Encabezados de sección traducidos
@@ -1080,28 +1112,28 @@ Reglas:
 
 - Los elementos que necesitan un texto accesible en un atributo declaran `data-i18n-title="<clave>"`.
 - `js/app.js` los aplica con `applyTitles()`, que escribe el atributo `title` del nodo.
-- Se usa en el `iframe` del formulario de contacto con la clave `contactFormFrameTitle`, presente en los 12 idiomas.
+- Se usa en el botón de limpiar búsqueda `#searchEngineClear` de `pages/strategy.html` con la clave `searchEngineClear`, presente en los 12 idiomas.
 
 ### Subpágina de Normas UXM
 
-- La subpágina `pages/normas-uxm.html` contiene tres bloques localizables: `.kingdom-content`, `.alliance-content` y `.positions-content`.
+- La subpágina `pages/rules.html` contiene tres bloques localizables: `.kingdom-content`, `.alliance-content` y `.positions-content`.
 - Los encabezados `#rulesKingdom`, `#rulesAlliance` y `#accendingAlliance` declaran `data-i18n` con las claves `rulesKingdomTitle`, `rulesAllianceTitle` y `rulesPositionsTitle`, presentes en los 12 idiomas.
 - El contenido se localiza con claves propias:
-  - Reino: `rulesKingdomK1` y `rulesKingdomK2`.
+  - Reino: `rulesKingdomK1` a `rulesKingdomK3`.
   - Alianza: `rulesAllianceA1` a `rulesAllianceA11`, más `rulesAllianceHelp` para el mensaje de ayuda final.
   - Posiciones: `rulesPositionR1` a `rulesPositionR5`, más los roles `rulesRoleDiplomat`, `rulesRoleGoddess`, `rulesRoleRecruiter` y `rulesRoleWarGod` con su texto asociado (`rulesRoleDiplomatText`, etc.).
 - Las reglas de la alianza se numeran de **A1 a A11** sin repeticiones. La numeración corregida sustituye a la duplicada A9 anterior.
 - Las reglas A4, A5, A6 y A9 contienen enlaces y se localizan con `data-i18n-html`.
-- El enlace interno a los tutoriales dentro de A9 usa la ruta relativa `video-tutoriales.html`, nunca una ruta absoluta con `/pages/`, para no romper en los sitios de proyecto de GitHub Pages.
+- El enlace interno a los tutoriales dentro de A9 usa la ruta relativa `tutorials.html`, nunca una ruta absoluta con `/pages/`, para no romper en los sitios de proyecto de GitHub Pages.
 - Las etiquetas `K1`, `A1`, `R1` y las de los rangos son identificadores del juego y no se traducen; los nombres de los roles especiales sí.
 
 ### Formulario de contacto
 
-- La subpágina `pages/contacto.html` incrusta el formulario de Google Forms dentro de `<div class="form-content">` mediante un `iframe` con la vista embebible `viewform?embedded=true` y `loading="lazy"`.
+- La subpágina `pages/contact.html` **no incrusta `iframe`**: dentro de `<div class="form-content">` declara únicamente `<p class="form-fallback">` con el enlace `<a class="link-info" id="contactFormLink" data-i18n-text="contactFormOpen" href="https://forms.gle/hMnvZXTBjM81mPsL9" target="_blank" rel="noopener noreferrer">` (edición manual vigente).
 - El encabezado `#contactForm` se localiza con `data-i18n="contactFormTitle"` («Formulario de contacto»).
-- Junto al `iframe` se ofrece un enlace alternativo a la URL corta del formulario, con `target="_blank"` y `rel="noopener noreferrer"`, cuyo texto se localiza con `contactFormOpen`.
-- Los estilos viven en `css/style.css`: `.form-content` apila sus hijos, `.form-embed` limita el ancho a `760px` y `.form-frame` ocupa el `100%` del contenedor con `border: 0`.
-- Este formulario es la única dependencia externa de contenido del sitio y se carga bajo demanda, sin `fetch` ni peticiones desde JavaScript.
+- El enlace abre la URL corta del formulario en una pestaña nueva (`target="_blank"`, `rel="noopener noreferrer"`), con texto localizado mediante `contactFormOpen`.
+- Los estilos viven en `css/style.css`: `.form-content` es flex en columna (`align-items: stretch`, `gap: 14px`) y `.form-fallback` queda centrado (`text-align: center`, `margin: 0`). Las reglas `.form-embed` (`max-width: 760px`) y `.form-frame` (`width: 100%`, `border: 0`) se conservan en la hoja aunque el HTML actual no las utiliza, y `contactFormFrameTitle` sigue existiendo en `js/i18n/contact/i18n.js` sin uso en el HTML.
+- Al no haber `iframe`, la página **no realiza peticiones a Google Forms al cargar**: solo navega al formulario externo si el visitante pulsa el enlace, sin `fetch` ni peticiones desde JavaScript.
 
 ### Bloque de bonos de la alianza
 
@@ -1120,13 +1152,13 @@ Reglas:
 
 ### Estructura de la página
 
-- La subpágina `pages/estrategia.html` es la **Biblioteca Estratégica**: su título manual vigente es «Biblioteca Estratégica» y su inicial escarlata es la `B`. La clave i18n `pageStrategyTitle` refleja ese texto en los doce idiomas y `pageStrategyLead` conserva la introducción táctica vigente.
+- La subpágina `pages/strategy.html` es la **Biblioteca Estratégica**: su título manual vigente es «Biblioteca Estratégica» y su inicial escarlata es la `B`. La clave i18n `pageStrategyTitle` refleja ese texto en los doce idiomas y `pageStrategyLead` conserva la introducción táctica vigente.
 - El contenido vive en `<section class="block-content-info">` con tres bloques:
   - `.search-engine-elements`: buscador (izquierda) y árbol de temas (derecha), en una rejilla `row g-4` con dos columnas `col-6 col-lg-6 search-engine-panel`.
   - `.search-engine-topics`: enlaces textuales minimalistas de acceso rápido a cada tema; no usan la apariencia de botones Bootstrap.
   - `.search-engine-contents`: resultado de la búsqueda o contenido del tema seleccionado.
 - Los separadores entre bloques son `.line-divider-scarlet`, igual que en el resto del sitio.
-- La página carga `../css/style.css` y después `../css/estrategia.css`; los estilos específicos de la biblioteca no se duplican en la hoja compartida. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/estrategia/i18n.js`, `../js/app.js` y `../js/strategy-library.js`. Bootstrap se sigue cargando por CDN.
+- La página carga `../css/style.css` y después `../css/strategy.css`; los estilos específicos de la biblioteca no se duplican en la hoja compartida. Los scripts se cargan en este orden: `../js/i18n.js`, `../js/i18n/strategy/i18n.js`, `../js/app.js` y `../js/strategy.js`. Bootstrap se sigue cargando por CDN.
 - La subpágina admite el parámetro `?group=<id>` para abrir un grupo concreto desde la portada: tras renderizar el árbol, `expandGroupFromUrl()` despliega solo ese grupo. No selecciona ningún tema ni lanza una búsqueda, y un identificador desconocido se ignora. El parámetro convive con `?lang=`.
 
 ### Datos de la biblioteca
@@ -1168,7 +1200,7 @@ Reglas:
 
 ### Carga, árbol y búsqueda
 
-- `js/strategy-library.js` carga `db/library/index.json`, cada manifiesto de grupo y cada tema mediante `fetch` de recursos del **mismo sitio**. No se usan APIs externas ni peticiones CORS a terceros.
+- `js/strategy.js` carga `db/library/index.json`, cada manifiesto de grupo y cada tema mediante `fetch` de recursos del **mismo sitio**. No se usan APIs externas ni peticiones CORS a terceros.
 - La carga funciona sobre HTTP/HTTPS, incluido GitHub Pages; abrir el HTML directamente como `file://` impide el `fetch` local.
 - Un archivo con error no impide la carga del resto: se informa con `searchEngineLoadError`.
 - El árbol muestra los grupos como carpetas y los temas como archivos. Las carpetas se expanden o contraen con un botón nativo que actualiza `aria-expanded` y `aria-controls`; empiezan contraídas. El árbol limita su alto a `250px` y permite desplazamiento vertical. Los temas se seleccionan desde su archivo o desde los enlaces textuales de acceso rápido, que expanden automáticamente su grupo.
@@ -1206,7 +1238,7 @@ Reglas:
 
 ### Textos de la interfaz
 
-- Las claves i18n propias viven en `js/i18n/estrategia/i18n.js` y existen en los doce idiomas: `searchEngineTitle`, `searchEngineTopicsLabel`, `searchEngineSearchLabel`, `searchEngineSearchPlaceholder`, `searchEngineClear`, `searchEngineTreeTitle`, `searchEngineInitial`, `searchEngineLoading`, `searchEngineLoadError`, `searchEngineNoResults`, `searchEngineResults`, `searchEngineTopicEmpty`, `searchEngineTopicAll` y `searchEngineUpdated`.
+- Las claves i18n propias viven en `js/i18n/strategy/i18n.js` y existen en los doce idiomas: `searchEngineTitle`, `searchEngineTopicsLabel`, `searchEngineSearchLabel`, `searchEngineSearchPlaceholder`, `searchEngineClear`, `searchEngineTreeTitle`, `searchEngineInitial`, `searchEngineLoading`, `searchEngineLoadError`, `searchEngineNoResults`, `searchEngineResults`, `searchEngineTopicEmpty`, `searchEngineTopicAll` y `searchEngineUpdated`.
 - `searchEngineResults` usa el marcador `{count}`, que la página sustituye por el número de coincidencias.
 
 ## Subpágina HERO UPGRADE (Mejora de Héroe)
@@ -1288,6 +1320,144 @@ Reglas:
 - `heroUpgradeSummary` usa los marcadores `{count}` (tecnologías a actualizar) y `{technologies}` (tecnologías registradas).
 - Los nombres de tecnología, de grupo y los requisitos provienen del juego y solo existen en inglés: se muestran sin traducir.
 
+## Subpágina Chronometer
+
+### Alcance, presencia en el menú y carga de recursos
+
+- La página vive en `pages/chronometer.html` y **forma parte de `PAGES`** en `js/app.js` como última entrada: `{ file: "chronometer.html", key: "navChronometer", titleKey: "pageChronometerTitle" }`. Aparece al final del menú lateral con enlace `?lang=`, se marca `.active` y `aria-current="page"` cuando el usuario está en ella, y `app.js` rellena `#heroTitle` (con inicial escarlata), `#pageLead` (`pageChronometerLead`) y `document.title`.
+- Carga `js/visit-tracker.js` con `defer` en `<head>` igual que el resto de páginas de `PAGES`, además del contador local `#visitCounter` de `app.js`.
+- Recursos locales en `pages/chronometer.html`: `css/style.css` y `css/chronometer.css` en `<head>`; scripts al final de `<body>`: `js/i18n.js` → `js/i18n/chronometer/i18n.js` → `js/app.js` → `js/chronometer.js` (más Bootstrap 6 por CDN con SRI).
+- **Banners en toda la plataforma**: `js/chronometer.js` también se carga inmediatamente después de `js/app.js` en `index.html` (`src="js/chronometer.js"`) y en las otras 8 subpáginas de `PAGES` (`src="../js/chronometer.js"`). Las **10 páginas completas** muestran los banners de Chronometer estén o no iniciados desde esa página. La única excepción es el stub `pages/actividades-diarias.html`, que por contrato no carga scripts ni hojas de estilo y redirige de inmediato.
+- `js/chronometer.js` distingue el contexto mediante `hasChronometerPage` (presencia simultánea de `#toolsTimeSection`, `#toolsTimeDisplay`, `#chronometerAlarmDisplays`, `#chronometerTimerDisplays` y `#chronometerPlayerName`):
+  - **En cualquier página completa** crea (si no existe) el contenedor `<div id="chronometerBanners" class="chronometer-banners">` como hijo directo de `document.body`, construye los 5 banners y actualiza su estado desde `localStorage` en vivo.
+  - **Solo en `chronometer.html`** construye las tarjetas, los displays de columna, la etiqueta «Hora de Activación», el `<select>` de jugador y hace `loadPlayerDictionary()`. En el resto de páginas **no hace `fetch` al diccionario** y muestra el nombre guardado en la instantánea (`startedPlayerName`).
+- Portada de `chronometer.html`: `<section class="subpage-content subpage-chronometer" id="content">` sin SVG propio (usa el fondo base `#082f3a` de `#content.subpage-content`, su capa de contraste y el rayo de `app.js`). Título e introducción los gestiona `app.js` por pertenecer a `PAGES` (`chronometer.js` no escribe en `#pageLead`).
+- **i18n separado entre núcleo y página**:
+  - En `js/i18n.js` (núcleo en los 12 idiomas) están `chronometerTimerReasons`, `chronometerAlarmReasons`, `chronometerCompleted` («COMPLETADO»), `chronometerExtraFinished` («TERMINADO» en español, solo la palabra; el prefijo `+ ` es literal) y `navChronometer`, porque los banners se muestran en páginas que no cargan el i18n de Chronometer. El prefijo `Player ` de los temporizadores es literal en todos los idiomas.
+  - En `js/i18n/chronometer/i18n.js` están `pageChronometerTitle`, `pageChronometerLead`, `toolsTimeBuildTitle`, `toolsTimeBuildMessage` (español manual exacto del HTML, aplicado vía `data-i18n`/`data-i18n-text` por `app.js`), `chronometerAlarmsTitle` («Alarmas (2)»), `chronometerTimersTitle` («Temporizadores (3)»), `chronometerPlayerLabel`, `chronometerPlayerPlaceholder`, `chronometerHoursLabel`/`MinutesLabel`/`SecondsLabel`, `chronometerReasonLabel`, `chronometerActivationTimeLabel` («Hora de Activación»), `chronometerCountdownLabel` («Cuenta Regresiva»), `chronometerStart` («Iniciar») y `chronometerCancel` («Cancelar»). Ninguna clave se duplica entre núcleo y página.
+  - Los textos que crea `chronometer.js` se leen de `window.I18N[document.documentElement.lang]` al iniciar (ya resuelto por `app.js`); el cambio de idioma del sitio recarga la página con `?lang=` y vuelve a pintar los banners en ese idioma.
+
+### Estructura, columnas y selector de jugador
+
+- Se conservan los contenedores manuales `<div class="toolsTime-display" id="toolsTimeDisplay">` (nace con atributo `hidden` en el HTML) y `<div class="toolsTime-section" id="toolsTimeSection">`, ambos dentro del mismo `<section class="block-content-info">`.
+- Dentro de `toolsTime-section` hay una rejilla `.chronometer-columns` de dos columnas:
+  - **Izquierda, Alarmas**: `<section class="chronometer-column chronometer-column-alarms">` con `#chronometerAlarmsList` y **2 tarjetas apiladas**.
+  - **Derecha, Temporizadores**: `<section class="chronometer-column chronometer-column-timers">` con **un `<select>` compartido** `<select id="chronometerPlayerName" class="chronometer-player-select">` (con `<label>` `chronometerPlayerLabel`) y `#chronometerTimersList` con **3 tarjetas apiladas**.
+- **Poblado del `<select>` de jugador** (solo en `chronometer.html`) desde `../db/alliance/dictionary/dictionary-players.json` con la única llamada `window.fetch(PLAYERS_DICTIONARY_URL, { cache: "no-cache" })` de `chronometer.js` (JSON local en `db/`; sin URLs externas, `XMLHttpRequest`, secretos ni `innerHTML`):
+  - Primera `<option value="">` con `chronometerPlayerPlaceholder`; después una opción por jugador en **el orden original del archivo**, `value = player_id` (string) y etiqueta `name` mediante `textContent`.
+  - `normalizePlayerDictionary` transforma a `{ name, playerId }` y elimina entradas inválidas o duplicadas por `player_id`. `populatePlayerOptions()` aplica el `playerId` restaurado al `<select>`; si ya no existe o falló el `fetch`, queda `selectedIndex = 0` (placeholder) y `selectedPlayerId` se sincroniza con lo visible.
+
+### Tarjetas e Hora / Minuto / Segundo (rueda y teclado)
+
+Estructura unificada de cada tarjeta generada por `buildSlotCard` (`<article class="chronometer-card" id="chronometer-card-<slotId>">`), idéntica en composición para Alarma y Temporizador:
+
+1. **Cabecera `<div class="chronometer-card-header">`** (`display: flex; align-items: center; justify-content: space-between`):
+   - Primero `<p class="chronometer-group-label" id="chronometer-group-label-<slotId>">` con la etiqueta del grupo: **`chronometerActivationTimeLabel` («Hora de Activación»)** en Alarmas y **`chronometerCountdownLabel` («Cuenta Regresiva»)** en Temporizadores.
+   - Después `<span class="chronometer-slot-badge" aria-hidden="true">` con prefijo de tipo: **`A1`, `A2`** en Alarmas y **`T1`, `T2`, `T3`** en Temporizadores.
+2. **Grupo de tiempo** con tres `.chronometer-time-field` (`<label class="chronometer-time-label">` + `<input type="number" class="chronometer-time-input">` con `min="0"`, `step="1"`, `inputmode="numeric"` y valor inicial `0`):
+   - **Alarma**: `<div class="chronometer-time-block"><div class="chronometer-time-group" role="group" aria-labelledby="chronometer-group-label-<slotId>">…</div></div>` (usa `aria-labelledby` hacia el `<p>` del header).
+   - **Temporizador**: `<div class="chronometer-time-group">…</div>` directo en la tarjeta (sin `.chronometer-time-block` ni `role="group"`).
+3. **Etiqueta de motivo** `<label class="chronometer-reason-label" for="chronometer-reason-<slotId>">Motivo</label>` **directa en la tarjeta** (`display: block`), justo encima de `.chronometer-card-actions` (ya no va dentro de `.chronometer-reason-field`).
+4. **Fila de acciones `<div class="chronometer-card-actions">`** con exactamente dos hijos en orden:
+   - `<div class="chronometer-reason-field"><select class="chronometer-reason-select" id="chronometer-reason-<slotId>">…</select></div>` (contiene únicamente el `<select>`).
+   - `<button type="button" class="chronometer-start-btn" id="chronometer-start-<slotId>">` (**Iniciar** / **Cancelar**) como **hijo directo** de `.chronometer-card-actions` en ambos tipos de tarjeta, sin `<div>` envolvente.
+
+- **Temporizadores (duración, sin cambios respecto al comportamiento aprobado)**:
+  - `max` `100` / `59` / `59` y ajuste con `stepTimeParts(parts, unit, delta)` (`maxHour` por defecto `100`) y `normalizeTimeParts` (acarreo de segundos/minutos y saturación en `100:59:59`).
+- **Alarmas (Hora de Activación local del dispositivo)**:
+  - El input de hora tiene `max="23"` (`ALARM_MAX_HOURS = 23`) y los de minuto/segundo `max="59"`. Rueda y flechas usan `stepTimeParts(..., 23)` (`00:00:00` mínimo, `23:59:59` máximo sin retroceso al incrementar en el tope) y la escritura manual se normaliza en `change`/`Enter`/Iniciar con `normalizeAlarmTimeParts` (acarreo y saturación en `00:00:00`–`23:59:59`).
+  - La H/M/S ingresada es una **hora del día** en la **hora local del reloj del dispositivo**, no una duración.
+- **Rueda del mouse en ambos tipos**: listener con `{ passive: false }` que solo actúa con el input enfocado (`document.activeElement === input`), hace `evt.preventDefault()` y ajusta `deltaY < 0` sumando y `deltaY > 0` restando (`deltaY === 0` se ignora). Sin foco la página se desplaza con normalidad. `ArrowUp`/`ArrowDown` aplican el mismo ajuste con foco; `Enter` normaliza y desenfoca. Editar H/M/S mientras corre una cuenta no altera el aviso activo hasta volver a iniciar tras cancelar.
+- Motivos (claves estables guardadas; textos traducidos en `js/i18n.js`):
+  - **Temporizadores** (`chronometerTimerReasons`): `opsSecPersonal` («OpsSec Personal»), `opsSecAllianceHelp` («Ayuda OpsSec Alianza»), `caravanRegular` («Caravana Regular»), `caravanCommercial` («Caravana Comercial»).
+  - **Alarmas** (`chronometerAlarmReasons`): `bonus50Construction` («Bono 50% Construcción»), `bonus50Research` («Bono 50% Investigación»), `bonus25Soldiers` («Bono 25% Soldados»), `bonus100Production` («Bono 100% Producción») y `bonus60Multiple` («Bono 60% Multiple»).
+
+### Cálculo de activación de alarmas (`nextLocalActivationTimestamp`)
+
+Al pulsar **Iniciar** en una tarjeta de alarma en reposo se calcula `endAtMs = nextLocalActivationTimestamp(alarmParts, now)` en hora local del dispositivo (`new Date(año, mes, día, h, m, s, 0)`):
+
+- Si hoy a esa `HH:MM:SS` **todavía no ha pasado**, la alarma se programa para **hoy** a esa hora.
+- Si **ya pasó hoy** o coincide exactamente con el segundo actual (`candidateMs <= nowMs`), se programa para **mañana** a esa misma `HH:MM:SS` (`candidate.setDate(candidate.getDate() + 1)`), siempre en el futuro.
+- **`00:00:00` es una hora válida** en alarmas (medianoche de la próxima ocurrencia): no se aplica la regla de «cero = no hacer nada» de los temporizadores.
+- Al recargar la página o sincronizar desde otra pestaña, los inputs de una alarma con `endAtMs > 0` se restauran con `timeOfDayPartsFromTimestamp(endAtMs)` (su hora local `HH:MM:SS` de activación), mientras que los de un temporizador se restauran desde `secondsToParts(configuredSeconds)`.
+
+### Ciclo de vida por fases (`slotPhase`), displays y banners
+
+La fase se deriva con `slotPhase(endAtMs, nowMs)` (`idle` si `endAtMs <= 0`, `running` si `endAtMs > nowMs`, `done` si `endAtMs > 0` y `endAtMs <= nowMs`). En `chronometer.html` el display y el banner se actualizan desde el mismo array `slots` en cada `renderAll()`, y en el resto de páginas los banners siguen la misma fase sobre los mismos datos persistidos. Ningún aviso se auto-oculta al terminar.
+
+1. **Reposo (`idle`)**:
+   - Display de la ranura y su banner llevan `hidden` (si no hay displays visibles, `#toolsTimeDisplay` también recibe `hidden` para no dejar hueco). Botón en **Iniciar** sin `.is-danger`.
+   - Pulsar **Iniciar** en un temporizador fija `endAtMs = now + totalSec * 1000` y captura `configuredSeconds`, `startedPlayerId` (del `<select>` compartido) y `startedPlayerName` (del diccionario). Con `00:00:00` no hace nada. En una alarma fija `endAtMs` con `nextLocalActivationTimestamp` (ver arriba) sin `playerId`/`playerName`.
+
+2. **Activo (`running`, `rem > 0`)**:
+   - Sin regla de ocultar en el último segundo. Banner y display en azul cielo (`#1e96e0`) y texto blanco; al entrar en **`isAlertWindow` (`0 < rem <= 300`, 5 minutos)** ambos reciben **`.is-alert`** (fondo **amarillo rey `#ffd700`**, texto **rojo `#d40000`** en negrita) y la tarjeta marca borde izquierdo rojo (`is-alert` y `is-running` en activo).
+   - En `running` ni banner ni display son cerrables por clic: no tienen `.is-dismissible`, `pointer-events` del banner es `none`, y `canDismissSlot` devuelve `false`.
+   - **Temporizador**:
+     - Display grande `T-HH:MM:SS` y debajo `Player <nombre>: <motivo>` (`startedPlayerName` guardado con respaldo al diccionario por `player_id`; si no hay nombre `Player -: ...`).
+     - Banner: `T-HH:MM:SS · Player <nombre>: <motivo>`.
+   - **Alarma**:
+     - Display grande (`chronometer-display-time`): **`⚐ HH:MM:SS`** con la **hora exacta de activación local** (`formatAlarmClock(endAtMs)` incluye horas, minutos y segundos).
+     - Display pequeño (`chronometer-display-detail`): **`HH:MM:SS · <motivo>`** con la **cuenta regresiva calculada** (`formatAlarmRunningDetail(rem, reasonText)`).
+     - Banner: **`⚐ HH:MM:SS · <motivo>`** con el remanente calculado (`formatCountdown(rem, "alarm")` + ` · ` + motivo).
+
+3. **Finalizado (`done`, `now >= endAtMs`)**:
+   - Permanece visible de forma persistente (limpieza de avisos con más de 24 h al leer `localStorage`) hasta cierre manual o botón Cancelar. Botón en **Cancelar** con clase **`.is-danger`** (fondo/borde `var(--alert)` rojo `#df1b1b`, texto `#fff`, `hover`/`focus-visible`/`:active` `#b41414`). Fuera de `running` se retiran `is-alert` e `is-running`.
+   - **Temporizador finalizado**:
+     - Texto **`COMPLETADO`** (`chronometerCompleted`): display `COMPLETADO` + `Player <nombre>: <motivo>` debajo; banner `COMPLETADO · Player <nombre>: <motivo>`.
+     - Clase `.is-completed` con animación `uxm-chronometer-completed` (`1.8s ease-in-out infinite`, pasos discretos `0%, 49.99%` / `50%, 100%`): en cada elemento el `@keyframes` resuelve `var(--chronometer-green)` y `var(--chronometer-green-dark)` según su contenedor. En los **displays** (tokens editados manualmente por el usuario en `css/chronometer.css`) usa fondo `#00ff26` y texto/fase oscura `#004b6e` alternando con fondo `#004b6e` y texto `#fff`; en los **banners** (variables de `.chronometer-banners` en `css/style.css`) mantiene fondo verde `#38b54a` con texto `#063b16` y fondo `#063b16` con texto `#fff`. Es clicable de inmediato (`.is-dismissible` activo).
+   - **Alarma finalizada (cuenta extra de 5 minutos con cierre bloqueado y cierre en `+ TERMINADO`)**:
+     - Al cumplirse la Hora de Activación arranca `extraAlarmRemainingSeconds(endAtMs, nowMs)` (`EXTRA_ALARM_SECONDS = 300`) con formato **`+ HH:MM:SS`**: baja de **`+ 00:05:00`** hasta **`+ 00:00:01`**. Al completarse los 5 minutos (`extraRem === 0`), el texto cambia a **`+ TERMINADO`** (prefijo literal `"+ "` + palabra traducida `T.chronometerExtraFinished`, compuesto por la función pura **`formatAlarmExtraText(extraRemainingSec, finishedWord)`**, con respaldo `"TERMINADO"`) y permanece en `+ TERMINADO` sin cambiar de texto hasta cerrarse.
+     - Mientras baja: display grande `+ HH:MM:SS` y motivo debajo, banner `+ HH:MM:SS · <motivo>`. Al terminar: **display grande `+ TERMINADO`** (con motivo debajo) y **banner `+ TERMINADO · <motivo>`**.
+     - Clase **`.is-alarm-finished`** durante toda la fase `done` de alarma con animación `uxm-chronometer-alarm-finished` (`1.8s ease-in-out infinite`): fondo **rojo `#e32626`** alternando con `--chronometer-red-dark` (en displays el valor manual del usuario **`#b11800`**; en banners el valor de `style.css` `#8f1200`) y **texto blanco** constante.
+     - **Bloqueo de cierre durante los 5 min**: mientras `0 < extraRem` (`+ 00:05:00` … `+ 00:00:01`) **no** se aplica `.is-dismissible` (el banner mantiene `pointer-events: none` y sin `cursor: pointer`), ni `role="button"` ni `tabindex`, y el clic/`Enter`/Espacio en banner o display se ignora (`dismissIfDone` solo actúa si `canDismissSlot(kind, endAtMs, Date.now())` es `true`). En ese intervalo **la única forma de cerrar la alarma es el botón Cancelar de esa alarma específica** en `chronometer.html` (accesible desde cualquier página gracias a la entrada de menú). Tampoco se cierra sola al llegar a cero.
+     - **Al mostrarse `+ TERMINADO` (`extraRem === 0`)**: se activa **`.is-dismissible`** en banner y display, con `role="button"` y `tabindex="0"` (`setDoneInteractivity`): desde ese instante **el usuario puede cerrarla haciendo clic (o `Enter`/Espacio) en el banner de cualquier página o en el display**, o con **Cancelar** en la tarjeta. Sigue visible en `+ TERMINADO` hasta que lo cierre.
+
+### Cierre manual por clic o teclado (`canDismissSlot` y `.is-dismissible`)
+
+- Regla pura única `canDismissSlot(kind, endAtMs, nowMs)`: para `timer` vale `slotPhase(...) === "done"`; para `alarm` exige además `extraAlarmRemainingSeconds(endAtMs, nowMs) === 0`. `dismissIfDone` y el `keydown` de `Enter`/`" "` la consultan antes de resetear (y solo llaman `preventDefault()` en teclado cuando realmente se cierra).
+- Los estados visuales (`.is-completed`, `.is-alarm-finished`) se encargan únicamente de color y animación; la interactividad de cierre se controla **solo** con `.is-dismissible` (`pointer-events: auto; cursor: pointer` en banner y `cursor: pointer` en display, más foco visible con `outline: 2px solid #ffbf47; outline-offset: -2px`). `role="button"` y `tabindex="0"` se aplican y retiran de forma síncrona con `.is-dismissible`, sin `aria-label` que oculte el texto.
+- Al cerrar un aviso por clic o teclado, `dismissIfDone` resetea la ranura, guarda estado, refresca y, si existe la tarjeta en esa página, devuelve el foco a `startBtn.focus()`. Si se cierra por teclado en una página sin tarjetas de Chronometer, el foco se lleva al botón del menú `#navToggle` para no dejarlo perdido en `body`.
+
+### Banners fijos justo debajo del navbar (globales)
+
+- El contenedor `#chronometerBanners` (`.chronometer-banners`) es hijo directo de `<body>`, fuera de `<main>` (en páginas sin él en el HTML lo crea el script y lo añade a `document.body`).
+- Se muestra **un `.chronometer-banner-item` por ranura en fase `running` o `done`**, apilados en orden de `SLOT_DEFS` (`alarm-0`, `alarm-1`, `timer-0`, `timer-1`, `timer-2`). Los ocultos llevan `hidden` (`.chronometer-banner-item[hidden] { display: none; }`).
+- Cada banner tiene `position: fixed; left: 0; width: 100%; height: 32px; z-index: 35` (por debajo de `.topbar` 40, `.nav-backdrop` 50 y `.nav-panel` 60, de modo que el menú lateral abierto y su fondo quedan por encima de los banners) y `top` inline = `Math.round(alturaRealDeTopbar) + indiceVisible * 32` px, donde `indiceVisible` solo cuenta banners visibles. La altura de `.topbar` se mide con `getBoundingClientRect()` al iniciar, en `load`, en `resize` y con `ResizeObserver` si existe (respaldo `54px`).
+- El texto va en `<span class="chronometer-banner-text">` en una sola línea truncada con ellipsis y `font-variant-numeric: tabular-nums`.
+
+### Distribución de displays y ancho de columna (solo Chronometer)
+
+- Dentro de `#toolsTimeDisplay` hay `.chronometer-display-columns` con `#chronometerAlarmDisplays` (izquierda, `.chronometer-display-alarm`) y `#chronometerTimerDisplays` (derecha, `.chronometer-display-timer`).
+- `.chronometer-display-columns` usa las mismas pistas y gap que `.chronometer-columns` (`repeat(2, minmax(0, 1fr))`, `gap: 24px`, `align-items: start`) para que **cada display tenga exactamente el ancho de su columna de tarjetas** (además `width: 100%`). En el corte de tablet `768px` ambas rejillas pasan a `minmax(0, 1fr)` (alarmas arriba, temporizadores debajo).
+- Los displays tienen IDs `chronometer-display-<slotId>` y los banners `chronometer-banner-<slotId>`.
+
+### Reloj, intervalo inteligente, persistencia y sincronización entre pestañas/páginas
+
+- `remainingSeconds(endAtMs, nowMs) = max(0, ceil((endAtMs - nowMs) / 1000))` calcula por marca de tiempo absoluta: al navegar entre páginas del sitio (recarga completa) los conteos continúan exactos sin perder segundos.
+- Un único `setInterval` de `1000` ms por pestaña solo existe cuando `needsInterval(now)` es `true` (alguna ranura en `running` o alguna alarma en `done` con `extraRem > 0`). Cuando todo está en reposo, `COMPLETADO` o `+ TERMINADO` estático, el intervalo se apaga solo (el último `tick` ya dejó pintado `+ TERMINADO` y `.is-dismissible` antes de apagarse) y las animaciones de fondo siguen en CSS puro. Al apagar el intervalo no se reescribe `localStorage`, evitando sobrescribir datos recién guardados por otra pestaña.
+- Estado persistido en `localStorage` bajo **`uxmChronometerStateV2`**: `{ playerId, slots: { [slotId]: { endAtMs, configuredSeconds, reasonKey, startedPlayerId, startedPlayerName } } }` (con `try/catch` para funcionar en memoria si está bloqueado; nunca escribe archivos en `db/`). `sanitizeStoredState` valida longitudes (`playerId`/`startedPlayerId` ≤ 30, `startedPlayerName` ≤ 40), `reasonKey` permitido, `endAtMs` positivo y antigüedad menor de 24 h.
+- **Sincronización en vivo entre pestañas abiertas** (`syncFromStorage`): cada contexto escucha `window` `storage` (`evt.key === STORAGE_KEY` o `evt.key === null`) y además relee al volver a la pestaña (`visibilitychange` con `!document.hidden`). `readStoredRaw()` devuelve `undefined` cuando `localStorage` está **bloqueado** (lanza excepción) o el JSON está corrupto, frente a `null` cuando simplemente no hay clave guardada: `syncFromStorage()` **ignora `undefined`** para que un fallo de almacenamiento nunca borre las cuentas activas en memoria (siguen funcionando en memoria en esa pestaña). Cuando la lectura es válida aplica el estado saneado a las 5 ranuras (reseteando a `idle` las que ya no estén en `clean.slots`, por ejemplo canceladas o cerradas en otra pestaña), refresca `renderAll()` y `syncInterval()` y actualiza los inputs/selects de tarjeta **sin pisar el campo que tenga el foco**. En el `<select>` de jugador, si el id guardado aún no tiene `<option>` cargada (durante el `fetch` o si falla), se fuerza `selectedIndex = 0` para que se vea el placeholder en vez de una caja en blanco, sin perder `selectedPlayerId` en memoria para cuando lleguen las opciones. Como `localStorage` se comparte por origen, al recargar o navegar a cualquier otra página los banners ya aparecen actualizados.
+- **Escritura fusionada por ranura (`saveState(changedSlotId)`)**: cada acción guarda indicando qué cambió (`saveState(slot.id)` al iniciar/cancelar/cerrar o cambiar motivo de una tarjeta; `saveState("playerId")` al cambiar el `<select>` de jugador). La función relee y sanea `localStorage` y solo sobrescribe esa ranura (o solo `playerId`), conservando del almacenamiento el resto de ranuras activas y el `playerId` que no se estaban modificando aquí: dos pestañas que inicien cuentas distintas casi a la vez no se pisan sus ranuras ni `playerId`. Tampoco se llama a `saveState` al apagar el intervalo ni al sincronizar desde almacenamiento (evita bucles de escritura entre pestañas).
+
+### Estilos encapsulados y responsive
+
+- **`css/style.css`** (cargada en las 10 páginas completas): al final contiene un bloque nuevo encapsulado con `.chronometer-banners` (que declara localmente las variables `--chronometer-sky`, `--chronometer-royal-yellow`, `--chronometer-alert-red`, `--chronometer-green`, `--chronometer-green-dark`, `--chronometer-red` y `--chronometer-red-dark` **sin tocar `:root`**), todas las reglas `.chronometer-banner-*`, `.is-alert`, `.is-completed`, `.is-alarm-finished`, `.is-dismissible`, los dos `@keyframes` (`uxm-chronometer-completed` y `uxm-chronometer-alarm-finished`), el ajuste de `font-size: 12px`/`padding` en `@media (max-width: 640px)` y `animation: none` en `@media (prefers-reduced-motion: reduce)`. No modifica ninguna regla previa de otras páginas.
+- **`css/chronometer.css`** (solo en `chronometer.html`, después de `style.css`): contiene únicamente estilos de displays, columnas, tarjetas, botones y etiquetas. Declara las variables locales en `#toolsTimeSection` y `#toolsTimeDisplay` —con las **ediciones manuales vigentes del usuario**: `--chronometer-green: #00ff26`, `--chronometer-green-dark: #004b6e` y `--chronometer-red-dark: #b11800`— y reutiliza los `@keyframes` globales de `style.css` para `.chronometer-display-timer.is-completed` y `.chronometer-display-alarm.is-alarm-finished`. No contiene selectores `.chronometer-banner-*` ni `@keyframes` duplicados, ni `100vw`.
+- **Estilos de la fila Motivo + Botón y etiqueta de cabecera**:
+  - `.chronometer-group-label` tiene `margin: 0` (ya vive dentro de `.chronometer-card-header` flex centrado junto al badge).
+  - `.chronometer-card-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }`.
+  - `.chronometer-reason-field { margin: 0 0 12px; display: inline-flex; flex: 1 1 auto; min-width: 0; }` (el `<select>` conserva `width: 100%` y crece a la izquierda).
+  - `.chronometer-start-btn` usa las reglas manuales indicadas: `margin: 0 0 12px; flex-shrink: 0; min-width: 120px; min-height: 38px; padding: 8px 20px; background-color: #fff; color: var(--primary-btn); border: 1px solid var(--primary-btn); border-radius: var(--button-radius); font-family: var(--table-font); font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: …` (sin `display: inline-flex` en la base). El margen inferior `12px` común y `align-items: center` alinean el `<select>` y el `<button>` a la misma altura.
+  - Botón Iniciar en `hover`/`focus-visible`/`:active` con fondo `#26b` y texto `#fff`; `.is-danger` anclado bajo `.chronometer-card .chronometer-start-btn.is-danger` para ganar especificidad al hover base.
+- Rejillas a 1 columna en `768px`. En **`640px`** (móvil) `.chronometer-card-actions` pasa a `flex-direction: column; align-items: stretch` y tanto `.chronometer-reason-field` como `.chronometer-start-btn` ocupan `width: 100%` con `margin: 0` (separados solo por el `gap: 12px`), conservando `min-height: var(--touch-target)` y `font-size: 16px` en los campos y banners de 12px de fuente. Con `prefers-reduced-motion: reduce` no hay animaciones de estado en displays ni banners ni transición del botón (quedan sus colores de fallback estáticos legibles).
+
+### Verificación de Chronometer
+
+- `tests/chronometer.test.cjs` cubre con `node:test` y `vm` (sin arneses DOM simulados en el repo):
+  - Funciones puras: `stepTimeParts` (con tope `100` por defecto y `23` para Hora de Activación), `normalizeTimeParts`, `normalizeAlarmTimeParts`, `nextLocalActivationTimestamp` (hoy/mañana/igualdad de segundo/`00:00:00`/cambio de mes y año), `timeOfDayPartsFromTimestamp`, formatos `T-`, `⚐ HH:MM:SS`, `+ 00:05:00`…`+ 00:00:01` y `formatAlarmExtraText` (`+ TERMINADO` traducido y respaldo), `slotPhase`, `canDismissSlot` en todas las fronteras de la cuenta extra, `formatDetailLine`/`formatBannerText`, diccionario (sintético y real de `db/`) y `sanitizeStoredState`.
+  - Contratos estáticos: estructura unificada de `buildSlotCard` (badges `A`/`T`, label de grupo en header, `time-block` solo en alarma, label Motivo directo y fila `card-actions` con `reason-field` + botón directo), entrada en `PAGES` al final, carga de `chronometer.js` tras `app.js` y `style.css` en las **10 páginas completas**, ausencia total de scripts/CSS de Chronometer en el stub, `visit-tracker.js` con `defer` en `<head>` de `chronometer.html`, ausencia de `setInterval` en `app.js`, CSS global de banners en `style.css` sin duplicados en `chronometer.css`, **regla global `select option` / `select option:hover` en `style.css` con `var(--scarlet)`**, colores manuales del usuario en displays, layout CSS de la fila y apilado móvil, `is-dismissible` para clic, `fetch` solo en página Chronometer, guardia `syncFromStorage` ante almacenamiento bloqueado (`undefined`), `saveState(changedSlotId)` fusionado por ranura, respaldo de foco `#navToggle`, listener `storage` y paridad/separación de claves i18n entre `js/i18n.js` y `js/i18n/chronometer/i18n.js` (incluidas `chronometerExtraFinished` y `chronometerCountdownLabel`) con UTF-8, alfabetos, porcentajes y textos manuales exactos.
+- `tests/visit-tracker.test.cjs` verifica `visit-tracker.js` en las 10 páginas (`index.html` + las 9 de `PAGES`) y su ausencia en el stub. `tests/naming-convention.test.cjs` verifica nomenclatura en los archivos de Chronometer y `css/style.css`.
+
 ## Footer
 
 - El footer queda siempre al final: `body` es flex column con `min-height: 100dvh`, `#stage` crece (`flex: 1 1 auto`) y el footer usa `flex: 0 0 auto`.
@@ -1311,3 +1481,28 @@ Reglas:
 - El texto está traducido en los doce idiomas mediante la clave `visitCounter` del núcleo `js/i18n.js`, con el marcador `{n}` sustituido por el total con `toLocaleString(LANG)`.
 - Si el almacenamiento está bloqueado (navegación privada, cookies bloqueadas), los accesos a `localStorage` y `sessionStorage` se capturan con `try/catch` y el contador se oculta sin romper el resto del sitio.
 - El contrato funcional de este bloque vive en `tests/visit-counter.test.cjs`.
+
+### Registro de visitas en Supabase
+
+- Es **independiente del contador local del pie**: `js/app.js`, `countLocalVisits()`, `uxmVisitCount` y `uxmVisitSession` no cambian y el texto visible del footer sigue siendo exclusivamente local.
+- La lógica vive en `js/visit-tracker.js` (IIFE autocontenido en ES5, sin SDK de Supabase ni dependencias de `app.js` o `i18n.js`). Se carga con `<script ... defer></script>` en `<head>` de `index.html` (`js/visit-tracker.js`) y de las nueve subpáginas de `PAGES` (`../js/visit-tracker.js`), incluida `pages/chronometer.html`.
+- **No lo carga** el stub `pages/actividades-diarias.html` (prohibido hacer peticiones externas en stubs de redirección); es la única página HTML del sitio que no carga el tracker.
+- **Sin impacto en la carga:**
+  - El atributo `defer` impide que bloquee el parseo del HTML.
+  - Durante la evaluación y el evento `load` no hay ninguna llamada de red: el script solo registra un listener de `load` (si `readyState` ya es `"complete"`, programa directamente el paso siguiente).
+  - Tras `window.load` espera a `requestIdleCallback` (con `{ timeout: 3000 }`; respaldo `setTimeout` de `1500` ms si el navegador no tiene `requestIdleCallback`). Solo dentro de ese callback lee `localStorage` y, si procede, lanza `fetch`.
+- **Deduplicación de 1 fila por día calendario y navegador:**
+  - Se usa la clave `uxmVisitTrackedDay` en `localStorage` con el día local `YYYY-MM-DD` (`getFullYear()`, `getMonth()`, `getDate()`). Si ya coincide con hoy, no se hace petición alguna (tampoco al navegar entre páginas del sitio).
+  - La fecha **solo se guarda si la respuesta HTTP es 2xx** (`response.ok`). Si falla la red, hay timeout o la RPC aún no se ha desplegado, el día no queda marcado y se reintenta en la siguiente carga de página de ese día (sin reintentos automáticos en bucle).
+  - Si `localStorage` está bloqueado o lanza excepción (modo privado), todos los accesos van en `try/catch` y un guard en memoria del IIFE (`inMemorySentDay`) limita el envío a como máximo una vez por carga de página.
+- **Petición HTTP:** `POST https://tcieolcwgisuftkyzuji.supabase.co/rest/v1/rpc/register_uxm_visit` con cabeceras `apikey` (Publishable Key `sb_publishable_...` ya pública del proyecto), `Content-Type: application/json` y `Accept: application/json`, y opciones `credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-store"`, `redirect: "error"`, `keepalive: true` y `signal` de un `AbortController` con timeout de **8 s**. No se lee ni parsea el cuerpo de la respuesta y todo error (sincrónico, red, timeout o HTTP no 2xx) se absorbe en silencio (sin `console.error` ni excepciones no capturadas).
+- **Correspondencia de campos enviados en el body (`p_*`) frente a la tabla:**
+  - `p_page_url` → `page_url` (`origin + pathname + search`, sin `#hash`, máx. 500 caracteres en cliente y en servidor).
+  - `p_path` → `path` (`location.pathname`, máx. 300).
+  - `p_referrer` → `referrer` (`document.referrer` o `null`, máx. 500).
+  - `p_language` → `language` (`navigator.language`, idioma real del navegador y no el override `?lang=`, máx. 35).
+  - `p_browser` → `browser` (función pura sobre `User-Agent`: `"Chrome 131"`, `"Edge 131"`, `"Opera 115"`, `"Samsung Internet 27"`, `"Firefox 133"`, `"Safari 18"`, respaldo `"Other"`; Edge/Opera/Samsung se evalúan antes que Chrome).
+  - `p_device` → `device` (`"mobile"`, `"tablet"` o `"desktop"`; incluye Android sin `Mobile` e iPadOS `Macintosh` con `maxTouchPoints > 1` como tablet).
+  - `p_os` → `os` (`"iOS"`, `"Chrome OS"`, `"Android"`, `"Windows"`, `"macOS"`, `"Linux"`, respaldo `"Unknown"`; `iOS` antes que macOS y `Chrome OS`/`Android` antes que Linux).
+  - `country` lo añade la RPC en servidor desde `cf-ipcountry`; `uuid` y `created_at` los genera PostgreSQL por defecto.
+- El contrato de este bloque vive en `tests/visit-tracker.test.cjs` y el archivo está incluido en `jsFiles` de `tests/naming-convention.test.cjs`.

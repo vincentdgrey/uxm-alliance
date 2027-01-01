@@ -9,13 +9,13 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const pageIds = [
   "index",
-  "actividades-diarias",
-  "reino",
+  "daily-activities",
+  "kingdom",
   "alliance",
   "hero-upgrade",
-  "normas-uxm",
-  "video-tutoriales",
-  "estrategia",
+  "rules",
+  "tutorials",
+  "strategy",
   "contact"
 ];
 
@@ -72,7 +72,7 @@ test("el bloque ucraniano propio de cada pagina declara todas las claves de es s
 /* ---------- Actividades diarias ---------- */
 
 test("el ucraniano mantiene el orden canonico de actividades, eventos, fases y encabezados", () => {
-  const i18n = loadPage("actividades-diarias");
+  const i18n = loadPage("daily-activities");
   assert.deepEqual(Object.keys(i18n.uk.adActivities), Object.keys(i18n.es.adActivities));
   assert.deepEqual(Object.keys(i18n.uk.adEvents), Object.keys(i18n.es.adEvents));
   assert.deepEqual(Object.keys(i18n.uk.adPhases), Object.keys(i18n.es.adPhases));
@@ -124,12 +124,12 @@ test("el ucraniano conserva los marcadores dinamicos en todas las paginas", () =
 /* ---------- Normas con enlaces ---------- */
 
 test("las reglas en ucraniano conservan los enlaces y su formato permitido", () => {
-  const uk = loadPage("normas-uxm", false).uk;
+  const uk = loadPage("rules", false).uk;
   assert.ok(uk.rulesAllianceA4.includes("href='https://youtube.com/shorts/gq-YtFJryok'"));
   assert.ok(uk.rulesAllianceA5.includes("href='https://www.youtube.com/shorts/0InXLpMJIvg'"));
   assert.ok(uk.rulesAllianceA6.includes("href='https://www.youtube.com/watch?v=wWOcYrf1R9c'"));
   assert.ok(uk.rulesAllianceA6.includes("href='https://www.youtube.com/watch?v=dSniK89OYKk'"));
-  assert.ok(uk.rulesAllianceA9.includes("href='video-tutoriales.html'"));
+  assert.ok(uk.rulesAllianceA9.includes("href='tutorials.html'"));
   for (const key of ["rulesAllianceA4", "rulesAllianceA5", "rulesAllianceA6", "rulesAllianceA9"]) {
     assert.ok(uk[key].includes("class='link-info'"), key + " conserva la clase del enlace");
     assert.doesNotMatch(uk[key], /<script|<img|onclick=/i);
@@ -196,7 +196,7 @@ test("el ucraniano usa cirilico ucraniano y no contiene caracteres CJK, corrupto
   assert.notEqual(coreAndPages.uk.warCryMessage, coreAndPages.ru.warCryMessage);
   const alliance = loadPage("alliance");
   assert.notEqual(alliance.uk.pageAllianceLead, alliance.ru.pageAllianceLead);
-  const daily = loadPage("actividades-diarias");
+  const daily = loadPage("daily-activities");
   assert.notEqual(daily.uk.survivalMessage, daily.ru.survivalMessage);
 });
 

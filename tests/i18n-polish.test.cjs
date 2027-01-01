@@ -30,7 +30,7 @@ function walkFiles(dir) {
 /* ---------- Nucleo comun ---------- */
 
 test("el nucleo comun declara el polaco con su nombre propio", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
   assert.equal(i18n.pl.name, "Polski");
   assert.equal(typeof i18n.pl.navHome, "string");
   assert.equal(typeof i18n.pl.navDaily, "string");
@@ -41,7 +41,7 @@ test("el nucleo comun declara el polaco con su nombre propio", () => {
 });
 
 test("el polaco declara las mismas claves que el espanol", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
   const es = Object.keys(i18n.es).sort();
   const pl = Object.keys(i18n.pl).sort();
   assert.deepEqual(pl, es);
@@ -50,12 +50,12 @@ test("el polaco declara las mismas claves que el espanol", () => {
 /* ---------- Paginas ---------- */
 
 const pages = [
-  "actividades-diarias",
-  "normas-uxm",
-  "video-tutoriales",
-  "estrategia",
+  "daily-activities",
+  "rules",
+  "tutorials",
+  "strategy",
   "contact",
-  "reino",
+  "kingdom",
   "hero-upgrade",
   "index"
 ];
@@ -78,7 +78,7 @@ test("cada pagina declara el polaco con todas sus claves", () => {
   }
 });
 test("el polaco mantiene el orden canonico de las actividades y los eventos", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
 
   assert.deepEqual(
     Object.keys(i18n.pl.adActivities),
@@ -90,7 +90,7 @@ test("el polaco mantiene el orden canonico de las actividades y los eventos", ()
 });
 
 test("el polaco traduce las actividades de Battle Survival", () => {
-  const i18n = loadI18n("actividades-diarias");
+  const i18n = loadI18n("daily-activities");
   for (const code of ["BSBUILD", "BSHERO", "BSRAVEN", "BSSOLDIER", "BSTECH"]) {
     const activity = i18n.pl.adActivities[code];
     assert.ok(activity, "falta " + code);
@@ -114,7 +114,7 @@ test("la deteccion por navegador reconoce el polaco", () => {
 });
 
 test("el parametro lang admite el polaco", () => {
-  for (const file of ["js/app.js", "js/reino.js", "js/reino-castle.js", "js/activities-daily.js"]) {
+  for (const file of ["js/app.js", "js/kingdom.js", "js/kingdom-castle.js", "js/daily-activities.js"]) {
     const js = read(file);
     assert.match(js, /\[a-zA-Z\]\{2\}/, file + " acepta codigos de dos letras");
     assert.match(js, /window\.I18N\[/, file + " valida el idioma contra window.I18N");
@@ -183,7 +183,7 @@ test("las listas de la biblioteca polaca tienen la misma longitud que las canoni
 /* ---------- Busqueda ---------- */
 
 test("la busqueda ignora los diacriticos polacos", () => {
-  const js = read("js/strategy-library.js");
+  const js = read("js/strategy.js");
 
   assert.ok(
     js.includes('.replace(/ł/g, "l")'),
