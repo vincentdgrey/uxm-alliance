@@ -1454,3 +1454,15 @@ body:not(.nav-open) .nav-toggle:hover nav-toggle-bars i {
     animation: none;
   }
 }
+
+/* ---------- Regla global: fondo base y hover escarlata en opciones de <select> ---------- */
+/* Aplica a todos los select nativos del sitio usando el token global var(--scarlet). */
+select option {
+  background-color: #fff;
+  color: var(--text);
+}
+
+select option:hover {
+  background-color: var(--scarlet);
+  color: #fff;
+}

@@ -199,10 +199,18 @@
     return remainingSeconds(Number(endAtMs) + EXTRA_ALARM_SECONDS * 1000, nowMs);
   }
 
-  /* Formato "+ HH:MM:SS" de la cuenta posterior a la alarma (de 00:05:00 a 00:00:00). */
+  /* Formato "+ HH:MM:SS" de la cuenta posterior a la alarma (de 00:05:00 a 00:00:01). */
   function formatExtraCountdown(extraRemainingSec) {
     var total = clampInt(extraRemainingSec, 0, EXTRA_ALARM_SECONDS);
     return EXTRA_PREFIX + formatHms(total);
+  }
+
+  /* Texto de la fase done de alarma: "+ HH:MM:SS" mientras baja y "+ TERMINADO" (localizado) al terminar. */
+  function formatAlarmExtraText(extraRemainingSec, finishedWord) {
+    var remaining = Number(extraRemainingSec);
+    if (isFinite(remaining) && remaining > 0) return formatExtraCountdown(remaining);
+    var word = trimString(finishedWord) || "TERMINADO";
+    return EXTRA_PREFIX + word;
   }
 
   /* Hora local de activacion de la alarma en formato "⚐ HH:MM:SS". */
@@ -334,6 +342,7 @@
       isAlertWindow: isAlertWindow,
       extraAlarmRemainingSeconds: extraAlarmRemainingSeconds,
       formatExtraCountdown: formatExtraCountdown,
+      formatAlarmExtraText: formatAlarmExtraText,
       formatAlarmClock: formatAlarmClock,
       canDismissSlot: canDismissSlot,
       formatAlarmRunningDetail: formatAlarmRunningDetail,
@@ -540,10 +549,17 @@
 
       var header = document.createElement("div");
       header.className = "chronometer-card-header";
+      var groupLabel = document.createElement("p");
+      groupLabel.className = "chronometer-group-label";
+      groupLabel.id = "chronometer-group-label-" + slot.id;
+      groupLabel.textContent = isAlarm
+        ? (T.chronometerActivationTimeLabel || "Hora de Activación")
+        : (T.chronometerCountdownLabel || "Cuenta Regresiva");
       var badge = document.createElement("span");
       badge.className = "chronometer-slot-badge";
-      badge.textContent = String(slot.index + 1);
+      badge.textContent = (isAlarm ? "A" : "T") + (slot.index + 1);
       badge.setAttribute("aria-hidden", "true");
+      header.appendChild(groupLabel);
       header.appendChild(badge);
       card.appendChild(header);
 
@@ -604,30 +620,26 @@
       });
 
       if (isAlarm) {
-        /* Hora de Activacion local (HH:MM:SS del dia), no duracion: se indica sobre el grupo. */
+        /* Hora de Activacion local: grupo dentro de time-block etiquetado por el label del header. */
         var timeBlock = document.createElement("div");
         timeBlock.className = "chronometer-time-block";
-        var groupLabel = document.createElement("p");
-        groupLabel.className = "chronometer-group-label";
-        groupLabel.id = "chronometer-group-label-" + slot.id;
-        groupLabel.textContent = T.chronometerActivationTimeLabel || "Hora de Activación";
         timeGroup.setAttribute("role", "group");
         timeGroup.setAttribute("aria-labelledby", groupLabel.id);
-        timeBlock.appendChild(groupLabel);
         timeBlock.appendChild(timeGroup);
         card.appendChild(timeBlock);
       } else {
         card.appendChild(timeGroup);
       }
 
-      var reasonField = document.createElement("div");
-      reasonField.className = "chronometer-reason-field";
       var selectId = "chronometer-reason-" + slot.id;
       var reasonLabel = document.createElement("label");
       reasonLabel.className = "chronometer-reason-label";
       reasonLabel.htmlFor = selectId;
       reasonLabel.textContent = T.chronometerReasonLabel || "Motivo";
+      card.appendChild(reasonLabel);
 
+      var reasonField = document.createElement("div");
+      reasonField.className = "chronometer-reason-field";
       var select = document.createElement("select");
       select.className = "chronometer-reason-select";
       select.id = selectId;
@@ -645,9 +657,7 @@
         renderAll();
       });
 
-      reasonField.appendChild(reasonLabel);
       reasonField.appendChild(select);
-      card.appendChild(reasonField);
 
       var actions = document.createElement("div");
       actions.className = "chronometer-card-actions";
@@ -659,6 +669,7 @@
       startBtn.addEventListener("click", function () {
         onPrimaryAction(slot);
       });
+      actions.appendChild(reasonField);
       actions.appendChild(startBtn);
       card.appendChild(actions);
 
@@ -912,7 +923,7 @@
           detailText = formatDetailLine("timer", timerName, reasonText);
           bannerLine = formatBannerText(timeText, detailText);
         } else if (isDone) {
-          timeText = formatExtraCountdown(extraAlarmRemainingSeconds(slot.endAtMs, now));
+          timeText = formatAlarmExtraText(extraAlarmRemainingSeconds(slot.endAtMs, now), T.chronometerExtraFinished || "TERMINADO");
           detailText = reasonText;
           bannerLine = formatBannerText(timeText, detailText);
         } else {

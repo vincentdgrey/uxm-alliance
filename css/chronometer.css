@@ -8,10 +8,10 @@
   --chronometer-sky: #1e96e0;
   --chronometer-royal-yellow: #ffd700;
   --chronometer-alert-red: #d40000;
-  --chronometer-green: #38b54a;
-  --chronometer-green-dark: #063b16;
+  --chronometer-green: #00ff26;
+  --chronometer-green-dark: #004b6e;
   --chronometer-red: #e32626;
-  --chronometer-red-dark: #8f1200;
+  --chronometer-red-dark: #b11800;
 }
 
 /* ---------- Salidas de informacion en toolsTime-display ---------- */
@@ -234,7 +234,7 @@
 }
 
 .chronometer-group-label {
-  margin: 0 0 6px;
+  margin: 0;
   color: var(--muted);
   font-family: var(--table-font);
   font-size: 12px;
@@ -275,6 +275,9 @@
 
 .chronometer-reason-field {
   margin: 0 0 12px;
+  display: inline-flex;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .chronometer-reason-label {
@@ -289,13 +292,14 @@
 
 .chronometer-card-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .chronometer-start-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  margin: 0 0 12px;
+  flex-shrink: 0;
   min-width: 120px;
   min-height: 38px;
   padding: 8px 20px;
@@ -363,6 +367,14 @@
   .chronometer-time-group {
     gap: 6px;
   }
+  .chronometer-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chronometer-reason-field {
+    width: 100%;
+    margin: 0;
+  }
   .chronometer-time-input,
   .chronometer-reason-select,
   .chronometer-player-select,
@@ -376,6 +388,7 @@
   }
   .chronometer-start-btn {
     width: 100%;
+    margin: 0;
   }
 }
 

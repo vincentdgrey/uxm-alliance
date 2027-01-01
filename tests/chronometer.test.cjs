@@ -203,7 +203,7 @@ test("slotPhase pasa de idle a running y a done sin auto-ocultarse ni parpadear"
   assert.equal(C.slotPhase(10000, 10000 + 3600000), "done", "horas despues sigue visible hasta cierre manual");
 });
 
-test("cuenta extra de alarma baja de + 00:05:00 a + 00:00:00 y se queda en + 00:00:00", () => {
+test("cuenta extra numerica y transicion a + TERMINADO traducido al terminar los 5 minutos", () => {
   const C = loadPureCore();
   assert.equal(C.formatExtraCountdown(300), "+ 00:05:00");
   assert.equal(C.formatExtraCountdown(240), "+ 00:04:00");
@@ -213,16 +213,25 @@ test("cuenta extra de alarma baja de + 00:05:00 a + 00:00:00 y se queda en + 00:
   assert.equal(C.formatExtraCountdown(999), "+ 00:05:00");
   assert.equal(C.formatExtraCountdown(-5), "+ 00:00:00");
 
+  assert.equal(C.formatAlarmExtraText(300, "TERMINADO"), "+ 00:05:00");
+  assert.equal(C.formatAlarmExtraText(299, "TERMINADO"), "+ 00:04:59");
+  assert.equal(C.formatAlarmExtraText(1, "TERMINADO"), "+ 00:00:01", "mientras queda al menos 1 s sigue bajando la cuenta");
+  assert.equal(C.formatAlarmExtraText(0, "TERMINADO"), "+ TERMINADO", "al llegar al final se muestra + TERMINADO");
+  assert.equal(C.formatAlarmExtraText(0, "FINISHED"), "+ FINISHED", "el texto final va traducido segun idioma");
+  assert.equal(C.formatAlarmExtraText(0, "  TERMINÉ  "), "+ TERMINÉ", "limpia espacios del texto final");
+  assert.equal(C.formatAlarmExtraText(0, ""), "+ TERMINADO", "respaldo en espanol si falta traduccion");
+  assert.equal(C.formatAlarmExtraText(-5, null), "+ TERMINADO", "negativos o nulos tambien dan el estado final");
+
   const endAt = 1000000000;
   assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt), 300);
   assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt + 60000), 240);
   assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt + 299000), 1);
   assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt + 300000), 0);
-  assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt + 900000), 0, "pasados 15 min sigue devolviendo 0 para mostrar + 00:00:00");
-  assert.equal(C.slotPhase(endAt, endAt + 900000), "done", "sigue en estado final visible");
+  assert.equal(C.extraAlarmRemainingSeconds(endAt, endAt + 900000), 0, "pasados 15 min sigue devolviendo 0 (extra permanece en + TERMINADO)");
+  assert.equal(C.slotPhase(endAt, endAt + 900000), "done", "sigue en estado final visible sin auto-ocultarse");
 });
 
-test("canDismissSlot bloquea cierre durante los 5 min de alarma y lo permite en + 00:00:00", () => {
+test("canDismissSlot bloquea cierre durante los 5 min de alarma y lo permite al pasar a + TERMINADO", () => {
   const C = loadPureCore();
   const endAt = 2000000000;
 
@@ -234,8 +243,8 @@ test("canDismissSlot bloquea cierre durante los 5 min de alarma y lo permite en 
   assert.equal(C.canDismissSlot("alarm", endAt, endAt), false, "en + 00:05:00 exacto aun no se cierra");
   assert.equal(C.canDismissSlot("alarm", endAt, endAt + 1000), false, "en + 00:04:59 no se cierra");
   assert.equal(C.canDismissSlot("alarm", endAt, endAt + 299000), false, "en + 00:00:01 todavia no se cierra");
-  assert.equal(C.canDismissSlot("alarm", endAt, endAt + 299999), false, "ultimo milisegundo antes de + 00:00:00 sigue bloqueado");
-  assert.equal(C.canDismissSlot("alarm", endAt, endAt + 300000), true, "al llegar a + 00:00:00 se habilita el clic");
+  assert.equal(C.canDismissSlot("alarm", endAt, endAt + 299999), false, "ultimo milisegundo antes de terminar sigue bloqueado");
+  assert.equal(C.canDismissSlot("alarm", endAt, endAt + 300000), true, "justo al cambiar a + TERMINADO se habilita el clic");
   assert.equal(C.canDismissSlot("alarm", endAt, endAt + 900000), true, "sigue cerrable pasado el tiempo hasta que se cierre");
 });
 
@@ -472,11 +481,12 @@ test("chronometer.css define estados de display y danger, y los banners viven en
   const css = read("css/chronometer.css");
   const globalCss = read("css/style.css");
 
-  /* Variables y animaciones de estado en displays (keyframes globales en style.css). */
-  assert.match(css, /--chronometer-green:\s*#38b54a/);
-  assert.match(css, /--chronometer-green-dark:\s*#063b16/);
+  /* Variables y animaciones de estado en displays (edicion manual del usuario en chronometer.css;
+     keyframes globales en style.css resueltos en cada contenedor). */
+  assert.match(css, /--chronometer-green:\s*#00ff26/);
+  assert.match(css, /--chronometer-green-dark:\s*#004b6e/);
   assert.match(css, /--chronometer-red:\s*#e32626/);
-  assert.match(css, /--chronometer-red-dark:\s*#8f1200/);
+  assert.match(css, /--chronometer-red-dark:\s*#b11800/);
   assert.match(css, /\.chronometer-display-timer\.is-completed\s*\{[^}]*animation:\s*uxm-chronometer-completed\s+1\.8s\s+ease-in-out\s+infinite/s);
   assert.match(css, /\.chronometer-display-alarm\.is-alarm-finished\s*\{[^}]*animation:\s*uxm-chronometer-alarm-finished\s+1\.8s\s+ease-in-out\s+infinite/s);
 
@@ -485,8 +495,9 @@ test("chronometer.css define estados de display y danger, y los banners viven en
   assert.doesNotMatch(css, /is-alarm-finished\s*\{[^}]*cursor:\s*pointer/s);
   assert.doesNotMatch(css, /is-completed\s*\{[^}]*cursor:\s*pointer/s);
 
-  /* Etiqueta «Hora de Activación» sobre .chronometer-time-group en alarmas. */
-  assert.match(css, /\.chronometer-group-label\s*\{[^}]*margin:\s*0 0 6px/s);
+  /* Etiqueta de grupo dentro del header de la tarjeta (tanto alarma como temporizador), sin margen inferior. */
+  assert.match(css, /\.chronometer-group-label\s*\{[^}]*margin:\s*0[^}]*color:\s*var\(--muted\)/s);
+  assert.doesNotMatch(css, /\.chronometer-group-label\s*\{[^}]*margin:\s*0 0/s);
 
   /* Los selectores y @keyframes de banner se han trasladado a style.css sin duplicarse. */
   assert.doesNotMatch(css, /\.chronometer-banner/, "chronometer.css ya no duplica reglas de banner");
@@ -515,13 +526,63 @@ test("chronometer.css define estados de display y danger, y los banners viven en
   assert.match(css, /\.chronometer-card \.chronometer-start-btn\.is-danger\s*\{[^}]*background-color:\s*var\(--alert\)[^}]*color:\s*#fff/s);
   assert.match(css, /\.chronometer-card \.chronometer-start-btn\.is-danger:hover[^}]*\{[^}]*background-color:\s*#b41414/);
 
+  assert.match(css, /\.chronometer-card-actions\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*space-between[^}]*align-items:\s*center[^}]*gap:\s*12px/s);
+  assert.match(css, /\.chronometer-reason-field\s*\{[^}]*margin:\s*0 0 12px[^}]*display:\s*inline-flex[^}]*flex:\s*1 1 auto[^}]*min-width:\s*0/s);
+  assert.match(css, /\.chronometer-reason-label\s*\{[^}]*display:\s*block/);
+  assert.match(css, /\.chronometer-start-btn\s*\{[^}]*margin:\s*0 0 12px[^}]*flex-shrink:\s*0[^}]*min-width:\s*120px[^}]*min-height:\s*38px[^}]*padding:\s*8px 20px[^}]*background-color:\s*#fff[^}]*color:\s*var\(--primary-btn\)[^}]*border-radius:\s*var\(--button-radius\)/s);
+  const btnBlock = css.match(/\.chronometer-start-btn\s*\{([^}]*)\}/)[1];
+  assert.doesNotMatch(btnBlock, /display:\s*inline-flex/, "start-btn sigue el bloque dado sin display inline-flex");
+
   const pageMobile = css.slice(css.indexOf("@media (max-width: 640px)"));
   assert.match(pageMobile, /min-height:\s*var\(--touch-target\)/);
   assert.match(pageMobile, /font-size:\s*16px/);
+  assert.match(pageMobile, /\.chronometer-card-actions\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*stretch/s);
+  assert.match(pageMobile, /\.chronometer-reason-field\s*\{[^}]*width:\s*100%[^}]*margin:\s*0/s);
+  assert.match(pageMobile, /\.chronometer-start-btn\s*\{[^}]*width:\s*100%[^}]*margin:\s*0/s);
 
   const pageReduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
   assert.match(pageReduced, /animation:\s*none/);
   assert.match(pageReduced, /transition:\s*none/);
+});
+
+test("style.css declara la regla global de opciones select con hover escarlata del proyecto", () => {
+  const globalCss = read("css/style.css");
+  const start = globalCss.indexOf("/* ---------- Regla global: fondo base y hover escarlata en opciones de <select> ---------- */");
+  assert.ok(start !== -1, "existe bloque global de select option en style.css");
+  const block = globalCss.slice(start);
+  assert.doesNotMatch(block, /:root\s*\{/, "no modifica :root");
+  assert.match(block, /select option\s*\{\s*background-color:\s*#fff;\s*color:\s*var\(--text\);\s*\}/);
+  assert.match(block, /select option:hover\s*\{\s*background-color:\s*var\(--scarlet\);\s*color:\s*#fff;\s*\}/);
+  assert.match(globalCss, /--scarlet:\s*#ff2400/, "el token global --scarlet es #ff2400");
+});
+
+test("buildSlotCard genera la estructura unificada con badges A/T, label en header y fila de acciones", () => {
+  const js = read("js/chronometer.js");
+  const start = js.indexOf("function buildSlotCard(slot) {");
+  const end = js.indexOf("function attachDismissHandlers(el, slot)", start);
+  assert.ok(start !== -1 && end > start, "existe buildSlotCard");
+  const block = js.slice(start, end);
+
+  assert.match(block, /groupLabel\.textContent = isAlarm\s*\?\s*\(T\.chronometerActivationTimeLabel \|\| "Hora de Activación"\)\s*:\s*\(T\.chronometerCountdownLabel \|\| "Cuenta Regresiva"\)/, "label de grupo distinto en alarma y temporizador");
+  assert.match(block, /badge\.textContent = \(isAlarm \? "A" : "T"\) \+ \(slot\.index \+ 1\)/, "badges A1/A2 y T1/T2/T3");
+  const headerPos = block.indexOf("card.appendChild(header)");
+  const groupInHeader = block.indexOf("header.appendChild(groupLabel)");
+  const badgeInHeader = block.indexOf("header.appendChild(badge)");
+  assert.ok(groupInHeader !== -1 && badgeInHeader > groupInHeader && headerPos > badgeInHeader, "groupLabel y badge dentro del header en ese orden");
+
+  assert.match(block, /if \(isAlarm\)\s*\{\s*\/\*[^]*?timeBlock\.appendChild\(timeGroup\);\s*card\.appendChild\(timeBlock\);\s*\}\s*else\s*\{\s*card\.appendChild\(timeGroup\);/, "alarm con time-block y timer con time-group directo");
+  assert.ok(block.includes('timeGroup.setAttribute("role", "group");') && block.includes('timeGroup.setAttribute("aria-labelledby", groupLabel.id)'), "grupo accesible de alarma enlazado al label del header");
+
+  const reasonLabelInCard = block.indexOf("card.appendChild(reasonLabel)");
+  const reasonFieldOnlySelect = block.indexOf("reasonField.appendChild(select)");
+  const actionsPos = block.indexOf("var actions = document.createElement(\"div\")");
+  assert.ok(reasonLabelInCard !== -1 && reasonLabelInCard < actionsPos, "label Motivo directo en la tarjeta encima de card-actions");
+  assert.equal(block.indexOf("reasonField.appendChild(reasonLabel)"), -1, "el label Motivo ya no va dentro de reason-field");
+  const actionsReasonPos = block.indexOf("actions.appendChild(reasonField)");
+  const actionsBtnPos = block.indexOf("actions.appendChild(startBtn)");
+  assert.ok(actionsPos > reasonFieldOnlySelect && actionsReasonPos > actionsPos && actionsBtnPos > actionsReasonPos, "reason-field y boton directos en card-actions en ese orden");
+
+  assert.match(js, /timeText = formatAlarmExtraText\(extraAlarmRemainingSeconds\(slot\.endAtMs, now\), T\.chronometerExtraFinished \|\| "TERMINADO"\)/, "renderAll usa formatAlarmExtraText con i18n del nucleo");
 });
 
 test("chronometer.js solo hace fetch local en la pagina Chronometer y no usa secretos ni innerHTML", () => {
@@ -569,7 +630,7 @@ test("chronometer.js conserva memoria con localStorage bloqueado y guarda fusion
 
 /* ---------- Contrato i18n y unicode ---------- */
 
-const CORE_BANNER_KEYS = ["navChronometer", "chronometerCompleted", "chronometerTimerReasons", "chronometerAlarmReasons"];
+const CORE_BANNER_KEYS = ["navChronometer", "chronometerCompleted", "chronometerExtraFinished", "chronometerTimerReasons", "chronometerAlarmReasons"];
 
 function pageOwnKeys(I18N, coreI18n, lang) {
   const coreKeys = new Set(Object.keys(coreI18n[lang]));
@@ -582,7 +643,7 @@ test("i18n de Chronometer cubre los 12 idiomas sin alterar name ni duplicar clav
 
   const ownKeys = pageOwnKeys(I18N, coreI18n, "es");
   const expectedOwnKeys = [
-    "chronometerActivationTimeLabel", "chronometerAlarmsTitle", "chronometerCancel", "chronometerHoursLabel",
+    "chronometerActivationTimeLabel", "chronometerAlarmsTitle", "chronometerCancel", "chronometerCountdownLabel", "chronometerHoursLabel",
     "chronometerMinutesLabel", "chronometerPlayerLabel", "chronometerPlayerPlaceholder", "chronometerReasonLabel",
     "chronometerSecondsLabel", "chronometerStart", "chronometerTimersTitle", "pageChronometerLead", "pageChronometerTitle",
     "toolsTimeBuildMessage", "toolsTimeBuildTitle"
@@ -614,6 +675,8 @@ test("los textos manuales espanoles y los motivos exactos se conservan literalme
   assert.equal(es.pageChronometerTitle, "Chronometer");
   assert.equal(es.navChronometer, "Chronometer");
   assert.equal(es.chronometerActivationTimeLabel, "Hora de Activación");
+  assert.equal(es.chronometerCountdownLabel, "Cuenta Regresiva");
+  assert.equal(es.chronometerExtraFinished, "TERMINADO");
   assert.equal(es.toolsTimeBuildTitle, "Herramientas");
   assert.equal(es.toolsTimeBuildMessage, "Selecciona los tiempos programados que te asignaron por ministerio, para contar con una alerta visual mejorada y no pierdas tus valiosos 5 minutos de bono de aceleración");
   assert.equal(es.chronometerStart, "Iniciar");
@@ -675,6 +738,7 @@ test("los i18n de nucleo y Chronometer respetan UTF-8 y las reglas de alfabetos 
     const bannerPayload = {
       navChronometer: coreI18n[lang].navChronometer,
       chronometerCompleted: coreI18n[lang].chronometerCompleted,
+      chronometerExtraFinished: coreI18n[lang].chronometerExtraFinished,
       chronometerTimerReasons: coreI18n[lang].chronometerTimerReasons,
       chronometerAlarmReasons: coreI18n[lang].chronometerAlarmReasons
     };

@@ -18,6 +18,7 @@
       chronometerSecondsLabel: "Segundo",
       chronometerReasonLabel: "Motivo",
       chronometerActivationTimeLabel: "Hora de Activación",
+      chronometerCountdownLabel: "Cuenta Regresiva",
       chronometerStart: "Iniciar",
       chronometerCancel: "Cancelar"
     },
@@ -35,6 +36,7 @@
       chronometerSecondsLabel: "Second",
       chronometerReasonLabel: "Reason",
       chronometerActivationTimeLabel: "Activation Time",
+      chronometerCountdownLabel: "Countdown",
       chronometerStart: "Start",
       chronometerCancel: "Cancel"
     },
@@ -52,6 +54,7 @@
       chronometerSecondsLabel: "Segundo",
       chronometerReasonLabel: "Motivo",
       chronometerActivationTimeLabel: "Hora de Ativação",
+      chronometerCountdownLabel: "Contagem Regressiva",
       chronometerStart: "Iniciar",
       chronometerCancel: "Cancelar"
     },
@@ -69,6 +72,7 @@
       chronometerSecondsLabel: "Secondo",
       chronometerReasonLabel: "Motivo",
       chronometerActivationTimeLabel: "Ora di Attivazione",
+      chronometerCountdownLabel: "Conto alla Rovescia",
       chronometerStart: "Avvia",
       chronometerCancel: "Annulla"
     },
@@ -86,6 +90,7 @@
       chronometerSecondsLabel: "Sekunde",
       chronometerReasonLabel: "Grund",
       chronometerActivationTimeLabel: "Aktivierungszeit",
+      chronometerCountdownLabel: "Countdown",
       chronometerStart: "Starten",
       chronometerCancel: "Abbrechen"
     },
@@ -103,6 +108,7 @@
       chronometerSecondsLabel: "Seconde",
       chronometerReasonLabel: "Motif",
       chronometerActivationTimeLabel: "Heure d'Activation",
+      chronometerCountdownLabel: "Compte à Rebours",
       chronometerStart: "Démarrer",
       chronometerCancel: "Annuler"
     },
@@ -120,6 +126,7 @@
       chronometerSecondsLabel: "秒",
       chronometerReasonLabel: "用途",
       chronometerActivationTimeLabel: "発動時刻",
+      chronometerCountdownLabel: "カウントダウン",
       chronometerStart: "開始",
       chronometerCancel: "キャンセル"
     },
@@ -137,6 +144,7 @@
       chronometerSecondsLabel: "Секунды",
       chronometerReasonLabel: "Цель",
       chronometerActivationTimeLabel: "Время активации",
+      chronometerCountdownLabel: "Обратный отсчёт",
       chronometerStart: "Запустить",
       chronometerCancel: "Отмена"
     },
@@ -154,6 +162,7 @@
       chronometerSecondsLabel: "秒",
       chronometerReasonLabel: "用途",
       chronometerActivationTimeLabel: "激活时间",
+      chronometerCountdownLabel: "倒计时",
       chronometerStart: "开始",
       chronometerCancel: "取消"
     },
@@ -171,6 +180,7 @@
       chronometerSecondsLabel: "Saniye",
       chronometerReasonLabel: "Amaç",
       chronometerActivationTimeLabel: "Etkinleştirme Saati",
+      chronometerCountdownLabel: "Geri Sayım",
       chronometerStart: "Başlat",
       chronometerCancel: "İptal"
     },
@@ -188,6 +198,7 @@
       chronometerSecondsLabel: "Sekunda",
       chronometerReasonLabel: "Cel",
       chronometerActivationTimeLabel: "Godzina Aktywacji",
+      chronometerCountdownLabel: "Odliczanie",
       chronometerStart: "Uruchom",
       chronometerCancel: "Anuluj"
     },
@@ -205,6 +216,7 @@
       chronometerSecondsLabel: "Секунди",
       chronometerReasonLabel: "Мета",
       chronometerActivationTimeLabel: "Час активації",
+      chronometerCountdownLabel: "Зворотний відлік",
       chronometerStart: "Запустити",
       chronometerCancel: "Скасувати"
     }
